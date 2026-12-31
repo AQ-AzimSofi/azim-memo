@@ -13,7 +13,7 @@ const PROFILE = process.env.AWS_PROFILE ?? "personal";
 const PUBLIC_FILES = [
   /^index\.html$/,
   /^engine\//,
-  /^subjects\/(?!_)[^/]+\/(index\.html|(subject|macros|outline|sections)\.js|lessons\/[^/]+\.js)$/,
+  /^subjects\/(?!_)[^/]+\/(index\.html|(subject|macros|outline|sections)\.js|lessons\/[^/]+\.js|extra\/[^/]+\.html)$/,
 ];
 // Browsers ask again on every visit. CloudFront keeps its copy until the invalidation below.
 const CACHE_CONTROL = "public, max-age=0, s-maxage=31536000";
