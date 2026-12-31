@@ -1,0 +1,190 @@
+<p class="lead">A very slow particle cannot see the shape of a target. It learns one number, the <strong>scattering length</strong> \(a\). That number can be hundreds of times larger than the target, or zero for a target that pulls hard. And it tells you whether the target could hold the particle, and how tightly, without ever holding it.</p>
+
+<aside><p>You need: <a href="#6-4">phase shifts, the radial wave \(u(r)\) and \(f_l=1/(k\cot\delta_l-ik)\)</a>, and <a href="#2-5">bound states in a well</a>. Poles in the complex plane: <a href="#6-2">section 6.2</a>.</p></aside>
+
+<h2>Slow particles only scatter in the S wave</h2>
+<p>A particle with angular momentum feels an effective potential, the real one plus the cost of going round:</p>
+<div class="eq"><div>\[ V_{\text{eff}}=V(r)+\frac{\hbar^2}{2m}\frac{l(l+1)}{r^2} \]</div><small>(6.185), p. 405</small></div>
+<p>The second term is the <strong>centrifugal barrier</strong>. With little energy and \(l\ge1\) the particle turns back far outside and never meets \(V\). Everyday version: swing a stone on a string and pull the string in. The stone speeds up and pulls harder, and you have to do work. That work is this term.</p>
+<p>How fast does the effect vanish? First an exact formula for the phase shift. Let \(u=rA_l\) be the true radial wave and \(v=r\,j_l(kr)\) the free one.</p>
+<ol class="derive">
+<li>\[ u''=\Big(\frac{2m}{\hbar^2}V+\frac{l(l+1)}{r^2}-k^2\Big)u,\qquad v''=\Big(\frac{l(l+1)}{r^2}-k^2\Big)v \]<span>The radial equation (6.141), with and without \(V\).</span></li>
+<li>\[ (u'v-uv')'=u''v-uv''=\frac{2m}{\hbar^2}V\,uv \]<span>Product rule; the \(u'v'\) terms cancel, and so does everything except \(V\).</span></li>
+<li>\[ (u'v-uv')\Big|_{r\to\infty}=\frac{e^{i\delta_l}}k\big[\cos(\varphi+\delta_l)\sin\varphi-\sin(\varphi+\delta_l)\cos\varphi\big]=-\frac{e^{i\delta_l}\sin\delta_l}{k} \]<span>Far away \(v=\frac{\sin\varphi}k\) and \(u=\frac{e^{i\delta_l}}{k}\sin(\varphi+\delta_l)\) with \(\varphi=kr-l\pi/2\). The bracket is \(\sin(\varphi-\varphi-\delta_l)\). At \(r=0\) both waves vanish.</span></li>
+<li>\[ \frac{e^{i\delta_l}\sin\delta_l}{k}=-\frac{2m}{\hbar^2}\int_0^\infty j_l(kr)\,V(r)\,A_l(r)\,r^2\dd r \]<span>(6.186). Integrate step 2 from 0 to infinity and use \(uv=r^2A_lj_l\).</span></li>
+<li>\[ \frac{\delta_l}k\propto k^{l}\cdot k^l\;\Rightarrow\;\delta_l\sim k^{2l+1} \]<span>(6.187). For small \(k\), \(j_l(kr)\propto(kr)^l\), and \(A_l\) resembles \(j_l\), so the right side has \(k^{2l}\).</span></li>
+</ol>
+<p>Halve the speed and \(\delta_0\) halves, but \(\delta_1\) drops eight times and \(\delta_2\) thirty-two times. This is called <strong>threshold behaviour</strong>. (The book's sentence says "the phase shift \(k\) goes to zero"; it means \(\delta_l\).)</p>
+
+<h2>The square well: pull harder and harder</h2>
+<p>Take \(V=V_0\) for \(r\lt R\), zero outside, and \(l=0\). Without the centrifugal term, everything is a sine.</p>
+<ol class="derive">
+<li>\[ r\lt R:\ u\propto\sin k'r,\qquad\frac{\hbar^2k'^2}{2m}=E-V_0 \]<span>(6.190), (6.191). \(u(0)=0\) rules out the cosine. For a pull, \(V_0\lt0\), \(k'\gt k\): the wave bends faster inside.</span></li>
+<li>\[ r\gt R:\ u\propto\sin(kr+\delta_0) \]<span>(6.189).</span></li>
+<li>\[ k'\cot k'R=k\cot(kR+\delta_0) \]<span>Join slope over value at \(R\). This one line contains the whole section.</span></li>
+</ol>
+<p>If \(V_0\gt E\), \(k'\) is imaginary and \(\sin\) becomes \(\sinh\): inside the barrier the wave does not wiggle, it grows from zero like \(\sinh\kappa r\), (6.190′). The wave is pulled in by a well, \(\delta_0\gt0\), and pushed out by a barrier, \(\delta_0\lt0\), as you saw in the figure of section 6.4.</p>
+
+<h3>The strange gas: strong pull, no scattering</h3>
+<p>Make the well deeper at a fixed low energy. When a quarter wave fits inside, \(\delta_0\approx90°\), and the scattering is as large as it can be. Deeper still, \(\delta_0\) reaches 180°. Then \(\sin\delta_0=0\) and \(\sigma_{l=0}=0\), (6.192). The well has pulled in exactly half a wave, and outside nothing is different. If \(l\ge1\) is negligible, the particle goes through as if the target were not there.</p>
+<p>This is the <strong>Ramsauer–Townsend effect</strong>. Electrons of a few tenths of an electronvolt pass through argon, krypton or xenon gas almost freely. It was seen in the early 1920s, before wave mechanics, and nobody could explain it. (The book gives 1923. Ramsauer's first paper is, as far as I know, from 1921.) For such an electron \(kR\approx0.3\), so the S wave does dominate.</p>
+<aside><p>A detail: the book says \(\delta_0=\pi\) when half a wave fits <em>inside the well</em>. At exactly that depth \(u(R)=0\), and the outside wave is \(\sin k(r-R)\): that is \(\delta_0=\pi-kR\), and \(\sigma=4\pi R^2\) like a hard ball. The zero comes at a somewhat greater depth, where \(\frac{\tan k'R}{k'}=\frac{\tan kR}k\). For very slow particles this is \(k'R=4.49\) and not \(\pi=3.14\).</p></aside>
+<figure id="dip">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Cross section of a square well against speed, computed exactly. Red: S, P and D waves together. Dashed: the S wave alone. At depth 20.1 the S wave goes to zero near \(kR=0.5\), and the well blocks only a tenth of its own area although it pulls hard. Make it deeper and slow particles are scattered strongly. The tall narrow spike is something else, a D-wave resonance, and the subject of section 6.7. Watch it move as you change the depth.</figcaption>
+</figure>
+<script>
+const box = K.find("#dip");
+const graph = K.plot(box, { x: [0, 1], y: [0, 3], xlabel: "kR, speed of the particle", ylabel: "cross section, in units of πR²", height: 310 });
+const say = box.querySelector(".readout");
+const ladder = (first, second, x) => [1, 2, 3].reduce((list, l) => [...list, (2 * l + 1) / x * list[l] - list[l - 1]], [first, second]);
+const jn = x => ladder(Math.sin(x) / x, Math.sin(x) / x ** 2 - Math.cos(x) / x, x);
+const nn = x => ladder(-Math.cos(x) / x, -Math.cos(x) / x ** 2 - Math.sin(x) / x, x);
+const slope = (f, l, x) => l * f[l] / x - f[l + 1];
+const part = (U, k, l) => {
+  const K1 = Math.sqrt(k * k + U), inner = jn(K1), j = jn(k), n = nn(k);
+  const top = k * slope(j, l, k) * inner[l] - K1 * slope(inner, l, K1) * j[l];
+  const bottom = k * slope(n, l, k) * inner[l] - K1 * slope(inner, l, K1) * n[l];
+  return 4 / k ** 2 * (2 * l + 1) * top ** 2 / (top ** 2 + bottom ** 2);
+};
+const draw = U => {
+  const grid = Array.from({ length: 1500 }, (_, i) => 0.02 + 0.98 * i / 1499);
+  const s = grid.map(k => [k, part(U, k, 0)]);
+  const all = s.map(([k, value]) => [k, value + (k > 0.05 ? part(U, k, 1) + part(U, k, 2) : 0)]);
+  graph.clear().line(all, "var(--red)").line(s, "var(--blue)", 2, "6 5").text(0.98, 2.8, "red: total, blue: S wave", "var(--ink)", "end");
+  const low = s.reduce((best, p) => p[1] < best[1] ? p : best);
+  const x = Math.sqrt(U);
+  say.textContent = `Zero-energy area ${(4 * (1 - Math.tan(x) / x) ** 2).toFixed(2)} πR². ` + (low[1] < 0.001 && low[0] > 0.03 && low[0] < 0.99 ? `The S wave vanishes at kR = ${low[0].toFixed(2)}, total there ${all[s.indexOf(low)][1].toFixed(2)} πR².` : "The S wave does not vanish in this range.");
+};
+K.slider(box, { label: "Depth of the well, 2m|V₀|R²/ħ²", min: 17, max: 22, step: 0.05, value: 20.1 }, draw);
+draw(20.1);
+</script>
+
+<h2>At zero energy the wave is a straight line</h2>
+<p>Let \(k\to0\). Outside the target the radial equation becomes \(u''=0\), (6.193). No bending means a straight line:</p>
+<div class="eq"><div>\[ u(r)=\text{constant}\times(r-a),\qquad\lim_{k\to0}k\cot\delta_0=-\frac1a \]</div><small>(6.194), (6.197), p. 408</small></div>
+<ol class="derive">
+<li>\[ \frac{u'}u=\frac{k\cos(kr+\delta_0)}{\sin(kr+\delta_0)}=k\cot(kr+\delta_0) \]<span>From the outside wave \(\sin(kr+\delta_0)\).</span></li>
+<li>\[ \frac{u'}u=\frac1{r-a} \]<span>From the straight line. Both describe the same wave when \(k\to0\).</span></li>
+<li>\[ k\cot\delta_0\to-\frac1a \]<span>Set \(r=0\) in both. The line is not the true wave there, but it is a relation between two formulas, and those may be continued to \(r=0\).</span></li>
+<li>\[ \sigma_{\text{tot}}=4\pi|f_0|^2=4\pi\Big|\frac1{k\cot\delta_0-ik}\Big|^2\to4\pi a^2 \]<span>(6.198). In the limit \(k\to0\) only \(-1/a\) is left in the denominator.</span></li>
+</ol>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Example</th></tr>
+<tr><td>\(a\)</td><td>scattering length: where the straight outside line, drawn on, crosses the axis</td><td>hard ball: \(a=R\)</td></tr>
+<tr><td>\(a\lt0\)</td><td>a pull that cannot bind: the line crosses behind the origin</td><td>neutron and proton with opposite spins: \(a\approx-24\) fm</td></tr>
+<tr><td>\(a\gt0\), large</td><td>a pull that just manages to bind</td><td>neutron and proton with parallel spins: \(a=5.4\) fm</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>For a very slow particle every target acts like a hard ball of radius \(|a|\).</dd>
+<dt>Physically</dt><dd>The wavelength is so long that the wave has no chance to notice details. It only notices where the outside wave seems to start.</dd>
+<dt>Experiment</dt><dd>Clouds of atoms cooled to below a millionth of a degree are described by \(a\) alone. A magnetic field can shift a bound state through zero energy and set \(a\) to nearly any value, from strong repulsion to strong attraction.</dd>
+<dt>Everyday</dt><dd>None directly. The loose parallel: from far away you cannot tell the shape of a lamp, only how bright it is.</dd>
+</dl>
+
+<p>For the square well, joining \(\sin k'r\) to the line gives \(k'\cot k'R=\frac1{R-a}\), so</p>
+\[ a=R-\frac{\tan k'R}{k'},\qquad k'=\frac{\sqrt{2m|V_0|}}\hbar \]
+<figure id="length">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The zero-energy wave (red) for a square potential of radius \(R\), and the straight line it joins (dashed). The gold dot is \(a\). Start from the left. A barrier: \(a\) between 0 and \(R\). A weak well: \(a\) negative. At depth 2.47 the line is flat, \(a\) jumps from \(-\infty\) to \(+\infty\), and the first bound state is born. At depth 20.2, \(a\) passes through zero: invisible.</figcaption>
+</figure>
+<script>
+const box = K.find("#length");
+const graph = K.plot(box, { x: [-6, 10], y: [-2, 3], xlabel: "distance r, in units of R", ylabel: "zero-energy wave u", height: 320 });
+const say = box.querySelector(".readout");
+const draw = U => {
+  const x = Math.sqrt(Math.abs(U));
+  const inside = r => U < 0 ? Math.sinh(x * r) / Math.sinh(x) : Math.sin(x * r);
+  const value = inside(1), slope = U < 0 ? x / Math.tanh(x) : x * Math.cos(x);
+  const size = 1.2 / Math.max(Math.abs(value), Math.abs(slope) * 0.6, U < 0 ? 0.5 : 0.8);
+  const line = r => size * (value + slope * (r - 1));
+  const a = 1 - value / slope;
+  const inner = Array.from({ length: 81 }, (_, i) => [i / 80, size * inside(i / 80)]);
+  graph.clear().vline(1, "var(--soft)").line([[-6, line(-6)], [10, line(10)]], "var(--soft)", 2, "6 6").line([...inner, [10, line(10)]], "var(--red)");
+  if (Math.abs(a) < 10) graph.dots([[a, 0]], "var(--gold)", 8);
+  graph.text(1.15, 2.6, U < 0 ? "barrier inside R" : "well inside R", "var(--soft)");
+  const bound = U < 0 ? 0 : Math.floor(x / Math.PI + 0.5);
+  say.textContent = `a = ${Math.abs(a) > 1000 ? "beyond 1000" : a.toFixed(2)} R. Slow cross section 4πa² = ${Math.abs(a) > 1000 ? "enormous" : (4 * a * a).toFixed(2) + " πR²"}. S-wave bound states: ${bound}.`;
+};
+K.slider(box, { label: "Strength: barrier (minus) to well (plus), 2m|V₀|R²/ħ²", min: -10, max: 25, step: 0.05, value: 1.5 }, v => draw(v === 0 ? 0.001 : v));
+draw(1.5);
+</script>
+
+<h2>What free particles tell you about bound ones</h2>
+<p>Look at the wave just after a bound state is born. The outside line slopes gently down to a far crossing point \(a\). A bound state with tiny binding energy has the outside wave \(e^{-\kappa r}\), which with small \(\kappa\) also slopes gently down. Inside, both are the same: \(k'\) is fixed by \(E-V_0\approx|V_0|\), whether \(E\) is slightly above or slightly below zero, (6.199).</p>
+<ol class="derive">
+<li>\[ \frac{-\kappa e^{-\kappa r}}{e^{-\kappa r}}\Big|_{r=R}=\frac1{r-a}\Big|_{r=R} \]<span>(6.200). The same inside wave, so the same slope over value at \(R\).</span></li>
+<li>\[ \kappa=\frac1{a-R}\simeq\frac1a\qquad(a\gg R) \]<span>(6.201).</span></li>
+<li>\[ E_{\text{BE}}=\frac{\hbar^2\kappa^2}{2m}\simeq\frac{\hbar^2}{2ma^2} \]<span>A wave \(e^{-\kappa r}\) has energy \(-\hbar^2\kappa^2/2m\).</span></li>
+</ol>
+<div class="eq"><div>\[ E_{\text{BE}}\simeq\frac{\hbar^2}{2ma^2} \]</div><small>(6.202), p. 409</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(E_{\text{BE}}\)</td><td>binding energy: what you must pay to pull the pair apart</td></tr>
+<tr><td>\(a\)</td><td>scattering length, measured by counting very slow particles</td></tr>
+<tr><td>\(m\)</td><td>mass of the particle. For two particles of similar mass use the reduced mass \(\mu=\frac{m_1m_2}{m_1+m_2}\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>If a slow particle sees the target as huge, there is a bound state just below zero energy, and its binding energy follows from the apparent size.</dd>
+<dt>Physically</dt><dd>A loosely bound particle spends most of its time outside the well, spread over a distance \(1/\kappa=a\). A passing slow particle feels the same reluctance to leave.</dd>
+<dt>Experiment</dt><dd>The deuteron: one proton and one neutron, bound by 2.22 MeV, (6.203). Scattering gives \(a=5.4\) fm. The formula gives 1.4 MeV, (6.205). The right size, but not good, because 5.4 fm is not much larger than the range of about 2 fm.</dd>
+<dt>Everyday</dt><dd>None that is honest. It is remarkable: you learn how strongly two things stick by throwing them past each other.</dd>
+</dl>
+<p>A better estimate keeps the next term. By symmetry \(k\cot\delta_0\) contains only even powers of \(k\):</p>
+<div class="eq"><div>\[ k\cot\delta_0=-\frac1a+\frac12r_0k^2 \]</div><small>(6.206), p. 410</small></div>
+<p>\(r_0\) is the <strong>effective range</strong>. So two numbers, \(a\) and \(r_0\), describe all slow scattering, whatever the shape of the potential. Below, the numpy check uses them to repair the deuteron.</p>
+
+<h2>A bound state is a pole of \(S\)</h2>
+<p>The same link can be found without any potential. At large distance the \(l=0\) wave is \(S_0(k)\frac{e^{ikr}}r-\frac{e^{-ikr}}r\), (6.207): \(S_0\) is the ratio "out over in". A bound state is \(\frac{e^{-\kappa r}}r\), (6.208). That is \(\frac{e^{ikr}}r\) with \(k=i\kappa\), an outgoing wave with nothing coming in. Out over in is then infinite. So, if \(S_0\) is treated as a function of a complex \(k\), it has a pole at \(k=i\kappa\) for every bound state.</p>
+<p>Now ask for the simplest function with these properties, (6.211): a pole at \(k=i\kappa\); \(|S_0|=1\) for real \(k\), since no particles get lost; \(S_0=1\) at \(k=0\).</p>
+<div class="eq"><div>\[ S_0(k)=\frac{-k-i\kappa}{k-i\kappa} \]</div><small>(6.212), p. 411</small></div>
+<ol class="derive">
+<li>\[ |{-k}-i\kappa|=\sqrt{k^2+\kappa^2}=|k-i\kappa|,\qquad S_0(0)=\frac{-i\kappa}{-i\kappa}=1 \]<span>The conditions hold. The pole is where the denominator vanishes.</span></li>
+<li>\[ f_0=\frac{S_0-1}{2ik}=\frac{1}{2ik}\cdot\frac{-k-i\kappa-(k-i\kappa)}{k-i\kappa}=\frac1{2ik}\cdot\frac{-2k}{k-i\kappa} \]<span>(6.124) and a common denominator.</span></li>
+<li>\[ =\frac{-1}{ik+\kappa}=\frac{1}{-\kappa-ik} \]<span>Multiply out: \(i(k-i\kappa)=ik+\kappa\). This is (6.213).</span></li>
+<li>\[ \frac1{k\cot\delta_0-ik}=\frac1{-\kappa-ik}\;\Rightarrow\;k\cot\delta_0=-\kappa=-\frac1a \]<span>(6.214), (6.215). The relation (6.201) again, from general rules alone.</span></li>
+</ol>
+<p>In words: conservation of particles, plus the existence of one bound state, fixes how slow particles scatter. The book's editor adds that (6.212) is only a simple model: for a real potential the phase shift must go to zero at high energy, and here it does not.</p>
+<p>This way of thinking, reading particles off as poles, is how short-lived particles are defined today. Section 6.7 moves the pole off the imaginary axis.</p>
+
+<h2>Check it in numpy</h2>
+<p>First a square well that is just deep enough to bind: the exact binding energy against \(\hbar^2/2ma^2\). Then the deuteron, with \(a=5.42\) fm and \(r_0=1.76\) fm, the measured values. At the bound state \(k=i\kappa\), so \(k\cot\delta_0=ik\) turns (6.206) into \(-\kappa=-\frac1a-\frac12r_0\kappa^2\). Last, the neutron–proton cross section at very low energy, averaged over the spins: three quarters of the pairs are parallel, one quarter opposite with \(a=-23.7\) fm.</p>
+<pre class="py">import numpy as np
+print("depth   a/R    E from a   exact E   (in hbar^2/2mR^2)")
+for U in (2.6, 3.0, 4.0, 6.0):
+    x = np.sqrt(U)
+    a = 1 - np.tan(x) / x
+    low, high = 0.0, np.sqrt(U - (np.pi / 2)**2)    # bracket for kappa
+    for _ in range(60):                             # bisection
+        kap = (low + high) / 2
+        inner = np.sqrt(U - kap**2)
+        low, high = (kap, high) if inner / np.tan(inner) + kap &lt; 0 else (low, kap)
+    print(f"{U}   {a:6.2f}   {1 / a**2:.4f}     {kap**2:.4f}")
+
+hbar2_over_mN = 197.327**2 / 938.9                  # MeV fm^2, equals hbar^2/(2 mu)
+a, r0 = 5.42, 1.76
+kap = (1 - np.sqrt(1 - 2 * r0 / a)) / r0            # solves kap = 1/a + r0 kap^2 / 2
+print("deuteron, from a alone :", round(hbar2_over_mN / a**2, 2), "MeV")
+print("deuteron, with r0      :", round(hbar2_over_mN * kap**2, 2), "MeV   (measured 2.22)")
+sigma = 4 * np.pi * (0.75 * 5.42**2 + 0.25 * 23.7**2)
+print("slow n-p cross section :", round(sigma / 100, 1), "barn")</pre>
+<pre class="out">depth   a/R    E from a   exact E   (in hbar^2/2mR^2)
+2.6    15.88   0.0040     0.0042
+3.0     4.55   0.0483     0.0613
+4.0     2.09   0.2284     0.4071
+6.0     1.34   0.5583     1.5630
+deuteron, from a alone : 1.41 MeV
+deuteron, with r0      : 2.23 MeV   (measured 2.22)
+slow n-p cross section : 20.4 barn</pre>
+<p>With two numbers from scattering you get the deuteron's binding to about a percent. And the slow neutron–proton cross section comes out near 20 barns, which is what is measured, for a force that reaches only 2 fm. The opposite-spin pair is almost bound, and that gives most of it.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>What is \(a\) for a hard ball, and does \(4\pi a^2\) agree with section 6.4?</summary><p>\(\delta_0=-kR\), so \(k\cot\delta_0=-k\cot kR\to-\frac1R\) and \(a=R\). \(\sigma=4\pi R^2\), as in (6.154).</p></details>
+<details class="ex"><summary>At what depth does a square well first bind an S-wave particle? Read it off the straight line.</summary><p>When the line outside is flat, \(u'(R)=0\): a quarter wave inside, \(k'R=\frac\pi2\). So \(\frac{2m|V_0|R^2}{\hbar^2}=\frac{\pi^2}4\approx2.47\). A weaker well turns the wave over too late, and the outside wave rises for ever. In three dimensions a weak pull does not bind.</p></details>
+<details class="ex"><summary>\(\sigma=4\pi a^2\) does not show the sign of \(a\). Why does the sign matter, and how could you find it?</summary><p>\(a\gt0\) and large means there is a bound state just below zero; \(a\lt0\) and large means the pull just fails to bind. To see the sign you need interference with a known wave, because a count alone gives \(|f|^2\). Slow neutrons on matter do it: \(f=-a\) adds to the forward beam and changes its speed inside the material, so a material reflects or attracts slow neutrons depending on the sign. For the pair n–p, scattering from hydrogen molecules, where two protons send out waves together, was used.</p></details>
+<details class="ex"><summary>Show with (6.206) that the slow cross section is \(\sigma=\dfrac{4\pi a^2}{(1-\frac12ar_0k^2)^2+a^2k^2}\).</summary><p>\(\sigma=\frac{4\pi}{|k\cot\delta_0-ik|^2}=\frac{4\pi}{(-\frac1a+\frac12r_0k^2)^2+k^2}\). Multiply top and bottom by \(a^2\). For large \(a\), once \(k\gg1/a\), this becomes \(4\pi/k^2\): the largest value allowed, independent of the target.</p></details>
+<details class="ex"><summary>Why does a gas become transparent in the Ramsauer–Townsend effect only near one energy, and why can the cross section not vanish exactly?</summary><p>\(\delta_0\) changes with energy, so it equals 180° only at one energy. There the S wave is zero, but the P and D waves still scatter a little. In the figure the red curve stays above zero at the dip.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: how can you find out how strongly a proton and a neutron stick together without ever letting them stick? And how can a target that pulls hard be invisible?</p>
+<p class="where">Book problems to try next: 6.4 and 6.10a, pages 425 and 427. The pole idea is in 6.1e, page 424.</p>
