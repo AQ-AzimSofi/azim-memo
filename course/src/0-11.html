@@ -1,0 +1,135 @@
+<p class="lead">Charges make electric and magnetic fields, and fields push on charges. The fields can be computed from two potentials, which are not unique, and quantum mechanics is written with the potentials. Light is a wave of these fields, and the direction in which its field points behaves like a two-component quantum state.</p>
+
+<aside><p>You need: gradient, divergence and curl from <a href="#0-6">lesson 0.6</a>, waves from <a href="#0-7">lesson 0.7</a>, and the Hamiltonian from <a href="#0-9">lesson 0.9</a>.</p></aside>
+
+<h2>Charge, field and force, in the book's units</h2>
+<p><strong>Charge</strong> \(q\) is a property like mass, but with two signs. Equal signs repel and opposite signs attract. The book uses Gaussian units, in which Coulomb's law has no constant in front:</p>
+<div class="eq"><div>\[ F=\frac{q_1q_2}{r^2},\qquad V=\frac{q_1q_2}r \]</div><small>App. A, (A.11);<br>used in 3.7</small></div>
+<table>
+<tr><th></th><th>Gaussian (this book)</th><th>SI (most other courses)</th></tr>
+<tr><td>Coulomb force</td><td>\(q_1q_2/r^2\)</td><td>\(q_1q_2/4\pi\epsilon_0r^2\)</td></tr>
+<tr><td>force on a moving charge</td><td>\(q\big(\vb E+\tfrac{\vb v}c\times\vb B\big)\)</td><td>\(q(\vb E+\vb v\times\vb B)\)</td></tr>
+<tr><td>electron charge</td><td>\(4.803\times10^{-10}\) esu</td><td>\(1.602\times10^{-19}\) coulomb</td></tr>
+<tr><td>magnetic field</td><td>gauss</td><td>tesla (\(=10^4\) gauss)</td></tr>
+</table>
+<p>To read a Gaussian formula in SI, replace \(q^2\) by \(q^2/4\pi\epsilon_0\) and \(\vb B/c\) by \(\vb B\) next to a velocity. In this book \(e\) is the electron's charge and is negative.</p>
+<p>The <strong>electric field</strong> \(\vb E\) at a point is the force per unit charge that a small charge would feel there. The <strong>magnetic field</strong> \(\vb B\) acts only on moving charges, sideways to their motion:</p>
+<div class="eq"><div>\[ \vb F=q\Big(\vb E+\frac{\vb v}c\times\vb B\Big) \]</div><small>App. A, (A.21);<br>used in 2.7</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>An electron in an old TV tube</th></tr>
+<tr><td>\(q\vb E\)</td><td>push along the field, changes the energy</td><td>speeds the electron up</td></tr>
+<tr><td>\(q\tfrac{\vb v}c\times\vb B\)</td><td>push at right angles to motion and field</td><td>steers it across the screen</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Electric fields push a charge along; magnetic fields make a moving charge turn.</dd>
+<dt>Physically</dt><dd>The magnetic force is perpendicular to the velocity, so it never changes the speed. In a uniform field the charge goes in circles, with \(\omega=|q|B/mc\), whatever its speed.</dd>
+<dt>Experiment</dt><dd>J. J. Thomson, 1897, bent cathode rays with both fields and found the ratio of charge to mass of the electron.</dd>
+<dt>Everyday</dt><dd>Electric motors: the sideways force on the moving charges in a wire turns the axle.</dd>
+</dl>
+
+<h2>Potentials: fewer functions, with some freedom left over</h2>
+<div class="eq"><div>\[ \vb E=-\nabla\phi-\frac1c\pd{\vb A}t,\qquad\vb B=\nabla\times\vb A \]</div><small>used in 2.7,<br>(2.358)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\phi\)</td><td>the <strong>scalar potential</strong>: energy per charge. Differences of it are voltages</td></tr>
+<tr><td>\(\vb A\)</td><td>the <strong>vector potential</strong>: an arrow at each point whose swirl is \(\vb B\)</td></tr>
+</table>
+<p>Different potentials can describe the same fields. For any function \(\Lambda(\vb x,t)\), change</p>
+<div class="eq"><div>\[ \vb A\to\vb A+\nabla\Lambda,\qquad\phi\to\phi-\frac1c\pd\Lambda t \]</div><small>used in 2.7,<br>(2.357)</small></div>
+<ol class="derive">
+<li>\[ (\nabla\times\nabla\Lambda)_z=\pd{}x\pd\Lambda y-\pd{}y\pd\Lambda x=0 \]<span>The order of two partial derivatives does not matter. The other components are zero for the same reason: a slope has no swirl.</span></li>
+<li>\[ \vb B\to\nabla\times\vb A+\nabla\times\nabla\Lambda=\vb B \]<span>So the magnetic field is unchanged.</span></li>
+<li>\[ \vb E\to-\nabla\phi+\frac1c\nabla\pd\Lambda t-\frac1c\pd{\vb A}t-\frac1c\pd{}t\nabla\Lambda=\vb E \]<span>The two new terms cancel, so the electric field is unchanged as well.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Add a slope to A, correct phi, and nothing you can measure changes. This is <strong>gauge freedom</strong>.</dd>
+<dt>Physically</dt><dd>In section 2.7 the same change turns the phase of the wave function by \(e\Lambda/\hbar c\), from place to place, without changing any chance.</dd>
+<dt>Experiment</dt><dd>Electrons passing on two sides of a shielded magnet shift their interference pattern, though they never touch \(\vb B\). This is the Aharonov–Bohm effect, in section 2.7. It depends only on the flux enclosed, which is the same in every gauge.</dd>
+<dt>Everyday</dt><dd>Height can be counted from the sea or from the street. Only differences matter. That covers a constant \(\phi\); for a position-dependent \(\Lambda\) there is no everyday match.</dd>
+</dl>
+
+<h3>The Hamiltonian of a charge</h3>
+<div class="eq"><div>\[ H=\frac1{2m}\Big(\vb p-\frac{q\vb A}c\Big)^2+q\phi \]</div><small>used in 2.7, (2.340);<br>App. C, (C.9)</small></div>
+<p>Check it for the simplest part. Hamilton's equation gives \(\dot{\vb x}=\partial H/\partial\vb p=(\vb p-q\vb A/c)/m\), so \(m\vb v=\vb p-q\vb A/c\) and the first term is \(\tfrac12mv^2\). The total is kinetic energy plus \(q\phi\), with no magnetic energy, because \(\vb B\) does no work. The point to remember: with a magnetic field, \(\vb p\) is not \(m\vb v\).</p>
+
+<h2>Maxwell's equations, in words</h2>
+<table>
+<tr><th>Equation (vacuum, Gaussian)</th><th>In words</th></tr>
+<tr><td>\(\nabla\cdot\vb E=4\pi\rho\)</td><td>electric field flows out of positive charge and into negative charge</td></tr>
+<tr><td>\(\nabla\cdot\vb B=0\)</td><td>magnetic field has no sources: nobody has found a north pole alone. Section 2.7 asks what would follow if one existed</td></tr>
+<tr><td>\(\nabla\times\vb E=-\frac1c\pd{\vb B}t\)</td><td>a changing magnetic field makes a swirling electric field (a bicycle dynamo)</td></tr>
+<tr><td>\(\nabla\times\vb B=\frac{4\pi}c\vb j+\frac1c\pd{\vb E}t\)</td><td>currents and changing electric fields make a swirling magnetic field (an electromagnet)</td></tr>
+</table>
+<p>\(\rho\) is charge per volume and \(\vb j\) current per area. Without charges, the two swirl equations feed each other. That gives a wave:</p>
+<ol class="derive">
+<li>\[ -\pd{B_y}z=\frac1c\pd{E_x}t,\qquad\pd{E_x}z=-\frac1c\pd{B_y}t \]<span>Let \(\vb E\) point along x and \(\vb B\) along y, both depending only on \(z\) and \(t\). Write out the curls: only these components are left.</span></li>
+<li>\[ \pd{^2E_x}{z^2}=-\frac1c\pd{}t\pd{B_y}z=\frac1{c^2}\pd{^2E_x}{t^2} \]<span>Differentiate the second by \(z\), swap the order of derivatives, and put in the first.</span></li>
+<li>\[ E_x=E_0\cos(kz-\omega t),\qquad\omega=ck \]<span>This is the wave equation of lesson 0.7 with speed \(c\). Light is that wave.</span></li>
+</ol>
+
+<h2>Polarisation: light as a two-component state</h2>
+<div class="eq"><div>\[ \vb E=\operatorname{Re}\Big[E_0\,(a\,\hat{\vb x}+b\,\hat{\vb y})\,e^{i(kz-\omega t)}\Big] \]</div><small>used in 1.1,<br>(1.5) to (1.12)</small></div>
+<table>
+<tr><th>\((a,b)\)</th><th>The field at one place</th><th>Name</th></tr>
+<tr><td>\((1,0)\) and \((0,1)\)</td><td>swings along x, or along y</td><td>linear</td></tr>
+<tr><td>\(\tfrac1{\sqrt2}(1,1)\)</td><td>swings along the diagonal</td><td>linear at 45°</td></tr>
+<tr><td>\(\tfrac1{\sqrt2}(1,\pm i)\)</td><td>goes round in a circle</td><td>circular</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Two complex numbers say how strongly the field swings along x and along y, and by how much one lags the other.</dd>
+<dt>Physically</dt><dd>The \(i\) is a quarter-period delay. A filter keeps one component, so intensity falls to \(\cos^2\) of the angle between light and filter. For single photons that is the chance of passing.</dd>
+<dt>Experiment</dt><dd>Two crossed filters block all light. Put a third at 45° between them and some light gets through. Section 1.1 compares this with three Stern–Gerlach magnets.</dd>
+<dt>Everyday</dt><dd>Turn polarised sunglasses in front of a phone or laptop screen: at some angle the screen goes dark.</dd>
+</dl>
+
+<figure id="polar">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The electric field at one point, seen with the light coming towards you. Red is \(\vb E\); blue and gold are its x and y parts, equally strong. Only the delay between them changes: 0° gives a line, 90° a circle, anything between an ellipse. The picture is slowed down enormously; visible light does this about \(5\times10^{14}\) times a second.</figcaption>
+</figure>
+<script>
+const box = K.find("#polar");
+const picture = K.svg(box, 640, 310, "The tip of the electric field tracing a line, ellipse or circle");
+const say = box.querySelector(".readout");
+const clock = { t: 0 };
+const X = v => 320 + 120 * v, Y = v => 155 - 120 * v;
+const draw = seconds => {
+  clock.t = seconds;
+  const lag = delay.value * Math.PI / 180, turn = 2 * seconds + 0.5;
+  const ex = Math.cos(turn), ey = Math.cos(turn - lag);
+  const track = Array.from({ length: 121 }, (_, i) => i * Math.PI / 60).map((s, i) => `${i ? "L" : "M"}${X(Math.cos(s))} ${Y(Math.cos(s - lag))}`).join("");
+  picture.innerHTML = `<path d="M160 155H480M320 5V305" stroke="var(--line)"/><text x="488" y="160">x</text><text x="328" y="18">y</text><path d="${track}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/>`
+    + K.arrow(X(0), Y(0), X(ex), Y(0), "var(--blue)", 4) + K.arrow(X(0), Y(0), X(0), Y(ey), "var(--gold)", 4) + K.arrow(X(0), Y(0), X(ex), Y(ey), "var(--red)", 6);
+  say.textContent = delay.value === 0 ? "In step: linear polarisation at 45°" : delay.value === 180 ? "Opposite: linear at 135°" : delay.value === 90 ? "A quarter period apart: circular polarisation" : "Elliptical polarisation";
+};
+const delay = K.slider(box, { label: "Delay of y behind x", min: 0, max: 180, step: 5, value: 90, format: v => v + "°" }, () => draw(clock.t));
+K.animate(box, draw);
+</script>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+# three filters, as 2 x 2 projections on the polarisation vector (a, b)
+def keep(degrees):
+    e = np.array([np.cos(np.radians(degrees)), np.sin(np.radians(degrees))])
+    return np.outer(e, e)
+light = np.array([1.0, 0.0])
+crossed = keep(90) @ light
+three = keep(90) @ keep(45) @ light
+print("crossed:", round(crossed @ crossed, 6))
+print("with a third at 45:", round(three @ three, 6))
+
+# units: the energy e^2/r at r = 0.529 angstrom, in Gaussian and in SI
+gauss = (4.8032e-10)**2 / 0.529e-8                  # erg
+si = 8.988e9 * (1.6022e-19)**2 / 0.529e-10          # joule
+print("in eV:", round(gauss * 1e-7 / 1.6022e-19, 1), round(si / 1.6022e-19, 1))</pre>
+<pre class="out">crossed: 0.0
+with a third at 45: 0.25
+in eV: 27.2 27.2</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Show that a charge circling in a uniform field has \(\omega=|q|B/mc\).</summary><p>The force \(|q|vB/c\) supplies the inward acceleration of a circle, \(v^2/r\): \(mv^2/r=|q|vB/c\). So \(v/r=|q|B/mc\), and \(v/r\) is \(\omega\). The speed drops out. For an electron this equals the spin precession rate in (2.52).</p></details>
+<details class="ex"><summary>Show that \(\vb A=\tfrac B2(-y,x,0)\) and \(\vb A'=B(0,x,0)\) give the same field, and find \(\Lambda\).</summary><p>\(B_z=\pd{A_y}x-\pd{A_x}y\): first \(\tfrac B2+\tfrac B2=B\), second \(B\). The difference is \(\vb A'-\vb A=\tfrac B2(y,x,0)=\nabla\big(\tfrac B2xy\big)\), so \(\Lambda=\tfrac B2xy\).</p></details>
+<details class="ex"><summary>What does \(\tfrac1{\sqrt2}(1,i)\) look like through a filter along x? Along 45°?</summary><p>Along x: amplitude \(\tfrac1{\sqrt2}\), chance \(\tfrac12\). Along 45°: \(\tfrac1{\sqrt2}(1,1)\cdot\tfrac1{\sqrt2}(1,i)=\tfrac{1+i}2\), and its squared length is \(\tfrac24=\tfrac12\). Circular light passes every linear filter with chance one half. In section 1.1 it plays the part of \(S_y\).</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: how can adding a filter let <em>more</em> light through? And what does it mean that a potential is not unique, though its effects are?</p>
+<p class="where">You are ready for the light analogy in section 1.1, and for section 2.7.</p>
