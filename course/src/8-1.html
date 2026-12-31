@@ -1,0 +1,354 @@
+<p class="lead">Special relativity fixes the energy of a free particle: \(E^2=p^2+m^2\). Turning that into a wave equation gives the Klein–Gordon equation, and it brings two shocks: solutions with negative energy, and a "probability" density that can be negative. Read as a one-particle equation it fails. Read as an equation for a field, it describes particles and antiparticles, all with positive energy.</p>
+
+<aside><p>You need: <a href="#0-9">momentum and energy</a>, <a href="#0-7">waves</a>, <a href="#2-1">the Schrödinger equation</a>, <a href="#2-4">probability density and flux</a>, <a href="#2-3">the oscillator's ladder operators</a> and, for the last part, <a href="#7-7">quantum fields</a>. Relativity is taught here from the start.</p></aside>
+
+<p>The book opens the chapter with a warning: an equation for a single relativistic particle is bound to fail in the end. Relativity lets energy turn into new particles, and a theory built on "one particle, total probability 1" has no room for that. It still works very well when energies are small compared with the masses, and its failures point to the right theory.</p>
+
+<h2>Relativity from one light clock</h2>
+<p>The book assumes you know this part. The one experimental fact behind it is that everybody measures the same speed of light, \(c=2.998\times10^8\) m/s, however they move.</p>
+<p>Measure time by the distance light covers in it. Then light has speed 1, every other speed \(v\) is a fraction between 0 and 1, and \(c\) disappears from the formulas. Now take a clock made of two mirrors a distance \(d\) apart, with a flash of light going from one to the other. That crossing is one tick.</p>
+<ol class="derive">
+<li>\[ \tau=d \]<span>For someone riding with the clock, light crosses the gap \(d\) at speed 1. The time \(\tau\) (tau) on a clock you carry with you is called <strong>proper time</strong>.</span></li>
+<li>\[ t^2=d^2+x^2,\qquad x=vt \]<span>For someone who sees the clock move sideways, the light travels along a diagonal. In their time \(t\) the clock moves \(x\) sideways and light covers the diagonal, whose length is \(t\) because its speed is still 1. This is Pythagoras. The gap \(d\) is at right angles to the motion and both people agree on it.</span></li>
+<li>\[ t^2-x^2=\tau^2 \]<span>Put \(d=\tau\) and rearrange. People disagree about \(t\) and about \(x\), but this combination is the same for all of them. It is the <strong>invariant interval</strong>.</span></li>
+<li>\[ \frac{t}{\tau}=\frac{1}{\sqrt{1-v^2}}\equiv\gamma \]<span>Put \(x=vt\) in: \(t^2(1-v^2)=\tau^2\). The moving clock runs slow by the factor \(\gamma\) (gamma).</span></li>
+</ol>
+<p>The rule that converts one observer's \((t,x)\) into another's, moving at speed \(v\) along \(x\), is the <strong>Lorentz transformation</strong>, or a <strong>boost</strong>: \(t'=\gamma(t-vx)\) and \(x'=\gamma(x-vt)\). Check that it keeps the interval: in \(t'^2-x'^2\) the cross terms \(\mp2\gamma^2vtx\) cancel, leaving \(\gamma^2(1-v^2)(t^2-x^2)=t^2-x^2\).</p>
+
+<h3>From the interval to \(E^2=p^2+m^2\)</h3>
+<ol class="derive">
+<li>\[ \Big(m\frac{t}{\tau}\Big)^2-\Big(m\frac{x}{\tau}\Big)^2=m^2 \]<span>Divide the interval by \(\tau^2\) and multiply by the square of the mass \(m\). Everyone agrees on \(m\) and on \(\tau\), so everyone agrees on the right side.</span></li>
+<li>\[ m\frac{x}{\tau}=\gamma mv\approx mv \]<span>At low speed \(\gamma\approx1\), so the second bracket is ordinary momentum. Name it \(p\).</span></li>
+<li>\[ m\frac{t}{\tau}=\gamma m\approx m+\tfrac12mv^2 \]<span>Because \((1-v^2)^{-1/2}\approx1+\tfrac12v^2\) for small \(v\). A constant plus ordinary kinetic energy: name it the energy \(E\).</span></li>
+<li>\[ E^2-p^2=m^2 \]<span>Put the two names in. Names alone prove nothing; what makes them right is that in every collision ever checked, these two quantities are the ones that are conserved.</span></li>
+</ol>
+<p>A particle at rest has \(E=m\). With \(c\) put back that is \(E=mc^2\).</p>
+
+<div class="eq"><div>\[ E_p=+\sqrt{p^2+m^2} \]</div><small>(8.2), p. 479</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For an electron</th></tr>
+<tr><td>\(m\)</td><td>the mass, the energy it has when it stands still</td><td>0.511 MeV (million electronvolts)</td></tr>
+<tr><td>\(p=|\vb p|\)</td><td>the size of the momentum, in energy units</td><td>about \(m/137=0.0037\) MeV in hydrogen</td></tr>
+<tr><td>\(E_p\)</td><td>total energy: rest energy and motion together</td><td>in hydrogen only 13.6 eV of it is motion</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Mass and momentum add like the two short sides of a right-angled triangle, and the energy is the long side.</dd>
+<dt>Physically</dt><dd>For small \(p\) the mass side dominates and you get \(m+p^2/2m\), Newton's kinetic energy on top of a constant. For large \(p\) the mass hardly matters and \(E\approx p\), as for light.</dd>
+<dt>Experiment</dt><dd>When an electron meets its antiparticle at rest, both vanish and two photons of 0.511 MeV each come out. All the rest energy has become light.</dd>
+<dt>Everyday</dt><dd>That is how a PET scan in a hospital works: detectors around the patient look for pairs of 0.511 MeV photons. For clocks, the satellites of GPS run about 7 microseconds a day slow because of their speed. (Gravity makes them run faster by a larger amount; both are corrected for.)</dd>
+</dl>
+
+<figure id="mass-shell">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Energy against momentum for a particle of mass 1. The dot starts at rest, at \(E=m\). Change the speed at which you run past it. Its energy and momentum both change for you, but the dot can only slide along the red curve, because \(E^2-p^2\) stays 1. The dashed blue curve is Newton's \(m+p^2/2m\). The lower red curve also satisfies \(E^2-p^2=m^2\). No boost ever takes you there, yet the wave equation below will not let us ignore it.</figcaption>
+</figure>
+<script>
+const box = K.find("#mass-shell");
+const say = box.querySelector(".readout");
+const chart = K.plot(box, { x: [-3.4, 3.4], y: [-3.6, 3.6], xlabel: "momentum p (units of m)", ylabel: "energy E (units of m)", height: 400, label: "The two branches of E squared minus p squared equals m squared" });
+const energy = p => Math.sqrt(p * p + 1);
+const draw = v => {
+  const gamma = 1 / Math.sqrt(1 - v * v);
+  chart.clear()
+    .line(p => p, "var(--soft)", 1.5, "3 5").line(p => -p, "var(--soft)", 1.5, "3 5")
+    .line(p => 1 + p * p / 2, "var(--blue)", 2, "7 5")
+    .line(energy).line(p => -energy(p))
+    .dots([[gamma * v, gamma]], "var(--ink)", 7)
+    .text(-1.75, 3.2, "Newton", "var(--blue)").text(3.3, 1.75, "light: E = p", "var(--soft)", "end")
+    .text(0.15, 1.75, "E = +Eₚ", "var(--red)").text(0.15, -1.75, "E = −Eₚ", "var(--red)");
+  say.textContent = `v = ${v.toFixed(2)},  E = ${gamma.toFixed(3)},  p = ${(gamma * v).toFixed(3)},  E² − p² = ${(gamma ** 2 - (gamma * v) ** 2).toFixed(3)}`;
+};
+K.slider(box, { label: "Speed of the particle as you see it", min: -0.95, max: 0.95, step: 0.01, value: 0.6, format: v => v.toFixed(2) + " c" }, draw);
+draw(0.6);
+</script>
+
+<h2>Natural units: \(\hbar=c=1\)</h2>
+<p>We already set \(c=1\). Now set \(\hbar=1\) as well. Since \(\hbar\) has units of energy × time (and also momentum × length), this ties length to energy: a length is one over an energy. These are the book's <strong>natural units</strong> (section 8.1.1).</p>
+<p>To get back to ordinary units, multiply by whatever powers of \(\hbar\) and \(c\) make the units right. There is only ever one way to do it. Two numbers do nearly all the work:</p>
+<div class="eq"><div>\[ \hbar c=197.327\ \text{MeV}\cdot\text{fm}\approx200\ \text{MeV}\cdot\text{fm},\qquad c=2.998\times10^{8}\ \text{m/s} \]</div><small>p. 479</small></div>
+<table>
+<tr><th>Quantity</th><th>Natural unit</th><th>To convert back</th><th>Electron, \(m=0.511\) MeV</th></tr>
+<tr><td>energy</td><td>MeV</td><td>nothing to do</td><td>0.511 MeV</td></tr>
+<tr><td>momentum</td><td>MeV</td><td>divide by \(c\)</td><td>0.511 MeV/\(c\)</td></tr>
+<tr><td>mass</td><td>MeV</td><td>divide by \(c^2\)</td><td>\(9.11\times10^{-31}\) kg</td></tr>
+<tr><td>length</td><td>1/MeV</td><td>multiply by \(\hbar c\)</td><td>\(1/m=386\) fm</td></tr>
+<tr><td>time</td><td>1/MeV</td><td>multiply by \(\hbar\)</td><td>\(1/m=1.29\times10^{-21}\) s</td></tr>
+</table>
+<p>One fm (femtometre) is \(10^{-15}\) m, about the size of a proton. The length \(1/m\), that is \(\hbar/mc\), will appear all through this chapter. The book calls it the Compton wavelength. Many other books keep that name for \(h/mc\), which is \(2\pi\) times larger, and call this one the <em>reduced</em> Compton wavelength.</p>
+
+<h2>Four-vectors: time and space in one object</h2>
+<p>Since boosts mix \(t\) with \(\vb x\), and \(E\) with \(\vb p\), pack each pair into one object with four entries. In code this is an array indexed 0 to 3, with a special dot product.</p>
+<div class="eq"><div>\[ \begin{gathered} x^\mu=(t,\vb x),\quad p^\mu=(E,\vb p),\quad a_\mu=\eta_{\mu\nu}a^\nu=(a^0,-\vb a)\\ a^\mu b_\mu=a^0b^0-\vb a\cdot\vb b \end{gathered} \]</div><small>p. 481</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In a concrete case</th></tr>
+<tr><td>\(\mu,\nu\) (mu, nu)</td><td>an index that runs over 0, 1, 2, 3. Latin letters \(i,j\) run over 1, 2, 3 only</td><td>\(p^0=E\), \(p^1=p_x\)</td></tr>
+<tr><td>\(a^\mu\), upper index</td><td>the four-vector itself ("contravariant")</td><td>\((E,\vb p)\)</td></tr>
+<tr><td>\(a_\mu\), lower index</td><td>the same with the space part's sign flipped ("covariant")</td><td>\((E,-\vb p)\)</td></tr>
+<tr><td>\(\eta_{\mu\nu}\) (eta)</td><td>the <strong>metric</strong>: the matrix with \(+1,-1,-1,-1\) on its diagonal and zeros elsewhere</td><td><code>np.diag([1,-1,-1,-1])</code></td></tr>
+<tr><td>a repeated index</td><td>add over it; the sum sign is left out</td><td><code>np.einsum("m,m", a_up, b_down)</code></td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Multiply the time parts, subtract the dot product of the space parts.</dd>
+<dt>Physically</dt><dd>Every such product comes out the same for every observer. We proved it for the interval, \(x^\mu x_\mu=t^2-\vb x^2\), and found \(p^\mu p_\mu=E^2-\vb p^2=m^2\). So an equation built only from such products holds for everybody. That is what "<strong>covariant</strong> equation" means.</dd>
+<dt>Experiment</dt><dd>Physicists find new particles this way: add up the four-momenta of the debris, take the product with itself, and the answer is the squared mass of whatever broke up, however fast it was moving.</dd>
+<dt>Everyday</dt><dd>Turn a map: the east and north coordinates of a town change, the distance does not. A boost is the same idea with a minus sign in the distance formula, and the minus sign is where the comparison ends.</dd>
+</dl>
+<aside><p>The sign choice \((+,-,-,-)\) is a convention. Some books use \((-,+,+,+)\). Check before you copy a formula from elsewhere.</p></aside>
+
+<p>Derivatives form a four-vector too:</p>
+<div class="eq"><div>\[ \partial_\mu\equiv\pd{}{x^\mu}=\Big(\pd{}{t},\nabla\Big),\qquad \partial^\mu=\Big(\pd{}{t},-\nabla\Big) \]</div><small>(8.7), p. 481</small></div>
+<p>This has a lower index although the space part has a plus sign, and that is a well-known trap. The reason is the chain rule. From \(t'=\gamma(t-vx)\), \(x'=\gamma(x-vt)\):</p>
+<ol class="derive">
+<li>\[ \pd{}{t}=\gamma\Big(\pd{}{t'}-v\pd{}{x'}\Big),\qquad \pd{}{x}=\gamma\Big(\pd{}{x'}-v\pd{}{t'}\Big) \]<span>Chain rule: changing \(t\) by a little changes \(t'\) by \(\gamma\) and \(x'\) by \(-\gamma v\) times that, and the same way for \(x\).</span></li>
+<li>\[ \pd{^2}{t^2}-\pd{^2}{x^2}=\gamma^2(1-v^2)\Big(\pd{^2}{t'^2}-\pd{^2}{x'^2}\Big)=\pd{^2}{t'^2}-\pd{^2}{x'^2} \]<span>Square both and subtract. The cross terms \(-2v\,\partial_{t'}\partial_{x'}\) are the same in both squares and cancel. So \(\partial_\mu\partial^\mu\) is the same operator for every observer.</span></li>
+</ol>
+<p>In this notation the quantum rules \(E\to i\,\partial/\partial t\) and \(\vb p\to-i\nabla\) become one line, \(p^\mu\to i\partial^\mu\).</p>
+
+<h2>First path: take the square root. It breaks causality</h2>
+<p>The Schrödinger equation is \(i\,\partial_t\ket{\psi(t)}=H\ket{\psi(t)}\), equation (8.1). The obvious move is to use (8.2) for \(H\). A square root of an operator can be defined by its power series:</p>
+<div class="eq"><div>\[ H=\sqrt{p^2+m^2}=m+\frac{p^2}{2m}-\frac{p^4}{8m^3}+\frac{p^6}{16m^5}+\cdots \]</div><small>(8.3), p. 480</small></div>
+<ol class="derive">
+<li>\[ \sqrt{p^2+m^2}=m\Big(1+\frac{p^2}{m^2}\Big)^{1/2} \]<span>Take \(m^2\) out of the root.</span></li>
+<li>\[ (1+u)^{1/2}=1+\tfrac12u-\tfrac18u^2+\tfrac1{16}u^3+\cdots \]<span>Taylor series of a square root. The coefficients are the derivatives at \(u=0\) divided by factorials: \(\tfrac12\), then \(\tfrac12(-\tfrac12)/2\), then \(\tfrac12(-\tfrac12)(-\tfrac32)/6\).</span></li>
+<li>\[ m\Big(1+\frac{p^2}{2m^2}-\frac{p^4}{8m^4}+\frac{p^6}{16m^6}\Big) \]<span>Put \(u=p^2/m^2\) in and multiply out to get (8.3).</span></li>
+</ol>
+<p>The first term is the rest energy, the second is Newton's kinetic energy, and the third is the relativistic correction used in <a href="#5-3">section 5.3</a> for hydrogen. As an approximation at low speed this is fine. As an exact theory it is not. In position space:</p>
+<div class="eq"><div>\[ i\pd{}{t}\braket{\vb x}{\psi(t)}=\int\dd^3x'\int\dd^3p\,\frac{e^{i\vb p\cdot(\vb x-\vb x')}}{(2\pi)^3}\,\mel{\vb x'}{E_p}{\psi(t)} \]</div><small>(8.4), p. 480</small></div>
+<ol class="derive">
+<li>\[ i\pd{}{t}\braket{\vb x}{\psi}=\int\dd^3p\,\braket{\vb x}{\vb p}\mel{\vb p}{H}{\psi} \]<span>Put \(\bra{\vb x}\) in front of (8.1) and slip in the completeness sum over momentum states, which is the identity.</span></li>
+<li>\[ =\int\dd^3x'\int\dd^3p\,\braket{\vb x}{\vb p}\braket{\vb p}{\vb x'}\mel{\vb x'}{E_p}{\psi} \]<span>Slip in the identity again, now as a sum over positions \(\vb x'\). The book writes \(E_p\) for the operator \(H\).</span></li>
+<li>\[ \braket{\vb x}{\vb p}=\frac{e^{i\vb p\cdot\vb x}}{(2\pi)^{3/2}} \]<span>The plane wave of section 1.7 with \(\hbar=1\). Multiplying it by the conjugate at \(\vb x'\) gives (8.4).</span></li>
+</ol>
+<p>Each \(p\) is a derivative, so \(E_p\) is a series of derivatives of ever higher order. A second derivative on a grid needs the neighbours of a point; a tenth derivative needs the neighbours' neighbours, five steps away; an endless series needs the whole space. To know how \(\psi\) changes <em>here</em>, you need \(\psi\) everywhere, at the same instant. The equation is <strong>nonlocal</strong>. A particle that is certainly inside a small box now has some chance of being found, a moment later, further away than light could have gone. The numpy check below measures that leak.</p>
+
+<h2>Second path: square the energy. This is the Klein–Gordon equation</h2>
+<ol class="derive">
+<li>\[ -\pd{^2}{t^2}\ket{\psi}=i\pd{}{t}\big(H\ket{\psi}\big)=H^2\ket{\psi} \]<span>Apply \(i\,\partial_t\) to both sides of (8.1). On the left \(i^2=-1\). \(H\) does not depend on time, so the derivative passes through it and (8.1) is used once more. This is (8.5).</span></li>
+<li>\[ H^2=p^2+m^2 \]<span>The square root is gone.</span></li>
+<li>\[ -\pd{^2\Psi}{t^2}=-\nabla^2\Psi+m^2\Psi \]<span>Put \(\bra{\vb x}\) in front, with \(\Psi(\vb x,t)=\braket{\vb x}{\psi(t)}\) and \(p^2\to-\nabla^2\).</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{gathered}\Big[\pd{^2}{t^2}-\nabla^2+m^2\Big]\Psi(\vb x,t)=0\\\text{or}\quad\big[\partial_\mu\partial^\mu+m^2\big]\Psi(\vb x,t)=0\end{gathered} \]</div><small>(8.6), (8.8), pp. 480 and 481</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\partial^2\Psi/\partial t^2\)</td><td>how the wave accelerates at one spot</td></tr>
+<tr><td>\(\nabla^2\Psi\)</td><td>how much the neighbours exceed the spot itself; the pull of the neighbours</td></tr>
+<tr><td>\(m^2\Psi\)</td><td>a pull back to zero at every spot, neighbours or not. In ordinary units \((mc/\hbar)^2\Psi\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The acceleration of the wave at a point equals the pull of its neighbours minus a spring-like pull towards zero.</dd>
+<dt>Physically</dt><dd>It is \(E^2=p^2+m^2\) written as a wave equation. Both parts are the same for every observer, so the equation is covariant. With \(m=0\) it is the wave equation of light.</dd>
+<dt>Experiment</dt><dd>It describes particles without spin, such as the pion. Pions with negative charge can be caught in orbit around a nucleus, and the X-rays from their jumps fit the Klein–Gordon levels (the book's Problem 8.7).</dd>
+<dt>Everyday</dt><dd>Radio waves in the upper atmosphere obey the same relation, \(\omega^2=\omega_{\text p}^2+c^2k^2\), where \(\omega_{\text p}\) is set by the free electrons there. Below \(\omega_{\text p}\) no wave can travel, so the radio wave is reflected, and that is how short-wave radio gets around the curve of the Earth. Same equation, but a classical wave: no quantum particle is meant.</dd>
+</dl>
+
+<h3>The plane-wave test, and the first shock</h3>
+<div class="eq"><div>\[ \Psi=Ne^{-i(Et-\vb p\cdot\vb x)}=Ne^{-ip^\mu x_\mu},\qquad -E^2+\vb p^2+m^2=0 \]</div><small>(8.9), (8.10), p. 481</small></div>
+<ol class="derive">
+<li>\[ \pd{^2\Psi}{t^2}=(-iE)^2\Psi=-E^2\Psi \]<span>Each time derivative brings down a factor \(-iE\).</span></li>
+<li>\[ \nabla^2\Psi=(i\vb p)^2\Psi=-\vb p^2\Psi \]<span>Each space derivative brings down \(i\vb p\).</span></li>
+<li>\[ (-E^2+\vb p^2+m^2)\Psi=0\;\Rightarrow\;E=\pm E_p \]<span>\(\Psi\) is not zero, so the bracket is. A squared equation has two roots.</span></li>
+</ol>
+<p>The energies \(E=-E_p\) are solutions as good as the others. You cannot throw them away. The equation has two time derivatives, so at \(t=0\) you may choose both \(\Psi\) and \(\partial_t\Psi\) freely. That is two choices for each momentum, and to match them you need both solutions, \(e^{-iE_pt}\) and \(e^{+iE_pt}\). The negative-energy waves are required for completeness.</p>
+<p>The danger is physical (the book does not spell this out here). An electron in an atom falls to a lower level by giving off light. With levels that go down without end, it could fall for ever and pour out energy without limit.</p>
+
+<h2>The second shock: the density can be negative</h2>
+<p>For the Schrödinger equation, section 2.4 found a density \(\psi^*\psi\) and a flux that satisfy a <strong>continuity equation</strong>: probability in a region changes only by what flows through its walls. In four-vector form that is \(\partial_\mu j^\mu=0\), with \(j^0\) the density and \(\vb j\) the flux. The conserved current that belongs to the Klein–Gordon equation is</p>
+<div class="eq"><div>\[ j^\mu=\frac{i}{2m}\big[\Psi^*\partial^\mu\Psi-(\partial^\mu\Psi)^*\Psi\big] \]</div><small>(8.11), p. 482</small></div>
+<ol class="derive">
+<li>\[ \begin{aligned}\partial_\mu j^\mu=\frac{i}{2m}\big[&(\partial_\mu\Psi^*)(\partial^\mu\Psi)+\Psi^*\,\partial_\mu\partial^\mu\Psi\\&-(\partial_\mu\partial^\mu\Psi^*)\Psi-(\partial^\mu\Psi^*)(\partial_\mu\Psi)\big]\end{aligned} \]<span>Product rule on each term.</span></li>
+<li>\[ =\frac{i}{2m}\big[\Psi^*\,\partial_\mu\partial^\mu\Psi-(\partial_\mu\partial^\mu\Psi^*)\Psi\big] \]<span>The first and last terms are the same product (it does not matter which factor carries the upper index), so they cancel.</span></li>
+<li>\[ =\frac{i}{2m}\big[-m^2\Psi^*\Psi+m^2\Psi^*\Psi\big]=0 \]<span>Use (8.8) for \(\Psi\) and its conjugate for \(\Psi^*\). \(m\) is real. The current is conserved.</span></li>
+</ol>
+<p>The space part is \(\vb j=\frac1m\operatorname{Im}(\Psi^*\nabla\Psi)\), exactly Schrödinger's flux. The time part is new:</p>
+<div class="eq"><div>\[ \rho=j^0=\frac{i}{2m}\Big[\Psi^*\pd{\Psi}{t}-\Big(\pd{\Psi}{t}\Big)^*\Psi\Big] \]</div><small>(8.12), p. 482</small></div>
+<ol class="derive">
+<li>\[ \rho=\frac{i}{2m}\big[(-iE)-(+iE)\big]|N|^2 \]<span>Put the plane wave (8.9) in. The derivative of \(\Psi\) is \(-iE\Psi\), and its conjugate is \(+iE\Psi^*\).</span></li>
+<li>\[ \rho=\frac{E}{m}|N|^2 \]<span>Because \(i\cdot(-2iE)=2E\). Positive for \(E=+E_p\), negative for \(E=-E_p\).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>The density is set by how fast the wave's arrow turns, and in which direction.</dd>
+<dt>Physically</dt><dd>For slow positive-energy particles \(E\approx m\) and \(\rho\approx|\Psi|^2\), the old rule. For fast ones \(E/m=\gamma\): a box of particles that flies past you is shortened by \(\gamma\), so the particles in it are packed \(\gamma\) times closer. A density has to behave like that. The price is the sign.</dd>
+<dt>Experiment</dt><dd>No experiment shows a negative probability, and none can: a detector cannot click \(-3\%\) of the time. So \(\rho\) must be something else. Electric charge can be negative.</dd>
+<dt>Everyday</dt><dd>A bank balance is conserved too, in the sense that it changes only through payments in and out, and it can be negative. A head count cannot. \(\rho\) behaves like the balance.</dd>
+</dl>
+
+<figure id="density">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Two plane waves added: one at rest with \(E=m\), and one with \(p=3m\). Blue is \(|\Psi|^2\); red is the conserved density \(\rho\) of (8.12), computed from the wave and its time derivative. Raise the share of the second wave. With a negative-energy second wave, red goes under zero. Switch it to positive energy and set the share near 0.4: red still dips under zero in places. The book does not mention this last case. It means that keeping only positive energies does not make \(\rho\) a probability.</figcaption>
+</figure>
+<script>
+const box = K.find("#density");
+const say = box.querySelector(".readout");
+const chart = K.plot(box, { x: [0, 8], y: [-4, 5], xlabel: "position x (units of 1/m)", ylabel: "density", height: 330 });
+const fast = 3, fastEnergy = Math.sqrt(10);
+const state = { sign: -1, seconds: 0 };
+const draw = () => {
+  const share = mix.value, a = Math.sqrt(1 - share), b = Math.sqrt(share), t = state.seconds * 0.5;
+  const energies = [1, state.sign * fastEnergy];
+  const wave = x => [K.c.polar(a, -t), K.c.polar(b, fast * x - energies[1] * t)];
+  const total = x => K.c.add(...wave(x));
+  const rate = x => { const [u, v] = wave(x); return K.c.add(K.c.mul([0, -energies[0]], u), K.c.mul([0, -energies[1]], v)); };
+  const rho = x => -K.c.mul(K.c.conj(total(x)), rate(x))[1];
+  chart.clear().area(rho).line(x => K.c.abs2(total(x)), "var(--blue)", 2).line(rho)
+    .text(7.9, 4.5, "|Ψ|²", "var(--blue)", "end").text(7.2, 4.5, "ρ (conserved)", "var(--red)", "end");
+  const lowest = Math.min(...Array.from({ length: 400 }, (_, i) => rho(i * 0.02)));
+  say.textContent = `Second wave: E = ${energies[1].toFixed(2)} m. Lowest value of ρ: ${lowest.toFixed(2)}` + (lowest < -0.005 ? ", so it is not a probability." : ".");
+};
+const mix = K.slider(box, { label: "Share of the second wave", min: 0, max: 1, step: 0.01, value: 0.4, format: v => v.toFixed(2) }, () => draw());
+K.button(box, "Switch second wave to positive energy", button => {
+  state.sign = -state.sign;
+  button.textContent = `Switch second wave to ${state.sign < 0 ? "positive" : "negative"} energy`;
+  draw();
+});
+K.animate(box, seconds => { state.seconds = seconds; draw(); });
+</script>
+
+<h2>Electromagnetism gives the clue: the second solution has the opposite charge</h2>
+<p>Section 2.7 put a charge \(e\) in a field by replacing \(E\to E-e\Phi\) and \(\vb p\to\vb p-e\vb A\), where \(\Phi\) is the electric potential and \(\vb A\) the vector potential. The book takes \(e&lt;0\) for the electron. In four-vector form, with \(A^\mu=(\Phi,\vb A)\), both are one rule:</p>
+<div class="eq"><div>\[ \begin{gathered}p^\mu\to p^\mu-eA^\mu\\\big[D_\mu D^\mu+m^2\big]\Psi(\vb x,t)=0,\qquad D_\mu\equiv\partial_\mu+ieA_\mu\end{gathered} \]</div><small>(8.13), (8.14), p. 482</small></div>
+<p>The \(ie\) comes from \(p_\mu\to i\partial_\mu\): \(i\partial_\mu-eA_\mu=i(\partial_\mu+ieA_\mu)\), because \(i\cdot i=-1\). \(D_\mu\) is called the <strong>covariant derivative</strong>.</p>
+<p>Take the complex conjugate of the whole equation. \(\Psi\) becomes \(\Psi^*\), every \(i\) flips, and \(\partial_\mu+ieA_\mu\) becomes \(\partial_\mu-ieA_\mu\). So \(\Psi^*\) solves the same equation with \(e\) replaced by \(-e\). The conjugate also turns \(e^{+iE_pt}\) into \(e^{-iE_pt}\). <strong>A negative-energy solution for charge \(e\) is, once conjugated, a positive-energy solution for charge \(-e\).</strong></p>
+
+<h3>Splitting the wave into its two charges</h3>
+<p>The spare freedom (\(\partial_t\Psi\) at the start) can be moved into a second component. Define</p>
+<div class="eq"><div>\[ \phi=\tfrac12\Big[\Psi+\tfrac imD_t\Psi\Big],\qquad \chi=\tfrac12\Big[\Psi-\tfrac imD_t\Psi\Big] \]</div><small>(8.15a), (8.15b), p. 483</small></div>
+<p>Adding and subtracting gives \(\Psi=\phi+\chi\) and \(iD_t\Psi=m(\phi-\chi)\). For a slow particle \(iD_t\Psi\approx m\Psi\), so \(\chi\approx0\) and \(\phi\) is nearly everything.</p>
+<ol class="derive">
+<li>\[ iD_t\phi=\tfrac12\Big[iD_t\Psi-\tfrac1mD_t^2\Psi\Big] \]<span>Apply \(iD_t\) to the definition; \(i\cdot i=-1\).</span></li>
+<li>\[ D_t^2\Psi=\vb D^2\Psi-m^2\Psi \]<span>This is (8.14), since \(D_\mu D^\mu=D_t^2-\vb D^2\).</span></li>
+<li>\[ iD_t\phi=\tfrac12\Big[m(\phi-\chi)-\tfrac1m\vb D^2(\phi+\chi)+m(\phi+\chi)\Big] \]<span>Put both in, and write \(\Psi\) and \(iD_t\Psi\) through \(\phi\) and \(\chi\).</span></li>
+<li>\[ iD_t\phi=-\frac1{2m}\vb D^2(\phi+\chi)+m\phi \]<span>The \(\chi\) terms without \(\vb D^2\) cancel. This is (8.16a). It is Schrödinger's equation with a rest energy \(m\) and a coupling to \(\chi\).</span></li>
+<li>\[ iD_t\chi=+\frac1{2m}\vb D^2(\phi+\chi)-m\chi \]<span>The same steps with the other sign in front of \(D_t\Psi\). This is (8.16b).</span></li>
+</ol>
+<p>Stack them in a column \(\Upsilon\) (capital upsilon). With the Pauli matrices, here written \(\tau\) because they have nothing to do with spin, \(\tau_3+i\tau_2=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}\), and the pair becomes</p>
+<div class="eq"><div>\[ iD_t\Upsilon=\Big[-\frac1{2m}\vb D^2(\tau_3+i\tau_2)+m\tau_3\Big]\Upsilon,\qquad\Upsilon\equiv\begin{bmatrix}\phi\\\chi\end{bmatrix} \]</div><small>(8.17), (8.18), p. 483</small></div>
+<p>First order in time, at the price of two components. The density, with \(\partial\) replaced by \(D\) as in (8.19), becomes very simple:</p>
+<ol class="derive">
+<li>\[ \rho=\frac i{2m}\big[\Psi^*D_t\Psi-(D_t\Psi)^*\Psi\big],\qquad D_t\Psi=-im(\phi-\chi) \]<span>The second formula is \(iD_t\Psi=m(\phi-\chi)\) multiplied by \(-i\).</span></li>
+<li>\[ \rho=\tfrac12\big[(\phi+\chi)^*(\phi-\chi)+(\phi-\chi)^*(\phi+\chi)\big] \]<span>Since \(\frac{i}{2m}(-im)=\frac12\), and the conjugate gives another plus sign.</span></li>
+<li>\[ \rho=\phi^*\phi-\chi^*\chi=\Upsilon^\dagger\tau_3\Upsilon \]<span>Multiply out: the mixed terms cancel. This is (8.20).</span></li>
+</ol>
+<p>One positive piece minus one positive piece. The book reads \(\rho\) as a <strong>charge density</strong>: \(\phi\) counts particles of one charge, \(\chi\) counts particles of the other.</p>
+
+<h3>Free particles in this form</h3>
+<p>With no field and \(\Upsilon\propto e^{-i(Et-\vb p\cdot\vb x)}\), the definitions give the answer at once. There \(iD_t\Psi=E\Psi\), so \(\phi=\frac{m+E}{2m}\Psi\) and \(\chi=\frac{m-E}{2m}\Psi\):</p>
+<div class="eq"><div>\[ \begin{aligned}\Upsilon&=\frac1{2(mE_p)^{1/2}}\begin{pmatrix}E_p+m\\m-E_p\end{pmatrix}e^{-iE_pt+i\vb p\cdot\vb x}&&(E=+E_p)\\ \Upsilon&=\frac1{2(mE_p)^{1/2}}\begin{pmatrix}m-E_p\\E_p+m\end{pmatrix}e^{+iE_pt+i\vb p\cdot\vb x}&&(E=-E_p)\end{aligned} \]</div><small>(8.21), p. 484</small></div>
+<p>The factor in front is chosen so that \(\rho=\pm1\): \((E_p+m)^2-(E_p-m)^2=4mE_p\), divided by \(4mE_p\). At rest \(E_p=m\), so the first has only \(\phi\) and the second only \(\chi\). As the speed grows the other component comes in.</p>
+<p>The current that goes with \(\rho\) is found the same way as in section 2.4:</p>
+<ol class="derive">
+<li>\[ \pd{\Upsilon}{t}=\frac{i}{2m}\nabla^2(\tau_3+i\tau_2)\Upsilon-im\tau_3\Upsilon \]<span>(8.18) without fields, multiplied by \(-i\).</span></li>
+<li>\[ \tau_3(\tau_3+i\tau_2)=1+\tau_1 \]<span>\(\tau_3^2=1\), and \(\tau_3\tau_2=-i\tau_1\), so \(i\tau_3\tau_2=\tau_1\).</span></li>
+<li>\[ \Upsilon^\dagger\tau_3\pd{\Upsilon}{t}=\frac{i}{2m}\Upsilon^\dagger(1+\tau_1)\nabla^2\Upsilon-im\Upsilon^\dagger\Upsilon \]<span>Multiply from the left by \(\Upsilon^\dagger\tau_3\).</span></li>
+<li>\[ \pd{\rho}{t}=\frac1{2im}\big[(\nabla^2\Upsilon^\dagger)(1+\tau_1)\Upsilon-\Upsilon^\dagger(1+\tau_1)\nabla^2\Upsilon\big] \]<span>Add the conjugate of the last line. The \(\mp im\Upsilon^\dagger\Upsilon\) terms cancel, and \(\frac{i}{2m}=-\frac1{2im}\).</span></li>
+<li>\[ \vb j=\frac1{2im}\big[\Upsilon^\dagger(1+\tau_1)\nabla\Upsilon-(\nabla\Upsilon^\dagger)(1+\tau_1)\Upsilon\big] \]<span>Its divergence is minus the line above, because the terms with one \(\nabla\) on each factor cancel. So \(\partial_t\rho=-\nabla\cdot\vb j\), (8.22).</span></li>
+<li>\[ \vb j=\frac{\vb p}m\Upsilon^\dagger(1+\tau_1)\Upsilon=\frac{\vb p}m(\phi+\chi)^2=\frac{\vb p}{E_p} \]<span>For (8.21), \(\nabla\to i\vb p\), and \(\phi+\chi=2m/2\sqrt{mE_p}\), whose square is \(m/E_p\). This is (8.23), for <em>both</em> signs of the energy.</span></li>
+</ol>
+<p>\(\vb p/E_p\) is the velocity, \(\gamma m\vb v/\gamma m\). That is right for a density of \(+1\). For a density of \(-1\) moving with velocity \(\vb v\) the current should be \(-\vb v\). So for the negative-energy solution the thing that moves goes <em>against</em> \(\vb p\). The book offers two ways to say it: flip the sign of \(\vb p\), or say that the negative-energy particle moves "backwards in time", which flips \(\vb p\) and \(E\) together. Both amount to conjugating the wave. The popular phrase "an antiparticle is a particle going backwards in time" means this and no more; nothing travels to the past.</p>
+<aside><p><strong>A sign to watch on p. 485.</strong> Equations (8.24a) and (8.24b) list the two charges separately, with \(\partial_\mu-ieA_\mu\) for the particle and \(\partial_\mu+ieA_\mu\) for the antiparticle. With the definition below (8.14), \(D_\mu=\partial_\mu+ieA_\mu\), the positive-energy solution \(\Psi\) keeps the plus sign and the conjugated one gets the minus sign, so the two labels look swapped. (The second \(A_\mu\) in each should also have an upper index.) The conclusion is unaffected: the two pieces have opposite charge.</p></aside>
+<p>The book is honest that this reading is made up to fit. It also has no way for particles to appear or vanish. For that the wave has to become a field.</p>
+
+<h2>Third path: the wave is a field, and both problems go away</h2>
+<p>Section 7.7 turned a wave function into an operator that adds or removes particles. Do the same here. Start with a <strong>Hermitian field</strong> \(\Phi\) (the operator version of a real-valued wave) in a large box of side \(L\):</p>
+<div class="eq"><div>\[ \begin{gathered}\Phi(\vb x,t)=\frac1{L^{3/2}}\sum_{\vb k}q_{\vb k}(t)\,e^{i\vb k\cdot\vb x}\\ \ddot q_{\vb k}+\omega_{\vb k}^2q_{\vb k}=0,\qquad\omega_{\vb k}^2=\vb k^2+m^2\end{gathered} \]</div><small>(8.25), (8.27), p. 485</small></div>
+<p>This is a Fourier sum: \(\vb k\) labels a wave pattern, and \(q_{\vb k}(t)\) says how strongly that pattern is present. Put it into (8.6): \(\partial_t^2\) gives \(\ddot q_{\vb k}\), \(-\nabla^2\) gives \(\vb k^2q_{\vb k}\), and the different patterns do not mix, so each one satisfies its own equation. That equation is a mass on a spring. <strong>The field is a set of independent oscillators, one for each \(\vb k\).</strong> And we know how to quantise an oscillator.</p>
+<p>One detail: for \(\Phi\) to be Hermitian we need \(q_{\vb k}^\dagger=q_{-\vb k}\), (8.26), so a single \(q_{\vb k}\) is not Hermitian and cannot be an ordinary position. A pair can. Take a two-dimensional oscillator with positions \(x,y\):</p>
+<ol class="derive">
+<li>\[ x=\frac{a_x+a_x^\dagger}{\sqrt{2m\omega}},\quad y=\frac{a_y+a_y^\dagger}{\sqrt{2m\omega}},\quad q_\pm=\sqrt{\frac m2}\,(x\pm iy) \]<span>The oscillator of section 2.3 with \(\hbar=1\), (8.28), and a combination with \(q_+^\dagger=q_-\), (8.29), just as we need.</span></li>
+<li>\[ q_+=\frac1{2\sqrt\omega}\big[(a_x+ia_y)+(a_x^\dagger+ia_y^\dagger)\big] \]<span>Insert \(x\) and \(y\): \(\sqrt{m/2}\,/\sqrt{2m\omega}=1/(2\sqrt\omega)\).</span></li>
+<li>\[ a_\pm\equiv\frac{a_x\pm ia_y}{\sqrt2}\;\Rightarrow\;q_+=\frac1{\sqrt{2\omega}}\big(a_++a_-^\dagger\big) \]<span>The second bracket is \(\sqrt2\,a_-^\dagger\), because taking the dagger of \(a_x-ia_y\) flips the sign of \(i\). This is (8.30).</span></li>
+<li>\[ [a_+,a_-^\dagger]=\tfrac12\big([a_x,a_x^\dagger]+i\cdot i\,[a_y,a_y^\dagger]\big)=\tfrac12(1-1)=0 \]<span>So \(a_+\) and \(a_-\) belong to two independent kinds of quanta. In the same way \([a_\pm,a_\pm^\dagger]=1\).</span></li>
+</ol>
+<p>Match \(+\) with \(\vb k\) and \(-\) with \(-\vb k\), and let each lowering operator turn as \(e^{-i\omega t}\), as in section 2.3:</p>
+<div class="eq"><div>\[ \begin{gathered}\Phi=\frac1{L^{3/2}}\sum_{\vb k}\frac1{\sqrt{2\omega_{\vb k}}}\big(a_{\vb k}e^{-i\omega_{\vb k}t}+a_{-\vb k}^\dagger e^{i\omega_{\vb k}t}\big)e^{i\vb k\cdot\vb x}\\ [a_{\vb k},a_{\vb k'}^\dagger]=\delta_{\vb k,\vb k'}\end{gathered} \]</div><small>(8.31), (8.32), p. 486</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(a_{\vb k}\)</td><td>removes one particle of momentum \(\vb k\)</td></tr>
+<tr><td>\(a_{\vb k}^\dagger\)</td><td>creates one</td></tr>
+<tr><td>\(\omega_{\vb k}\)</td><td>the energy of that particle, \(+\sqrt{\vb k^2+m^2}\)</td></tr>
+<tr><td>\(N_{\vb k}=a_{\vb k}^\dagger a_{\vb k}\)</td><td>counts how many there are</td></tr>
+</table>
+<p>The commutators are those of <strong>bosons</strong>, so any number of particles may share a state. And there is nothing else in the field that a rotation could act on, so the particle has spin 0.</p>
+<p>The book then checks that \(\vb k\) really is a momentum, that is, that \(\vb P=\sum_{\vb k}\vb k\,a_{\vb k}^\dagger a_{\vb k}\) shifts the field in space:</p>
+<ol class="derive">
+<li>\[ [a_{\vb k},a_{\vb k'}^\dagger a_{\vb k'}]=[a_{\vb k},a_{\vb k'}^\dagger]\,a_{\vb k'}=\delta_{\vb k,\vb k'}a_{\vb k'} \]<span>\(a_{\vb k}\) commutes with \(a_{\vb k'}\), so only the middle pair matters, (8.33).</span></li>
+<li>\[ [a_{-\vb k}^\dagger,a_{\vb k'}^\dagger a_{\vb k'}]=a_{\vb k'}^\dagger[a_{-\vb k}^\dagger,a_{\vb k'}]=-\delta_{-\vb k,\vb k'}a_{\vb k'}^\dagger \]<span>The same with the order reversed, which gives the minus sign, (8.34).</span></li>
+<li>\[ [\Phi,\vb P]\;\ni\;\vb k\,a_{\vb k}e^{-i\omega_{\vb k}t}-(-\vb k)\,a_{-\vb k}^\dagger e^{i\omega_{\vb k}t} \]<span>Multiply by \(\vb k'\) and add over \(\vb k'\). The delta sets \(\vb k'=\vb k\) in the first and \(\vb k'=-\vb k\) in the second. Two minus signs make a plus, so \(\vb k\) comes out as a common factor. ("\(\ni\)" means: this is the piece for one \(\vb k\).)</span></li>
+<li>\[ [\Phi(\vb x,t),\vb P]=-i\nabla\Phi(\vb x,t) \]<span>\(-i\nabla e^{i\vb k\cdot\vb x}=\vb k\,e^{i\vb k\cdot\vb x}\), so the common factor \(\vb k\) is \(-i\nabla\). This is (8.35), the rule for a generator of translations.</span></li>
+</ol>
+
+<h3>The energy is positive</h3>
+<div class="eq"><div>\[ H=\sum_{\vb k}\Big(a_{\vb k}^\dagger a_{\vb k}+\tfrac12\Big)\omega_{\vb k}=\sum_{\vb k}N_{\vb k}\,\omega_{\vb k}+\sum_{\vb k}\tfrac12\omega_{\vb k} \]</div><small>(8.36), p. 487</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Add the energies of all the oscillators: the number of particles of each kind times the energy of one, plus a constant.</dd>
+<dt>Physically</dt><dd>\(N_{\vb k}\) is 0, 1, 2, … and \(\omega_{\vb k}\) is positive, so no state lies below the empty one. The wave \(e^{+i\omega t}\), which we took for a particle of negative energy, is still in (8.32). But it now stands next to \(a^\dagger\). It <em>creates</em> a particle of positive energy.</dd>
+<dt>Experiment</dt><dd>Accelerators do this daily: the energy of a collision comes out as new pions.</dd>
+<dt>Everyday</dt><dd>None for the particle itself. The bookkeeping has a match: removing a debt of 5 is the same as receiving 5.</dd>
+</dl>
+<p>The constant \(\sum\frac12\omega_{\vb k}\) is an infinite sum. Only energy differences are measured here, so it is dropped. That is accepted practice, and <a href="#8-5">section 8.5</a> comes back to such infinities.</p>
+
+<h3>The conserved quantity counts particles minus antiparticles</h3>
+<p>For charge we need a complex field. Combine two independent Hermitian fields, \(\Psi=\frac1{\sqrt2}(\Phi_1+i\Phi_2)\), (8.37). Collect what stands with each exponential (after renaming \(-\vb k\) as \(\vb k\) in the second term):</p>
+<div class="eq"><div>\[ \begin{gathered}\Psi=\frac1{L^{3/2}}\sum_{\vb k}\frac1{\sqrt{2\omega_{\vb k}}}\Big[b_{\vb k}e^{i(\vb k\cdot\vb x-\omega_{\vb k}t)}+c_{\vb k}^\dagger e^{-i(\vb k\cdot\vb x-\omega_{\vb k}t)}\Big]\\ b_{\vb k}=\frac{a_{1\vb k}+ia_{2\vb k}}{\sqrt2},\qquad c_{\vb k}=\frac{a_{1\vb k}-ia_{2\vb k}}{\sqrt2}\end{gathered} \]</div><small>(8.39), p. 488</small></div>
+<p>As with \(a_\pm\) above, \([b,b^\dagger]=[c,c^\dagger]=1\) and \([b,c^\dagger]=0\), (8.40). The energy is \(H=\sum\omega_{\vb k}(b_{\vb k}^\dagger b_{\vb k}+c_{\vb k}^\dagger c_{\vb k}+1)\), (8.41a). Both kinds cost positive energy, and the same amount, so they have the same mass. What tells them apart is the conserved quantity from (8.11), with \(\Psi^*\) now \(\Psi^\dagger\) and a free constant \(C\):</p>
+<ol class="derive">
+<li>\[ Q=C\int\dd^3x\Big[\Psi\pd{\Psi^\dagger}{t}-\Psi^\dagger\pd{\Psi}{t}\Big] \]<span>The integral of the density over all space, (8.43). It cannot change with time.</span></li>
+<li>\[ \int\dd^3x\,e^{i(\vb k-\vb k')\cdot\vb x}=L^3\delta_{\vb k,\vb k'} \]<span>A wave that fits the box averages to zero unless it is constant. This cancels the \(1/L^3\) and leaves one sum.</span></li>
+<li>\[ \Psi\pd{\Psi^\dagger}{t}\to\sum_{\vb k}\frac{i\omega_{\vb k}}{2\omega_{\vb k}}\big(b_{\vb k}b_{\vb k}^\dagger-c_{\vb k}^\dagger c_{\vb k}\big) \]<span>In \(\Psi^\dagger\) the operator \(b^\dagger\) turns as \(e^{+i\omega t}\), which gives \(+i\omega\); \(c\) turns as \(e^{-i\omega t}\), which gives \(-i\omega\). There are also terms with \(b_{\vb k}c_{-\vb k}\).</span></li>
+<li>\[ -\Psi^\dagger\pd{\Psi}{t}\to\sum_{\vb k}\frac i2\big(b_{\vb k}^\dagger b_{\vb k}-c_{\vb k}c_{\vb k}^\dagger\big) \]<span>The same count. Its \(c_{\vb k}b_{-\vb k}\) terms carry the opposite sign to those above. \(b\) and \(c\) commute, and \(\vb k\) can be renamed \(-\vb k\) in the sum, so all of these cancel.</span></li>
+<li>\[ Q=\frac{iC}2\sum_{\vb k}\big(2b_{\vb k}^\dagger b_{\vb k}+1-2c_{\vb k}^\dagger c_{\vb k}-1\big) \]<span>Use \(bb^\dagger=b^\dagger b+1\) and \(cc^\dagger=c^\dagger c+1\). The ones cancel.</span></li>
+</ol>
+<div class="eq"><div>\[ Q=\tilde C\sum_{\vb k}\big[b_{\vb k}^\dagger b_{\vb k}-c_{\vb k}^\dagger c_{\vb k}\big] \]</div><small>(8.45), p. 489</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(b_{\vb k}^\dagger b_{\vb k}\)</td><td>the number of particles with momentum \(\vb k\), for example \(\pi^+\)</td></tr>
+<tr><td>\(c_{\vb k}^\dagger c_{\vb k}\)</td><td>the number of antiparticles, for example \(\pi^-\)</td></tr>
+<tr><td>\(\tilde C=iC\)</td><td>the size of one unit, for example the proton's charge</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>What never changes is the number of particles minus the number of antiparticles.</dd>
+<dt>Physically</dt><dd>The total number of particles is <em>not</em> fixed. A particle and an antiparticle may appear together out of energy, or vanish together, and \(Q\) does not notice. The "probability" that could go negative was a net charge all along.</dd>
+<dt>Experiment</dt><dd>Every collision ever recorded has the same total charge before and after, although the number of particles changes.</dd>
+<dt>Everyday</dt><dd>Rub a balloon on your hair: both end up charged, by equal and opposite amounts. Charge is moved around there, not created, but it is the same conservation law.</dd>
+</dl>
+
+<h2>What was gained and what is still wrong</h2>
+<p>As a field, the Klein–Gordon equation is consistent, and it describes spin-0 particles correctly. Two things are left. The number of oscillators is infinite, which makes real problems with interactions hard. And if you use the Klein–Gordon equation for the electron in hydrogen, the fine structure comes out wrong. The electron has spin \(\frac12\), and this equation has no place for it. Dirac found the equation that has: <a href="#8-2">section 8.2</a>.</p>
+
+<h2>Check it in numpy</h2>
+<p>First, units and the two-component matrix of (8.18). Then the causality test, in one space dimension: start with a wave that is exactly zero outside \(|x|&lt;1\), wait a time 3, and ask how much is outside \(|x|&lt;4\), where not even light could have arrived.</p>
+<pre class="py">import numpy as np
+hbar_c = 197.327                          # MeV fm
+print("1/m for the electron:", round(hbar_c / 0.511, 1), "fm")
+
+m, p = 1.0, 0.75
+t3, it2 = np.diag([1., -1.]), np.array([[0., 1.], [-1., 0.]])
+H = p**2 / (2 * m) * (t3 + it2) + m * t3
+E, vectors = np.linalg.eig(H)
+print("energies:", np.sort(E.real), " Ep =", np.hypot(p, m))
+
+x = np.arange(-60, 60, 0.01)
+start = np.where(abs(x) &lt; 1, np.exp(-1 / np.maximum(1 - x**2, 1e-9)), 0)
+start = start / np.sqrt(np.sum(start**2))
+Ek = np.sqrt((2 * np.pi * np.fft.fftfreq(x.size, 0.01))**2 + m**2)
+evolve = lambda factor: np.fft.ifft(factor * np.fft.fft(start))
+outside = abs(x) &gt; 4
+root = evolve(np.exp(-1j * Ek * 3))       # i dpsi/dt = sqrt(p^2+m^2) psi
+kg = evolve(np.cos(Ek * 3))               # Klein-Gordon, starting with dPsi/dt = 0
+print("square root, outside the light cone: %.1e" % np.sum(abs(root[outside])**2))
+print("Klein-Gordon outside is below 1e-12:", np.sum(abs(kg[outside])**2) &lt; 1e-12)</pre>
+<pre class="out">1/m for the electron: 386.2 fm
+energies: [-1.25  1.25]  Ep = 1.25
+square root, outside the light cone: 1.0e-03
+Klein-Gordon outside is below 1e-12: True</pre>
+<p>The leak of the square-root equation is small, but it is not zero, and a signal faster than light is forbidden however weak it is. The Klein–Gordon wave stays inside. Notice also that the matrix \(H\) is not Hermitian (the book does not mention this). Its eigenvalues are real all the same, because the conserved length here is \(\Upsilon^\dagger\tau_3\Upsilon\) and not \(\Upsilon^\dagger\Upsilon\).</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Read (8.10) aloud, and say in what sense it is not new physics.</summary><p>"Minus the energy squared plus the momentum squared plus the mass squared is zero." It is \(E^2=p^2+m^2\), which every relativistic particle obeys. The Klein–Gordon equation contains no other physics. All its surprises come from reading this relation as a wave equation with two roots.</p></details>
+<details class="ex"><summary>The pion has a mass of about 135 MeV (Problem 8.1 quotes this number). Convert \(1/m\) into a length, and put \(\hbar\) and \(c\) back into (8.6).</summary><p>\(1/m=\hbar c/(mc^2)=197.3/135=1.46\) fm. That is about the range of the force between protons and neutrons, which is how Yukawa predicted the pion in 1935. For (8.6), every term must have units of \(1/\text{length}^2\): \(\big[\frac1{c^2}\partial_t^2-\nabla^2+\frac{m^2c^2}{\hbar^2}\big]\Psi=0\).</p></details>
+<details class="ex"><summary>A particle of mass 1 has momentum 0.75. Find \(E_p\), \(\gamma\), \(v\), and the two components of \(\Upsilon\) for \(E=+E_p\). Check \(\rho=1\).</summary><p>\(E_p=\sqrt{0.5625+1}=1.25\), \(\gamma=E/m=1.25\), \(v=p/E=0.6\). The factor is \(1/(2\sqrt{1.25})=0.4472\), so \(\phi=2.25\times0.4472=1.0062\) and \(\chi=-0.25\times0.4472=-0.1118\). Then \(\rho=1.0125-0.0125=1\). Even at 60% of the speed of light the small component is only about a tenth of the large one.</p></details>
+<details class="ex"><summary>Show with two positive-energy waves, \(\Psi=ae^{-iE_1t}+be^{i(px-E_2t)}\) with real \(a,b\), that \(\rho\) can be negative.</summary><p>From (8.12), \(\rho=\frac1m\big[E_1a^2+E_2b^2+(E_1+E_2)ab\cos\theta\big]\), where \(\theta\) is the phase between the waves. The cross terms: \(\Psi^*\cdot i\partial_t\Psi\) contains \(ab(E_2e^{i\theta}+E_1e^{-i\theta})\), and the real part of that is \((E_1+E_2)ab\cos\theta\). At \(\cos\theta=-1\) the bracket is \((a-b)(E_1a-E_2b)\). It is negative whenever \(b&lt;a&lt;bE_2/E_1\). With \(E_1=1\), \(E_2=3.16\) and \(a=1.5b\): \(0.5b(1.5-3.16)b=-0.83b^2\).</p></details>
+<details class="ex"><summary>A \(\pi^+\) and a \(\pi^-\) are created from energy in a box that held nothing. What happens to \(Q\), and what is the least energy needed?</summary><p>\(Q\) goes from 0 to \(\tilde C(1-1)=0\): no change. The energy goes from 0 to \(\omega_{\vb k}+\omega_{\vb k'}\ge2m\). With 139.6 MeV for a charged pion, at least 279 MeV. Creating a single \(\pi^+\) would change \(Q\) and is forbidden.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: why does joining quantum mechanics with relativity force you to accept a second kind of particle with the opposite charge? What was wrong with calling the second kind "a particle with negative energy"?</p>
+<p class="where">Book problems to try next: 8.1 (natural units), 8.3 (the conserved current), 8.5 and 8.6, page 510.</p>
