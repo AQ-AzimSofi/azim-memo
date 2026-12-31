@@ -1,0 +1,293 @@
+<p class="lead">Parity turns every position into its opposite, like a mirror for all three directions at once. If the Hamiltonian does not care, its states are either even or odd, and that alone decides which jumps between them can happen. It also makes a particle in one of two equal wells travel through the wall between them. In 1957 an experiment showed that one of nature's forces does care.</p>
+
+<aside><p>You need: <a href="#4-1">symmetry and degeneracy</a>, <a href="#1-7">wave functions</a>, <a href="#2-1">how energy states turn in time</a> and <a href="#2-5">solving simple wells</a>. The part on \(Y_l^m\) uses <a href="#3-6">section 3.6</a>.</p></aside>
+
+<h2>Parity is a flip, so it cannot be built from small steps</h2>
+<p>A turn by 90° is made of many tiny turns. Swapping left and right is different: there is no "slightly swapped". Such an operation is called <strong>discrete</strong>, and it has no generator. Sections 4.2 to 4.4 treat three of them: parity, stepping along a crystal, and time reversal.</p>
+<p><strong>Parity</strong>, or space inversion, sends \((x,y,z)\) to \((-x,-y,-z)\). A flat mirror on the wall reverses one direction only, the one pointing at the mirror. But parity is a mirror followed by a half turn, and since turning is harmless, "looks right in a mirror" and "looks right under parity" are the same test. A right glove becomes a left glove.</p>
+<p>The book moves the state, not the axes. The operator is called \(\pi\) (nothing to do with 3.14). It is required to be unitary and to reverse the average position of any state:</p>
+<div class="eq"><div>\[ \pi^\dagger\vb x\pi=-\vb x\qquad\text{or}\qquad\vb x\pi=-\pi\vb x \]</div><small>(4.43), (4.44), p. 256</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In code</th></tr>
+<tr><td>\(\pi\)</td><td>the parity operator, turning \(\ket\alpha\) into its inverted copy</td><td><code>psi[::-1]</code> on a grid centred at 0</td></tr>
+<tr><td>\(\vb x\)</td><td>the position operator</td><td>multiply by <code>x</code></td></tr>
+<tr><td>\(\vb x\pi=-\pi\vb x\)</td><td>they <strong>anticommute</strong>: swapping the order costs a minus sign</td><td><code>x*psi[::-1] == -(x*psi)[::-1]</code></td></tr>
+</table>
+
+<h3>What parity does to a position state, and why its readings are \(\pm1\)</h3>
+<ol class="derive">
+<li>\[ \vb x\,\pi\ket{\vb x'}=-\pi\,\vb x\ket{\vb x'}=(-\vb x')\,\pi\ket{\vb x'} \]<span>Anticommute, then let \(\vb x\) act on its own state. This is (4.46).</span></li>
+<li>\[ \pi\ket{\vb x'}=e^{i\delta}\ket{-\vb x'} \]<span>\(\pi\ket{\vb x'}\) reads \(-\vb x'\) with certainty, so it is the state "at \(-\vb x'\)", up to a phase. (4.45). We are free to choose \(e^{i\delta}=1\).</span></li>
+<li>\[ \pi^2\ket{\vb x'}=\ket{\vb x'}\ \Rightarrow\ \pi^2=1 \]<span>Flip twice and you are back.</span></li>
+<li>\[ \pi^{-1}=\pi^\dagger=\pi \]<span>\(\pi^2=1\) says \(\pi\) is its own inverse. Unitary says the inverse is the dagger. So \(\pi\) is Hermitian too, (4.47): it can be measured.</span></li>
+<li>\[ \pi\ket\alpha=\lambda\ket\alpha\ \Rightarrow\ \lambda^2=1\ \Rightarrow\ \lambda=\pm1 \]<span>Apply \(\pi\) twice. The only readings are +1 (<strong>even</strong>) and −1 (<strong>odd</strong>).</span></li>
+</ol>
+
+<h2>Position and momentum flip, angular momentum does not</h2>
+<p>Momentum is mass times velocity, so you expect it to flip as well. The careful argument uses momentum as the generator of shifts. Shift then invert is the same as invert then shift the other way:</p>
+<ol class="derive">
+<li>\[ \pi\,\mathscr T(\dd\vb x')=\mathscr T(-\dd\vb x')\,\pi \]<span>\(\mathscr T\) is the shift operator. Try it with a point at \(\vb x'\): both sides end at \(-\vb x'-\dd\vb x'\). (4.48).</span></li>
+<li>\[ \pi\Big(1-\frac{i\vb p\cdot\dd\vb x'}\hbar\Big)\pi^\dagger=1+\frac{i\vb p\cdot\dd\vb x'}\hbar \]<span>Multiply by \(\pi^\dagger\) on the right and write out both small shifts. (4.49).</span></li>
+<li>\[ \pi^\dagger\vb p\pi=-\vb p \]<span>The 1s cancel, and \(\dd\vb x'\) was arbitrary. (4.50).</span></li>
+</ol>
+<p>Angular momentum \(\vb L=\vb x\times\vb p\) has two factors that both flip, and \((-1)(-1)=+1\). So \(\pi^\dagger\vb L\pi=\vb L\). For spin there is no \(\vb x\times\vb p\) to look at. The book argues that inversion is the matrix \(-1\) in space, which commutes with every rotation matrix, so \(\pi\) should commute with every rotation operator and therefore with its generator \(\vb J\):</p>
+<div class="eq"><div>\[ \pi^\dagger\vb J\pi=\vb J \]</div><small>(4.56), p. 258</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Inverting space leaves a rotation as it was.</dd>
+<dt>Physically</dt><dd>Picture a wheel spinning on the floor, seen from above. Inversion sends each point to the opposite side and reverses each velocity. The result is a wheel that spins the same way round.</dd>
+<dt>Experiment</dt><dd>The cobalt experiment below rests on this: the spin arrow stays, the momentum arrow flips.</dd>
+<dt>Everyday</dt><dd>Hold a spinning wheel in front of a mirror with its axle pointing at the mirror. The rotation in the image goes the same way as the real one, though the axle image points at you. Rotation arrows and ordinary arrows behave differently in mirrors.</dd>
+</dl>
+<table>
+<tr><th>Name</th><th>Under rotation</th><th>Under parity</th><th>Examples</th></tr>
+<tr><td><strong>polar vector</strong></td><td>vector</td><td>flips</td><td>\(\vb x,\ \vb p\), electric field</td></tr>
+<tr><td><strong>axial vector</strong> or pseudovector</td><td>vector</td><td>stays</td><td>\(\vb L,\ \vb S,\ \vb J\), magnetic field</td></tr>
+<tr><td>scalar</td><td>number</td><td>stays</td><td>\(\vb L\cdot\vb S,\ \vb x\cdot\vb p\)</td></tr>
+<tr><td><strong>pseudoscalar</strong></td><td>number</td><td>flips</td><td>\(\vb S\cdot\vb x,\ \vb S\cdot\vb p\)</td></tr>
+</table>
+<p>A pseudoscalar is the thing to watch. If the average of one is not zero, the situation differs from its mirror image. The electric and magnetic entries are my addition.</p>
+
+<h2>Wave functions of definite parity are even or odd</h2>
+<ol class="derive">
+<li>\[ \mel{\vb x'}{\pi}{\alpha}=\braket{-\vb x'}{\alpha}=\psi(-\vb x') \]<span>\(\pi\) is Hermitian, so it can act to the left and flip the bra. The inverted state has the wave function read backwards. (4.60).</span></li>
+<li>\[ \pi\ket\alpha=\pm\ket\alpha\ \Rightarrow\ \psi(-\vb x')=\pm\psi(\vb x') \]<span>Even: the same on both sides. Odd: same size, opposite sign. (4.64).</span></li>
+</ol>
+<p>Many good states have neither. A plane wave \(e^{ipx/\hbar}\) turns into \(e^{-ipx/\hbar}\), a wave going the other way.</p>
+<p>States with definite orbital angular momentum always have a parity, because \(\vb L\) and \(\pi\) commute:</p>
+<div class="eq"><div>\[ \pi\ket{\alpha,lm}=(-1)^l\ket{\alpha,lm} \]</div><small>(4.70), p. 260</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Examples</th></tr>
+<tr><td>\(l\)</td><td>orbital angular momentum number</td><td>s: \(l=0\), p: 1, d: 2</td></tr>
+<tr><td>\((-1)^l\)</td><td>+1 for even \(l\), −1 for odd</td><td>s even, p odd, d even</td></tr>
+<tr><td>\(\alpha\)</td><td>the other labels, such as the radial number</td><td>they have no effect on parity</td></tr>
+</table>
+<ol class="derive">
+<li>\[ r\to r,\quad\theta\to\pi-\theta,\quad\phi\to\phi+\pi \]<span>The opposite point in polar coordinates: same distance, other hemisphere, other side. Here \(\pi\) is 3.14. (4.66).</span></li>
+<li>\[ e^{im\phi}\to e^{im\phi}e^{im\pi}=(-1)^me^{im\phi} \]<span>The \(\phi\) part of \(Y_l^m\).</span></li>
+<li>\[ P_l^{|m|}\propto\frac1{\sin^{|m|}\theta}\Big(\frac{\dd}{\dd(\cos\theta)}\Big)^{l-|m|}\sin^{2l}\theta\ \to\ (-1)^{l-|m|}P_l^{|m|} \]<span>The \(\theta\) part, (4.68). \(\sin\theta\) does not change, \(\cos\theta\) changes sign, so each of the \(l-|m|\) derivatives gives a minus.</span></li>
+<li>\[ (-1)^m(-1)^{l-|m|}=(-1)^l \]<span>\(m\) and \(|m|\) are both even or both odd. The \(m\) has dropped out, (4.69).</span></li>
+</ol>
+<p>The book gives a shortcut. \(L_\pm\) commutes with \(\pi\), so stepping \(m\) up or down cannot change the parity, and it is enough to look at \(m=0\).</p>
+
+<h2>If \(H\) is symmetric, every lone energy state is even or odd</h2>
+<div class="eq"><div>\[ \comm H\pi=0,\ \ \ket n\ \text{nondegenerate}\ \Rightarrow\ \pi\ket n=\pm\ket n \]</div><small>Theorem 6, p. 260</small></div>
+<ol class="derive">
+<li>\[ \ket\alpha\equiv\tfrac12(1\pm\pi)\ket n \]<span>Take the even part (+) or the odd part (−) of the state. (4.73).</span></li>
+<li>\[ \pi\ket\alpha=\tfrac12(\pi\pm\pi^2)\ket n=\pm\tfrac12(1\pm\pi)\ket n=\pm\ket\alpha \]<span>Using \(\pi^2=1\). So \(\ket\alpha\) has a definite parity.</span></li>
+<li>\[ H\ket\alpha=\tfrac12(1\pm\pi)H\ket n=E_n\ket\alpha \]<span>\(H\) slides past \(\pi\). So \(\ket\alpha\) also has energy \(E_n\), if it is not zero.</span></li>
+<li>\[ \ket n\propto\ket\alpha \]<span>Nondegenerate means only one state has this energy. The even and odd parts of \(\ket n\) add up to \(\ket n\), so they cannot both vanish. The one that survives is \(\ket n\), and the other must be zero.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>A symmetric system has symmetric or antisymmetric states, unless two states share an energy.</dd>
+<dt>Physically</dt><dd>The oscillator states of section 2.3 alternate: even, odd, even, ..., parity \((-1)^n\). The reason is that \(a^\dagger\) is built from \(x\) and \(p\), which both flip, so each step up changes the parity.</dd>
+<dt>Experiment</dt><dd>Atomic states carry a parity label in spectral tables, found from which lines appear.</dd>
+<dt>Everyday</dt><dd>A guitar string is symmetric about its middle. Its modes alternate between even and odd. Touch it in the middle and only the odd ones, which have a still point there, keep sounding. This is the same maths for a classical wave.</dd>
+</dl>
+<aside><p>"Nondegenerate" matters. In hydrogen 2s (even) and 2p (odd) have equal energy, so \(c_p\ket{2p}+c_s\ket{2s}\) is an energy state with no parity at all, (4.75). In the same way \(\ket{\vb p'}\) and \(\ket{-\vb p'}\) share an energy. The combinations \(\cos\) and \(\sin\) have a parity, the plane waves do not.</p></aside>
+
+<h2>Two equal wells: the particle goes through the wall</h2>
+<p>Take two identical wells with a wall between them. The Hamiltonian is symmetric, and in one dimension bound states are not degenerate. So every energy state is even or odd: spread over both wells equally. The two lowest are the <strong>symmetrical</strong> state \(\ket S\) and the <strong>antisymmetrical</strong> one \(\ket A\). A particle sitting on the right is neither.</p>
+<div class="eq"><div>\[ \ket R=\frac1{\sqrt2}\big(\ket S+\ket A\big),\qquad\ket L=\frac1{\sqrt2}\big(\ket S-\ket A\big) \]</div><small>(4.77), p. 261</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\ket S,\ket A\)</td><td>certain energy \(E_S\) or \(E_A\), no certain side</td></tr>
+<tr><td>\(\ket R,\ket L\)</td><td>(almost) certain side, no certain energy</td></tr>
+</table>
+<p>On the right the two waves have the same sign and add; on the left they cancel. Parity swaps the two: \(\pi\ket R=\ket L\).</p>
+<p>The energies differ, with \(E_A\gt E_S\), (4.76). The odd state must pass through zero in the middle, which forces its hump into slightly less room. It bends more, and bending is kinetic energy.</p>
+
+<h3>Solving the well</h3>
+<p>Let the wall fill \(|x|\lt a\) with height \(V_0\), and each well have width \(b\), closed outside by a perfectly hard wall. Write \(E=\hbar^2k^2/2m\) and, inside the wall, \(\hbar^2\kappa^2/2m=V_0-E\).</p>
+<ol class="derive">
+<li>\[ a\lt x\lt a+b:\quad\psi=C\sin k(a+b-x) \]<span>In the well the solution is a sine. This one is already zero at the hard wall \(x=a+b\).</span></li>
+<li>\[ |x|\lt a:\quad\psi_S=D\cosh\kappa x,\qquad\psi_A=D\sinh\kappa x \]<span>Where \(E\lt V_0\) solutions are growing and dying exponentials. \(\cosh\) is the even mix, \(\sinh\) the odd mix. So the wave is small in the wall but not zero.</span></li>
+<li>\[ -k\cot kb=\kappa\tanh\kappa a\ \ (S),\qquad-k\cot kb=\kappa\coth\kappa a\ \ (A) \]<span>\(\psi\) and its slope must match at \(x=a\). Divide slope by value on both sides and \(C,D\) drop out. For S: \(-k\cos kb/\sin kb=\kappa\sinh\kappa a/\cosh\kappa a\).</span></li>
+<li>\[ \coth\kappa a\gt\tanh\kappa a\ \Rightarrow\ k_A\gt k_S\ \Rightarrow\ E_A\gt E_S \]<span>\(-k\cot kb\) rises with \(k\) between \(\pi/2b\) and \(\pi/b\), so the larger right side needs the larger \(k\).</span></li>
+</ol>
+<p>The figure below solves these two equations by repeated halving, so its energies are exact.</p>
+
+<h3>Release it on the right and wait</h3>
+<ol class="derive">
+<li>\[ \ket{R;t}=\frac1{\sqrt2}\Big(e^{-iE_St/\hbar}\ket S+e^{-iE_At/\hbar}\ket A\Big) \]<span>Each energy state turns at its own rate.</span></li>
+<li>\[ =\frac1{\sqrt2}e^{-iE_St/\hbar}\Big(\ket S+e^{-i(E_A-E_S)t/\hbar}\ket A\Big) \]<span>Pull out a common phase, which changes no chance. (4.78), with a sign corrected; see below.</span></li>
+<li>\[ (E_A-E_S)\,t/\hbar=\pi\ \Rightarrow\ \ket{R;t}\propto\ket S-\ket A\propto\ket L \]<span>After this time the second arrow has made half a turn, \(e^{-i\pi}=-1\). The particle is on the left.</span></li>
+<li>\[ \big|\braket{R}{R;t}\big|^2=\Big|\frac{1+e^{-i\omega t}}2\Big|^2=\cos^2\frac{\omega t}2 \]<span>The chance to find it still in \(\ket R\).</span></li>
+</ol>
+<div class="eq"><div>\[ \omega=\frac{E_A-E_S}\hbar \]</div><small>(4.79), p. 262</small></div>
+<dl class="read">
+<dt>In words</dt><dd>The particle swings between the two wells, at a rate given by the energy gap between the even and the odd state.</dd>
+<dt>Physically</dt><dd>It never had enough energy to climb the wall. This is <strong>tunnelling</strong>. The full round trip takes \(T=2\pi\hbar/(E_A-E_S)\).</dd>
+<dt>Experiment</dt><dd>Ammonia, NH₃. The nitrogen atom sits on one side of the triangle of hydrogens or on the other, and swings through at about 24,000 MHz. Molecules absorb microwaves of just this frequency, about 1 cm in wavelength. The first maser used it.</dd>
+<dt>Everyday</dt><dd>Two equal pendulums joined by a weak spring do the same: push one, and the motion passes to the other and back. The "both together" and "opposite" motions play S and A. The link breaks because the pendulum's energy travels through a real spring, while here a chance passes through a place the particle classically cannot be.</dd>
+</dl>
+<aside><p>In the book's (4.78) the \(\ket A\) term is printed with \(e^{+iE_At/\hbar}\) and then \(e^{i(E_A-E_S)t/\hbar}\). Both signs should be minus, because every energy state evolves with \(e^{-iEt/\hbar}\), (2.41). The oscillation frequency is not affected.</p></aside>
+
+<figure id="wells">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Press Play. Top: the two lowest energy states, exact, with the wall in grey. Middle: where the particle is, released on the right at time 0. Bottom: the chance of finding it on the right. Raise the wall or make it thicker: S and A come together in energy, and the swing slows down very fast. With a wall of height 60 and width 0.8 it would be stuck for longer than you will watch. Units: \(\hbar=m=1\), each well has width 1, so the lowest energy of one closed well is \(\pi^2/2\approx4.9\).</figcaption>
+</figure>
+<script>
+const box = K.find("#wells");
+const say = box.querySelector(".readout");
+const SPAN = 60;
+const states = K.plot(box, { x: [-1.5, 1.5], y: [-1.6, 1.6], xlabel: "position x", ylabel: "energy states", height: 230 });
+const cloud = K.plot(box, { x: [-1.5, 1.5], y: [0, 2.6], xlabel: "position x", ylabel: "chance density of the released particle", height: 210 });
+const history = K.plot(box, { x: [0, SPAN], y: [0, 1.05], xlabel: "time", ylabel: "chance of being on the right", height: 190 });
+const bisect = (f, low, high, rounds = 60) => {
+  if (rounds === 0) return (low + high) / 2;
+  const middle = (low + high) / 2;
+  return f(middle) > 0 ? bisect(f, low, middle, rounds - 1) : bisect(f, middle, high, rounds - 1);
+};
+const solve = (height, a) => {
+  const kappa = k => Math.sqrt(2 * height - k * k);
+  const level = odd => bisect(k => -k / Math.tan(k) - kappa(k) * (odd ? 1 / Math.tanh(kappa(k) * a) : Math.tanh(kappa(k) * a)), Math.PI / 2, Math.PI - 1e-12);
+  const wave = odd => {
+    const k = level(odd), q = kappa(k);
+    const inside = odd ? x => Math.sinh(q * x) / Math.sinh(q * a) : x => Math.cosh(q * x) / Math.cosh(q * a);
+    const raw = x => {
+      const r = Math.abs(x);
+      if (r >= a + 1) return 0;
+      return r <= a ? Math.sin(k) * inside(x) : Math.sin(k * (a + 1 - r)) * (odd ? Math.sign(x) : 1);
+    };
+    const step = 0.005;
+    const norm = Math.sqrt(Array.from({ length: 601 }, (_, i) => raw(-1.5 + i * step) ** 2 * step).reduce((p, q2) => p + q2, 0));
+    return { energy: k * k / 2, psi: x => raw(x) / norm };
+  };
+  return { even: wave(false), odd: wave(true), a };
+};
+const model = { height: 20, a: 0.2, now: 0, solved: solve(20, 0.2) };
+const wall = plot => plot.area([[-model.a, 9], [model.a, 9]], "var(--soft)").area([[-model.a, -9], [model.a, -9]], "var(--soft)");
+const settle = () => {
+  model.solved = solve(model.height, model.a);
+  const { even, odd } = model.solved;
+  states.clear();
+  wall(states).line(even.psi, "var(--blue)").line(odd.psi, "var(--gold)").text(-1.45, 1.3, "S (even)", "var(--blue)").text(-1.45, -1.4, "A (odd)", "var(--gold)");
+};
+const paint = seconds => {
+  model.now = Math.max(0, seconds) * 4 % SPAN;
+  const { even, odd } = model.solved, omega = odd.energy - even.energy, turn = Math.cos(omega * model.now);
+  const density = x => (even.psi(x) ** 2 + odd.psi(x) ** 2) / 2 + even.psi(x) * odd.psi(x) * turn;
+  const half = Array.from({ length: 300 }, (_, i) => even.psi(0.0025 + i * 0.005) * odd.psi(0.0025 + i * 0.005) * 0.005).reduce((p, q) => p + q, 0);
+  cloud.clear();
+  wall(cloud).area(density).line(density);
+  history.clear().line(t => 0.5 + half * Math.cos(omega * t), "var(--line)", 2).line(Array.from({ length: 301 }, (_, i) => [model.now * i / 300, 0.5 + half * Math.cos(omega * model.now * i / 300)])).dots([[model.now, 0.5 + half * turn]], "var(--red)", 6);
+  const period = 2 * Math.PI / omega;
+  say.textContent = `E of S: ${even.energy.toFixed(3)}. E of A: ${odd.energy.toFixed(3)}. Gap ${omega.toPrecision(2)}. There and back: ${period < 1e5 ? period.toFixed(1) : period.toExponential(1)}.`;
+};
+settle();
+K.slider(box, { label: "Wall height", min: 8, max: 60, step: 1, value: 20 }, v => { model.height = v; settle(); paint(model.now / 4); });
+K.slider(box, { label: "Wall width", min: 0.2, max: 0.8, step: 0.05, value: 0.4, format: v => v.toFixed(2) }, v => { model.a = v / 2; settle(); paint(model.now / 4); });
+K.animate(box, paint);
+</script>
+
+<h3>When the wall is infinite, symmetry can break</h3>
+<p>Let the wall grow without limit. The gap goes to zero and the round trip time to infinity. Now \(\ket S\) and \(\ket A\) have equal energy, so \(\ket R\) and \(\ket L\) are energy states too. A particle on the right stays there. The lowest state of a perfectly symmetric system may be lopsided. (The book says here that "the oscillation time between \(\ket S\) and \(\ket A\)" is infinite; it means between \(\ket R\) and \(\ket L\).)</p>
+<p>The book's name for this is <strong>broken symmetry</strong>. A magnet is the best-known case. Nothing in the laws for iron atoms prefers a direction, yet the spins in a fridge magnet all agree on one. Turning all of them together would lead to an equally good state, but that needs a change in a vast number of atoms at once, so it does not happen by itself.</p>
+<p>Molecules show the whole range. In ammonia the swing takes \(4\times10^{-11}\) s. Sugar molecules come in left- and right-handed forms, called <strong>optical isomers</strong>, and for such molecules the book quotes \(10^4\) to \(10^6\) years. The exponent makes this difference: exercise 4 shows that the gap contains \(e^{-2\kappa a}\).</p>
+<p>You can smell handedness. Carvone, one molecule in two mirror forms, smells of spearmint in one form and of caraway in the other. The receptors in your nose are themselves handed, and a glove fits only one hand.</p>
+
+<h2>Parity forbids jumps</h2>
+<div class="eq"><div>\[ \mel\beta{\vb x}\alpha=0\quad\text{unless}\quad\varepsilon_\alpha=-\varepsilon_\beta \]</div><small>(4.81), p. 264</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\varepsilon_\alpha,\varepsilon_\beta\)</td><td>the parities, \(+1\) or \(-1\), of the two states: \(\pi\ket\alpha=\varepsilon_\alpha\ket\alpha\)</td></tr>
+<tr><td>\(\mel\beta{\vb x}\alpha\)</td><td>the number that sets how strongly light can drive the jump \(\alpha\to\beta\). Section 5.8 shows why</td></tr>
+</table>
+<ol class="derive">
+<li>\[ \mel\beta{\vb x}\alpha=\bra\beta\pi^{-1}\,\pi\vb x\pi^{-1}\,\pi\ket\alpha \]<span>Insert \(\pi^{-1}\pi=1\) twice. It changes nothing.</span></li>
+<li>\[ =\varepsilon_\beta\,\varepsilon_\alpha\,\big(-\mel\beta{\vb x}\alpha\big) \]<span>\(\pi\ket\alpha=\varepsilon_\alpha\ket\alpha\), \(\bra\beta\pi^{-1}=\varepsilon_\beta\bra\beta\), and \(\pi\vb x\pi^{-1}=-\vb x\). This is (4.82).</span></li>
+<li>\[ \varepsilon_\alpha\varepsilon_\beta=+1\ \Rightarrow\ \mel\beta{\vb x}\alpha=-\mel\beta{\vb x}\alpha=0 \]<span>A number equal to minus itself is zero.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>An odd operator only connects an even state with an odd one.</dd>
+<dt>Physically</dt><dd>In \(\int\psi_\beta^*x\,\psi_\alpha\dd x\) with equal parities, whatever the right half contributes, the left half takes away.</dd>
+<dt>Experiment</dt><dd>Strong lines in atomic spectra always join states of opposite parity. This was known as <strong>Laporte's rule</strong> before quantum mechanics; Wigner explained it. The 2s state of hydrogen cannot fall to 1s by the usual one-photon route (both are even). It lives about a tenth of a second, while 2p lives about 1.6 nanoseconds.</dd>
+<dt>Everyday</dt><dd>There is no direct everyday case. The cancelling is like a seesaw with equal weights at equal distances: it balances whatever the weights are, because of the symmetry alone.</dd>
+</dl>
+<p>Put \(\beta=\alpha=n\), a nondegenerate state of a symmetric \(H\). Then \(\mel n{\vb x}n=0\), (4.84): it has no permanent <strong>electric dipole moment</strong>, no lasting separation of plus and minus charge. A degenerate state may have one, and the linear Stark effect in <a href="#5-2">section 5.2</a> uses that.</p>
+<aside><p>Water and ammonia are listed with a dipole moment. That number belongs to the shape of the molecule with its orientation held. The book does not discuss this. A true energy state of the free molecule averages over the two positions (and over orientations) and gives zero. A field strong enough to mix S and A, which lie very close, brings the dipole out.</p></aside>
+
+<h2>One force does care about left and right</h2>
+<p>Gravity, electromagnetism and the force that binds nuclei all respect parity. Until 1956 everyone assumed that every law did. Lee and Yang noticed that nobody had tested it for the <strong>weak interaction</strong>, the force behind beta decay, and suggested how. Wu and co-workers did it with cobalt-60 (<em>Phys. Rev.</em> 105 (1957) 1413):</p>
+\[ {}^{60}\mathrm{Co}\to{}^{60}\mathrm{Ni}+e^-+\bar\nu_e \]
+<p>They cooled the cobalt close to absolute zero in a magnetic field, so that the nuclear spins \(\vb S\) lined up, and counted electrons along and against the spin. More electrons came out against the spin. As the sample warmed and the spins lost their order, the difference disappeared at the same rate as the gamma-ray signal that measured the order (Figure 4.6).</p>
+<div class="eq"><div>\[ \avg{\vb S}\cdot\vb p\ \xrightarrow{\ \text{parity}\ }\ -\avg{\vb S}\cdot\vb p \]</div><small>the quantity on pp. 264 and 265</small></div>
+<p>\(\vb S\) stays and \(\vb p\) flips. In a world with parity symmetry the experiment and its inverted copy must give the same counts, so electrons must come out equally both ways. They did not.</p>
+
+<figure id="cobalt">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The red curve is the rate of electrons in each direction: \(1-Pv\cos\theta\), with \(\theta\) measured from the nuclear spin, \(P\) how well the spins are lined up, and \(v\) the electron speed as a fraction of light speed (0.6 here). This formula for cobalt-60 is not in the book. Left: our world. Right: the same picture after inversion. The spin arrow is the same in both, the electrons are not. So the right-hand picture shows something that never happens. At \(P=0\), a warm sample, you cannot tell the two apart.</figcaption>
+</figure>
+<script>
+const box = K.find("#cobalt");
+const say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 300, "Electron directions from polarised cobalt, and the inverted picture");
+const world = (cx, title, polarisation, sign) => {
+  const cy = 165, asym = -0.6 * polarisation * sign;
+  const curve = Array.from({ length: 121 }, (_, i) => {
+    const angle = i / 120 * 2 * Math.PI, r = 62 * (1 + asym * Math.cos(angle));
+    return `${i ? "L" : "M"}${(cx + r * Math.sin(angle)).toFixed(1)} ${(cy - r * Math.cos(angle)).toFixed(1)}`;
+  }).join("");
+  return `<text x="${cx}" y="24" text-anchor="middle">${title}</text><path d="${curve}Z" fill="var(--red)" fill-opacity=".18" stroke="var(--red)" stroke-width="3"/>`
+    + K.arrow(cx, cy, cx, cy - 105 * polarisation, "var(--blue)", 7) + `<circle cx="${cx}" cy="${cy}" r="9" fill="var(--ink)"/>`
+    + `<text x="${cx + 74}" y="60" style="fill:var(--blue)">spin</text><text x="${cx + 74}" y="${cy + 80}" style="fill:var(--red)">electrons</text>`;
+};
+const draw = p => {
+  picture.innerHTML = world(150, "Our world", p, 1) + world(470, "Inverted world", p, -1) + `<path d="M310 40V285" stroke="var(--line)" stroke-dasharray="6 6" stroke-width="2"/>`;
+  say.textContent = `Electrons along the spin : against it = ${(1 - 0.6 * p).toFixed(2)} : ${(1 + 0.6 * p).toFixed(2)}`;
+};
+K.slider(box, { label: "Alignment P (cold = 1, warm = 0)", min: 0, max: 1, step: 0.05, value: 0.65, format: v => v.toFixed(2) }, draw);
+draw(0.65);
+</script>
+<p>Because of this force, real atomic and nuclear states are very slightly mixed: a mostly even state has a tiny odd part. The effect has been measured.</p>
+
+<h2>Check it in numpy</h2>
+<p>A grid turns \(H\) into a matrix. The second derivative becomes "neighbour minus twice me plus neighbour".</p>
+<pre class="py">import numpy as np
+def double_well(V0, a, points=1200):
+    edge = a + 1
+    x = np.linspace(-edge, edge, points + 2)[1:-1]
+    h = x[1] - x[0]
+    wall = np.where(abs(x) &lt; a, V0, 0.0)
+    neighbours = np.eye(points, k=1) + np.eye(points, k=-1)
+    H = np.diag(1 / h**2 + wall) - neighbours / (2 * h**2)
+    E, psi = np.linalg.eigh(H)
+    return x, E, psi
+
+for V0 in (20, 40, 80):
+    x, E, psi = double_well(V0, 0.3)
+    kappa = np.sqrt(2 * V0 - np.pi**2)
+    rough = 4 * np.pi**2 * np.exp(-2 * kappa * 0.3) / kappa   # exercise 4
+    print(f"V0={V0}: E_S={E[0]:.4f} E_A={E[1]:.4f}", end=" ")
+    print(f"gap={E[1]-E[0]:.5f} rough={rough:.5f}")
+
+flip = [round(float(psi[:, n] @ psi[::-1, n]), 6) for n in range(4)]
+print("parity of the lowest four:", flip)
+print("matrix elements of x:")
+print(np.abs(np.round(psi[:, :4].T @ (x[:, None] * psi[:, :4]), 4)))</pre>
+<pre class="out">V0=20: E_S=3.5946 E_A=3.7086 gap=0.11391 rough=0.26701
+V0=40: E_S=3.9756 E_A=3.9939 gap=0.01832 rough=0.03099
+V0=80: E_S=4.2390 E_A=4.2404 gap=0.00146 rough=0.00207
+parity of the lowest four: [1.0, -1.0, 1.0, -1.0]
+matrix elements of x:
+[[0.     0.7598 0.     0.195 ]
+ [0.7598 0.     0.1954 0.    ]
+ [0.     0.1954 0.     0.756 ]
+ [0.195  0.     0.756  0.    ]]</pre>
+<p>The four states come out as even, odd, even, odd. The matrix of \(x\) is zero wherever two states have equal parity, including the diagonal. The rough formula for the gap improves as the wall grows.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Which of these flip under parity: kinetic energy \(\vb p^2/2m\), \(\vb L\cdot\vb S\), \(\vb S\cdot\vb p\), \(xy\), \(xyz\)?</summary><p>Count the flips. \(\vb p^2\): two, stays. \(\vb L\cdot\vb S\): none, stays. \(\vb S\cdot\vb p\): one, flips. \(xy\): two, stays. \(xyz\): three, flips.</p></details>
+<details class="ex"><summary>Can light drive these one-photon jumps in hydrogen through \(\vb x\)? 3d → 2p, 3d → 2s, 2s → 1s, 3p → 1s. Use parity only.</summary><p>Parities are \((-1)^l\): s even, p odd, d even. 3d → 2p: even to odd, allowed. 3d → 2s: even to even, forbidden. 2s → 1s: forbidden. 3p → 1s: allowed. Parity gives a necessary condition. Section 3.11 adds the angular momentum condition.</p></details>
+<details class="ex"><summary>The gap in ammonia corresponds to 24,000 MHz. What is it in electronvolts, and how long does the nitrogen take to cross once?</summary><p>\(E=h\nu=4.14\times10^{-15}\ \text{eV s}\times2.4\times10^{10}\ \text{s}^{-1}\approx1.0\times10^{-4}\) eV. The round trip takes \(T=1/\nu\approx4.2\times10^{-11}\) s, so one crossing takes half of it, about 21 picoseconds. At room temperature \(k_BT\approx0.025\) eV, about 250 times the gap, so both S and A are well filled.</p></details>
+<details class="ex"><summary>Book problem 4.6: for a high wall, find the gap \(E_A-E_S\) approximately.</summary>
+<p>For large \(\kappa a\): \(\tanh\kappa a\approx1-2e^{-2\kappa a}\) and \(\coth\kappa a\approx1+2e^{-2\kappa a}\). (Divide \(\sinh\) by \(\cosh\) and use \(1/(1+\epsilon)\approx1-\epsilon\).)</p>
+<p>For a very high wall each well is nearly closed, so \(kb=\pi-\delta\) with \(\delta\) small. Then \(\cot kb=-\cot\delta\approx-1/\delta\), and \(-k\cot kb\approx\pi/(b\delta)\). The matching conditions give \(\delta\approx\frac{\pi}{\kappa b}(1\pm2e^{-2\kappa a})\), plus for S and minus for A.</p>
+<p>So \(k_A-k_S=(\delta_S-\delta_A)/b=\frac{4\pi}{\kappa b^2}e^{-2\kappa a}\). Finally \(E=\hbar^2k^2/2m\) gives \(\Delta E\approx\frac{\hbar^2k}{m}\Delta k\) with \(k\approx\pi/b\):</p>
+<p>\[ E_A-E_S\approx\frac{4\pi^2\hbar^2}{m\kappa b^3}\,e^{-2\kappa a},\qquad\kappa\approx\sqrt{2mV_0}/\hbar \]</p>
+<p>\(2a\) is the full thickness of the wall. Thickness and \(\sqrt{V_0}\) sit in an exponent, and so does the mass inside \(\kappa\). That is why light ammonia swings in picoseconds and a heavier, stiffer molecule effectively never.</p></details>
+<details class="ex"><summary>Problem 4.3 in short: \(\ket\Psi\) is an eigenstate of both \(A\) and \(B\), and \(AB+BA=0\). What follows for the eigenvalues? Apply it to \(\pi\) and \(\vb p\).</summary><p>\((AB+BA)\ket\Psi=2ab\ket\Psi=0\), so \(a=0\) or \(b=0\). Parity is \(\pm1\), never 0. So a state with definite parity and definite momentum must have momentum zero. Any other plane wave has no parity.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: a ball sits in the right one of two equal bowls. In quantum mechanics it will be found in the left one some time later, though it never had the energy to get over the rim. What sets how long this takes? And how did a lump of cold cobalt show that nature can tell left from right?</p>
+<p class="where">Book problems to try next: 4.3, 4.4, 4.5 and 4.6, pages 285 and 286.</p>
