@@ -30,6 +30,9 @@ Equations do not count as text. Show them, and tie each symbol to the thing in t
 - **Introduce the diagram too.** A new kind of picture (a dial, a graph, a pair of axes) needs its own step that says what each part of it
   means before it carries an argument. When several things are related, put them all in one picture so that the relation can be seen.
   Two different things never share a colour.
+- **Say what a tool is for before using it.** A new piece of maths needs, in this order: the question it answers, the facts that go in, one worked
+  example with real numbers, and what the result tells us. If the result is only a calculation and not something that happens to the real
+  object, say so and draw the two side by side. Keep the same example from the first step to the last.
 - **Show how each conclusion was reached (なぜなぜ分析).** What we saw, what would happen if the other idea were true, what really happened,
   so that idea fails, therefore this one. Draw it, with the written chain behind a click. Say when the evidence does not settle it.
 - **Write each language from the idea.** Do not translate sentence by sentence. Japanese is simple, conversational and polite, with
