@@ -1,0 +1,115 @@
+// Check a built story page: node tools/check_story.mjs 1-0 [--shot folder]
+import { readFileSync, writeFileSync, unlinkSync, mkdtempSync, rmSync, mkdirSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const [id, , shotFolder] = process.argv.slice(2);
+const browser = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const CELLS_PER_SHEET = 12;
+
+const movementTest = () => addEventListener("load", () => setTimeout(() => {
+  const html = document.documentElement, main = document.getElementById("main"), language = document.getElementById("lang");
+  const places = () => [scrollY, html.scrollHeight, html.scrollWidth, ...[...document.querySelectorAll("main h1,main h2,main h3,main p,main figure,main svg,main button,main label,main input,main .eq,main summary,main li,#nav a,header *")].flatMap(element => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+    return [x, y, width, height].map(value => value.toFixed(2));
+  })].join();
+  const found = { switches: 0, steps: 0, reasons: 0, moved: [], cells: 0 };
+  const check = where => {
+    const before = places();
+    language.click();
+    const other = places();
+    language.click();
+    found.switches++;
+    if (before !== other || before !== places()) found.moved.push(`language switch at ${where}`);
+  };
+  main.querySelectorAll("details").forEach(details => { details.open = true; });
+  [0, 900, 2500, 5000, 8000].forEach(y => { scrollTo(0, y); check(`scroll ${y}`); });
+  const pageHeight = html.scrollHeight;
+  main.querySelectorAll("figure").forEach(figure => {
+    const next = figure.querySelector("button.main"), ask = figure.querySelector(".ask");
+    if (!next) return;
+    for (let step = 1; ; step++) {
+      found.cells++;
+      if (!ask.classList.contains("absent")) {
+        ask.click();
+        found.cells += figure.querySelector(".reasons > svg") ? 2 : 0;
+        found.reasons++;
+        check(`${figure.id} step ${step} reasons`);
+        ask.click();
+      }
+      if (next.disabled) break;
+      next.click();
+      found.steps++;
+      check(`${figure.id} step ${step + 1}`);
+      if (html.scrollHeight !== pageHeight) found.moved.push(`page height at ${figure.id} step ${step + 1}`);
+    }
+  });
+  main.querySelectorAll("input[type=range]").forEach(input => [0, 0.25, 0.5, 0.75, 1].forEach(share => {
+    input.value = +input.min + (input.max - input.min) * share;
+    input.dispatchEvent(new Event("input"));
+    check(`slider ${input.parentElement.textContent.slice(0, 20)}`);
+  }));
+  found.sidewaysScroll = html.scrollWidth > innerWidth;
+  found.error = html.dataset.error || "";
+  html.dataset.result = encodeURIComponent(JSON.stringify(found));
+}, 1500));
+
+const sheetPage = perSheet => {
+  const sheet = +new URLSearchParams(location.search).get("sheet"), grid = document.getElementById("grid"), hidden = document.getElementById("hidden");
+  const cells = [], overflow = [];
+  window.addLesson = (id, lesson) => {
+    Lang.use(lesson.ja);
+    hidden.innerHTML = lesson.html;
+    const K = makeKit(hidden, () => {});
+    K.story = (target, { steps, height = 280 }) => steps.forEach((step, i) => {
+      cells.push([`${target} ${i + 1}`, step.say, step.draw, 1, height]);
+      if (step.whyPicture) [0.5, 1].forEach(t => cells.push([`${target} ${i + 1} why ${t}`, "", step.whyPicture.draw, t, step.whyPicture.height]));
+    });
+    lesson.run(hidden, K);
+    grid.innerHTML = cells.slice(sheet * perSheet, (sheet + 1) * perSheet).map(([name, say, draw, t, height]) => `<div style="border:1px solid gray"><small>${name}</small>${say && Lang.both(say)}<svg data-name="${name}" viewBox="0 0 640 ${height}" style="width:100%">${Lang.svg(draw(t))}</svg></div>`).join("");
+    grid.querySelectorAll("svg").forEach(picture => picture.querySelectorAll("text").forEach(text => {
+      const { x, y, width, height } = text.getBBox(), limit = picture.viewBox.baseVal;
+      if (x < -1 || y < -3 || x + width > limit.width + 1 || y + height > limit.height + 5) overflow.push(`${picture.dataset.name}: ${text.textContent}`);
+    }));
+    document.documentElement.dataset.result = encodeURIComponent(JSON.stringify({ overflow }));
+  };
+};
+
+const pages = { movement: path.join(root, `course/_check-${id}.html`), sheet: path.join(root, `course/_sheet-${id}.html`) };
+const shell = readFileSync(path.join(root, "course/index.html"), "utf-8");
+writeFileSync(pages.movement, shell.replace("</body>", `<script>(${movementTest})()</script></body>`));
+writeFileSync(pages.sheet, `<!DOCTYPE html><html><meta charset="utf-8"><link rel="stylesheet" href="vendor/literata.css"><link rel="stylesheet" href="style.css"><body style="font-size:15px"><div id="grid" style="display:grid;grid-template-columns:repeat(3,480px);gap:10px;padding:10px"></div><div id="hidden" hidden></div><script src="vendor/katex.min.js"></script><script src="macros.js"></script><script src="lang.js"></script><script src="kit.js"></script><script>(${sheetPage})(${CELLS_PER_SHEET})</script><script src="lessons/${id}.js"></script>`);
+
+const chrome = (url, options) => new Promise(resolve => {
+  const profile = mkdtempSync(path.join(tmpdir(), "qm-")), chunks = [];
+  const child = spawn(browser, ["--headless=new", "--disable-gpu", `--user-data-dir=${profile}`, "--virtual-time-budget=9000", ...options, url]);
+  child.stdout.on("data", chunk => chunks.push(chunk));
+  child.on("close", () => {
+    try { rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch { /* Chrome may still hold the temp folder */ }
+    const result = Buffer.concat(chunks).toString().match(/data-result="([^"]*)"/)?.[1];
+    resolve(result ? JSON.parse(decodeURIComponent(result)) : null);
+  });
+});
+
+try {
+  const movementUrl = `${pathToFileURL(pages.movement)}#${id}`, sheetUrl = pathToFileURL(pages.sheet);
+  const widths = [1280, 820, 520];
+  const results = await Promise.all(widths.map(width => chrome(movementUrl, [`--window-size=${width},900`, "--dump-dom"])));
+  results.forEach((result, i) => console.log(`width ${widths[i]}:`, result ? JSON.stringify({ ...result, moved: result.moved.slice(0, 8) }) : "NO RESULT, the page crashed"));
+  const sheets = Array.from({ length: Math.ceil((results[0]?.cells ?? 0) / CELLS_PER_SHEET) }, (_, i) => i);
+  const overflow = (await Promise.all(sheets.map(i => chrome(`${sheetUrl}?sheet=${i}`, ["--window-size=1500,1500", "--dump-dom"])))).flatMap(result => result?.overflow ?? ["sheet crashed"]);
+  console.log("text outside its picture:", overflow.length ? overflow : "none");
+  if (shotFolder) {
+    mkdirSync(shotFolder, { recursive: true });
+    await Promise.all(sheets.map(i => chrome(`${sheetUrl}?sheet=${i}`, ["--window-size=1500,1500", `--screenshot=${path.join(path.resolve(shotFolder), `${id}-sheet${i}.png`)}`])));
+    console.log(`${sheets.length} sheets saved in ${shotFolder}`);
+  }
+  const passed = results.every(result => result && !result.moved.length && !result.error && !result.sidewaysScroll) && !overflow.length;
+  console.log(passed ? "PASS" : "FAIL");
+  process.exitCode = passed ? 0 : 1;
+} finally {
+  Object.values(pages).forEach(file => unlinkSync(file));
+}
