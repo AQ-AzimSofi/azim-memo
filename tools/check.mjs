@@ -86,7 +86,7 @@ writeFileSync(pages.sheet, `<!DOCTYPE html><html><meta charset="utf-8"><link rel
 
 const chrome = (url, options) => new Promise(resolve => {
   const profile = mkdtempSync(path.join(tmpdir(), "qm-")), chunks = [];
-  const child = spawn(browser, ["--headless=new", "--disable-gpu", `--user-data-dir=${profile}`, "--virtual-time-budget=9000", ...options, url]);
+  const child = spawn(browser, ["--headless=new", "--disable-gpu", "--allow-file-access-from-files", `--user-data-dir=${profile}`, "--virtual-time-budget=9000", ...options, url]);
   child.stdout.on("data", chunk => chunks.push(chunk));
   child.on("close", () => {
     try { rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch { /* Chrome may still hold the temp folder */ }
