@@ -1,0 +1,149 @@
+<p class="lead">Between 1900 and 1927 one experiment after another showed that energy comes in packets, that light arrives as particles, and that electrons travel as waves. This page tells that story with its equations and ends with the Schrödinger equation as an undergraduate course would write it. The book skips all of this on page 1 and starts somewhere else.</p>
+
+<aside><p>You need: energy and momentum from <a href="#0-9">lesson 0.9</a>, waves and boundary conditions from <a href="#0-7">lesson 0.7</a>, and adding amplitudes from <a href="#0-2">lesson 0.2</a>.</p></aside>
+
+<h2>1900: a hot body gives out energy in packets</h2>
+<p>Heat a poker and it glows red, then orange. Classical physics gives every possible frequency the same average energy \(kT\), where \(T\) is the temperature and \(k\) is Boltzmann's constant. There are ever more frequencies towards the violet, so any warm object should pour out unlimited ultraviolet light. It does not. Planck found the correct curve by assuming that light of frequency \(\nu\) holds only whole packets, \(0,\epsilon,2\epsilon,\dots\) with \(\epsilon=h\nu=\hbar\omega\).</p>
+<ol class="derive">
+<li>\[ P_n=\frac{q^n}{\sum_mq^m},\qquad q=e^{-\epsilon/kT} \]<span>Thermal physics says a state of energy \(E\) has a chance proportional to \(e^{-E/kT}\). We take this as given. Here \(E=n\epsilon\).</span></li>
+<li>\[ \sum_nq^n=\frac1{1-q},\qquad\sum_nn\,q^n=q\,\dv{}q\frac1{1-q}=\frac q{(1-q)^2} \]<span>The geometric series, and its derivative times \(q\).</span></li>
+<li>\[ \avg E=\epsilon\,\frac{q/(1-q)^2}{1/(1-q)}=\frac{\epsilon q}{1-q}=\frac{h\nu}{e^{h\nu/kT}-1} \]<span>The expected value from lesson 0.5. For small \(h\nu\) it is \(kT\), the classical result. For \(h\nu\gg kT\) it is almost zero: one packet costs more than heat can usually pay.</span></li>
+</ol>
+
+<h2>1905: light arrives in packets too</h2>
+<div class="eq"><div>\[ E=h\nu=\hbar\omega,\qquad K_{\max}=h\nu-W \]</div><small>\(E=\hbar\omega\) used in<br>2.1, (2.19)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Violet light on sodium</th></tr>
+<tr><td>\(h\nu\)</td><td>energy of one <strong>photon</strong></td><td>3.1 eV (400 nm)</td></tr>
+<tr><td>\(W\)</td><td>energy needed to pull an electron out of the metal</td><td>about 2.3 eV</td></tr>
+<tr><td>\(K_{\max}\)</td><td>most kinetic energy an electron can leave with</td><td>about 0.8 eV</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>One photon gives all its energy to one electron, which pays the exit fee and keeps the rest.</dd>
+<dt>Physically</dt><dd>Brighter light means more photons, so more electrons, each with the same energy as before. Below the threshold frequency no electron comes out, however bright the light.</dd>
+<dt>Experiment</dt><dd>Einstein proposed it in 1905. Millikan measured the straight line of \(K_{\max}\) against \(\nu\) and published its slope, \(h\), in 1916.</dd>
+<dt>Everyday</dt><dd>Red light does not fade a poster much and sunlight does. Each ultraviolet photon can break a chemical bond, and a red one cannot.</dd>
+</dl>
+<p>A photon also carries momentum \(p=E/c=h/\lambda\). Compton showed in 1923 that X-rays bounce off electrons like balls and come out with a longer wavelength, \(\lambda'-\lambda=\tfrac h{m_ec}(1-\cos\theta)\). An exercise derives this.</p>
+
+<h2>1913: atoms have a ladder of energies</h2>
+<p>A gas lamp gives sharp colours, always the same for each element. An orbiting classical electron would radiate, lose energy and fall into the nucleus in a tiny fraction of a second. Bohr assumed that only orbits with angular momentum \(L=n\hbar\) exist, and that light is emitted in a jump between them.</p>
+<div class="eq"><div>\[ E_n=-\frac{m_ee^4}{2\hbar^2n^2}=-\frac{13.6\ \text{eV}}{n^2},\qquad a_0=\frac{\hbar^2}{m_ee^2} \]</div><small>used in 3.7,<br>(3.315), (3.317)</small></div>
+<ol class="derive">
+<li>\[ \frac{m_ev^2}r=\frac{e^2}{r^2}\ \Rightarrow\ m_ev^2r=e^2 \]<span>The Coulomb pull (Gaussian units) keeps the electron on a circle, whose acceleration is \(v^2/r\).</span></li>
+<li>\[ m_evr=n\hbar\ \Rightarrow\ v=\frac{n\hbar}{m_er} \]<span>Bohr's assumption.</span></li>
+<li>\[ m_e\frac{n^2\hbar^2}{m_e^2r^2}\,r=e^2\ \Rightarrow\ r_n=\frac{n^2\hbar^2}{m_ee^2}=n^2a_0 \]<span>Put \(v\) into the first line. \(a_0\) is 0.53 Å (1 Å is \(10^{-10}\) m).</span></li>
+<li>\[ E=\tfrac12m_ev^2-\frac{e^2}r=\frac{e^2}{2r}-\frac{e^2}r=-\frac{e^2}{2r} \]<span>Kinetic plus potential energy, using \(m_ev^2=e^2/r\). Negative means bound.</span></li>
+<li>\[ E_n=-\frac{e^2}{2n^2a_0} \]<span>Put in \(r_n\) and \(a_0\).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>The energies are a fixed list, \(-13.6\), \(-3.4\), \(-1.5\) eV and so on, crowding together towards zero.</dd>
+<dt>Physically</dt><dd>A photon carries off the difference: \(h\nu=E_m-E_n\). From 3 to 2 that is 1.89 eV, red light of 656 nm.</dd>
+<dt>Experiment</dt><dd>The visible lines of hydrogen at 656, 486, 434 and 410 nm all end on \(n=2\).</dd>
+<dt>Everyday</dt><dd>The red of a neon sign and the yellow of old street lamps are such jumps, in neon and sodium.</dd>
+</dl>
+<aside><p>The energies are right, and the picture of orbits is wrong. In the true ground state of hydrogen the angular momentum is 0, not \(\hbar\), and there is no path. Section 3.7 gets the same energies from the Schrödinger equation. Keep the numbers and drop the picture.</p></aside>
+
+<h2>1924: matter travels as a wave</h2>
+<div class="eq"><div>\[ \lambda=\frac hp,\qquad\vb p=\hbar\vb k \]</div><small>used in 1.6, (1.213)</small></div>
+<p>De Broglie proposed that the photon rule holds for everything. It explains Bohr's assumption: a wave that closes on itself round a circle needs \(2\pi r=n\lambda=nh/p\), so \(pr=n\hbar\).</p>
+<dl class="read">
+<dt>In words</dt><dd>Wavelength is Planck's constant over momentum.</dd>
+<dt>Physically</dt><dd>Light and heavy, everything has a wavelength. It shows only when it is not tiny compared with what the particle meets.</dd>
+<dt>Experiment</dt><dd>Davisson and Germer, 1927: electrons of 54 eV on nickel come off strongly at 50°. De Broglie's formula gives 1.67 Å. The rows of atoms, 2.15 Å apart, give \(2.15\sin50°=1.65\) Å.</dd>
+<dt>Everyday</dt><dd>None you can see directly. Electron microscopes make pictures of viruses because of this short wavelength.</dd>
+</dl>
+
+<h2>Two slits: single dots, wave pattern</h2>
+<p>Send electrons one at a time at two narrow slits. Each lands at one point, like a particle. Many of them together form stripes, as only a wave passing both slits can. With the amplitudes of lesson 0.2, the paths to a point \(x\) on the screen differ in length by about \(d\,x/D\), with slit distance \(d\) and screen distance \(D\). So</p>
+\[ P(x)\propto\big|1+e^{i\phi}\big|^2=4\cos^2\frac\phi2,\qquad\phi=\frac{2\pi}\lambda\,\frac{d\,x}D. \]
+<figure id="slits">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Each dot is one electron, placed at random with the chance given by the gold curve. The red bars count them. A few dozen look like noise and a few thousand show the stripes. Record which slit each one used and the stripes disappear: then you add chances, not amplitudes. The wide outline comes from the width of a single slit.</figcaption>
+</figure>
+<script>
+const box = K.find("#slits");
+const picture = K.plot(box, { x: [-1, 1], y: [0, 1.75], xlabel: "position on the screen", ylabel: "electrons per bin, scaled", height: 320 });
+const say = box.querySelector(".readout");
+const run = { hits: [], recorded: false };
+const outline = x => x === 0 ? 1 : (Math.sin(3 * x) / (3 * x)) ** 2;
+const chance = x => outline(x) * (run.recorded ? 0.5 : Math.cos(Math.PI * apart.value * x / 2) ** 2);
+const shoot = () => { const x = 2 * Math.random() - 1; return Math.random() < chance(x) ? [x, 1.1 + 0.55 * Math.random()] : shoot(); };
+const draw = () => {
+  const n = run.hits.length, bins = 60, width = 2 / bins;
+  const grid = Array.from({ length: 600 }, (_, i) => -1 + (i + 0.5) / 300), area = grid.reduce((sum, x) => sum + chance(x), 0) / 300;
+  const counts = run.hits.reduce((list, [x]) => { list[Math.min(bins - 1, Math.floor((x + 1) / width))] += 1; return list; }, Array(bins).fill(0));
+  picture.clear();
+  if (n) picture.bars(counts.map((count, i) => [-1 + (i + 0.5) * width, count / (n * width) * area]), "var(--red)", width * 0.85);
+  picture.line(chance, "var(--gold)", 2.5).dots(run.hits.slice(-1500), "var(--ink)", 1.6);
+  say.textContent = `${n} electrons, ${run.recorded ? "slit recorded: no stripes" : "slit not recorded"}`;
+};
+const add = count => { run.hits = [...run.hits, ...Array.from({ length: count }, shoot)].slice(-20000); draw(); };
+const again = () => { run.hits = []; add(50); };
+const apart = K.slider(box, { label: "Slit distance", min: 2, max: 10, step: 0.5, value: 5 }, () => again());
+K.button(box, "Fire 10", () => add(10));
+K.button(box, "Fire 1000", () => add(1000));
+K.button(box, "Record the slit", element => { run.recorded = !run.recorded; element.setAttribute("aria-pressed", run.recorded); again(); });
+add(1000);
+</script>
+
+<h2>1926: the equation for the wave</h2>
+<div class="eq"><div>\[ i\hbar\pd\psi t=-\frac{\hbar^2}{2m}\nabla^2\psi+V\psi \]</div><small>used in 2.4,<br>(2.183)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\psi(\vb x,t)\)</td><td>the <strong>wave function</strong>, a complex amplitude at each place. \(|\psi|^2\) is the chance density for finding the particle there</td></tr>
+<tr><td>\(-\tfrac{\hbar^2}{2m}\nabla^2\)</td><td>kinetic energy: how strongly the wave bends</td></tr>
+<tr><td>\(V\)</td><td>potential energy at that place</td></tr>
+</table>
+<p>It cannot be derived from classical physics. This is the argument that makes it plausible:</p>
+<ol class="derive">
+<li>\[ \psi=e^{i(px-Et)/\hbar} \]<span>A free particle should be a wave with \(k=p/\hbar\) and \(\omega=E/\hbar\).</span></li>
+<li>\[ i\hbar\pd\psi t=E\psi,\qquad-i\hbar\pd\psi x=p\,\psi \]<span>Differentiate. A time derivative reads off the energy, a space derivative the momentum.</span></li>
+<li>\[ -\frac{\hbar^2}{2m}\pd{^2\psi}{x^2}=\frac{p^2}{2m}\psi \]<span>The space derivative twice, divided by \(2m\).</span></li>
+<li>\[ i\hbar\pd\psi t=-\frac{\hbar^2}{2m}\pd{^2\psi}{x^2}+V\psi \]<span>Demand \(E=p^2/2m+V\) for the wave. With \(V\ne0\) this is a guess, and experiment confirms it. The book derives it in section 2.4 from more general postulates.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>The wave turns, at each place, at a rate set by its total energy there: bending plus potential.</dd>
+<dt>Physically</dt><dd>Given \(\psi\) now, all later \(\psi\) are fixed. Only measurement results are random.</dd>
+<dt>Experiment</dt><dd>It gives the hydrogen energies without Bohr's assumption, and works for molecules and solids where Bohr's model fails.</dd>
+<dt>Everyday</dt><dd>That matter is solid and chemistry works rests on it. No everyday object shows a complex wave directly.</dd>
+</dl>
+
+<h3>The simplest case: a particle in a box</h3>
+<p>Between hard walls at 0 and \(L\) the wave must vanish at both ends. <a href="#0-7">Lesson 0.7</a> found that a whole number of half waves must fit. With \(p=h/\lambda=nh/2L\):</p>
+<div class="eq"><div>\[ E_n=\frac{p^2}{2m}=\frac{\hbar^2\pi^2n^2}{2mL^2},\qquad\psi_n=\sqrt{\frac2L}\,\sin\frac{n\pi x}L \]</div><small>App. B, (B.12)</small></div>
+<p>The factor \(\sqrt{2/L}\) makes the total chance 1, because \(\sin^2\) averages to one half. The lowest energy is not zero. An electron in a box of 1 nanometre has \(E_1=0.38\) eV; a marble in a drawer has steps far too small ever to notice.</p>
+
+<h2>What the book does differently</h2>
+<p>This history shows <em>that</em> classical physics fails. It leaves the rules looking like a collection of tricks. The book starts from the silver atoms of section 1.1, where only two results are possible, builds the general rules on vectors and matrices, and recovers wave functions in section 1.7 as components of a ket in the position basis: \(\psi_\alpha(x')=\braket{x'}\alpha\).</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+h, me, e, c = 6.62607e-34, 9.10938e-31, 1.602177e-19, 2.99792e8   # SI
+hbar = h / (2 * np.pi)
+
+lam = h / np.sqrt(2 * me * 54 * e)
+print("54 eV electron:", round(lam * 1e10, 2), "angstrom; crystal:",
+      round(2.15 * np.sin(np.radians(50)), 2))
+for m in (3, 4, 5, 6):
+    print(m, "to 2:", round(h * c / (13.6057 * e * (1/4 - 1/m**2)) * 1e9), "nm")
+print("box of 1 nm:", round((hbar * np.pi / 1e-9)**2 / (2 * me) / e, 2), "eV")
+print("Compton h/mc:", round(h / (me * c) * 1e10, 4), "angstrom")</pre>
+<pre class="out">54 eV electron: 1.67 angstrom; crystal: 1.65
+3 to 2: 656 nm
+4 to 2: 486 nm
+5 to 2: 434 nm
+6 to 2: 410 nm
+box of 1 nm: 0.38 eV
+Compton h/mc: 0.0243 angstrom</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Light of 650 nm shines on sodium (\(W\approx2.3\) eV). Do electrons come out if the lamp is made 1000 times brighter?</summary><p>One photon has \(1240/650=1.9\) eV, using \(hc=1240\) eV nm. That is below 2.3 eV, so none come out. Brightness only changes the number of photons.</p></details>
+<details class="ex"><summary>Derive Compton's formula from conservation of energy and momentum. The electron starts at rest and its energy afterwards obeys \(E^2=(p_ec)^2+(m_ec^2)^2\).</summary>
+<p>Photon momenta before and after are \(p\) and \(p'\), with angle \(\theta\) between them. Momentum: \(p_e^2=p^2+p'^2-2pp'\cos\theta\). Energy, divided by \(c\): \(E/c=p-p'+m_ec\).</p>
+<p>Square the energy line: \(p_e^2+m_e^2c^2=(p-p')^2+2m_ec(p-p')+m_e^2c^2\). Put in \(p_e^2\); the squares cancel and \(2pp'(1-\cos\theta)=2m_ec(p-p')\) is left. Divide by \(2m_ec\,pp'\): \(\tfrac1{p'}-\tfrac1p=\tfrac{1-\cos\theta}{m_ec}\). Multiply by \(h\) and use \(\lambda=h/p\).</p></details>
+<details class="ex"><summary>In the box state \(n=2\), where is the particle never found? How does it get from one side to the other?</summary><p>\(\sin(2\pi x/L)=0\) at \(x=L/2\), so the chance density is zero in the middle. The question of how it crosses assumes a path. The state is one wave filling both halves, and no path is part of the description.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: which experiment shows that light is not just a wave, and which shows that electrons are not just particles? What do the dots and the stripes in the two-slit picture each tell you?</p>
+<p class="where">The foundations are complete. Go to <a href="#1-1">section 1.1</a>.</p>
