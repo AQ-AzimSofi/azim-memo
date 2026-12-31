@@ -1,0 +1,272 @@
+<p class="lead">Turn a book about two different axes. The order of the turns changes where it ends up. Quantum mechanics keeps this fact: angular momentum is defined as the operator that makes small turns, and because turns do not commute, \(J_x\), \(J_y\) and \(J_z\) do not commute either.</p>
+
+<aside><p>You need: <a href="#0-4">matrices</a>, <a href="#0-10">rotation and angular momentum</a>, commutators and uncertainty from <a href="#1-4">section 1.4</a>, and the idea of a generator from <a href="#1-6">translation, section 1.6</a>, and <a href="#2-1">time evolution, section 2.1</a>.</p></aside>
+
+<h2>Turns about different axes do not commute</h2>
+<p>Two operations <strong>commute</strong> if their order makes no difference. Two turns about the same axis commute: 30° and then 60° is 90° either way. Try two turns about different axes. The two slabs below start the same and get the same two turns, in opposite order.</p>
+
+<figure id="orders">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The cover carries a letter F and one edge is red. Left: turn about z, then about x. Right: about x, then about z. The axes stay fixed in the room and the slab moves. Move "progress" to follow the turns one at a time. Then make the angle small: the two results almost agree, and the gap that is left is close to the angle squared (in radians).</figcaption>
+</figure>
+<script>
+K.mul3 = (A, B) => A.map(row => [0, 1, 2].map(j => row[0] * B[0][j] + row[1] * B[1][j] + row[2] * B[2][j]));
+K.turn = (axis, angle) => {
+  const c = Math.cos(angle), s = Math.sin(angle);
+  return { x: [[1, 0, 0], [0, c, -s], [0, s, c]], y: [[c, 0, s], [0, 1, 0], [-s, 0, c]], z: [[c, -s, 0], [s, c, 0], [0, 0, 1]] }[axis];
+};
+K.gapAngle = (A, B) => {
+  const trace = A.reduce((sum, row, i) => sum + row.reduce((inner, v, j) => inner + v * B[i][j], 0), 0);
+  return Math.acos(Math.max(-1, Math.min(1, (trace - 1) / 2)));
+};
+const azimuth = 0.6, elevation = 0.42;
+const toEye = [Math.cos(elevation) * Math.cos(azimuth), Math.cos(elevation) * Math.sin(azimuth), Math.sin(elevation)];
+K.slab = (R, cx, cy, size) => {
+  const apply = v => R.map(row => row[0] * v[0] + row[1] * v[1] + row[2] * v[2]);
+  const flat = v => [cx + size * (-Math.sin(azimuth) * v[0] + Math.cos(azimuth) * v[1]), cy - size * (-Math.sin(elevation) * (Math.cos(azimuth) * v[0] + Math.sin(azimuth) * v[1]) + Math.cos(elevation) * v[2])];
+  const path = points => points.map((p, i) => `${i ? "L" : "M"}${flat(p).map(n => n.toFixed(1)).join(" ")}`).join("");
+  const axes = [["x", [1.75, 0, 0]], ["y", [0, 1.45, 0]], ["z", [0, 0, 1.4]]].map(([name, end]) => {
+    const [tx, ty] = flat(end.map(v => v * 1.09));
+    return `<path d="${path([[0, 0, 0], end])}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${tx - 4}" y="${ty + 5}">${name}</text>`;
+  }).join("");
+  const [a, b, h] = [0.72, 1, 0.15];
+  const faces = [
+    [[0, 0, 1], [[a, -b, h], [a, b, h], [-a, b, h], [-a, -b, h]], "var(--sky)"],
+    [[0, 0, -1], [[a, -b, -h], [-a, -b, -h], [-a, b, -h], [a, b, -h]], "var(--soft)"],
+    [[1, 0, 0], [[a, -b, -h], [a, b, -h], [a, b, h], [a, -b, h]], "var(--red)"],
+    [[-1, 0, 0], [[-a, -b, -h], [-a, -b, h], [-a, b, h], [-a, b, -h]], "var(--bg)"],
+    [[0, 1, 0], [[a, b, -h], [-a, b, -h], [-a, b, h], [a, b, h]], "var(--bg)"],
+    [[0, -1, 0], [[a, -b, -h], [a, -b, h], [-a, -b, h], [-a, -b, -h]], "var(--bg)"],
+  ];
+  const facing = normal => apply(normal).reduce((sum, v, i) => sum + v * toEye[i], 0) > 1e-9;
+  const solid = faces.filter(([normal]) => facing(normal)).map(([, corners, fill]) => `<path d="${path(corners.map(apply))}Z" fill="${fill}" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`).join("");
+  const letter = facing([0, 0, 1]) ? [[[0.45, -0.3], [-0.45, -0.3], [-0.45, 0.35]], [[-0.03, -0.3], [-0.03, 0.2]]].map(stroke => `<path d="${path(stroke.map(([x, y]) => apply([x, y, h])))}" fill="none" stroke="var(--blue)" stroke-width="7"/>`).join("") : "";
+  return axes + solid + letter;
+};
+const box = K.find("#orders");
+const picture = K.svg(box, 680, 330, "Two slabs given the same two turns in opposite order");
+const say = box.querySelector(".readout");
+const state = { angle: 90, progress: 2 };
+const pose = ([first, second], angle, progress) => K.mul3(K.turn(second, angle * Math.max(0, progress - 1)), K.turn(first, angle * Math.min(1, progress)));
+const draw = () => {
+  const angle = state.angle * Math.PI / 180;
+  const left = pose(["z", "x"], angle, state.progress), right = pose(["x", "z"], angle, state.progress);
+  picture.innerHTML = K.slab(left, 165, 195, 105) + K.slab(right, 515, 195, 105)
+    + `<text x="165" y="20" text-anchor="middle" style="font-size:18px">z first, then x</text><text x="515" y="20" text-anchor="middle" style="font-size:18px">x first, then z</text>`;
+  const gap = K.gapAngle(left, right), degrees = v => (v * 180 / Math.PI).toFixed(1) + "°";
+  say.textContent = state.progress < 2 ? (state.progress <= 1 ? "First turn" : "Second turn")
+    : `The two results differ by one turn of ${degrees(gap)}. The angle squared is ${degrees(angle * angle)}.`;
+};
+K.slider(box, { label: "Angle of each turn", min: 2, max: 90, step: 1, value: 90, format: v => v + "°" }, v => { state.angle = v; draw(); });
+K.slider(box, { label: "Progress", min: 0, max: 2, step: 0.02, value: 2, format: v => v === 0 ? "start" : v < 1 ? "turning once" : v === 1 ? "one turn done" : v < 2 ? "turning again" : "both done" }, v => { state.progress = v; draw(); });
+draw();
+</script>
+
+<h2>A rotation is a 3 × 3 matrix</h2>
+<p>Take any arrow in space, \(\vb V\), with components \(V_x,V_y,V_z\). A rotation makes new components from the old ones with a matrix \(R\), equation (3.1a). It must keep every length the same, and that forces \(RR^T=R^TR=1\), (3.1b), where \(T\) means transpose. A real matrix with this property is called <strong>orthogonal</strong>.</p>
+
+<div class="eq"><div>\[ R_z(\phi)=\begin{pmatrix}\cos\phi&-\sin\phi&0\\ \sin\phi&\cos\phi&0\\ 0&0&1\end{pmatrix} \]</div><small>(3.3), p. 150</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For the slab</th></tr>
+<tr><td>\(R_z\)</td><td>a turn about the z-axis</td><td>spinning it flat on a table</td></tr>
+<tr><td>\(\phi\)</td><td>the angle, in radians; positive is counterclockwise seen from the positive z side</td><td>\(\pi/2\) is 90°</td></tr>
+<tr><td>the last row and column</td><td>z components are left alone</td><td>its height above the table</td></tr>
+</table>
+<ol class="derive">
+<li>\[ V_x=r\cos\theta,\qquad V_y=r\sin\theta \]<span>Write the flat part of the arrow by its length \(r\) and its angle \(\theta\) from the x-axis.</span></li>
+<li>\[ V_x'=r\cos(\theta+\phi),\qquad V_y'=r\sin(\theta+\phi) \]<span>Turning keeps \(r\) and adds \(\phi\) to the angle.</span></li>
+<li>\[ \begin{aligned}V_x'&=r\cos\theta\cos\phi-r\sin\theta\sin\phi=V_x\cos\phi-V_y\sin\phi\\ V_y'&=r\cos\theta\sin\phi+r\sin\theta\cos\phi=V_x\sin\phi+V_y\cos\phi\end{aligned} \]<span>The addition formulas for cosine and sine, then line 1 used backwards. Read off the coefficients of \(V_x\) and \(V_y\): these are the first two rows of (3.3).</span></li>
+</ol>
+<aside><p>The book turns the <em>object</em> and keeps the axes fixed. This is called an <strong>active</strong> rotation. Some books turn the axes and keep the object, which flips the sign of \(\phi\). Check which one is used before you copy a formula from elsewhere.</p></aside>
+
+<h2>For small angles, the failure to commute is itself a small turn</h2>
+<p>For a small angle \(\varepsilon\), \(\cos\varepsilon\approx1-\varepsilon^2/2\) and \(\sin\varepsilon\approx\varepsilon\), with an error of size \(\varepsilon^3\) or less. The book keeps everything up to \(\varepsilon^2\) and drops the rest. So (3.5a) and (3.5b) are</p>
+\[ R_x(\varepsilon)=\begin{pmatrix}1&0&0\\0&1-\frac{\varepsilon^2}2&-\varepsilon\\0&\varepsilon&1-\frac{\varepsilon^2}2\end{pmatrix},\qquad R_y(\varepsilon)=\begin{pmatrix}1-\frac{\varepsilon^2}2&0&\varepsilon\\0&1&0\\-\varepsilon&0&1-\frac{\varepsilon^2}2\end{pmatrix} \]
+<p>They follow from \(R_z\) by renaming the axes in a circle: \(x\to y\to z\to x\). That is why the minus sign of \(R_y\) sits in the lower left corner.</p>
+<ol class="derive">
+<li>\[ R_x(\varepsilon)R_y(\varepsilon)=\begin{pmatrix}1-\frac{\varepsilon^2}2&0&\varepsilon\\ \varepsilon^2&1-\frac{\varepsilon^2}2&-\varepsilon\\ -\varepsilon&\varepsilon&1-\varepsilon^2\end{pmatrix} \]<span>Rows times columns. The matrix on the right acts first, so this is y, then x. Example, row 2 times column 1: \(0+0+(-\varepsilon)(-\varepsilon)=\varepsilon^2\). Products such as \(\varepsilon\cdot\varepsilon^2\) are dropped. This is (3.6a).</span></li>
+<li>\[ R_y(\varepsilon)R_x(\varepsilon)=\begin{pmatrix}1-\frac{\varepsilon^2}2&\varepsilon^2&\varepsilon\\ 0&1-\frac{\varepsilon^2}2&-\varepsilon\\ -\varepsilon&\varepsilon&1-\varepsilon^2\end{pmatrix} \]<span>The other order, (3.6b). Only two entries differ from line 1: \(\varepsilon^2\) has moved across the diagonal.</span></li>
+<li>\[ R_xR_y-R_yR_x=\begin{pmatrix}0&-\varepsilon^2&0\\ \varepsilon^2&0&0\\0&0&0\end{pmatrix} \]<span>Subtract. All terms with a single \(\varepsilon\) cancel, so to first order small turns do commute.</span></li>
+<li>\[ R_z(\varepsilon^2)=\begin{pmatrix}1&-\varepsilon^2&0\\ \varepsilon^2&1&0\\0&0&1\end{pmatrix} \]<span>Put the angle \(\varepsilon^2\) into (3.3). Its cosine is \(1-\varepsilon^4/2\), and we drop \(\varepsilon^4\). Take away the identity and you have line 3.</span></li>
+</ol>
+<div class="eq"><div>\[ R_x(\varepsilon)R_y(\varepsilon)-R_y(\varepsilon)R_x(\varepsilon)=R_z(\varepsilon^2)-R_{\text{any}}(0) \]</div><small>(3.9), p. 152</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(R_xR_y\)</td><td>turn about y, then about x</td></tr>
+<tr><td>\(R_z(\varepsilon^2)\)</td><td>a much smaller turn about the third axis; for \(\varepsilon=0.1\) (5.7°), only 0.01 (0.57°)</td></tr>
+<tr><td>\(R_{\text{any}}(0)\)</td><td>no turn about any axis, which is the identity matrix 1</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Swap the order of a small x turn and a small y turn, and the mismatch is a tiny turn about z.</dd>
+<dt>Physically</dt><dd>This is geometry of the space you live in. No quantum mechanics has been used yet.</dd>
+<dt>Experiment</dt><dd>Your phone. Turn it 90° about two axes in both orders and compare.</dd>
+<dt>Everyday</dt><dd>Parking a car sideways. You can only steer and roll, yet doing these in turn, forwards and then undone, shifts the car sideways: a direction you have no control for. Tilts about x and y give a turn about z in the same way. The next picture does it.</dd>
+</dl>
+
+<figure id="wiggle">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The slab is only ever tilted about x and y: tilt y back, x back, y forward, x forward. Each tilt is undone, but in the "wrong" order. After every loop it is left turned a little about z, by nearly \(\varepsilon^2\). Halve the tilt and each loop turns it only a quarter as far. The slab also wanders slightly off level: those are the terms of size \(\varepsilon^3\) that (3.9) drops.</figcaption>
+</figure>
+<script>
+const box = K.find("#wiggle");
+const picture = K.svg(box, 680, 330, "A slab tilted about x and y in a loop, slowly turning about z");
+const say = box.querySelector(".readout");
+const state = { tilt: 20, base: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], loops: 0, start: 0 };
+const steps = [["y", -1], ["x", -1], ["y", 1], ["x", 1]];
+const loopAt = (amount, tilt) => steps.reduce((R, [axis, sign], i) => K.mul3(K.turn(axis, sign * tilt * Math.max(0, Math.min(1, amount - i))), R), [[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
+const secondsPerLoop = 2;
+const draw = seconds => {
+  const tilt = state.tilt * Math.PI / 180;
+  const elapsed = (seconds - state.start) / secondsPerLoop, loops = Math.floor(elapsed);
+  if (loops > state.loops) { state.base = K.mul3(loopAt(4, tilt), state.base); state.loops = loops; }
+  const phase = (elapsed - loops) * 4, [axis, sign] = steps[Math.min(3, Math.floor(phase))];
+  const net = Math.atan2(state.base[1][0], state.base[0][0]) * 180 / Math.PI;
+  picture.innerHTML = K.slab(K.mul3(loopAt(phase, tilt), state.base), 300, 195, 125) + `<text x="500" y="60">now: ${sign < 0 ? "back" : "forward"} about ${axis}</text>`;
+  say.textContent = `Loops done: ${state.loops}. Turned about z so far: ${net.toFixed(1)}°. ε² per loop would be ${(tilt * tilt * 180 / Math.PI).toFixed(1)}°.`;
+};
+const player = K.animate(box, draw);
+const reset = tilt => {
+  Object.assign(state, { tilt, base: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], loops: 0, start: 0 });
+  player.restart();
+};
+K.slider(box, { label: "Size of each tilt ε", min: 5, max: 25, step: 1, value: 20, format: v => v + "°" }, reset);
+</script>
+
+<h2>Angular momentum is the generator of turns</h2>
+<p>If you turn the lab equipment that prepares a state \(\ket\alpha\), you get a different state, \(\ket\alpha_R\). The book writes the operator that does this as \(\mathscr D(R)\), from the German <em>Drehung</em>, rotation:</p>
+\[ \ket\alpha_R=\mathscr D(R)\ket\alpha\qquad(3.10) \]
+<p>Keep the two matrices apart. \(R\) is always 3 × 3 and real, and acts on arrows in space. \(\mathscr D(R)\) acts on kets: 2 × 2 for spin ½, 3 × 3 for spin 1, and so on.</p>
+<p>You have seen this pattern twice. A tiny shift in position is \(1-ip_x\,\dd x'/\hbar\), and a tiny step in time is \(1-iH\,\dd t/\hbar\). Both have the form \(U_\varepsilon=1-iG\varepsilon\), (3.11), with \(G\) Hermitian. \(G\) is called the <strong>generator</strong> of the change. For turns, the book <em>defines</em> angular momentum as the generator:</p>
+<div class="eq"><div>\[ \mathscr D(\hat{\vb n},\dd\phi)=1-i\left(\frac{\vb J\cdot\hat{\vb n}}{\hbar}\right)\dd\phi \]</div><small>(3.15), p. 153</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In a concrete case</th></tr>
+<tr><td>\(\hat{\vb n}\)</td><td>an arrow of length 1 along the axis</td><td>\((0,0,1)\) for the z-axis</td></tr>
+<tr><td>\(\dd\phi\)</td><td>a very small angle</td><td>0.001 radian</td></tr>
+<tr><td>\(\vb J\)</td><td>three operators \((J_x,J_y,J_z)\): angular momentum</td><td>for a silver atom's spin, \(J_z=S_z\) with readings \(\pm\hbar/2\)</td></tr>
+<tr><td>\(\vb J\cdot\hat{\vb n}\)</td><td>\(J_xn_x+J_yn_y+J_zn_z\), the part along the axis</td><td>\(J_z\) for the z-axis</td></tr>
+<tr><td>\(\hbar\)</td><td>\(\vb J\) has the units of \(\hbar\), so the ratio is a plain number</td><td>\(1.05\times10^{-34}\) joule seconds</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>To turn a state by a tiny angle, leave it as it is and add a tiny piece made by the angular momentum along that axis.</dd>
+<dt>Physically</dt><dd>Angular momentum says how a state responds to being turned. A state with \(J_z=0\) for certain does not change at all when you turn it about z.</dd>
+<dt>Experiment</dt><dd>A magnetic field turns a spin steadily, and the rate is set by this operator: spin precession, section 2.1 and the next lesson.</dd>
+<dt>Everyday</dt><dd>A perfect sphere turned about its centre looks the same. A quantum state that looks the same after every turn has zero angular momentum. In classical physics a sphere can still spin while looking the same, so this link is only about quantum states.</dd>
+</dl>
+<aside><p>The school definition of angular momentum is \(\vb x\times\vb p\), position times momentum. The book does not use it here on purpose. Spin has nothing to do with position or momentum, but it does respond to turning, so (3.15) covers it. Section 3.6 returns to \(\vb x\times\vb p\).</p></aside>
+
+<h3>Why the generator must be Hermitian</h3>
+<ol class="derive">
+<li>\[ (1-iG\varepsilon)^\dagger(1-iG\varepsilon)=(1+iG^\dagger\varepsilon)(1-iG\varepsilon) \]<span>The dagger conjugates the number \(-i\) and puts a dagger on \(G\). A turn must keep all chances adding to 1, so this product has to be 1.</span></li>
+<li>\[ =1+i(G^\dagger-G)\varepsilon+\text{(terms in }\varepsilon^2) \]<span>Multiply out. For this to equal 1 to first order, \(G^\dagger=G\). An operator with \(U^\dagger U=1\) is called <strong>unitary</strong>.</span></li>
+</ol>
+
+<h2>A large turn is many small ones</h2>
+<ol class="derive">
+<li>\[ \mathscr D_z(\phi)=\lim_{N\to\infty}\left[1-i\left(\frac{J_z}{\hbar}\right)\left(\frac{\phi}{N}\right)\right]^N \]<span>Cut the angle into \(N\) equal parts and do one after another. The parts share an axis, so they commute and nothing is lost by the cutting.</span></li>
+<li>\[ =\exp\left(\frac{-iJ_z\phi}{\hbar}\right) \]<span>The limit \((1+x/N)^N\to e^x\) is the definition of the exponential used in compound interest. Here \(x\) is the operator \(-iJ_z\phi/\hbar\); it works because only one operator is involved.</span></li>
+<li>\[ =1-\frac{iJ_z\phi}{\hbar}-\frac{J_z^2\phi^2}{2\hbar^2}+\cdots \]<span>\(e^x=1+x+x^2/2+\cdots\), with \((-i)^2=-1\). This is (3.16), p. 153, and it is what the exponential of an operator means.</span></li>
+</ol>
+<p>The book then assumes that the operators \(\mathscr D(R)\) combine the same way the turns \(R\) do, (3.17a) to (3.17d). A set of operations with these four rules is called a <strong>group</strong>.</p>
+<table>
+<tr><th>Rule</th><th>For turns</th><th>For the operators on kets</th></tr>
+<tr><td>Identity</td><td>there is a "do nothing"</td><td>\(\mathscr D(R)\cdot1=\mathscr D(R)\)</td></tr>
+<tr><td>Closure</td><td>two turns make one turn, \(R_1R_2=R_3\)</td><td>\(\mathscr D(R_1)\mathscr D(R_2)=\mathscr D(R_3)\)</td></tr>
+<tr><td>Inverses</td><td>every turn can be undone</td><td>\(\mathscr D(R)\mathscr D^{-1}(R)=1\)</td></tr>
+<tr><td>Associativity</td><td>brackets do not matter</td><td>\(\mathscr D(R_1)[\mathscr D(R_2)\mathscr D(R_3)]=[\mathscr D(R_1)\mathscr D(R_2)]\mathscr D(R_3)\)</td></tr>
+</table>
+<p>The book does not mention this here: for spin ½, closure holds only up to a factor \(\pm1\). The next lesson finds that minus sign and the experiment that shows it. For the small turns used below the sign is always \(+\), so the argument stands.</p>
+
+<h2>The commutation relations come from the geometry of turns</h2>
+<p>Take the fact (3.9) about turning objects and demand the same of the operators on kets.</p>
+<ol class="derive">
+<li>\[ \begin{aligned}&\Big(1-\tfrac{iJ_x\varepsilon}{\hbar}-\tfrac{J_x^2\varepsilon^2}{2\hbar^2}\Big)\Big(1-\tfrac{iJ_y\varepsilon}{\hbar}-\tfrac{J_y^2\varepsilon^2}{2\hbar^2}\Big)\\ &-\Big(1-\tfrac{iJ_y\varepsilon}{\hbar}-\tfrac{J_y^2\varepsilon^2}{2\hbar^2}\Big)\Big(1-\tfrac{iJ_x\varepsilon}{\hbar}-\tfrac{J_x^2\varepsilon^2}{2\hbar^2}\Big)=1-\tfrac{iJ_z\varepsilon^2}{\hbar}-1\end{aligned} \]<span>Each \(R\) in (3.9) replaced by its operator, expanded with (3.16) up to \(\varepsilon^2\). On the right the angle is \(\varepsilon^2\), so one term is enough. This is (3.18).</span></li>
+<li>\[ \text{first product}=1-\frac{i(J_x+J_y)\varepsilon}{\hbar}-\frac{(J_x^2+J_y^2)\varepsilon^2}{2\hbar^2}-\frac{J_xJ_y\,\varepsilon^2}{\hbar^2} \]<span>Multiply out and keep up to \(\varepsilon^2\). The last term is \((-i)(-i)J_xJ_y\), order kept.</span></li>
+<li>\[ \text{second product}=1-\frac{i(J_x+J_y)\varepsilon}{\hbar}-\frac{(J_x^2+J_y^2)\varepsilon^2}{2\hbar^2}-\frac{J_yJ_x\,\varepsilon^2}{\hbar^2} \]<span>The same with x and y exchanged. Only the last term is different.</span></li>
+<li>\[ -\frac{\varepsilon^2}{\hbar^2}\big(J_xJ_y-J_yJ_x\big)=-\frac{i\varepsilon^2}{\hbar}J_z \]<span>Subtract. Everything else cancels.</span></li>
+<li>\[ \comm{J_x}{J_y}=i\hbar J_z \]<span>Multiply both sides by \(-\hbar^2/\varepsilon^2\). The angle is gone, so this is a statement about the operators themselves. This is (3.19).</span></li>
+</ol>
+<p>The other pairs of axes give the same with the names moved round the circle. All of them in one line:</p>
+<div class="eq"><div>\[ \comm{J_i}{J_j}=i\hbar\,\varepsilon_{ijk}J_k \]</div><small>(3.20), p. 154</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(i,j,k\) as labels</td><td>each stands for x, y or z; a repeated \(k\) is summed over. The \(i\) in front of \(\hbar\) is \(\sqrt{-1}\)</td></tr>
+<tr><td>\(\varepsilon_{ijk}\)</td><td>a sign, no longer the small angle: \(+1\) for xyz, yzx, zxy; \(-1\) for xzy, zyx, yxz; 0 if two labels are equal</td></tr>
+<tr><td>the content</td><td>\([J_x,J_y]=i\hbar J_z\), \([J_y,J_z]=i\hbar J_x\), \([J_z,J_x]=i\hbar J_y\), and \([J_x,J_x]=0\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The order of two different angular momentum components matters, and the difference is the third component.</dd>
+<dt>Physically</dt><dd>You cannot have a state with definite, non-zero values of \(J_x\) and \(J_y\) together. A quantum particle has no definite spin axis in the everyday sense.</dd>
+<dt>Experiment</dt><dd>The sequential Stern–Gerlach magnets of section 1.1: measuring \(S_x\) spoils a known \(S_z\).</dd>
+<dt>Everyday</dt><dd>The geometry behind it is everyday: the phone you turned. The size of the effect is not. The right side is of order \(\hbar\) times \(J\), and a spinning top has \(J\) around \(10^{30}\) times \(\hbar\), so for a top the mismatch is far too small to notice.</dd>
+</dl>
+<p>Two inputs gave this: \(J_k\) generates turns about axis \(k\), and turns about different axes do not commute. A group whose generators do not commute is called <strong>non-Abelian</strong>. Shifts in position are the opposite case: right then forward is the same as forward then right, so \([p_i,p_j]=0\) and the group is <strong>Abelian</strong>.</p>
+
+<h2>Check: the averages really turn</h2>
+<p>If \(\mathscr D_z(\phi)\) deserves its name, the average angular momentum of the state must turn like an arrow. The new average of \(J_x\) is \(\mel{\alpha}{\mathscr D_z^\dagger(\phi)J_x\mathscr D_z(\phi)}{\alpha}\), (3.22). So work out the sandwich.</p>
+<ol class="derive">
+<li>\[ e^{iJ_z\phi/\hbar}J_xe^{-iJ_z\phi/\hbar}=J_x+\frac{i\phi}{\hbar}\comm{J_z}{J_x}+\frac1{2!}\Big(\frac{i\phi}{\hbar}\Big)^2\comm{J_z}{\comm{J_z}{J_x}}+\cdots \]<span>The Baker–Hausdorff formula, (2.168) in <a href="#2-3">section 2.3</a>. To see how it starts, expand both exponentials: the terms with one \(\phi\) are \(\frac{i\phi}\hbar(J_zJ_x-J_xJ_z)\).</span></li>
+<li>\[ \comm{J_z}{J_x}=i\hbar J_y,\qquad \comm{J_z}{i\hbar J_y}=i\hbar(-i\hbar J_x)=\hbar^2J_x \]<span>From (3.20), with \([J_z,J_y]=-i\hbar J_x\). One commutator turns \(J_x\) into \(J_y\), the next brings it back. So the series only ever contains these two.</span></li>
+<li>\[ \frac{i\phi}\hbar(i\hbar J_y)=-\phi J_y,\qquad \frac12\Big(\frac{i\phi}\hbar\Big)^2\hbar^2J_x=-\frac{\phi^2}{2}J_x,\qquad \frac1{3!}\Big(\frac{i\phi}\hbar\Big)^3i\hbar^3J_y=+\frac{\phi^3}{3!}J_y \]<span>Put them in. For the last one, \(i^3\cdot i=i^4=1\).</span></li>
+<li>\[ =J_x\Big[1-\frac{\phi^2}{2!}+\cdots\Big]-J_y\Big[\phi-\frac{\phi^3}{3!}+\cdots\Big] \]<span>Collect. The brackets are the power series of cosine and sine.</span></li>
+</ol>
+<div class="eq"><div>\[ e^{iJ_z\phi/\hbar}\,J_x\,e^{-iJ_z\phi/\hbar}=J_x\cos\phi-J_y\sin\phi \]</div><small>(3.24), p. 155</small></div>
+<dl class="read">
+<dt>In words</dt><dd>After a turn by \(\phi\) about z, the average of \(J_x\) is the old x part times cosine minus the old y part times sine.</dd>
+<dt>Physically</dt><dd>That is the first row of (3.3). The averages \((\avg{J_x},\avg{J_y},\avg{J_z})\) form an arrow, and it turns with the object, for spin ½, for atoms and for molecules alike.</dd>
+<dt>Experiment</dt><dd>Muon spin precession, section 3.2: the average spin direction sweeps round like a clock hand.</dd>
+<dt>Everyday</dt><dd>Turn a spinning bicycle wheel by its axle and its angular momentum arrow turns with your hands. For large objects the average is all you see.</dd>
+</dl>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+
+def turn(axis, angle):
+    c, s = np.cos(angle), np.sin(angle)
+    i, j = {"x": (1, 2), "y": (2, 0), "z": (0, 1)}[axis]
+    R = np.eye(3)
+    R[i, i] = R[j, j] = c
+    R[i, j], R[j, i] = -s, s
+    return R
+
+print("eps     gap/eps^2")
+for eps in [1.0, 0.1, 0.01]:
+    A = turn("x", eps) @ turn("y", eps)
+    B = turn("y", eps) @ turn("x", eps)
+    gap = np.arccos((np.trace(A @ B.T) - 1) / 2)    # angle of the turn from B to A
+    print(f"{eps:4.2f}    {gap / eps**2:.5f}")
+
+# Spin 1/2, in units where hbar = 1
+Jx = np.array([[0, 1], [1, 0]]) / 2
+Jy = np.array([[0, -1j], [1j, 0]]) / 2
+Jz = np.array([[1, 0], [0, -1]]) / 2
+print("[Jx,Jy] = i Jz:", np.allclose(Jx @ Jy - Jy @ Jx, 1j * Jz))
+
+phi, N = 0.8, 100000
+D = np.linalg.matrix_power(np.eye(2) - 1j * Jz * phi / N, N)   # many small turns
+left = D.conj().T @ Jx @ D
+right = Jx * np.cos(phi) - Jy * np.sin(phi)
+print("sandwich = Jx cos - Jy sin:", np.allclose(left, right, atol=1e-5))</pre>
+<pre class="out">eps     gap/eps^2
+1.00    0.92769
+0.10    0.99917
+0.01    0.99999
+[Jx,Jy] = i Jz: True
+sandwich = Jx cos - Jy sin: True</pre>
+<p>The second column goes to 1: the gap between the two orders is \(\varepsilon^2\) for small angles, as (3.9) says.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>The book turns a slab 90° about z and then 90° about x (Figure 3.1). Where does a point on the x-axis end up? And in the other order?</summary><p>z first: \((1,0,0)\to(0,1,0)\), then the x turn takes y to z: \((0,0,1)\). It ends pointing up. x first: the point sits on the axis and stays at \((1,0,0)\), then the z turn takes it to \((0,1,0)\). It ends pointing sideways.</p></details>
+<details class="ex"><summary>Show that the wiggle \(R_x(\varepsilon)R_y(\varepsilon)R_x(-\varepsilon)R_y(-\varepsilon)\) is \(R_z(\varepsilon^2)\), to order \(\varepsilon^2\).</summary>
+<p>The inverse of \(R_yR_x\) is \(R_x(-\varepsilon)R_y(-\varepsilon)\), socks and shoes. Multiply (3.9) by it on the right:</p>
+\[ R_xR_y(R_yR_x)^{-1}-1=\big(R_z(\varepsilon^2)-1\big)(R_yR_x)^{-1} \]
+<p>The bracket on the right is already of size \(\varepsilon^2\), so \((R_yR_x)^{-1}\) can be replaced by 1; the correction has size \(\varepsilon^3\). Add 1 to both sides.</p></details>
+<details class="ex"><summary>Get \(\comm{J_y}{J_z}\) and \(\comm{J_y}{J_x}\) from (3.20).</summary><p>\(\varepsilon_{yzx}=+1\), so \([J_y,J_z]=i\hbar J_x\). \(\varepsilon_{yxz}=-1\), so \([J_y,J_x]=-i\hbar J_z\). Swapping the two sides of a commutator always flips its sign.</p></details>
+<details class="ex"><summary>Derive (3.24) without the long series. Hint: call the sandwich \(F(\phi)\) and differentiate it twice.</summary>
+<p>Differentiating the two exponentials brings down \(iJ_z/\hbar\) on the left and \(-iJ_z/\hbar\) on the right:</p>
+\[ F'(\phi)=\frac i\hbar e^{iJ_z\phi/\hbar}\comm{J_z}{J_x}e^{-iJ_z\phi/\hbar}=-e^{iJ_z\phi/\hbar}J_ye^{-iJ_z\phi/\hbar} \]
+<p>Differentiate again, with \([J_z,J_y]=-i\hbar J_x\): \(F''=-\frac i\hbar(-i\hbar)F=-F\). The solution of \(F''=-F\) is \(F(0)\cos\phi+F'(0)\sin\phi\). Here \(F(0)=J_x\) and \(F'(0)=-J_y\), which gives (3.24).</p></details>
+<details class="ex"><summary>A state satisfies \(J_z\ket\alpha=0\). What does turning it about z do? What about turning it about x?</summary><p>In (3.16) every term after the 1 contains \(J_z\) acting on \(\ket\alpha\), so \(\mathscr D_z(\phi)\ket\alpha=\ket\alpha\): nothing happens. About x you cannot say without more information. For example \(\ket{l=1,m=0}\), met in section 3.6, has \(J_z=0\) but does change when turned about x.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, with a phone in your hand and no symbols: why can a quantum particle not have a definite spin about two axes at once? Start from what happens when you turn the phone in two orders.</p>
+<p class="where">Book problems to try next: 3.1 (after section 3.2), 3.8 and 3.18, pages 240 onwards.</p>
