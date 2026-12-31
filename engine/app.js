@@ -70,6 +70,7 @@ const scrollToHeading = number => {
 };
 
 const show = async () => {
+  const requestedHash = location.hash;
   const [id, heading] = (location.hash.slice(1) || "home").split("/");
   const index = flat.findIndex(lesson => lesson.id === id);
   const alreadyOpen = index >= 0 && document.documentElement.dataset.ready === id;
@@ -83,10 +84,12 @@ const show = async () => {
   if (index < 0) { home(); document.documentElement.dataset.ready = "home"; return; }
   const lesson = flat[index];
   try { await load(id); } catch {
+    if (location.hash !== requestedHash) return;
     main.innerHTML = `<h1>${Lang.native(lesson.title)}</h1><p>${Lang.native("This lesson is not written yet.")}</p>`;
     report("missing lesson " + id);
     return;
   }
+  if (location.hash !== requestedHash) return;
   const beside = [flat[index - 1], flat[index + 1]].map((other, i) => other ? `<a href="#${other.id}">${Lang.pair(`${i ? "Next" : "Previous"}: ${other.number} ${other.title}`, `${i ? "次" : "前"}：${other.number} ${other.title}`)}</a>` : "<span></span>");
   const { html, ja } = lessons[id];
   const whereEnglish = `${lesson.chapter}${lesson.pages ? `, book pages ${lesson.pages}` : ", not in the book"}`;
