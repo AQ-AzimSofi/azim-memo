@@ -1,0 +1,495 @@
+<p class="lead">Pick a potential energy \(V(x)\), and Schrödinger's equation tells you which waves can live in it. Where the particle has energy to spare the wave wiggles; where it does not, the wave dies away. Trapped waves must do both at once, and only a list of special energies allows that.</p>
+
+<aside><p>You need: <a href="#0-7">differential equations and waves</a>, <a href="#0-6">calculus</a>, the oscillator from <a href="#2-3">section 2.3</a>, and the wave equation, probability flux and classical limit from <a href="#2-4">section 2.4</a>. Results from the book's Appendix B (pp. 520 to 523) are worked in here where they help.</p></aside>
+
+<h2>One rule draws every wave function</h2>
+<p>A state with one certain energy \(E\) has a wave function \(u_E(x)\), whose squared size gives the chance per metre of finding the particle at \(x\). It obeys the time-independent wave equation (2.186), p. 92. In one dimension, moved around so that the second derivative stands alone:</p>
+<div class="eq"><div>\[ \frac{\dd^2u_E}{\dd x^2}=-\frac{2m}{\hbar^2}\big(E-V(x)\big)\,u_E(x) \]</div><small>(2.241), p. 104</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For a bouncing neutron</th></tr>
+<tr><td>\(u_E(x)\)</td><td>the wave function of energy \(E\)</td><td>how the neutron is spread over heights</td></tr>
+<tr><td>\(\dd^2u_E/\dd x^2\)</td><td>the curvature: how fast the slope changes</td><td>positive means it bends up, negative means it bends down</td></tr>
+<tr><td>\(V(x)\)</td><td>potential energy at \(x\)</td><td>\(mgx\), weight times height</td></tr>
+<tr><td>\(E-V(x)\)</td><td>energy left over for motion</td><td>positive below the top of the bounce, negative above it</td></tr>
+<tr><td>\(m,\ \hbar\)</td><td>mass; Planck's constant over \(2\pi\)</td><td>\(1.68\times10^{-27}\) kg; \(1.05\times10^{-34}\) J s</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The curvature of the wave is minus its own height, times the spare energy.</dd>
+<dt>Physically</dt><dd>Where \(E&gt;V\) the wave always bends back towards zero, so it wiggles. More spare energy means tighter wiggles, which means more momentum. Where \(E&lt;V\) it bends away from zero: it must either die out or explode. A point where \(E=V\) is a <strong>classical turning point</strong>: a ball would stop there and come back.</dd>
+<dt>Experiment</dt><dd>Atoms and molecules absorb only certain colours of light. Those colours are differences between the allowed \(E\) values.</dd>
+<dt>Everyday</dt><dd>A guitar string obeys the same kind of equation (curvature proportional to minus height), and it too has a fixed list of tones. The link breaks for the dying part: a string has no forbidden region, it is just clamped.</dd>
+</dl>
+<p>Now play the role of the computer. Start at the far left with a tiny wave, follow the rule step by step, and see what arrives on the right.</p>
+
+<figure id="levels">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Thick plain line: the potential energy. Dashed: the energy you chose. Red: the wave that the rule produces, drawn around the energy line. Units have \(\hbar=m=1\). Drag the energy slowly past an allowed level: the tail on the right flips from exploding one way to exploding the other. Exactly between the two it dies away, and that is an allowed energy. For the free particle nothing can explode; the blue curve is the imaginary part, and the only demand is that the wave joins up with itself across the periodic box.</figcaption>
+</figure>
+<script>
+const box = K.find("#levels");
+const chart = K.plot(box, { x: [-5, 5], y: [-0.9, 6.5], xlabel: "position x", ylabel: "energy", height: 360 });
+const say = box.querySelector(".readout");
+const wells = {
+  "Oscillator": { V: x => x * x / 2, start: -6.5, end: 5.2 },
+  "Linear |x|": { V: x => Math.abs(x), start: -8, end: 5.2 },
+  "Bouncing ball": { V: x => x, start: 0, end: 7.5, wall: [0] },
+  "Box": { V: () => 0, start: -2, end: 2, wall: [-2, 2] },
+  "Free particle": { V: () => 0, free: true },
+};
+const state = { name: "Oscillator", energy: 1.2 };
+const shoot = (well, energy) => {
+  const h = 0.005, steps = Math.round((well.end - well.start) / h);
+  const bend = x => 2 * (well.V(x) - energy);
+  const first = well.wall ? 0 : 1e-10;
+  const points = [[well.start, first]];
+  const now = { u: first, slope: well.wall ? 1 : 1e-10 * Math.sqrt(bend(well.start)) };
+  for (let i = 0; i < steps; i++) {
+    const x = well.start + i * h, b0 = bend(x), bm = bend(x + h / 2), b1 = bend(x + h);
+    const { u, slope } = now;
+    const k1 = slope, l1 = b0 * u, k2 = slope + h * l1 / 2, l2 = bm * (u + h * k1 / 2);
+    const k3 = slope + h * l2 / 2, l3 = bm * (u + h * k2 / 2), k4 = slope + h * l3, l4 = b1 * (u + h * k3);
+    now.u = u + h * (k1 + 2 * k2 + 2 * k3 + k4) / 6;
+    now.slope = slope + h * (l1 + 2 * l2 + 2 * l3 + l4) / 6;
+    points.push([x + h, now.u]);
+  }
+  return points;
+};
+const tail = (well, energy) => shoot(well, energy).at(-1)[1];
+const bisect = (well, low, high) => {
+  const range = { low, high }, sign = Math.sign(tail(well, low));
+  for (let i = 0; i < 45; i++) {
+    const middle = (range.low + range.high) / 2;
+    if (Math.sign(tail(well, middle)) === sign) range.low = middle; else range.high = middle;
+  }
+  return (range.low + range.high) / 2;
+};
+const levelsOf = well => {
+  if (well.free) return [1, 2, 3, 4, 5].map(n => (2 * Math.PI * n / 10) ** 2 / 2);
+  const grid = Array.from({ length: 56 }, (_, i) => 0.1 + i * 0.1);
+  return grid.slice(1).flatMap((e, i) => Math.sign(tail(well, grid[i])) !== Math.sign(tail(well, e)) ? [bisect(well, grid[i], e)] : []);
+};
+const levels = Object.fromEntries(Object.entries(wells).map(([name, well]) => [name, levelsOf(well)]));
+const drawFree = energy => {
+  const k = Math.sqrt(2 * energy), turns = k * 10 / (2 * Math.PI);
+  chart.line(x => energy + 0.8 * Math.sin(k * (x + 5)), "var(--blue)", 2).line(x => energy + 0.8 * Math.cos(k * (x + 5)), "var(--red)", 3)
+    .text(-4.8, 6, "real part", "var(--red)").text(-2.6, 6, "imaginary part", "var(--blue)");
+  const fits = Math.abs(turns - Math.round(turns)) < 0.012;
+  say.textContent = `${turns.toFixed(2)} wavelengths in the box of side 10. ` + (fits ? "A whole number: allowed." : "The ends do not join up: not allowed in a periodic box.");
+};
+const draw = energy => {
+  state.energy = energy;
+  const well = wells[state.name];
+  chart.clear().line(() => energy, "var(--soft)", 2, "6 5");
+  if (well.free) { chart.line(() => 0.015, "var(--ink)", 3); drawFree(energy); return; }
+  (well.wall || []).forEach(x => chart.line([[x, 0], [x, 6.5]], "var(--ink)", 4));
+  chart.line(well.wall ? [[well.start, well.V(well.start) + 0.015], [Math.min(well.end, 5), well.V(Math.min(well.end, 5)) + 0.015]] : well.V, "var(--ink)", 3);
+  const wave = shoot(well, energy);
+  const inside = wave.filter(([x]) => well.V(x) <= energy);
+  const biggest = Math.max(...inside.map(([, u]) => Math.abs(u)));
+  chart.line(wave.filter((_, i) => i % 5 === 0 || i === wave.length - 1).map(([x, u]) => [x, energy + 0.8 * u / biggest]), "var(--red)", 3);
+  const exact = levels[state.name].findIndex(e => Math.abs(e - energy) < 2e-4);
+  const crossings = inside.slice(5, -5).filter(([, u], i, all) => i && Math.sign(u) !== Math.sign(all[i - 1][1])).length;
+  const last = wave.at(-1)[1];
+  say.textContent = exact >= 0 ? `E = ${energy.toFixed(3)}: allowed. The wave crosses zero ${crossings} time${crossings === 1 ? "" : "s"} inside.`
+    : `E = ${energy.toFixed(3)}: not allowed. ` + (state.name === "Box" ? "The wave does not reach zero at the right wall." : `The tail explodes ${last > 0 ? "upwards" : "downwards"}.`);
+};
+const energySlider = K.slider(box, { label: "Energy E", min: 0.1, max: 5.6, step: 0.01, value: 1.2, format: v => v.toFixed(2) }, draw);
+K.button(box, "Jump to next allowed level", () => {
+  const list = levels[state.name];
+  const next = list.find(e => e > state.energy + 1e-3) ?? list[0];
+  energySlider.set(next);
+  draw(next);
+});
+Object.keys(wells).forEach(name => K.button(box, name, () => { state.name = name; draw(state.energy); }));
+draw(1.2);
+</script>
+<p>This is the whole reason for quantised energy, stated on p. 93: a trapped wave must vanish at both ends, and an arbitrary \(E\) cannot meet both demands. Notice also that each step up the list adds one crossing of zero.</p>
+
+<h2>Free particle: the energy is all motion</h2>
+<p>Set \(V=0\) everywhere, in three dimensions. The curvature becomes the sum of three curvatures, \(\nabla^2=\partial^2/\partial x^2+\partial^2/\partial y^2+\partial^2/\partial z^2\).</p>
+<ol class="derive">
+<li>\[ \nabla^2u_E(\vb x)=-\frac{2mE}{\hbar^2}u_E(\vb x),\qquad \vb k^2=k_x^2+k_y^2+k_z^2\equiv\frac{2mE}{\hbar^2} \]<span>(2.205) and (2.206). \(\vb k\) is the <strong>wave vector</strong>: how many radians of phase per metre, along each axis. Since \(E=\vb p^2/2m\), this is \(\vb p=\hbar\vb k\).</span></li>
+<li>\[ u_E(\vb x)=u_x(x)\,u_y(y)\,u_z(z) \]<span>(2.207), <strong>separation of variables</strong>: try a product of three functions of one variable each. If it works, it is a solution.</span></li>
+<li>\[ \Big[\frac1{u_x}\frac{\dd^2u_x}{\dd x^2}+k_x^2\Big]+\Big[\frac1{u_y}\frac{\dd^2u_y}{\dd y^2}+k_y^2\Big]+\Big[\frac1{u_z}\frac{\dd^2u_z}{\dd z^2}+k_z^2\Big]=0 \]<span>(2.208). Put the product in, then divide by \(u_xu_yu_z\). The \(x\) curvature acts only on \(u_x\), so the other two factors cancel.</span></li>
+<li>\[ \frac{\dd^2u_x}{\dd x^2}=-k_x^2u_x\quad\Rightarrow\quad u_x=c_x\,e^{ik_xx} \]<span>Change \(x\) alone. The second and third brackets do not move, so the first cannot move either: each bracket is a constant, and we name \(k_x,k_y,k_z\) so that each constant is zero. Differentiating \(e^{ik_xx}\) twice gives \((ik_x)^2=-k_x^2\), as needed.</span></li>
+<li>\[ u_E(\vb x)=C\,e^{i\vb k\cdot\vb x} \]<span>(2.209). Multiply the three: exponents add, constants merge into \(C\).</span></li>
+</ol>
+<p>This is a <strong>plane wave</strong>: an arrow of constant length that turns steadily as you walk along \(\vb k\). The chance is the same everywhere, so over infinite space it cannot add up to 1. The practical cure is a pretend cube of side \(L\) with <strong>periodic boundary conditions</strong>: leaving through one face means coming in through the opposite one, as in an old arcade game.</p>
+<ol class="derive">
+<li>\[ e^{ik_x(x+L)}=e^{ik_xx}\ \Rightarrow\ e^{ik_xL}=1\ \Rightarrow\ k_x=\frac{2\pi}Ln_x \]<span>(2.210). A phase is back to 1 only after whole turns, so \(n_x\) is any integer: positive, negative or zero. The same for \(y\) and \(z\).</span></li>
+<li>\[ 1=\int_0^L\!\!\dd x\int_0^L\!\!\dd y\int_0^L\!\!\dd z\;|C|^2=L^3|C|^2\ \Rightarrow\ C=\frac1{L^{3/2}} \]<span>(2.211). \(|e^{i\vb k\cdot\vb x}|=1\), so the integral is just the volume.</span></li>
+</ol>
+<div class="eq"><div>\[ u_E(\vb x)=\frac1{L^{3/2}}e^{i\vb k\cdot\vb x},\qquad E=\frac{\hbar^2}{2m}\Big(\frac{2\pi}L\Big)^2\big(n_x^2+n_y^2+n_z^2\big) \]</div><small>(2.212), (2.213), p. 98</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Electron, \(L=1\) nm</th></tr>
+<tr><td>\(L\)</td><td>side of the pretend cube; sent to infinity at the end</td><td>\(10^{-9}\) m</td></tr>
+<tr><td>\(n_x,n_y,n_z\)</td><td>wavelengths that fit along each axis</td><td>for example \((1,0,0)\)</td></tr>
+<tr><td>\(\vb k\)</td><td>wave vector, \(2\pi\vb n/L\)</td><td>\(6.28\) radians per nm</td></tr>
+<tr><td>\(E\)</td><td>energy</td><td>1.50 eV for \((1,0,0)\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The allowed waves are those with a whole number of wavelengths along each side, and the energy grows as the square of those numbers.</dd>
+<dt>Physically</dt><dd>One wave, one sharp momentum, no idea where the particle is. The box is a counting device. A real answer must not depend on \(L\).</dd>
+<dt>Experiment</dt><dd>Electrons and neutrons with a sharp momentum diffract from crystals with wavelength \(2\pi/|\vb k|=h/p\).</dd>
+<dt>Everyday</dt><dd>None that is exact. You know steady hums that fill a room evenly, but a plane wave without walls, filling everything, is an idealisation. Real particles come as packets built from many plane waves.</dd>
+</dl>
+<aside><p><strong>Several states can share one energy.</strong> That is called <strong>degeneracy</strong>. The first level above zero has six states: \((\pm1,0,0)\), \((0,\pm1,0)\), \((0,0,\pm1)\). The book's sentence on p. 98 describes the six as the combinations \((\pm n_x,\pm n_y,\pm n_z)\). Taken literally, with three nonzero numbers, there are \(2^3=8\) sign choices, so read that sentence as the six states listed here.</p></aside>
+
+<h3>Counting states: the density of states</h3>
+<p>For large \(L\) the levels are packed so tightly that you ask a different question: how many states have energy between \(E\) and \(E+\dd E\)? Think of every state as a point \((n_x,n_y,n_z)\) of a grid with one point per unit of volume. Energy depends only on the distance \(|\vb n|\) from the centre.</p>
+<ol class="derive">
+<li>\[ \dd N=4\pi|\vb n|^2\,\dd|\vb n| \]<span>A thin spherical shell has volume = surface times thickness. With one state per unit volume, that is also the number of states.</span></li>
+<li>\[ |\vb n|=\frac L{2\pi}|\vb k|,\qquad \dd|\vb n|=\frac L{2\pi}\dd|\vb k| \]<span>From (2.210).</span></li>
+<li>\[ E=\frac{\hbar^2\vb k^2}{2m}\ \Rightarrow\ \dd E=\frac{\hbar^2|\vb k|}m\,\dd|\vb k| \]<span>Derivative of \(\vb k^2\) is \(2|\vb k|\).</span></li>
+<li>\[ \frac{\dd N}{\dd E}=\frac{4\pi\left(\frac L{2\pi}\right)^3\vb k^2\,\dd|\vb k|}{\hbar^2|\vb k|\,\dd|\vb k|/m}=\frac{4\pi m}{\hbar^2}\Big(\frac L{2\pi}\Big)^3|\vb k| \]<span>Divide step 1 by step 3. One power of \(|\vb k|\) survives.</span></li>
+<li>\[ =\frac{4\pi m}{\hbar^2}\cdot\frac{L^3}{8\pi^3}\cdot\frac{\sqrt{2mE}}\hbar=\frac{m^{3/2}E^{1/2}L^3}{\sqrt2\,\pi^2\hbar^3} \]<span>Put \(|\vb k|=\sqrt{2mE}/\hbar\), and \(\sqrt2/2=1/\sqrt2\).</span></li>
+</ol>
+<div class="eq"><div>\[ \frac{\dd N}{\dd E}=\frac{m^{3/2}E^{1/2}L^3}{\sqrt2\,\pi^2\hbar^3} \]</div><small>(2.214), p. 98</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\dd N/\dd E\)</td><td>number of states per unit of energy, the <strong>density of states</strong></td></tr>
+<tr><td>\(E^{1/2}\)</td><td>the room grows with energy: a bigger shell has more grid points</td></tr>
+<tr><td>\(L^3\)</td><td>the volume: twice the space, twice the states. It cancels against the \(1/L^3\) in \(|u_E|^2\) in every finished calculation</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The number of ways to be free, per unit of energy, grows as the square root of the energy and in proportion to the volume.</dd>
+<dt>Physically</dt><dd>When something is knocked loose, the rate depends on how many final states are waiting for it. This is that number.</dd>
+<dt>Experiment</dt><dd>It enters the rate at which light knocks electrons out of atoms, the photoelectric effect, worked out in section 5.8.</dd>
+<dt>Everyday</dt><dd>Sound in a room. Low notes have a few separate room resonances you can hear as boomy spots. High up there are so many per hertz that you hear no single one. The counting is the same; only the power differs, because sound has energy and wave number related in another way.</dd>
+</dl>
+<p>Last check of the free particle: how much probability flows through? The flux from section 2.4 is \(\vb j=\frac\hbar m\operatorname{Im}(\psi^*\nabla\psi)\). With (2.215), \(\nabla\psi=i\vb k\psi\), so \(\psi^*\nabla\psi=i\vb k|\psi|^2=i\vb k/L^3\) and</p>
+<div class="eq"><div>\[ \vb j=\frac{\hbar\vb k}m\frac1{L^3}=\vb v\,\rho \]</div><small>(2.216), p. 98</small></div>
+<p>Velocity times density, exactly what you would write for water in a pipe.</p>
+
+<h2>Walls: the box and the barrier (Appendix B)</h2>
+<h3>A box with hard walls</h3>
+<p>Let \(V=0\) for \(0&lt;x&lt;L\) and infinite outside, (B.11). The wave must be zero at both walls.</p>
+<ol class="derive">
+<li>\[ u''=-k^2u\ \Rightarrow\ u=A\sin kx+B\cos kx,\qquad k=\sqrt{2mE}/\hbar \]<span>Inside, constant spare energy: plain sines and cosines.</span></li>
+<li>\[ u(0)=0\Rightarrow B=0;\qquad u(L)=0\Rightarrow kL=n\pi,\ n=1,2,3,\dots \]<span>Sine vanishes only at whole multiples of \(\pi\). \(n=0\) would be no wave at all.</span></li>
+<li>\[ 1=A^2\int_0^L\sin^2\frac{n\pi x}L\,\dd x=A^2\frac L2\ \Rightarrow\ A=\sqrt{2/L} \]<span>Over a whole number of half waves \(\sin^2\) averages to one half.</span></li>
+</ol>
+<div class="eq"><div>\[ \psi_E(x)=\sqrt{\frac2L}\,\sin\frac{n\pi x}L,\qquad E=\frac{\hbar^2n^2\pi^2}{2mL^2} \]</div><small>(B.12), p. 521</small></div>
+<p>In words: only half waves that fit are allowed. The lowest energy is not zero, because a wave squeezed into \(L\) has to bend. Half the box means four times the energy. You can see this in some television screens: "quantum dots", tiny crystals of one semiconductor, glow blue when small and red when larger, because the smaller box costs its electrons more energy.</p>
+
+<h3>A barrier the particle has no energy to climb</h3>
+<p>Now a wall of finite height \(V_0&gt;E\) and width \(2a\). Inside it the curvature rule gives \(u''=+\kappa^2u\) with \(\kappa=\sqrt{2m(V_0-E)}/\hbar\): exponentials that fall or grow, (B.10). They do not reach zero within a finite width, so something comes out at the other side. That is <strong>tunnelling</strong>. The appendix only quotes the result; here is where it comes from. Put the wall from \(0\) to \(d=2a\), send in a wave of size 1, let \(r\) come back and \(t\) come out.</p>
+<ol class="derive">
+<li>\[ u=\begin{cases}e^{ikx}+r\,e^{-ikx}&amp;x&lt;0\\[2pt] t\,[\cosh\kappa(x-d)+\tfrac{ik}\kappa\sinh\kappa(x-d)]&amp;0&lt;x&lt;d\\[2pt] t\,e^{ik(x-d)}&amp;x&gt;d\end{cases} \]<span>\(\cosh s=\tfrac12(e^s+e^{-s})\) and \(\sinh s=\tfrac12(e^s-e^{-s})\) are just a handy way to mix the two exponentials: at \(s=0\) they are 1 and 0. The middle line is chosen so that at \(x=d\) both \(u\) and its slope, \(t\) and \(ikt\), already agree with the last line. Both must be continuous, because a jump in slope would need infinite curvature.</span></li>
+<li>\[ 1+r=t\,[\cosh\kappa d-\tfrac{ik}\kappa\sinh\kappa d] \]<span>Values agree at \(x=0\). \(\cosh\) is even, \(\sinh\) is odd.</span></li>
+<li>\[ 1-r=t\,[\cosh\kappa d+\tfrac{i\kappa}k\sinh\kappa d] \]<span>Slopes agree at \(x=0\): \(ik(1-r)=t[-\kappa\sinh\kappa d+ik\cosh\kappa d]\). Divide by \(ik\), using \(-1/i=i\).</span></li>
+<li>\[ \frac1t=\cosh\kappa d+\frac i2\Big(\frac\kappa k-\frac k\kappa\Big)\sinh\kappa d \]<span>Add the two lines; \(r\) drops out. Divide by \(2t\).</span></li>
+<li>\[ \frac1{|t|^2}=\cosh^2\kappa d+\frac{(\kappa^2-k^2)^2}{4k^2\kappa^2}\sinh^2\kappa d=1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2\kappa d \]<span>Real part squared plus imaginary part squared. Then \(\cosh^2=1+\sinh^2\), and \((\kappa^2-k^2)^2+4k^2\kappa^2=(k^2+\kappa^2)^2\).</span></li>
+</ol>
+<div class="eq"><div>\[ T=|t|^2=\frac1{1+\dfrac{V_0^2}{4E(V_0-E)}\sinh^2\!\big(2a\sqrt{2m(V_0-E)/\hbar^2}\big)} \]</div><small>(B.21), p. 523</small></div>
+<aside><p><strong>Two slips in Appendix B.</strong> The first form printed in (B.21) has \(\sinh^2\kappa a\) and the first form in (B.18) has \(\sin^2k'a\). The width is \(2a\), so both should have \(2a\): \(\sinh^22\kappa a\) and \(\sin^22k'a\). The second forms, printed directly under them, are right and agree with the derivation above.</p></aside>
+<p>For a thick wall \(\sinh^2\approx\tfrac14e^{4\kappa a}\), so \(T\) falls as \(e^{-2\kappa\times\text{width}}\). In a scanning tunnelling microscope, electrons cross the gap between a sharp tip and a metal surface. The exponential makes the current so sensitive to the gap that single atoms show up as bumps.</p>
+
+<h2>The oscillator again, from one compact function</h2>
+<p>Section 2.3 found the oscillator's states by algebra. Here the book solves the differential equation itself, and shows a trick worth owning: pack an infinite list of functions into one.</p>
+<ol class="derive">
+<li>\[ -\frac{\hbar^2}{2m}u''+\tfrac12m\omega^2x^2u=Eu \]<span>(2.217). \(\omega\) is the classical swing rate.</span></li>
+<li>\[ y=\frac x{x_0},\ x_0=\sqrt{\frac\hbar{m\omega}},\ \varepsilon=\frac{2E}{\hbar\omega}\ \Rightarrow\ \frac{\dd^2u}{\dd y^2}+(\varepsilon-y^2)u=0 \]<span>(2.218). Measure length in the natural unit \(x_0\), then multiply through by \(-2/\hbar\omega\). All constants vanish.</span></li>
+<li>\[ u(y)=h(y)\,e^{-y^2/2} \]<span>(2.219). Far out, \(y^2\) beats \(\varepsilon\), so \(u''\approx y^2u\). There \(e^{\pm y^2/2}\) works up to small corrections: \((e^{-y^2/2})''=(y^2-1)e^{-y^2/2}\). Keep the falling one and put everything unknown into \(h\).</span></li>
+<li>\[ u'=(h'-yh)e^{-y^2/2},\qquad u''=(h''-2yh'+(y^2-1)h)e^{-y^2/2} \]<span>Product rule, twice.</span></li>
+<li>\[ h''-2yh'+(\varepsilon-1)h=0 \]<span>(2.220). The \(y^2h\) terms cancel. That is why step 3 was worth doing.</span></li>
+</ol>
+
+<h3>Why only special \(\varepsilon\) work</h3>
+<p>Try a power series \(h=\sum_ja_jy^j\). Collecting the terms with \(y^j\) in (2.220) gives \((j+2)(j+1)a_{j+2}=(2j+1-\varepsilon)a_j\). For large \(j\) this is \(a_{j+2}\approx\frac2ja_j\), the same pattern as in \(e^{y^2}=\sum y^{2k}/k!\). A series that never stops therefore grows like \(e^{y^2}\) and beats the \(e^{-y^2/2}\) in front: the explosion you saw in the picture. The only escape is that the series stops, which happens when \(\varepsilon=2n+1\) for a whole number \(n\). Since \(\varepsilon=2E/\hbar\omega\), this is \(E=(n+\tfrac12)\hbar\omega\), the same as (2.143).</p>
+
+<h3>The generating function hands you the polynomials</h3>
+<p>We need the polynomials that solve (2.220) when \(\varepsilon-1=2n\). Define a list of functions \(H_n(x)\), the <strong>Hermite polynomials</strong>, as the coefficients in one Taylor series:</p>
+<div class="eq"><div>\[ g(x,t)\equiv e^{-t^2+2tx}=\sum_{n=0}^\infty H_n(x)\frac{t^n}{n!} \]</div><small>(2.221), p. 99</small></div>
+<p>Here \(t\) is not time. It is a bookkeeping variable, like the index in a database cursor: the coefficient of \(t^n/n!\) is record number \(n\). Setting \(t=0\) gives \(H_0=1\). Swapping \(x\to-x\) and \(t\to-t\) together leaves \(g\) unchanged, so \(H_n(-x)=(-1)^nH_n(x)\).</p>
+<ol class="derive">
+<li>\[ \pd gx=2t\,g=\sum_n2H_n\frac{t^{n+1}}{n!}=\sum_n2nH_{n-1}\frac{t^n}{n!} \]<span>(2.224). Differentiate the closed form, then put the series back. Rename \(n\to n-1\) and use \(1/(n-1)!=n/n!\).</span></li>
+<li>\[ \pd gx=\sum_nH_n'\frac{t^n}{n!}\quad\Rightarrow\quad H_n'(x)=2nH_{n-1}(x) \]<span>(2.225), (2.226). Differentiate the series instead. Two power series are equal only if every coefficient is.</span></li>
+<li>\[ \pd gt=(-2t+2x)g\quad\Rightarrow\quad H_{n+1}=2xH_n-2nH_{n-1} \]<span>(2.227) to (2.229). Same game with \(t\): the series side gives \(\sum H_{n+1}t^n/n!\), the closed form gives the right-hand side.</span></li>
+<li>\[ H_n''=2n\,H_{n-1}'=2n\cdot2(n-1)H_{n-2} \]<span>Use step 2 twice.</span></li>
+<li>\[ =2n\,[2xH_{n-1}-H_n]=2xH_n'-2nH_n \]<span>(2.230). Step 3 with \(n\to n-1\) says \(2(n-1)H_{n-2}=2xH_{n-1}-H_n\). Then step 2 turns \(2nH_{n-1}\) into \(H_n'\).</span></li>
+<li>\[ H_n''-2xH_n'+2nH_n=0 \]<span>(2.231). This is (2.220) with \(\varepsilon-1=2n\). So \(h=H_n\).</span></li>
+</ol>
+<p>Building the list from \(H_n'=2nH_{n-1}\) and step 3: \(H_0=1,\ H_1=2x,\ H_2=4x^2-2,\ H_3=8x^3-12x\).</p>
+<div class="eq"><div>\[ u_n(x)=c_nH_n\!\Big(x\sqrt{\frac{m\omega}\hbar}\Big)e^{-m\omega x^2/2\hbar} \]</div><small>(2.232), p. 101</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(n\)</td><td>level number, 0, 1, 2, … It is also the number of times the wave crosses zero</td></tr>
+<tr><td>\(H_n\)</td><td>polynomial of degree \(n\): makes the wiggles</td></tr>
+<tr><td>\(e^{-m\omega x^2/2\hbar}\)</td><td>bell-shaped envelope: makes the wave die out in the forbidden region</td></tr>
+<tr><td>\(c_n\)</td><td>constant that makes the total chance 1, found just below</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Level \(n\) is a wiggle with \(n\) crossings under a bell curve.</dd>
+<dt>Physically</dt><dd>Lowest state: one hump at the centre, where a classical pendulum is least likely to be caught. High states: tall humps near the ends, where a pendulum lingers. The classical picture grows out of the quantum one as \(n\) rises.</dd>
+<dt>Experiment</dt><dd>Two atoms in a molecule vibrate like this. Carbon monoxide absorbs infrared light near 4.7 micrometres, which is one step up this ladder.</dd>
+<dt>Everyday</dt><dd>Anything that swings, near its resting point. For a pendulum in your hand the steps \(\hbar\omega\) are far too small to notice.</dd>
+</dl>
+<p>For \(c_n\) we need \(\int H_n^2e^{-x^2}\dd x\). The generating function gives all of them at once. (The book sets this as Problem 2.25. If you want to try it, stop here.)</p>
+<ol class="derive">
+<li>\[ I=\int_{-\infty}^\infty g(x,t)\,g(x,s)\,e^{-x^2}\dd x=\sum_{n,m}\frac{t^ns^m}{n!\,m!}\int H_nH_me^{-x^2}\dd x \]<span>Multiply two series, with separate bookkeeping variables.</span></li>
+<li>\[ -t^2+2tx-s^2+2sx-x^2=-(x-t-s)^2+2ts \]<span>Expand the square to check: the extra \(-2ts\) it makes is cancelled by \(+2ts\).</span></li>
+<li>\[ I=e^{2ts}\int e^{-(x-t-s)^2}\dd x=\sqrt\pi\,e^{2ts}=\sqrt\pi\sum_n\frac{2^nt^ns^n}{n!} \]<span>A shifted bell curve has the same area, \(\sqrt\pi\).</span></li>
+<li>\[ \int_{-\infty}^\infty H_nH_me^{-x^2}\dd x=\pi^{1/2}2^nn!\,\delta_{nm} \]<span>(2.233). Compare coefficients. Only equal powers of \(t\) and \(s\) appear, so \(n\ne m\) gives zero. For \(n=m\), multiply by \(n!\,n!\).</span></li>
+<li>\[ c_n=\Big(\frac{m\omega}{\pi\hbar}\Big)^{1/4}\frac1{\sqrt{2^nn!}} \]<span>Demand \(\int u_n^2\dd x=1\) and change variable, \(\dd x=x_0\,\dd y\). This agrees with (B.27).</span></li>
+</ol>
+
+<h2>The linear potential: a ball that bounces in quantum steps</h2>
+<p>Take \(V(x)=k|x|\), (2.234). The force has the same strength \(k\) everywhere and always points to the centre. (This \(k\) is a force in newtons, not a wave number. The book uses the letter for both.) The classical turning points are at \(x=\pm a\) with \(E=ka\).</p>
+<p>Because \(V(-x)=V(x)\), solutions are <strong>even</strong> (\(u(-x)=u(x)\)) or <strong>odd</strong> (\(u(-x)=-u(x)\)). An odd smooth curve passes through zero at the centre: \(u(0)=0\). An even one is flat there: \(u'(0)=0\). So we solve for \(x\ge0\) only, and use those two conditions at \(x=0\).</p>
+<ol class="derive">
+<li>\[ -\frac{\hbar^2}{2mx_0^2}\frac{\dd^2u}{\dd y^2}+kx_0\,y\,u=Eu \]<span>(2.235) for \(x\ge0\), with \(x=x_0y\) and \(x_0\) still to be chosen.</span></li>
+<li>\[ \frac{\dd^2u}{\dd y^2}-\frac{2mkx_0^3}{\hbar^2}\,y\,u+\frac{2mx_0^2E}{\hbar^2}u=0 \]<span>Multiply by \(-2mx_0^2/\hbar^2\).</span></li>
+<li>\[ x_0=\Big(\frac{\hbar^2}{mk}\Big)^{1/3},\quad E_0=kx_0=\Big(\frac{\hbar^2k^2}m\Big)^{1/3},\quad\varepsilon=\frac E{E_0} \]<span>Choose \(x_0\) so that \(mkx_0^3/\hbar^2=1\). Then \(2mx_0^2E/\hbar^2=2E/(kx_0)=2\varepsilon\).</span></li>
+<li>\[ \frac{\dd^2u}{\dd y^2}-2(y-\varepsilon)u=0 \]<span>(2.236). The turning point is at \(y=\varepsilon\).</span></li>
+<li>\[ z=2^{1/3}(y-\varepsilon)\ \Rightarrow\ \frac{\dd^2u}{\dd z^2}-z\,u=0 \]<span>(2.237), the <strong>Airy equation</strong>. \(\dd^2/\dd y^2=2^{2/3}\dd^2/\dd z^2\) and \(2(y-\varepsilon)=2^{2/3}z\), so \(2^{2/3}\) divides out. Now the turning point is at \(z=0\).</span></li>
+</ol>
+<div class="eq"><div>\[ \frac{\dd^2u_E}{\dd z^2}-z\,u_E(z)=0\quad\Rightarrow\quad u_E\propto\mathrm{Ai}(z) \]</div><small>(2.237), p. 102</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(z\)</td><td>distance from the turning point, in natural units: negative inside, positive in the forbidden region</td></tr>
+<tr><td>\(\mathrm{Ai}(z)\)</td><td>the <strong>Airy function</strong>: the one solution (up to a factor) that dies out for \(z\to+\infty\). It has a name because no combination of sines, exponentials and powers equals it. A computer tabulates it like a sine</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Curvature equals height times distance past the turning point.</dd>
+<dt>Physically</dt><dd>There is one universal shape. Changing the energy only slides it along. The centre \(x=0\) sits at \(z=-2^{1/3}\varepsilon\), and it must land on a zero of \(\mathrm{Ai}\) (odd) or of its slope \(\mathrm{Ai}'\) (even). That picks the energies.</dd>
+<dt>Experiment</dt><dd>Neutrons bouncing on a mirror, described below.</dd>
+<dt>Everyday</dt><dd>The Airy function was invented for rainbows. The edge of a rainbow is a turning point for light rays: brightness wiggles on one side (the faint extra bows sometimes seen inside the main one) and dies away on the other.</dd>
+</dl>
+<div class="eq"><div>\[ \begin{aligned}\mathrm{Ai}'(z)=0:&amp;\ z=-1.019,\,-3.249,\,-4.820,\dots\ \text{(even)}\\ \mathrm{Ai}(z)=0:&amp;\ z=-2.338,\,-4.088,\,-5.521,\dots\ \text{(odd)}\end{aligned} \]</div><small>(2.238), (2.239), p. 102</small></div>
+<p>Since \(z=-2^{1/3}\varepsilon\) at the centre, the lowest energy is \(E=\frac{1.019}{2^{1/3}}\big(\frac{\hbar^2k^2}m\big)^{1/3}\).</p>
+
+<h3>Neutrons on a mirror</h3>
+<p>Drop a ball of mass \(m\) on a floor: \(V=mgx\) above, a wall at \(x=0\). So \(k=mg\), and \(u(0)=0\) keeps only the odd solutions. For a neutron</p>
+<ol class="derive">
+<li>\[ x_0=\Big(\frac{\hbar^2}{m^2g}\Big)^{1/3}=\Big(\frac{(1.055\times10^{-34})^2}{(1.68\times10^{-27})^2\,(9.8)}\Big)^{1/3}\text{m}=7.4\ \mu\text{m} \]<span>Put \(k=mg\) into \(x_0\). Under a hundredth of a millimetre: tiny, but precision mechanics can work at that scale.</span></li>
+<li>\[ h_1=\frac{E_1}{mg}=\frac{2.338}{2^{1/3}}x_0=14\ \mu\text{m},\quad h_2=24\ \mu\text{m},\quad h_3=32\ \mu\text{m} \]<span>The classical bounce height for each allowed energy, p. 103.</span></li>
+</ol>
+<p>At the Institut Laue–Langevin in Grenoble, Nesvizhevsky and coworkers sent very slow neutrons along a mirror with an absorber a height \(\Delta h\) above it, and counted what came out (Figure 2.4). Below about 14 μm: nothing beyond background. Then the count rises, with breaks near 24 and 32 μm. Classically it should rise smoothly from zero.</p>
+<aside><p>The book says the slit lets neutrons pass "if they exceed this height". It is the other way round: the gap \(\Delta h\) lets a neutron through only when its state fits under the absorber. That is why nothing passes when the gap is smaller than the lowest state.</p></aside>
+<p>The second use is inside heavy particles made of a quark and its antiquark, <strong>quarkonium</strong>. The force between them is roughly constant at large distance, about \(1\ \text{GeV/fm}\simeq1.6\times10^5\) N, (2.240): the weight of 16 tons, between two particles.</p>
+
+<h2>WKB: nearly exact answers when the wave is short</h2>
+<p>Most potentials have no neat solution. The <strong>WKB approximation</strong> (Wentzel, Kramers, Brillouin) works whenever \(V\) changes little over one wavelength. The idea: a slowly changing potential should give a wave whose wavelength slowly changes. Define a local wave number:</p>
+<ol class="derive">
+<li>\[ k(x)=\sqrt{\tfrac{2m}{\hbar^2}(E-V)}\ \ (E&gt;V);\qquad k(x)=-i\kappa(x)=-i\sqrt{\tfrac{2m}{\hbar^2}(V-E)}\ \ (E&lt;V) \]<span>(2.242). \(\hbar k(x)\) is the momentum a classical particle would have at \(x\). In the forbidden region it is imaginary, which turns wiggles into exponentials. In both cases \(u''+k(x)^2u=0\), (2.243).</span></li>
+<li>\[ u_E(x)=e^{iW(x)/\hbar} \]<span>(2.244). No approximation: any nonzero \(u\) can be written so, if \(W\) may be complex.</span></li>
+<li>\[ u'=\tfrac i\hbar W'u,\qquad u''=\Big[\tfrac i\hbar W''-\tfrac1{\hbar^2}(W')^2\Big]u \]<span>Chain rule, then product rule.</span></li>
+<li>\[ i\hbar W''-(W')^2+\hbar^2k(x)^2=0 \]<span>(2.245). Put step 3 in \(u''+k^2u=0\), divide by \(u\), multiply by \(\hbar^2\). Still exact.</span></li>
+<li>\[ W_0'=\pm\hbar k(x) \]<span>(2.247). Assume the first term is small, \(\hbar|W''|\ll|W'|^2\), (2.246), and drop it.</span></li>
+<li>\[ (W_1')^2=\hbar^2k^2+i\hbar W_0''=\hbar^2k^2\pm i\hbar^2k' \]<span>(2.248). Improve: put the first guess into the small term we dropped. This is one round of fixed-point iteration.</span></li>
+<li>\[ W_1'=\pm\hbar k\Big[1\pm\frac{ik'}{k^2}\Big]^{1/2}\approx\pm\hbar k\Big[1\pm\frac i2\frac{k'}{k^2}\Big]=\pm\hbar k+\frac{i\hbar}2\frac{k'}k \]<span>\(\sqrt{1+s}\approx1+s/2\) for small \(s\). In the last term the two signs multiply to \(+\).</span></li>
+<li>\[ W\approx\pm\hbar\int^x\!k(x')\,\dd x'+\frac{i\hbar}2\ln k(x) \]<span>(2.249). Integrate; \(k'/k\) is the derivative of \(\ln k\).</span></li>
+<li>\[ e^{iW/\hbar}=e^{-\frac12\ln k}\,e^{\pm i\int k\,\dd x'} \]<span>\(i\cdot\frac i2=-\frac12\), and \(e^{-\frac12\ln k}=k^{-1/2}\).</span></li>
+</ol>
+<div class="eq"><div>\[ u_E(x)\approx\frac1{[k(x)]^{1/2}}\exp\Big[\pm i\int^x\!\dd x'\,k(x')\Big] \]</div><small>(2.250), p. 105</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\int^xk\,\dd x'\)</td><td>total phase built up so far: add the local turning rate along the way</td></tr>
+<tr><td>\(k^{-1/2}\)</td><td>the size of the wave: small where the particle is fast</td></tr>
+<tr><td>\(\pm\)</td><td>moving right or moving left. In a forbidden region: growing or falling</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Turn at the local rate, and shrink where you go fast.</dd>
+<dt>Physically</dt><dd>\(|u|^2\propto1/k\propto1/\text{speed}\). A particle spends less time where it is fast, so you are less likely to find it there. Equivalently, the flow \(|u|^2\times\text{speed}\) is the same everywhere, as it must be when nothing piles up.</dd>
+<dt>Experiment</dt><dd>Alpha decay. The falling exponential through the barrier around the nucleus, \(T\simeq\exp\{-2\int_a^b\kappa\,\dd x\}\), (B.24), explains why nuclei whose alpha energies differ by only about a factor of two have half-lives from under a microsecond to billions of years.</dd>
+<dt>Everyday</dt><dd>A long-exposure photo of a swinging lamp is brightest at the ends of the swing, where it is slow. That is the \(1/\text{speed}\) factor, exactly. The wiggles inside the smooth brightness are the quantum addition.</dd>
+</dl>
+
+<h3>When can you trust it?</h3>
+<p>Put \(W_0'=\hbar k\) into (2.246): the condition becomes \(|k'|\ll k^2\). From \(k^2=2m(E-V)/\hbar^2\) we get \(2kk'=-2mV'/\hbar^2\), so \(|k'|=m|V'|/\hbar^2k\). Then \(m|V'|/\hbar^2k\ll k^2\) rearranges to</p>
+<div class="eq"><div>\[ \bar\lambda=\frac\hbar{\sqrt{2m[E-V(x)]}}\ll\frac{2[E-V(x)]}{|\dd V/\dd x|} \]</div><small>(2.264), p. 108</small></div>
+<p>Left: \(\bar\lambda=1/k\), the de Broglie wavelength divided by \(2\pi\) (the book prints it as a crossed lambda). Right: roughly the distance over which the spare energy changes by its own size. A short wave does not notice a slow slope. This is the same condition as (2.201), under which section 2.4 got classical mechanics back, and \(W\) is Hamilton's characteristic function. Hence the other name, <strong>semiclassical</strong>.</p>
+<p>At a turning point \(E-V=0\): the wavelength is infinite, the right side is zero, and \(k^{-1/2}\) blows up. WKB always fails there. So we have good formulas on both sides and none in the middle.</p>
+
+<h2>The connection: carry the wave across the turning point with Airy</h2>
+<p>Close to a turning point any smooth potential looks like a straight line, and for a straight line we own the exact answer. So use \(\mathrm{Ai}\) as a bridge. Take the right-hand turning point \(x_2\), with the forbidden side at \(x&gt;x_2\).</p>
+<ol class="derive">
+<li>\[ V(x)-E\approx F\,(x-x_2),\qquad F=V'(x_2)&gt;0 \]<span>First-order Taylor expansion.</span></li>
+<li>\[ u''=\alpha^3(x-x_2)u,\quad\alpha^3=\frac{2mF}{\hbar^2}\ \Rightarrow\ u=\mathrm{Ai}(z),\ z=\alpha(x-x_2) \]<span>The Airy equation again. We choose \(\mathrm{Ai}\) because the wave has to die out on the right.</span></li>
+<li>\[ \int_{x_2}^x\kappa\,\dd x'=\int_{x_2}^x\alpha^{3/2}\sqrt{x'-x_2}\,\dd x'=\tfrac23z^{3/2} \]<span>\(\kappa^2=\alpha^3(x-x_2)\), and \(\int\sqrt s\,\dd s=\frac23s^{3/2}\). Inside, in the same way, \(\int_x^{x_2}k\,\dd x'=\frac23|z|^{3/2}\).</span></li>
+<li>\[ \mathrm{Ai}\to\frac1{2\sqrt\pi}z^{-1/4}e^{-\frac23z^{3/2}};\qquad\mathrm{Ai}\to\frac1{\sqrt\pi}|z|^{-1/4}\cos\!\Big(\tfrac23|z|^{3/2}-\frac\pi4\Big) \]<span>(2.251a) far to the right, (2.251b) far to the left. The shapes are the WKB shapes: \(\kappa^{-1/2}\propto z^{-1/4}\). What is new is the two numbers that WKB alone cannot know: the factor 2 and the shift \(\pi/4\).</span></li>
+<li>\[ \frac1{[V-E]^{1/4}}e^{-\frac1\hbar\int_{x_2}^x\!\sqrt{2m(V-E)}\,\dd x'}\;\to\;\frac2{[E-V]^{1/4}}\cos\Big[-\frac1\hbar\int_x^{x_2}\!\sqrt{2m(E-V)}\,\dd x'+\frac\pi4\Big] \]<span>(2.253). Read off: dying wave of size 1 outside joins an oscillating wave of size 2 inside. Cosine is even, so the overall sign inside does not matter.</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}&amp;\frac1{[V-E]^{1/4}}\exp\Big[-\frac1\hbar\int_x^{x_1}\!\!\dd x'\sqrt{2m[V-E]}\Big]\\ &amp;\quad\to\frac2{[E-V]^{1/4}}\cos\Big[\frac1\hbar\int_{x_1}^x\!\!\dd x'\sqrt{2m[E-V]}-\frac\pi4\Big]\end{aligned} \]</div><small>(2.252), p. 106</small></div>
+<p>That is the mirror image, for the left turning point \(x_1\).</p>
+<dl class="read">
+<dt>In words</dt><dd>A wave that dies away outside must, inside, look like a cosine that is 45° short of its peak when you extend it back to the turning point.</dd>
+<dt>Physically</dt><dd>A hard wall would force the wave to zero, a shift of 90°. A soft slope lets it leak in, so only half of that shift: 45°.</dd>
+<dt>Experiment</dt><dd>It is what puts the \(\frac12\) in \((n+\frac12)\), and so in measured energy levels. See the next heading.</dd>
+<dt>Everyday</dt><dd>None you can feel directly. A rainbow's brightness pattern near its edge contains the same shift, but you would need instruments to see it.</dd>
+</dl>
+
+<figure id="bridge">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Red: the exact Airy function. Blue dashes: the WKB wave on the right, in the forbidden region. Gold: a WKB wave on the left with the shift and the size you choose. Find the pair that lands on the red curve. Both WKB curves run off to infinity at the turning point itself, where the approximation has no meaning, yet a short distance away they are almost perfect.</figcaption>
+</figure>
+<script>
+const box = K.find("#bridge");
+const chart = K.plot(box, { x: [-10, 5], y: [-0.8, 0.9], xlabel: "z, distance from the turning point", ylabel: "u", height: 330 });
+const say = box.querySelector(".readout");
+const airy = (() => {
+  const h = -0.005, points = [];
+  const now = { z: 8, u: 1, s: -Math.sqrt(8) - 1 / 32 };
+  while (now.z > -10.05) {
+    points.push([now.z, now.u]);
+    const { z, u, s } = now;
+    const k1 = s, l1 = z * u, k2 = s + h * l1 / 2, l2 = (z + h / 2) * (u + h * k1 / 2);
+    const k3 = s + h * l2 / 2, l3 = (z + h / 2) * (u + h * k2 / 2), k4 = s + h * l3, l4 = (z + h) * (u + h * k3);
+    now.u = u + h * (k1 + 2 * k2 + 2 * k3 + k4) / 6;
+    now.s = s + h * (l1 + 2 * l2 + 2 * l3 + l4) / 6;
+    now.z = z + h;
+  }
+  const atZero = points.reduce((best, p) => Math.abs(p[0]) < Math.abs(best[0]) ? p : best)[1];
+  return points.map(([z, u]) => [z, u * 0.3550280539 / atZero]).filter((_, i) => i % 4 === 0);
+})();
+const pick = { shift: 0, size: 1 };
+const left = z => pick.size / (2 * Math.sqrt(Math.PI)) * (-z) ** -0.25 * Math.cos(2 / 3 * (-z) ** 1.5 - pick.shift * Math.PI / 180);
+const right = z => z ** -0.25 * Math.exp(-2 / 3 * z ** 1.5) / (2 * Math.sqrt(Math.PI));
+const range = (a, b) => Array.from({ length: 600 }, (_, i) => a + (b - a) * i / 599);
+const draw = () => {
+  chart.clear().vline(0, "var(--soft)").line(airy, "var(--red)", 6)
+    .line(range(0.02, 5).map(z => [z, right(z)]), "var(--blue)", 3, "7 5").line(range(-10, -0.02).map(z => [z, left(z)]), "var(--gold)", 3)
+    .text(-9.8, 0.8, "allowed: E > V").text(0.2, 0.8, "forbidden: E < V").text(2.2, 0.3, "WKB, dying", "var(--blue)").text(-9.8, -0.72, "WKB, your cosine", "var(--gold)").text(-3.6, -0.72, "exact Airy", "var(--red)");
+  const far = airy.filter(([z]) => z < -2);
+  const miss = Math.sqrt(far.reduce((sum, [z, u]) => sum + (u - left(z)) ** 2, 0) / far.reduce((sum, [, u]) => sum + u * u, 0));
+  say.textContent = `Mismatch on the left: ${(100 * miss).toFixed(0)}%. ` + (miss < 0.05 ? "Joined: shift 45°, size 2." : "Not joined yet.");
+};
+K.slider(box, { label: "Shift inside the cosine", min: 0, max: 90, step: 1, value: 0, format: v => v + "°" }, v => { pick.shift = v; draw(); });
+K.slider(box, { label: "Size compared with the dying wave", min: 0.5, max: 3, step: 0.1, value: 1, format: v => v.toFixed(1) }, v => { pick.size = v; draw(); });
+draw();
+</script>
+
+<h3>Where the 2 and the 45° come from</h3>
+<p>The book quotes (2.251) without proof. Here is the reason, using the integral form of the Airy function given in Problem 2.26, \(\mathrm{Ai}(z)=\frac1\pi\int_0^\infty\cos(\tfrac13t^3+zt)\,\dd t=\frac1{2\pi}\int_{-\infty}^\infty e^{i(t^3/3+zt)}\dd t\). It is a sum of arrows, one for each \(t\). Arrows whose phase changes quickly cancel their neighbours; the sum comes from where the phase stands still. This idea returns in <a href="#2-6">section 2.6</a>.</p>
+<ol class="derive">
+<li>\[ z=-Z:\quad\phi(t)=\tfrac13t^3-Zt,\quad\phi'=t^2-Z=0\ \Rightarrow\ t=\pm\sqrt Z \]<span>Allowed side. Two places where the phase stands still.</span></li>
+<li>\[ \phi\approx-\tfrac23Z^{3/2}+\sqrt Z\,s^2,\qquad s=t-\sqrt Z \]<span>Taylor expansion at \(t=+\sqrt Z\): value \(\frac13Z^{3/2}-Z^{3/2}\), and half the second derivative is \(\frac12\cdot2\sqrt Z\).</span></li>
+<li>\[ \int_{-\infty}^\infty e^{i\sqrt Z\,s^2}\dd s=\sqrt{\frac\pi{\sqrt Z}}\;e^{i\pi/4} \]<span>The bell-curve integral \(\int e^{-bs^2}\dd s=\sqrt{\pi/b}\) with \(b=-i\sqrt Z\). Since \(1/\!\sqrt{-i}=e^{i\pi/4}\), here is the 45°.</span></li>
+<li>\[ \mathrm{Ai}(-Z)\approx\frac1{2\pi}\sqrt\pi\,Z^{-1/4}\Big[e^{-i(\frac23Z^{3/2}-\frac\pi4)}+e^{+i(\frac23Z^{3/2}-\frac\pi4)}\Big]=\frac{Z^{-1/4}}{\sqrt\pi}\cos\!\Big(\tfrac23Z^{3/2}-\frac\pi4\Big) \]<span>The point \(t=-\sqrt Z\) gives the conjugate. Two arrows make a cosine, with a factor 2.</span></li>
+<li>\[ z&gt;0:\quad t=i\sqrt z+s\ \Rightarrow\ i\big(\tfrac13t^3+zt\big)=-\tfrac23z^{3/2}-\sqrt z\,s^2+\tfrac i3s^3 \]<span>Forbidden side. \(t^2+z=0\) has no real solution, so shift the path of integration up to \(t=i\sqrt z\), which is allowed because the function has no singular points in between. Expand the cube to check.</span></li>
+<li>\[ \mathrm{Ai}(z)\approx\frac1{2\pi}e^{-\frac23z^{3/2}}\sqrt{\frac\pi{\sqrt z}}=\frac{z^{-1/4}}{2\sqrt\pi}e^{-\frac23z^{3/2}} \]<span>One bell curve only (the \(s^3\) term is negligible for large \(z\)). Two contributions inside, one outside: that is the factor 2.</span></li>
+</ol>
+<aside><p>Footnote 9 on p. 105 says the second Airy function \(\mathrm{Bi}(z)\) "is singular at the origin". That is a slip: \(\mathrm{Bi}\) is smooth at \(z=0\), with \(\mathrm{Bi}(0)\approx0.615\). What rules it out is that it grows without limit as \(z\to+\infty\).</p></aside>
+
+<h2>Two turning points give the energy levels</h2>
+<p>A well has a turning point at each end. The rule at \(x_1\) and the rule at \(x_2\) each dictate the wave in the middle, and there is only one wave.</p>
+<ol class="derive">
+<li>\[ \cos\Big[\theta(x)-\frac\pi4\Big]\quad\text{and}\quad\cos\Big[-\big(\Theta-\theta(x)\big)+\frac\pi4\Big] \]<span>From (2.252) and (2.253). Here \(\theta(x)=\frac1\hbar\int_{x_1}^x\sqrt{2m(E-V)}\,\dd x'\) is the phase so far, and \(\Theta=\theta(x_2)\) is the total.</span></li>
+<li>\[ \Big[\theta-\frac\pi4\Big]-\Big[\theta-\Theta+\frac\pi4\Big]=\Theta-\frac\pi2=n\pi \]<span>The two must agree up to an overall sign, so their arguments differ by a whole multiple of \(\pi\). The \(x\) dependence has cancelled.</span></li>
+</ol>
+<div class="eq"><div>\[ \int_{x_1}^{x_2}\!\dd x\,\sqrt{2m[E-V(x)]}=\big(n+\tfrac12\big)\pi\hbar\qquad(n=0,1,2,\dots) \]</div><small>(2.254), p. 106</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\sqrt{2m[E-V]}\)</td><td>classical momentum at \(x\)</td></tr>
+<tr><td>\(x_1,x_2\)</td><td>where a classical particle would turn round</td></tr>
+<tr><td>\(n\)</td><td>level number</td></tr>
+<tr><td>\(\tfrac12\)</td><td>two quarter-turns of \(\pi\), one from each soft edge</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Add up momentum times distance across the well. Only half-odd multiples of \(\pi\hbar\) are allowed.</dd>
+<dt>Physically</dt><dd>\(n+\frac12\) half waves fit between the turning points. You can find energy levels knowing only the classical motion.</dd>
+<dt>Experiment</dt><dd>Without the \(\frac12\) this is the rule of Wilson and Sommerfeld from 1915, \(\oint p\,\dd q=nh\), (2.255), which already accounted for hydrogen's lines ten years before quantum mechanics. The loop integral runs there and back, so it is twice ours.</dd>
+<dt>Everyday</dt><dd>Fitting waves in a bath: only certain slosh patterns keep going. The soft-edge correction has no bathtub version, since the tub has hard sides.</dd>
+</dl>
+
+<figure id="meet">
+<p class="readout" aria-live="polite"></p>
+<figcaption>An oscillator well, \(\hbar=m=\omega=1\). Red is the wave the left turning point demands. Blue is the wave the right turning point demands (its overall sign is free, and is chosen to fit best). They become one curve only when the total phase is \((n+\frac12)\) times 180°. For the oscillator this gives \(E=n+\frac12\), which happens to be exact.</figcaption>
+</figure>
+<script>
+const box = K.find("#meet");
+const chart = K.plot(box, { x: [-5, 5], y: [-3, 3], xlabel: "position x", ylabel: "u", height: 310 });
+const say = box.querySelector(".readout");
+const draw = energy => {
+  const edge = Math.sqrt(2 * energy), total = Math.PI * energy;
+  const so = x => (x * Math.sqrt(edge * edge - x * x) + edge * edge * (Math.asin(x / edge) + Math.PI / 2)) / 2;
+  const outside = x => (x * Math.sqrt(x * x - edge * edge) - edge * edge * Math.log((x + Math.sqrt(x * x - edge * edge)) / edge)) / 2;
+  const sign = Math.cos(total - Math.PI / 2) >= 0 ? 1 : -1;
+  const size = x => Math.abs(edge * edge - x * x) ** -0.25 * 1.4;
+  const inside = Array.from({ length: 500 }, (_, i) => edge * (-0.995 + 1.99 * i / 499));
+  const tails = Array.from({ length: 200 }, (_, i) => edge * 1.01 + (5 - edge * 1.01) * i / 199);
+  chart.clear().vline(-edge, "var(--soft)").vline(edge, "var(--soft)")
+    .line(inside.map(x => [x, 2 * size(x) * Math.cos(so(x) - Math.PI / 4)]), "var(--red)", 5)
+    .line(inside.map(x => [x, sign * 2 * size(x) * Math.cos(total - so(x) - Math.PI / 4)]), "var(--blue)", 2.5)
+    .line(tails.map(x => [-x, size(x) * Math.exp(-outside(x))]), "var(--red)", 3, "6 5")
+    .line(tails.map(x => [x, sign * size(x) * Math.exp(-outside(x))]), "var(--blue)", 3, "6 5")
+    .text(-edge - 0.1, 2.6, "x₁", "var(--ink)", "end").text(edge + 0.1, 2.6, "x₂");
+  const halves = total / Math.PI, off = Math.abs(halves - 0.5 - Math.round(halves - 0.5));
+  say.textContent = `E = ${energy.toFixed(2)}, total phase = ${halves.toFixed(2)} × 180°. ` + (off < 0.006 ? `The two agree: level n = ${Math.round(halves - 0.5)}.` : "The two demands disagree: no such state.");
+};
+K.slider(box, { label: "Energy E", min: 0.5, max: 8.5, step: 0.01, value: 4.2, format: v => v.toFixed(2) }, draw);
+draw(4.2);
+</script>
+
+<h3>The bouncing ball by WKB</h3>
+<p>The floor is a hard wall, so (2.254) does not apply directly: the wave cannot leak below \(x=0\). The book's way out: solve \(V=mg|x|\) on the whole line instead, where both edges are soft, and keep only the odd levels \(n_{\text{odd}}=1,3,5,\dots\), which vanish at \(x=0\).</p>
+<ol class="derive">
+<li>\[ \int_{-E/mg}^{E/mg}\!\dd x\sqrt{2m(E-mg|x|)}=(n_{\text{odd}}+\tfrac12)\pi\hbar \]<span>(2.260): condition (2.254) with turning points \(\pm E/mg\).</span></li>
+<li>\[ \int_0^{E/mg}\!\dd x\sqrt{2m(E-mgx)}=\tfrac12\big(2n-1+\tfrac12\big)\pi\hbar=(n-\tfrac14)\pi\hbar \]<span>(2.261). By symmetry half the integral, and the odd numbers are \(2n-1\) with \(n=1,2,3,\dots\)</span></li>
+<li>\[ \int_0^{E/mg}\!\dd x\sqrt{2m(E-mgx)}=\frac{\sqrt{2m}}{mg}\cdot\frac23E^{3/2} \]<span>Substitute \(s=E-mgx\), so \(\dd x=-\dd s/mg\), and integrate \(\sqrt s\) from 0 to \(E\).</span></li>
+<li>\[ E^{3/2}=\frac{3(n-\frac14)\pi}{2\sqrt2}\,\hbar g\sqrt m \]<span>Set equal and solve; \(mg/\sqrt{2m}=g\sqrt m/\sqrt2\).</span></li>
+<li>\[ E_n=\frac{\big[3(n-\frac14)\pi\big]^{2/3}}2\,(mg^2\hbar^2)^{1/3} \]<span>(2.262). Raise to the power \(2/3\): \((2\sqrt2)^{2/3}=2\).</span></li>
+</ol>
+<p>The \(-\frac14\) says one soft edge and one hard wall. Table 2.2 on p. 108 compares this with the exact Airy zeros. The code below rebuilds it.</p>
+
+<h2>Check it in numpy</h2>
+<p>First the counting of free states, then the barrier formula against a direct solution of the matching conditions.</p>
+<pre class="py">import numpy as np
+n = np.arange(-40, 41)
+nx, ny, nz = np.meshgrid(n, n, n)
+r2 = nx**2 + ny**2 + nz**2
+print("states with |n|^2 = 1:", np.sum(r2 == 1), "  = 14:", np.sum(r2 == 14))
+print("counted, 30 &lt; |n| &lt; 32:", np.sum((r2 &gt; 900) &amp; (r2 &lt; 1024)))
+print("shell volume:          ", round(4/3*np.pi*(32**3 - 30**3)))
+
+E, V0, d = 1.0, 2.0, 1.5                      # hbar = m = 1, d = 2a
+k, q = np.sqrt(2*E), np.sqrt(2*(V0 - E))
+# unknowns r, A, B, t with u = A exp(qx) + B exp(-qx) inside the wall
+M = np.array([[-1, 1, 1, 0], [1j*k, q, -q, 0],
+              [0, np.exp(q*d), np.exp(-q*d), -1], [0, q*np.exp(q*d), -q*np.exp(-q*d), -1j*k]])
+r, A, B, t = np.linalg.solve(M, [1, 1j*k, 0, 0])
+print("solved T:", round(abs(t)**2, 6), "  T + R:", round(abs(t)**2 + abs(r)**2, 6))
+print("formula: ", round(1/(1 + V0**2/(4*E*(V0-E))*np.sinh(q*d)**2), 6))</pre>
+<pre class="out">states with |n|^2 = 1: 6   = 14: 48
+counted, 30 &lt; |n| &lt; 32: 23978
+shell volume:           24161
+solved T: 0.055861   T + R: 1.0
+formula:  0.055861</pre>
+<p>Now the bouncing ball. In the unit of Table 2.2 the equation is \(-u''+zu=\epsilon u\) with \(u(0)=0\). Put it on a grid and the operator becomes a matrix whose eigenvalues are the levels.</p>
+<pre class="py">import numpy as np
+size, top = 2600, 13.0
+h = top/(size + 1)
+z = h*np.arange(1, size + 1)
+H = np.diag(2/h**2 + z) - np.diag(np.ones(size-1)/h**2, 1) - np.diag(np.ones(size-1)/h**2, -1)
+levels, waves = np.linalg.eigh(H)
+print(" n    WKB   matrix  zero crossings")
+for n in range(1, 7):
+    wkb = (1.5*np.pi*(n - 0.25))**(2/3)
+    u = waves[:, n-1]
+    u = u[np.abs(u) &gt; 1e-6]
+    print(f"{n:2d}  {wkb:.3f}   {levels[n-1]:.3f}   {np.sum(u[1:]*u[:-1] &lt; 0)}")
+
+hbar, m, g = 1.0546e-34, 1.675e-27, 9.81
+x0 = (hbar**2/(m**2*g))**(1/3)
+print("neutron heights, micrometres:", np.round(levels[:3]/2**(1/3)*x0*1e6, 1))</pre>
+<pre class="out"> n    WKB   matrix  zero crossings
+ 1  2.320   2.338   0
+ 2  4.082   4.088   1
+ 3  5.517   5.521   2
+ 4  6.784   6.787   3
+ 5  7.942   7.944   4
+ 6  9.021   9.023   5
+neutron heights, micrometres: [13.7 24.  32.4]</pre>
+<p>The WKB numbers are 0.8% low for the lowest level and nearly exact after that. In this unit (2.262) reads \([\tfrac32\pi(n-\tfrac14)]^{2/3}\), which is what the code uses.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Without any calculation: sketch a wave function for a well that is deep on the left half and shallow on the right half, for an energy above both floors. Where are the wiggles tighter, and where are they taller?</summary><p>On the deep side the spare energy \(E-V\) is larger. So the curvature is stronger and the wiggles are tighter there. By WKB the height goes as \(k^{-1/2}\), so they are also lower there. On the shallow side: long, tall wiggles. The particle is slow there, and you find it there more often.</p></details>
+<details class="ex"><summary>A scanning tunnelling microscope: electrons must cross a gap where \(V_0-E\approx4.5\) eV. By what factor does \(T\) drop when the gap grows by 0.1 nm? Use \(\hbar^2/2m=0.0381\) eV nm² for the electron.</summary><p>\(\kappa=\sqrt{4.5/0.0381}\) per nm \(=\sqrt{118.1}=10.9\) per nm. By (B.24), \(T\propto e^{-2\kappa\times\text{gap}}\). The extra factor is \(e^{-2(10.9)(0.1)}=e^{-2.17}=0.11\). Moving back by less than the size of an atom cuts the current by about nine.</p></details>
+<details class="ex"><summary>Use (2.254) to find the oscillator's levels.</summary><p>Turning points: \(\frac12m\omega^2x^2=E\), so \(x_{1,2}=\mp a\) with \(a=\sqrt{2E/m\omega^2}\). The integrand is \(\sqrt{2m(E-\frac12m\omega^2x^2)}=m\omega\sqrt{a^2-x^2}\). The integral \(\int_{-a}^a\sqrt{a^2-x^2}\,\dd x\) is the area of a half disc, \(\frac12\pi a^2\). So \(m\omega\cdot\frac12\pi\cdot\frac{2E}{m\omega^2}=\frac{\pi E}\omega=(n+\frac12)\pi\hbar\), giving \(E=(n+\frac12)\hbar\omega\). WKB is exact here, which is luck and not the rule.</p></details>
+<details class="ex"><summary>A box with two hard walls has \(kL=n\pi\) with \(n=1,2,\dots\) A well with two soft edges has total phase \((n+\frac12)\pi\) with \(n=0,1,\dots\) The bouncing ball has \((n-\frac14)\pi\) with \(n=1,2,\dots\) Explain all three with one rule about edges.</summary><p>Start counting from the lowest state. Two hard walls: the total phase is \(\pi\). One hard, one soft: \(\frac34\pi\). Two soft: \(\frac12\pi\). Each time a hard wall is replaced by a soft slope, the phase needed between the edges drops by \(\frac14\pi\), because the wave gets the missing 45° by leaking past the edge.</p></details>
+<details class="ex"><summary>A tennis ball (0.058 kg) bounces to 1 m. Which level \(n\) is it in? Why do you never see the steps?</summary><p>From (2.261) with step 3, \(n\approx\frac1{\pi\hbar}\frac{\sqrt{2m}}{mg}\frac23E^{3/2}\). With \(h=E/mg\) this is \(\frac{2\sqrt2}{3\pi}\,\frac{m\sqrt g\,h^{3/2}}\hbar\approx0.30\times\frac{0.058\times3.13}{1.05\times10^{-34}}\approx5\times10^{32}\). Since \(E\propto n^{2/3}\), one step changes the height by \(\frac23h/n\approx10^{-33}\) m. No instrument can resolve that, and the ball is never in a single level anyway.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: why can a trapped particle have only certain energies, while a free one can have any? Use the picture of a wave that wiggles in one region and must fade away in another.</p>
+<p class="where">Book problems to try next: 2.25 to 2.32, 2.35 and 2.36, pages 143 to 146. Problem 2.25 is the normalisation done above, 2.27 is the half oscillator (think of the bouncing ball), 2.31 asks for a sketch of an unbound linear potential, 2.35 counts states in two dimensions, and 2.36 is the third exercise above.</p>
