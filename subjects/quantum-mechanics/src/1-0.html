@@ -110,7 +110,7 @@ draw(1);
 <p class="where">More detail: <a href="#1-1">1.1</a> for scenes 1, 2 and 5, <a href="#1-2">1.2</a> for 3 and 6, <a href="#1-4">1.4</a> for 4, 7 and 9, <a href="#1-6">1.6</a> and <a href="#1-7">1.7</a> for 8.</p>
 
 <script>
-const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, chain, ray, sweep, twoWay, gauge, poles, barMagnet, view, sixWays, spaceArrow } = K.draw;
+const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, chain, ray, sweep, twoWay, gauge, poles, barMagnet, view, sixWays } = K.draw;
 
 const whyOneMagnet = t => many(23, i => { const x = 34 + (i % 8) * 46, y = 50 + Math.floor(i / 8) * 54, gone = part(t, 0.1 + i * 0.018, 0.16 + i * 0.018); return fade(1 - 0.8 * gone, barMagnet(x, y, 90, 30) + barMagnet(x + 15, y, 270, 30)) + fade(gone, words(x + 8, y + 7, "0", INK, 20)); })
   + words(205, 222, "46", BLUE, 24) + fade(part(t, 0.6, 0.66), words(255, 222, "= 0", INK, 24)) + words(425, 118, "+", INK, 34) + barMagnet(500, 106, 90, 84) + words(500, 222, "1", GOLD, 24)
@@ -309,10 +309,10 @@ const whyNoRoom = t => {
 const PAIRS = [["up / down", RED], ["right / left", BLUE], ["front / back", GREEN]];
 // Starts face on, like the flat sheet, and walks around until the third pair shows.
 const inSpace = t => {
-  const walk = ease(part(t, 0.12, 0.45)), see = view({ yaw: 32 * walk, pitch: 24 * walk });
+  const walk = ease(part(t, 0.12, 0.45)), see = view({ y: 138, size: 94, yaw: 32 * walk, pitch: 24 * walk });
   const toRight = 90 * ease(part(t, 0.5, 0.65)), toFront = 90 * ease(part(t, 0.78, 0.93));
   const tipInSpace = [Math.sin(rad(toRight)) * Math.cos(rad(toFront)), Math.cos(rad(toRight)), Math.sin(rad(toRight)) * Math.sin(rad(toFront))].map(value => 0.8 * value);
-  return sixWays(see, part(t, 0.24, 0.36)) + spaceArrow(see, tipInSpace);
+  return sixWays(see, part(t, 0.24, 0.36), tipInSpace);
 };
 const shareTable = t => PAIRS.map(([name, colour], i) => words(255 + i * 150, 38, name, colour, 16)).join("")
   + ["up atom", "right atom", "front atom"].map((name, row) => { const y = 72 + row * 72, shown = part(t, row * 0.25, row * 0.25 + 0.15); return fade(shown, words(170, y + 19, name, PAIRS[row][1], 17, "end") + PAIRS.map(([, colour], i) => { const share = i === row ? 1 : 0.5; return `<rect x="${200 + i * 150}" y="${y}" width="${110 * share}" height="26" fill="${colour}"/><rect x="${200 + i * 150}" y="${y}" width="110" height="26" fill="none" stroke="${INK}" stroke-width="2"/>` + words(255 + i * 150, y + 46, i === row ? "100%" : "50%", INK, 15); }).join("")); }).join("");
@@ -333,7 +333,7 @@ const onRightLine = (x, vertical, colour, shown, cast) => fade(shown, stroke(`M$
   + fade(cast, stroke(vertical ? `M${x} 53L${x + 46} 99` : `M${x + 92} 145L${x + 46} 99`, SOFT, 1.5, "3 4") + stroke(`M${x} 145L${x + 46} 99`, colour, 7) + words(x + 56, 108, "0.5", colour, 17, "start")));
 const whyQuarter = t => onRightLine(60, false, RED, part(t, 0, 0.04), part(t, 0.05, 0.12)) + onRightLine(260, true, GOLD, part(t, 0.12, 0.16), part(t, 0.17, 0.24)) + fade(part(t, 0.26, 0.3), words(425, 80, "shadows on", INK, 16, "start") + words(425, 104, "the “right” line", BLUE, 16, "start"))
   + (t > 0.3 ? meet(40, "right", BLUE, 0, 1, 100, part(t, 0.3, 0.5)) : "") + (t > 0.5 ? meet(260, "left", INK, 180, 0, 0, part(t, 0.5, 0.7)) : "") + (t > 0.7 ? meet(470, "front", GREEN, 90, 0.71, 50, part(t, 0.7, 0.92)) : "") + fade(part(t, 0.94, 1), ring(535, 190, 21));
-K.story("#s5", { height: 300, label: "Right, left, front and back differ only in where the hand of the down part points", steps: [
+K.story("#s5", { height: 330, label: "Right, left, front and back differ only in where the hand of the down part points", steps: [
   { say: "Up/down and right/left are two pairs. Space has a third one: <strong>front/back</strong>.", secs: 8, draw: inSpace },
   { say: "No direction in space is special, so all three behave alike. <strong>One pair is sure, the other two are 50/50.</strong>", secs: 4, draw: shareTable },
   { say: "Back to the sheet. A “right” atom never comes out left, so “left” has no shadow on “right”: they stand at <strong>90°</strong>.", secs: 3.5, draw: rightAngle },
