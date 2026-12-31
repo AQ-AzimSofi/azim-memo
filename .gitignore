@@ -1,0 +1,14 @@
+# The textbook is copyrighted: never publish it or anything extracted from it
+*.pdf
+/book/
+/pages/
+
+# Private study notes
+/CLAUDE.md
+/progress.md
+/course/RESUME.md
+
+# Temporary pages of the checker, and writing-tool records
+/course/_*.html
+.yomiyasu/
+__pycache__/
