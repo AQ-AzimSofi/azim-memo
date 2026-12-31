@@ -27,6 +27,9 @@ Equations do not count as text. Show them, and tie each symbol to the thing in t
 - **Never treat anything as obvious (当たり前).** A number, symbol, unit or word must not simply appear. Before it is used, show where it
   comes from: measured from the picture, computed in a visible step, or openly chosen ("we decide that the arrow has length 1"). This
   holds for small things too, such as 0.71, +1, ¼ or 50% = 0.5. Check every number on the page: could the reader ask "why that one?"
+- **Introduce the diagram too.** A new kind of picture (a dial, a graph, a pair of axes) needs its own step that says what each part of it
+  means before it carries an argument. When several things are related, put them all in one picture so that the relation can be seen.
+  Two different things never share a colour.
 - **Show how each conclusion was reached (なぜなぜ分析).** What we saw, what would happen if the other idea were true, what really happened,
   so that idea fails, therefore this one. Draw it, with the written chain behind a click. Say when the evidence does not settle it.
 - **Write each language from the idea.** Do not translate sentence by sentence. Japanese is simple, conversational and polite, with
