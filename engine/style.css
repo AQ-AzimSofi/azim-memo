@@ -18,6 +18,12 @@ button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg)}
 #nav a.done::after{content:" \2713";color:var(--red)}
 #nav summary{cursor:pointer;font-weight:600;padding:10px 0}
 #menu{display:none}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.entry>button{min-height:36px;width:36px;padding:0;border:0;background:none}
+.entry>button::before{content:"";display:inline-block;border:5px solid transparent;border-left:7px solid var(--soft)}
+.entry>button[aria-expanded=true]::before{transform:rotate(90deg) translate(2px,0)}
+.sections{grid-column:1/-1;margin:2px 0 8px 10px;border-left:2px solid var(--line)}
+#nav .section{padding:6px 8px 6px 12px;font-size:14px}
 main{padding:clamp(24px,4vw,52px) clamp(16px,4vw,56px) 90px}
 main>*{max-width:760px}
 h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 10px;font-weight:600;text-wrap:balance}

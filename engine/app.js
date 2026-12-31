@@ -13,7 +13,21 @@ const writeDone = ids => { try { localStorage.setItem(DONE_KEY, JSON.stringify(i
 
 const named = lesson => Lang.japaneseOnly ? Lang.both(`${lesson.number} ${lesson.title}`) : lesson.id.endsWith("-0") ? Lang.pair(`${lesson.number} ${lesson.title}`, `${lesson.number} この章の物語`) : `${lesson.number} ${lesson.title}`;
 const link = lesson => `<a href="#${lesson.id}" data-id="${lesson.id}">${named(lesson)}</a>`;
-nav.innerHTML = OUTLINE.map(chapter => `<details><summary>${Lang.native(chapter.title)}</summary>${chapter.lessons.map(link).join("")}</details>`).join("");
+// sections.js is written by the build: the headings of every page. "#1-0/3" is the third heading of page 1-0.
+const headingsOf = id => (window.SECTIONS?.[id] ?? []).map(([title, japanese], i) => `<a class="section" href="#${id}/${i + 1}">${japanese ? Lang.pair(title, japanese) : Lang.native(title)}</a>`).join("");
+const entry = lesson => {
+  const headings = headingsOf(lesson.id);
+  return `<div class="entry">${link(lesson)}${headings && `<button type="button" aria-expanded="false" aria-label="${Lang.japaneseOnly ? "見出しを開く" : "Show the sections"}"></button><div class="sections" hidden>${headings}</div>`}</div>`;
+};
+nav.innerHTML = OUTLINE.map(chapter => `<details><summary>${Lang.native(chapter.title)}</summary>${chapter.lessons.map(entry).join("")}</details>`).join("");
+const openSections = (button, open) => {
+  button.setAttribute("aria-expanded", open);
+  button.nextElementSibling.hidden = !open;
+};
+nav.querySelectorAll(".section").forEach(a => {
+  a.addEventListener("click", () => { if (a.hash === decodeURIComponent(location.hash)) scrollToHeading(a.hash.split("/")[1]); });
+});
+nav.querySelectorAll(".entry>button").forEach(button => { button.onclick = () => openSections(button, button.nextElementSibling.hidden); });
 document.title = document.getElementById("title").textContent = SUBJECT.title;
 menu.innerHTML = Lang.both("Contents");
 document.getElementById("lang").onclick = Lang.toggle;
@@ -22,10 +36,12 @@ menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("op
 
 const paintNav = id => {
   const done = readDone();
-  nav.querySelectorAll("a").forEach(a => {
+  nav.querySelectorAll("a[data-id]").forEach(a => {
     a.classList.toggle("done", done.includes(a.dataset.id));
     a.toggleAttribute("aria-current", a.dataset.id === id);
-    if (a.dataset.id === id) a.closest("details").open = true;
+    if (a.dataset.id !== id) return;
+    a.closest("details").open = true;
+    if (a.nextElementSibling) openSections(a.nextElementSibling, true);
   });
   nav.classList.remove("open");
   menu.setAttribute("aria-expanded", false);
@@ -45,9 +61,18 @@ const home = () => {
     + OUTLINE.map(chapter => `<h2>${Lang.native(chapter.title)}</h2><p>${Lang.native(chapter.about)}</p><p>${chapter.lessons.map(link).join("<br>")}</p>`).join("");
 };
 
+const scrollToHeading = number => {
+  const heading = main.querySelectorAll("h2")[number - 1];
+  if (!heading) return;
+  nav.classList.remove("open");
+  menu.setAttribute("aria-expanded", false);
+  heading.scrollIntoView();
+};
+
 const show = async () => {
+  const [id, heading] = (location.hash.slice(1) || "home").split("/");
+  if (heading && document.documentElement.dataset.ready === id) { scrollToHeading(heading); return; }
   leaveTasks.splice(0).forEach(task => task());
-  const id = location.hash.slice(1) || "home";
   const index = flat.findIndex(lesson => lesson.id === id);
   paintNav(id);
   Lang.use(null);
@@ -73,7 +98,9 @@ const show = async () => {
   paintDone();
   try { lessons[id].run(main, makeKit(main, task => leaveTasks.push(task))); } catch (error) { report(error.message); }
   document.documentElement.dataset.ready = id;
+  if (heading) scrollToHeading(heading);
 };
+renderMathInElement(nav, { delimiters: [{ left: "\\(", right: "\\)", display: false }], macros: { ...TEX_MACROS }, throwOnError: false, strict: "ignore" });
 addEventListener("hashchange", show);
 show();
 }
