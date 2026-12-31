@@ -666,8 +666,8 @@ AもBも決まるには？
 上の成分はそのままにして、下の成分の針だけを回します。4つの印で止めてみてください。それぞれ、どの棒が100%になりますか。
 = We can already write an atom's state as two numbers. Our example has parts 0.8 and 0.6, chosen because their squares add up to exactly 1.
 原子の状態は、もう2つの数で書けます。ここでは、上の成分が0.8、下の成分が0.6の矢印を例にします。2乗して足すと、ちょうど1になる数を選びました。
-= Can the <strong>machine</strong> be written as numbers too? It gives “up” or “down”. We agree to write up as +1 and down as −1.
-では、<strong>測る装置</strong>も数で書けるでしょうか。この装置で出る答えは「上」か「下」です。そこで、上を+1、下を−1と書くことに決めます。
+= Can the <strong>machine</strong> be written as numbers too? It only says “up” or “down”, so we agree to write up as +1 and down as −1.
+では、<strong>測る装置</strong>も数で書けるでしょうか。出る答えは「上」か「下」だけなので、上を+1、下を−1と書くことに決めます。
 = Now combine the two: <strong>multiply each part by its own reading</strong>. The up part stays, and the down part turns over.
 この2つを組み合わせて、<strong>それぞれの成分に、その値を掛けて</strong>みます。上の成分はそのままで、下の成分だけがひっくり返りました。
 = The machine has two facts: its two directions, and the reading for each. Multiplying each part by its own reading puts both facts into one calculation.
@@ -680,16 +680,18 @@ AもBも決まるには？
 これは自然の法則なの？
 = We try it: up part × (+1), down part × (−1).
 まずは、上の成分に+1、下の成分に−1を掛けて試してみます。
-= Written as a table, this calculation is a <strong>matrix</strong>. Go along one row: multiply, then add. A 0 means “do not mix in the other part”.
-この計算を表にしたものが<strong>行列</strong>です。横に1行ずつ見て、掛けてから足します。0は「もう一方の成分を混ぜない」という意味です。
-= Careful: the new arrow is <strong>not the atom after measuring</strong>. A real atom ends as up or as down. The matrix is only a calculation on paper.
-ここで注意です。新しい矢印は、<strong>測ったあとの原子ではありません</strong>。本物の原子は、上か下のどちらかになります。行列は、あくまで紙の上の計算です。
-= Then what is the new arrow good for? Compare it with the old one. Most arrows come out pointing elsewhere. Quiz: is there one that <strong>stays on its own line</strong>?
-では、新しい矢印は何の役に立つのでしょうか。元の矢印と比べてみます。たいていは向きが変わりますね。ここでクイズです。<strong>同じ線の上に残る矢印</strong>はあるでしょうか。
-= The first is “up”. It has no down part to turn over, so nothing changes. It is simply multiplied by <strong>+1</strong>.
-1つ目は「上」です。ひっくり返る下の成分がないので、何も変わりません。元の矢印を<strong>+1倍</strong>しただけです。
-= The second is “down”. It turns over, but it is still on the same line. It is the old arrow multiplied by <strong>−1</strong>.
-2つ目は「下」です。逆を向きますが、同じ線の上に残っています。元の矢印を<strong>−1倍</strong>したものです。
+= Written as a table, this calculation is a <strong>matrix</strong>: go along one row, multiply, then add. A 0 means “do not mix in the other part”.
+この計算を表にしたものが<strong>行列</strong>で、横に1行ずつ、掛けてから足します。0は「もう一方の成分を混ぜない」という意味です。
+= Careful: the new arrow is <strong>not the atom after measuring</strong>, which is either up or down. The matrix is only a calculation on paper.
+注意：本物の原子は、測ると上か下のどちらかになります。新しい矢印は<strong>測ったあとの原子ではなく</strong>、紙の上の計算の結果です。
+= Then what is the new arrow good for? Compare it with the old one: most arrows come out pointing elsewhere.
+では、新しい矢印は何の役に立つのでしょうか。元の矢印と比べると、たいていは向きが変わっています。
+= Quiz: is there an arrow that <strong>stays on its own line</strong>?
+ここでクイズです。<strong>同じ線の上に残る矢印</strong>はあるでしょうか。
+= The first is “up”: it has no down part to turn over. So nothing changes, and it is simply multiplied by <strong>+1</strong>.
+1つ目は「上」です。ひっくり返る下の成分がないので何も変わらず、元の矢印を<strong>+1倍</strong>しただけです。
+= The second is “down”: it turns over, but stays on the same line. It is the old arrow multiplied by <strong>−1</strong>.
+2つ目は「下」です。逆を向きますが同じ線の上に残っていて、元の矢印を<strong>−1倍</strong>したものです。
 = Yes. A chance is a part squared, and (−1)² = 1. So it is still 100% down.
 はい、「下」のままです。確率は成分の2乗で、(−1)² = 1だからです。下が出る確率は100%のまま変わりません。
 = The arrow turned over. Is it still “down”?
