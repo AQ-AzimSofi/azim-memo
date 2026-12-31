@@ -1,6 +1,10 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: Static site of azim-memo. A private bucket that only CloudFront can read.
 
+Parameters:
+  DomainName: { Type: String }
+  CertificateArn: { Type: String, Description: "Output of infra/certificate.yml" }
+
 Resources:
   Files:
     Type: AWS::S3::Bucket
@@ -28,6 +32,11 @@ Resources:
     Properties:
       DistributionConfig:
         Enabled: true
+        Aliases: [!Ref DomainName]
+        ViewerCertificate:
+          AcmCertificateArn: !Ref CertificateArn
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
         Comment: !Ref AWS::StackName
         DefaultRootObject: index.html
         HttpVersion: http2and3
@@ -69,4 +78,5 @@ Resources:
 Outputs:
   Bucket: { Value: !Ref Files }
   DistributionId: { Value: !Ref Site }
-  Url: { Value: !Sub "https://${Site.DomainName}" }
+  SiteAddress: { Value: !GetAtt Site.DomainName }
+  Url: { Value: !Sub "https://${DomainName}" }

@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: DNS records of azim-memo. Goes in the account that owns the domain.
+
+Parameters:
+  DomainName: { Type: String }
+  HostedZoneId: { Type: "AWS::Route53::HostedZone::Id" }
+  SiteAddress: { Type: String, Description: "CloudFront host name, without https://" }
+  ValidationName: { Type: String, Description: "CNAME name that the certificate asks for" }
+  ValidationValue: { Type: String, Description: "CNAME value that the certificate asks for" }
+
+Resources:
+  Records:
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      RecordSets:
+        - Name: !Ref ValidationName
+          Type: CNAME
+          TTL: "300"
+          ResourceRecords: [!Ref ValidationValue]
+        # Z2FDTNDATAQYW2 is the fixed zone id of every CloudFront address.
+        - Name: !Ref DomainName
+          Type: A
+          AliasTarget: { DNSName: !Ref SiteAddress, HostedZoneId: Z2FDTNDATAQYW2 }
+        - Name: !Ref DomainName
+          Type: AAAA
+          AliasTarget: { DNSName: !Ref SiteAddress, HostedZoneId: Z2FDTNDATAQYW2 }
