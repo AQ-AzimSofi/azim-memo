@@ -50,7 +50,7 @@ K.slider(box, { label: "Spread of place", min: .25, max: 2, step: .05, value: 1,
 draw(1);
 }
 {
-const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, chain, ray, sweep, twoWay, gauge, poles, barMagnet } = K.draw;
+const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, chain, ray, sweep, twoWay, gauge, poles, barMagnet, view, sixWays, spaceArrow } = K.draw;
 
 const whyOneMagnet = t => many(23, i => { const x = 34 + (i % 8) * 46, y = 50 + Math.floor(i / 8) * 54, gone = part(t, 0.1 + i * 0.018, 0.16 + i * 0.018); return fade(1 - 0.8 * gone, barMagnet(x, y, 90, 30) + barMagnet(x + 15, y, 270, 30)) + fade(gone, words(x + 8, y + 7, "0", INK, 20)); })
   + words(205, 222, "46", BLUE, 24) + fade(part(t, 0.6, 0.66), words(255, 222, "= 0", INK, 24)) + words(425, 118, "+", INK, 34) + barMagnet(500, 106, 90, 84) + words(500, 222, "1", GOLD, 24)
@@ -247,13 +247,12 @@ const whyNoRoom = t => {
     + fade(part(t, 0.62, 0.68), words(360, 138, "on the “right” line", BLUE, 16, "start") + gauge(382, 178, true, 1, BLUE)) + fade(part(t, 0.74, 0.8), words(360, 230, "what really happens", INK, 16, "start") + gauge(382, 270, true, 0.5, BLUE)) + fade(part(t, 0.86, 0.93), cross(365, 148, 150, 50));
 };
 const PAIRS = [["up / down", RED], ["right / left", BLUE], ["front / back", GREEN]];
-const ROOM = { up: [320, 45], right: [470, 155], front: [235, 240], down: [320, 265], left: [170, 155], back: [405, 70] };
+// Starts face on, like the flat sheet, and walks around until the third pair shows.
 const inSpace = t => {
-  const at = name => ROOM[name], tour = ["up", "right", "front", "up"], leg = Math.min(2, Math.floor(3 * t)), p = ease(part(3 * t - leg, 0.25, 0.8));
-  const tipAt = [0, 1].map(k => 320 * (k === 0) + 155 * (k === 1) + 0.72 * (blend(at(tour[leg])[k], at(tour[leg + 1])[k], p) - (k ? 155 : 320)));
-  return [["up", "down", RED], ["right", "left", BLUE], ["front", "back", GREEN]].map(([from, to, colour]) => stroke(`M${at(from).join(" ")}L${at(to).join(" ")}`, colour, 3)).join("")
-    + words(320, 34, "up", RED, 18) + words(320, 290, "down", RED, 18) + words(498, 161, "right", BLUE, 18) + words(142, 161, "left", BLUE, 18) + words(212, 262, "front", GREEN, 18) + words(430, 66, "back", GREEN, 18)
-    + dot(320, 155, INK, 7) + K.arrow(320, 155, ...tipAt, INK, 7);
+  const walk = ease(part(t, 0.12, 0.45)), see = view({ yaw: 32 * walk, pitch: 24 * walk });
+  const toRight = 90 * ease(part(t, 0.5, 0.65)), toFront = 90 * ease(part(t, 0.78, 0.93));
+  const tipInSpace = [Math.sin(rad(toRight)) * Math.cos(rad(toFront)), Math.cos(rad(toRight)), Math.sin(rad(toRight)) * Math.sin(rad(toFront))].map(value => 0.8 * value);
+  return sixWays(see, part(t, 0.24, 0.36)) + spaceArrow(see, tipInSpace);
 };
 const shareTable = t => PAIRS.map(([name, colour], i) => words(255 + i * 150, 38, name, colour, 16)).join("")
   + ["up atom", "right atom", "front atom"].map((name, row) => { const y = 72 + row * 72, shown = part(t, row * 0.25, row * 0.25 + 0.15); return fade(shown, words(170, y + 19, name, PAIRS[row][1], 17, "end") + PAIRS.map(([, colour], i) => { const share = i === row ? 1 : 0.5; return `<rect x="${200 + i * 150}" y="${y}" width="${110 * share}" height="26" fill="${colour}"/><rect x="${200 + i * 150}" y="${y}" width="110" height="26" fill="none" stroke="${INK}" stroke-width="2"/>` + words(255 + i * 150, y + 46, i === row ? "100%" : "50%", INK, 15); }).join("")); }).join("");
@@ -275,7 +274,7 @@ const onRightLine = (x, vertical, colour, shown, cast) => fade(shown, stroke(`M$
 const whyQuarter = t => onRightLine(60, false, RED, part(t, 0, 0.04), part(t, 0.05, 0.12)) + onRightLine(260, true, GOLD, part(t, 0.12, 0.16), part(t, 0.17, 0.24)) + fade(part(t, 0.26, 0.3), words(425, 80, "shadows on", INK, 16, "start") + words(425, 104, "the “right” line", BLUE, 16, "start"))
   + (t > 0.3 ? meet(40, "right", BLUE, 0, 1, 100, part(t, 0.3, 0.5)) : "") + (t > 0.5 ? meet(260, "left", INK, 180, 0, 0, part(t, 0.5, 0.7)) : "") + (t > 0.7 ? meet(470, "front", GREEN, 90, 0.71, 50, part(t, 0.7, 0.92)) : "") + fade(part(t, 0.94, 1), ring(535, 190, 21));
 K.story("#s5", { height: 300, label: "Right, left, front and back differ only in where the hand of the down part points", steps: [
-  { say: "Up/down and right/left are two pairs. Space has a third one: <strong>front/back</strong>.", secs: 6, draw: inSpace },
+  { say: "Up/down and right/left are two pairs. Space has a third one: <strong>front/back</strong>.", secs: 8, draw: inSpace },
   { say: "No direction in space is special, so all three behave alike. <strong>One pair is sure, the other two are 50/50.</strong>", secs: 4, draw: shareTable },
   { say: "Back to the sheet. A “right” atom never comes out left, so “left” has no shadow on “right”: they stand at <strong>90°</strong>.", secs: 3.5, draw: rightAngle },
   { say: "Compare their parts. The up part is the same. <strong>Only the sign of the down part differs.</strong>", secs: 3, draw: t => twoParts(110, "right", BLUE, 1, part(t, 0, 0.3)) + twoParts(420, "left", INK, -1, part(t, 0.4, 0.7)) },
