@@ -9,8 +9,7 @@ A template for learning hard material through animations, with as few words as p
 
 ## Read
 
-Download the repository and open `subjects/quantum-mechanics/index.html` in a browser. It needs no server and no internet.
-For the other subject, open `subjects/愛するということ/index.html`. Start with the story of chapter 1. In quantum mechanics, the button at the top right switches the language.
+Download the repository and open `index.html` in a browser, then choose a subject. It needs no server and no internet. Start with the story of chapter 1. In quantum mechanics, the button at the top right switches the language.
 
 The contents list shows the sections of the open page. Every page and section has its own address, such as `index.html#2-3` or
 `index.html#2-3/4` for its fourth section, so an ordinary browser bookmark brings you back to the same place.
@@ -44,6 +43,19 @@ node tools/check.mjs <name> 1-0 --shot shots
 
 The check presses every button, switches the language at three window widths, and reports anything that moved or has no Japanese.
 The tools need Node, Python and Chrome in its default Windows location.
+
+## Publish
+
+The site is a private S3 bucket behind CloudFront, described in `infra/site.yml`. The AWS profile is `personal` unless `AWS_PROFILE` is set.
+
+```
+aws cloudformation deploy --stack-name azim-memo --template-file infra/site.yml --profile personal --region ap-northeast-1
+node tools/deploy.mjs --dry-run
+node tools/deploy.mjs
+```
+
+The first line is needed once, and again when `infra/site.yml` changes. The second lists the files that would be public. The third publishes them,
+and only from `main` as it is on GitHub. Only the files matched by `PUBLIC_FILES` in `tools/deploy.mjs` are uploaded, so the books and private notes stay local.
 
 ## Add a picture
 
