@@ -9,14 +9,27 @@ permissions:
   contents: read
 
 jobs:
+  subjects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: list
+        run: ls -d subjects/[!_]*/ | xargs -d '\n' -n 1 basename | jq -Rnc '"names=\([inputs])"' -r | tee -a "$GITHUB_OUTPUT"
+
   pages:
+    needs: subjects
     # The build tools look for Chrome in its Windows location.
     runs-on: windows-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        subject: [quantum-mechanics, 愛するということ]
+        subject: ${{ fromJSON(needs.subjects.outputs.names) }}
     defaults:
       run:
         shell: bash
