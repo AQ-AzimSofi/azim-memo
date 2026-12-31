@@ -1,0 +1,269 @@
+<p class="lead">A matrix is an action: put a vector in, get a vector out. For most vectors the action changes the direction. An <strong>eigenvector</strong> is a vector whose direction is not changed, only its length, and the <strong>eigenvalue</strong> is the stretch factor. Quantum mechanics says that every measurement is a matrix and its possible results are the eigenvalues.</p>
+
+<aside><p>You need: <a href="#0-2">complex numbers</a> and <a href="#0-3">inner products and bases</a>. If you take only one thing from this chapter into the book, take the section on eigenvectors below.</p></aside>
+
+<h2>A matrix is an action, and its columns tell you what it does</h2>
+<div class="eq"><div>\[ \gamma_i=\sum_j X_{ij}\,\alpha_j \]</div><small>used in 1.3, (1.79)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Example</th></tr>
+<tr><td>\(\alpha_j\)</td><td>component \(j\) of the vector going in</td><td>\((1,0)\)</td></tr>
+<tr><td>\(X_{ij}\)</td><td>the entry in row \(i\), column \(j\)</td><td>\(X=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</td></tr>
+<tr><td>\(\gamma_i\)</td><td>component \(i\) of the vector coming out</td><td>\((2,1)\)</td></tr>
+</table>
+<p>To compute it, go along a row, multiply by the matching entries of the vector, and add. For this example and any vector:</p>
+\[ \begin{pmatrix}2&1\\1&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2x+y\\x+2y\end{pmatrix}=x\begin{pmatrix}2\\1\end{pmatrix}+y\begin{pmatrix}1\\2\end{pmatrix} \]
+<p>The last form is the one to picture. The first column is where \((1,0)\) goes, and the second column is where \((0,1)\) goes. Everything else follows, because the action is <strong>linear</strong>: \(X(c\,\alpha+d\,\beta)=c\,X\alpha+d\,X\beta\).</p>
+<dl class="read">
+<dt>In words</dt><dd>Know what the machine does to each basis vector and you know what it does to all vectors.</dd>
+<dt>Physically</dt><dd>In the book an <strong>operator</strong> is such an action on states: move it, turn it, let time pass, or ask it a question.</dd>
+<dt>Experiment</dt><dd>A half-silvered mirror takes the two amplitudes of the incoming paths and gives the two of the outgoing paths. It is a 2×2 matrix, and optics labs write it so.</dd>
+<dt>Everyday</dt><dd>Turning, stretching and mirroring a picture in an image editor are 2×2 matrices applied to every point.</dd>
+</dl>
+
+<h2>An eigenvector is a direction the action leaves alone</h2>
+<p>Feed the matrix above two vectors.</p>
+\[ \begin{pmatrix}2&1\\1&2\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix},\qquad\qquad \begin{pmatrix}2&1\\1&2\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}3\\3\end{pmatrix}=3\begin{pmatrix}1\\1\end{pmatrix} \]
+<p>The first came out pointing somewhere else. The second came out along the same line, three times as long. For that vector the whole matrix is just the number 3. So \((1,1)\) is an eigenvector of this matrix, and 3 is its eigenvalue. "Eigen" is German for "own": these are the matrix's own directions.</p>
+<div class="eq"><div>\[ A\,\ket{v}=\lambda\,\ket{v},\qquad \ket v\ne0 \]</div><small>used in 1.2, (1.19), and everywhere after</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In the example</th></tr>
+<tr><td>\(A\)</td><td>the matrix, the action</td><td>\(\begin{pmatrix}2&1\\1&2\end{pmatrix}\)</td></tr>
+<tr><td>\(\ket v\)</td><td>the eigenvector: a special input</td><td>\((1,1)\), or \((5,5)\), or \((-1,-1)\)</td></tr>
+<tr><td>\(\lambda\)</td><td>the eigenvalue: one plain number</td><td>3</td></tr>
+</table>
+<aside><p>An eigenvector is not the same as a unit vector. A unit vector is any vector of length 1. We usually rescale eigenvectors to length 1 because it is convenient, but what makes them special is the direction. Every multiple of an eigenvector is an eigenvector with the same eigenvalue.</p></aside>
+<dl class="read">
+<dt>In words</dt><dd>Acting with \(A\) on this vector does the same as multiplying it by a number.</dd>
+<dt>Physically</dt><dd>If \(A\) is the matrix of a measurement, an eigenvector is a state for which the result is certain, and the eigenvalue is that result.</dd>
+<dt>Experiment</dt><dd>The sharp colours of a gas lamp. They come from differences between the eigenvalues of the atom's energy matrix, and only from those.</dd>
+<dt>Everyday</dt><dd>Spin a globe. Every point moves, except those on the axis. The axis is an eigenvector of the rotation, with eigenvalue 1. Also: hang two equal pendulums from one slack string. Start them carelessly and the motion wanders from one to the other. Start them swinging together, or exactly opposite, and they keep that pattern. Those two patterns are eigenvectors; an exercise below has the matrix.</dd>
+</dl>
+
+<figure id="hunt">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Blue goes in, red comes out. As blue runs round the dashed circle, red runs round the solid curve. Hunt for the angles where red and blue lie on one line. The stretch has two such lines, the flip has two, the shear has one, and the turn has none among real arrows.</figcaption>
+</figure>
+<script>
+const box = K.find("#hunt");
+const picture = K.svg(box, 680, 360, "A vector and the vector the matrix makes from it");
+const say = box.querySelector(".readout");
+const c40 = Math.cos(40 * Math.PI / 180), s40 = Math.sin(40 * Math.PI / 180);
+const machines = { Stretch: [[2, 1], [1, 2]], Flip: [[0, 1], [1, 0]], Shear: [[1, 1], [0, 1]], "Turn by 40°": [[c40, -s40], [s40, c40]] };
+const chosen = { name: "Stretch" };
+const act = (m, [x, y]) => [m[0][0] * x + m[0][1] * y, m[1][0] * x + m[1][1] * y];
+const X = v => 220 + 55 * v, Y = v => 180 - 55 * v;
+const loop = f => Array.from({ length: 121 }, (_, i) => f([Math.cos(i * Math.PI / 60), Math.sin(i * Math.PI / 60)])).map(([x, y], i) => `${i ? "L" : "M"}${X(x)} ${Y(y)}`).join("");
+const draw = () => {
+  const m = machines[chosen.name], t = angle.value * Math.PI / 180, v = [Math.cos(t), Math.sin(t)], w = act(m, v);
+  const size = Math.hypot(...w), cross = v[0] * w[1] - v[1] * w[0], dot = v[0] * w[0] + v[1] * w[1], found = Math.abs(cross) < 1e-9;
+  const entry = n => Number.isInteger(n) ? n : n.toFixed(2);
+  picture.innerHTML = `<path d="M40 ${Y(0)}H400M${X(0)} 5V355" stroke="var(--line)"/><path d="${loop(p => p)}" fill="none" stroke="var(--blue)" stroke-dasharray="4 5"/><path d="${loop(p => act(m, p))}" fill="none" stroke="var(--red)" opacity=".55"/>`
+    + (found ? `<path d="M${X(-3 * v[0])} ${Y(-3 * v[1])}L${X(3 * v[0])} ${Y(3 * v[1])}" stroke="var(--gold)" stroke-width="3" stroke-dasharray="8 6"/>` : "")
+    + K.arrow(X(0), Y(0), X(w[0]), Y(w[1]), "var(--red)", 7) + K.arrow(X(0), Y(0), X(v[0]), Y(v[1]), "var(--blue)", 4)
+    + `<text x="450" y="70">${chosen.name}: the matrix is</text><path d="M462 88h-8v64h8M592 88h8v64h-8" fill="none" stroke="var(--ink)" stroke-width="2"/>`
+    + m.map((row, i) => row.map((n, j) => `<text x="${492 + 70 * j}" y="${112 + 30 * i}" text-anchor="middle" style="font-size:18px">${entry(n)}</text>`).join("")).join("")
+    + `<text x="450" y="195" style="fill:var(--blue)">in: (${v[0].toFixed(2)}, ${v[1].toFixed(2)})</text><text x="450" y="222" style="fill:var(--red)">out: (${w[0].toFixed(2)}, ${w[1].toFixed(2)})</text>`;
+  say.textContent = found ? `Eigenvector. Same line, eigenvalue ${(Math.sign(dot) * size).toFixed(0)}.` : `Not an eigenvector: the output is turned by ${Math.abs(Math.atan2(cross, dot) * 180 / Math.PI).toFixed(0)}°.`;
+};
+const angle = K.slider(box, { label: "Direction of the input", min: 0, max: 180, step: 1, value: 20, format: v => v + "°" }, () => draw());
+Object.keys(machines).forEach(name => K.button(box, name, () => { chosen.name = name; draw(); }));
+draw();
+</script>
+
+<h2>How to find them: a full example by hand</h2>
+<p>Hunting with a slider does not scale. Here is the method, on \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\). We want a number \(\lambda\) and a non-zero vector \((x,y)\).</p>
+<ol class="derive">
+<li>\[ 2x+y=\lambda x,\qquad x+2y=\lambda y \]<span>Write \(A\ket v=\lambda\ket v\) line by line.</span></li>
+<li>\[ (2-\lambda)x+y=0,\qquad x+(2-\lambda)y=0 \]<span>Move everything to the left. In matrix form this is \((A-\lambda1)\ket v=0\), where 1 is the identity matrix.</span></li>
+<li>\[ y=-(2-\lambda)x \]<span>Solve the first equation for \(y\).</span></li>
+<li>\[ x-(2-\lambda)^2x=0\quad\Rightarrow\quad\big[1-(2-\lambda)^2\big]\,x=0 \]<span>Put it into the second.</span></li>
+<li>\[ (2-\lambda)^2=1 \]<span>If \(x\) were 0, then \(y\) would be 0 too, and we want a non-zero vector. So the bracket must be zero. Only special values of \(\lambda\) allow a solution.</span></li>
+<li>\[ 2-\lambda=\pm1\quad\Rightarrow\quad\lambda=1\ \text{or}\ \lambda=3 \]<span>Take the root. These are the two eigenvalues.</span></li>
+<li>\[ \lambda=3:\ y=x\ \to\ \tfrac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\qquad \lambda=1:\ y=-x\ \to\ \tfrac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix} \]<span>Put each \(\lambda\) back into \(y=-(2-\lambda)x\). The length is free, so choose 1.</span></li>
+<li>\[ \begin{pmatrix}2&1\\1&2\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix} \]<span>Always check by multiplying. Eigenvalue 1: unchanged. And the two eigenvectors are perpendicular, which is no accident.</span></li>
+</ol>
+
+<h3>The same method for any 2×2 matrix gives the determinant</h3>
+<ol class="derive">
+<li>\[ (a-\lambda)x+by=0,\qquad cx+(d-\lambda)y=0 \]<span>The two lines of \((A-\lambda1)\ket v=0\) for \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\).</span></li>
+<li>\[ \big[(a-\lambda)(d-\lambda)-bc\big]\,x=0 \]<span>Multiply the first line by \((d-\lambda)\), the second by \(b\), and subtract. The \(y\) terms cancel.</span></li>
+<li>\[ \big[(a-\lambda)(d-\lambda)-bc\big]\,y=0 \]<span>Multiply the second line by \((a-\lambda)\), the first by \(c\), and subtract. The \(x\) terms cancel.</span></li>
+<li>\[ \det(A-\lambda1)=(a-\lambda)(d-\lambda)-bc=0 \]<span>\(x\) and \(y\) are not both zero, so the bracket is. This combination is called the <strong>determinant</strong>.</span></li>
+</ol>
+<div class="eq"><div>\[ \det(A-\lambda1)=0 \]</div><small>used in 1.5, (1.177)</small></div>
+<p>The determinant of \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\) is \(ad-bc\). Its meaning: the factor by which the action changes areas, with a minus sign if it also mirrors. Determinant zero means the plane is squashed onto a line, so some non-zero vector is sent to zero. That is just what we need \(A-\lambda1\) to do. For an \(N\times N\) matrix the condition is an equation of degree \(N\), with \(N\) solutions if repeated ones are counted and complex ones allowed.</p>
+
+<h2>Why eigenvectors are worth finding: the matrix becomes numbers</h2>
+<p>Suppose you must apply \(A\) a hundred times. Write the starting vector as a sum of eigenvectors. Each part only gets multiplied by its own number.</p>
+<ol class="derive">
+<li>\[ \begin{pmatrix}1\\0\end{pmatrix}=\tfrac12\begin{pmatrix}1\\1\end{pmatrix}+\tfrac12\begin{pmatrix}1\\-1\end{pmatrix} \]<span>Break the vector into the two own directions.</span></li>
+<li>\[ A^n\begin{pmatrix}1\\0\end{pmatrix}=\tfrac12\,3^n\begin{pmatrix}1\\1\end{pmatrix}+\tfrac12\,1^n\begin{pmatrix}1\\-1\end{pmatrix} \]<span>Each application multiplies the first part by 3 and the second by 1. No matrix products are needed.</span></li>
+</ol>
+<p>Chapter 2 is this idea applied to time. The state is broken into eigenvectors of the energy matrix, and each part just turns at its own rate.</p>
+
+<figure id="repeat">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Apply the matrix again and again. The gold lines are the two eigenvector directions. The red and blue parts along them do not mix: one is multiplied by 3 each time, the other by 1. So the arrow leans over to the first direction. The picture is zoomed out at each step to fit. Start exactly at 135° and it never leaves the other line.</figcaption>
+</figure>
+<script>
+const box = K.find("#repeat");
+const picture = K.svg(box, 660, 340, "A vector and its two eigenvector parts after repeated application of a matrix");
+const say = box.querySelector(".readout");
+const state = { steps: 0 };
+const s = Math.SQRT1_2;
+const draw = () => {
+  const t = start.value * Math.PI / 180, p = s * (Math.cos(t) + Math.sin(t)), q = s * (Math.cos(t) - Math.sin(t));
+  const big = p * 3 ** state.steps, small = q, total = [s * (big + small), s * (big - small)], size = Math.hypot(...total), zoom = 135 / size;
+  const X = v => 220 + zoom * v, Y = v => 175 - zoom * v;
+  picture.innerHTML = `<path d="M100 295L340 55M100 55L340 295" stroke="var(--gold)" stroke-width="2" stroke-dasharray="7 6"/><text x="348" y="50">× 3 each time</text><text x="348" y="308">× 1 each time</text>`
+    + K.arrow(X(0), Y(0), X(s * big), Y(s * big), "var(--red)", 7) + K.arrow(X(0), Y(0), X(s * small), Y(-s * small), "var(--blue)", 7) + K.arrow(X(0), Y(0), X(total[0]), Y(total[1]), "var(--ink)", 4)
+    + `<text x="460" y="140" style="fill:var(--red)">part 1: ${big.toFixed(2)}</text><text x="460" y="168" style="fill:var(--blue)">part 2: ${small.toFixed(2)}</text><text x="460" y="196">length: ${size.toFixed(2)}</text>`;
+  say.textContent = `After ${state.steps} application${state.steps === 1 ? "" : "s"}: direction ${(Math.atan2(total[1], total[0]) * 180 / Math.PI).toFixed(1)}°`;
+};
+const start = K.slider(box, { label: "Starting direction", min: 0, max: 180, step: 1, value: 125, format: v => v + "°" }, () => { state.steps = 0; draw(); });
+K.button(box, "Apply the matrix", () => { state.steps = Math.min(12, state.steps + 1); draw(); });
+K.button(box, "Start again", () => { state.steps = 0; draw(); });
+draw();
+</script>
+
+<h2>Two matrices in a row make one matrix</h2>
+<div class="eq"><div>\[ (XY)_{ij}=\sum_k X_{ik}\,Y_{kj} \]</div><small>used in 1.3, (1.77)</small></div>
+<ol class="derive">
+<li>\[ \beta_k=\sum_jY_{kj}\alpha_j \]<span>First \(Y\) acts. The one next to the vector goes first, so read from right to left.</span></li>
+<li>\[ \gamma_i=\sum_kX_{ik}\beta_k=\sum_k\sum_jX_{ik}Y_{kj}\alpha_j \]<span>Then \(X\) acts on the result.</span></li>
+<li>\[ \gamma_i=\sum_j\Big(\sum_kX_{ik}Y_{kj}\Big)\alpha_j \]<span>Change the order of adding. The bracket is the matrix that does both at once.</span></li>
+</ol>
+<p>The <strong>inverse</strong> \(X^{-1}\) undoes \(X\): \(X^{-1}X=XX^{-1}=1\). It exists only if \(\det X\ne0\), because you cannot undo a squash. For 2×2:</p>
+\[ \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix} \]
+<p>The <strong>trace</strong> is the sum of the diagonal, \(\tr X=\sum_iX_{ii}\), (1.170). Two facts about it are used often. First, \(\tr(XY)=\tr(YX)\), because \(\sum_i\sum_kX_{ik}Y_{ki}\) is the same double loop with the two factors swapped. Second, for 2×2, multiply out \(\det(A-\lambda1)=\lambda^2-(a+d)\lambda+(ad-bc)\) and compare with \((\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2\). So</p>
+\[ \tr A=\lambda_1+\lambda_2,\qquad \det A=\lambda_1\lambda_2. \]
+<p>Test it on the example: \(2+2=3+1\) and \(4-1=3\times1\). It is a quick check on any eigenvalue calculation, and it holds in any dimension.</p>
+
+<h2>Order matters, and the commutator measures how much</h2>
+<div class="eq"><div>\[ \comm AB=AB-BA \]</div><small>used in 1.4, (1.115a)</small></div>
+<p>Turn right and then walk a step, or walk and then turn right: you end in different places. If \(\comm AB=0\) the order is irrelevant and the matrices <strong>commute</strong>. An example with the two most used matrices of chapter 1:</p>
+\[ \begin{gathered}\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\\[4pt] \sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad \sigma_z\sigma_x=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad \comm{\sigma_x}{\sigma_z}=\begin{pmatrix}0&-2\\2&0\end{pmatrix}\end{gathered} \]
+<dl class="read">
+<dt>In words</dt><dd>Do B then A, subtract do A then B, and see what is left.</dd>
+<dt>Physically</dt><dd>If two measurements commute, there are states with certain results for both. If they do not, knowing one spoils the other. The uncertainty relation in section 1.4 puts a number on it.</dd>
+<dt>Experiment</dt><dd>The three magnets of section 1.1: measuring spin along x destroys the earlier result along z.</dd>
+<dt>Everyday</dt><dd>Socks and shoes. The order of two actions often matters. What has no everyday match is that <em>measuring</em> is such an action.</dd>
+</dl>
+<h3>Why commuting matrices share eigenvectors</h3>
+<ol class="derive">
+<li>\[ A\ket v=\lambda\ket v,\qquad AB=BA \]<span>What we are given.</span></li>
+<li>\[ A(B\ket v)=B(A\ket v)=\lambda\,(B\ket v) \]<span>Swap the order, use the eigenvector, move the number out. So \(B\ket v\) is also an eigenvector of \(A\) with the same \(\lambda\), or it is zero.</span></li>
+<li>\[ B\ket v=\mu\ket v \]<span>If only one direction belongs to \(\lambda\), then \(B\ket v\) must lie along \(\ket v\). That makes \(\ket v\) an eigenvector of \(B\) too.</span></li>
+</ol>
+<p>When several independent directions share one eigenvalue, it is called <strong>degenerate</strong>. Then the last step needs a careful choice of directions within that set. Section 1.4 treats it.</p>
+
+<h2>Hermitian matrices: real eigenvalues, perpendicular eigenvectors</h2>
+<p>The dagger \(A^\dagger\) means transpose and conjugate: \((A^\dagger)_{ij}=A_{ji}^*\). Its use is to move a matrix to the other side of an inner product. A matrix is <strong>Hermitian</strong> if \(A=A^\dagger\). For real entries that means symmetric across the diagonal.</p>
+<div class="eq"><div>\[ A=A^\dagger\quad\Rightarrow\quad \lambda\ \text{real},\qquad \braket{v}{w}=0\ \text{when}\ \lambda_v\ne\lambda_w \]</div><small>used in 1.3, (1.58), (1.59)</small></div>
+<ol class="derive">
+<li>\[ A\ket v=\lambda_v\ket v\quad\Rightarrow\quad\mel wAv=\lambda_v\braket wv \]<span>Take the inner product of the eigenvector equation with \(\ket w\).</span></li>
+<li>\[ A\ket w=\lambda_w\ket w\quad\Rightarrow\quad\bra wA=\lambda_w^*\bra w \]<span>Take the dagger of the equation for \(w\). The number gets a star, and \(A^\dagger=A\).</span></li>
+<li>\[ \mel wAv=\lambda_w^*\braket wv \]<span>The same number as in the first line, computed by letting \(A\) act to the left.</span></li>
+<li>\[ (\lambda_v-\lambda_w^*)\braket wv=0 \]<span>Subtract. This is the book's (1.57). Now look at two cases.</span></li>
+<li>\[ w=v:\quad(\lambda_v-\lambda_v^*)\braket vv=0\ \Rightarrow\ \lambda_v=\lambda_v^* \]<span>The squared length is not zero, so the bracket is. A number equal to its conjugate is real.</span></li>
+<li>\[ \lambda_v\ne\lambda_w:\quad\braket wv=0 \]<span>Now the bracket is not zero, so the inner product is.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>A matrix that equals its own mirrored conjugate stretches space along perpendicular axes, by real amounts.</dd>
+<dt>Physically</dt><dd>Instruments show real numbers, and states with different certain results must be fully distinguishable, which means perpendicular. Hermitian matrices have both properties. That is why observables are Hermitian.</dd>
+<dt>Experiment</dt><dd>Atoms prepared to give "up" for certain never give "down" in the same test.</dd>
+<dt>Everyday</dt><dd>Press a rubber sheet and it becomes longer along one line and shorter along the line at right angles. The matrix of stretches is symmetric, and those two lines are its eigenvectors.</dd>
+</dl>
+
+<h2>Unitary matrices turn without stretching</h2>
+<div class="eq"><div>\[ U^\dagger U=1 \]</div><small>used in 1.5, (1.158), and 2.1, (2.11)</small></div>
+<p>If \(\ket\alpha\) becomes \(U\ket\alpha\), its squared length becomes \(\bra\alpha U^\dagger U\ket\alpha=\braket\alpha\alpha\). Nothing is stretched. In fact every inner product is kept. The real case is a rotation or a mirror. The columns of \(U\) form an orthonormal basis, because \(U^\dagger U=1\) written out says that column \(i\) and column \(j\) have inner product \(\delta_{ij}\).</p>
+<dl class="read">
+<dt>In words</dt><dd>U dagger undoes U.</dd>
+<dt>Physically</dt><dd>Chances always add to 1. Anything that happens to an undisturbed state (moving, turning, waiting) must keep its length, so it is unitary.</dd>
+<dt>Experiment</dt><dd>A mirror setup that loses no light: whatever the arrangement, the counts at all exits add up to the photons sent in.</dd>
+<dt>Everyday</dt><dd>Turning a photograph changes no distances in it.</dd>
+</dl>
+
+<h2>Diagonalising: use the eigenvectors as your axes</h2>
+<p>In the basis of its own eigenvectors a Hermitian matrix is only a list of numbers on the diagonal.</p>
+<div class="eq"><div>\[ A=\sum_i\lambda_i\,\ketbra{v_i}{v_i}=U\begin{pmatrix}\lambda_1&&\\&\lambda_2&\\&&\ddots\end{pmatrix}U^\dagger \]</div><small>used in 1.3, (1.88), and 1.5</small></div>
+<ol class="derive">
+<li>\[ A=A\sum_i\ketbra{v_i}{v_i} \]<span>Multiply by 1, written as completeness from <a href="#0-3">lesson 0.3</a>. The eigenvectors of a Hermitian \(N\times N\) matrix always supply a full basis. This is a theorem we use without proof here, as the book does.</span></li>
+<li>\[ =\sum_i(A\ket{v_i})\bra{v_i}=\sum_i\lambda_i\ketbra{v_i}{v_i} \]<span>Each eigenvector turns \(A\) into its number.</span></li>
+<li>\[ =U\Lambda U^\dagger \]<span>The same thing in matrix form: \(U\) has the eigenvectors as columns, \(\Lambda\) has the eigenvalues on the diagonal. Read from the right: measure the components along the own directions, stretch each, put them back together.</span></li>
+</ol>
+<p>This also tells you what a function of a matrix means: apply the function to the eigenvalues, \(f(A)=\sum_if(\lambda_i)\ketbra{v_i}{v_i}\).</p>
+
+<h2>The exponential of a matrix: many small actions make a big one</h2>
+<div class="eq"><div>\[ \begin{aligned}\exp(X)&=1+X+\frac{X^2}{2!}+\frac{X^3}{3!}+\cdots\\&=\lim_{N\to\infty}\Big(1+\frac XN\Big)^N\end{aligned} \]</div><small>used in 1.6, (1.218), (1.219),<br>and 2.1, (2.28)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(1\)</td><td>the identity matrix: do nothing</td></tr>
+<tr><td>\(X/N\)</td><td>a tiny change</td></tr>
+<tr><td>\((1+X/N)^N\)</td><td>do "nothing plus a tiny change" \(N\) times</td></tr>
+<tr><td>\(n!\)</td><td>\(1\cdot2\cdot3\cdots n\), so \(3!=6\)</td></tr>
+</table>
+<p>See it work on \(J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), which is a quarter turn of the plane.</p>
+<ol class="derive">
+<li>\[ J^2=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-1 \]<span>Two quarter turns are a half turn. \(J\) behaves like \(i\).</span></li>
+<li>\[ J^3=-J,\qquad J^4=1,\ \dots \]<span>Multiply by \(J\) again and again.</span></li>
+<li>\[ \exp(\theta J)=\Big(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\Big)1+\Big(\theta-\frac{\theta^3}{3!}+\cdots\Big)J \]<span>Put these powers into the series and collect the terms with 1 and with \(J\).</span></li>
+<li>\[ =\cos\theta\;1+\sin\theta\;J=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix} \]<span>The brackets are the series for cosine and sine, derived in <a href="#0-6">lesson 0.6</a>. The result is the rotation by \(\theta\).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Repeat a tiny change very many times and you get the exponential of the total change.</dd>
+<dt>Physically</dt><dd>Moving a system in space, turning it and letting time pass are all built this way: \(\exp(-ipa/\hbar)\), \(\exp(-iJ\phi/\hbar)\), \(\exp(-iHt/\hbar)\). \(p\), \(J\) and \(H\) are the Hermitian matrices of momentum, angular momentum and energy.</dd>
+<dt>Experiment</dt><dd>In section 2.1 a spin in a magnetic field is turned by exactly such an exponential, and the turning is what an MRI scanner listens to.</dd>
+<dt>Everyday</dt><dd>Compound interest: growth of 1% repeated is not a straight line but an exponential. Here the "interest" is a small turn in place of a small gain.</dd>
+</dl>
+<p>If \(H\) is Hermitian, \(\exp(-iH)\) is unitary, because each eigenvalue \(\lambda\) becomes \(e^{-i\lambda}\), a number of length 1. That is the link between observables and motion.</p>
+<aside><p>For matrices \(e^{A+B}=e^Ae^B\) holds only when \(A\) and \(B\) commute. With numbers it always holds, so this trap is easy to fall into.</p></aside>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+A = np.array([[2, 1], [1, 2]])
+values, U = np.linalg.eigh(A)      # Hermitian only; columns of U are eigenvectors
+print("eigenvalues", np.round(values, 6))
+print("trace", np.trace(A), " det", round(np.linalg.det(A), 6))
+print("A v = 3 v:", np.allclose(A @ U[:, 1], 3 * U[:, 1]))
+print("rebuilt:", np.allclose(U @ np.diag(values) @ U.conj().T, A))
+print("A^10 on (1,0):", np.linalg.matrix_power(A, 10) @ [1, 0])
+print("formula:      ", (3**10 + 1) // 2, (3**10 - 1) // 2)
+
+def expm(X, terms=40):
+    total = term = np.eye(len(X), dtype=complex)
+    for n in range(1, terms):
+        term = term @ X / n
+        total = total + term
+    return total
+
+sx, sz = np.array([[0, 1], [1, 0]]), np.diag([1, -1])
+print("[sx, sz] =", (sx @ sz - sz @ sx).tolist())
+turn = expm(np.radians(30) * np.array([[0, -1], [1, 0]])).real
+print("exp of 30 degrees:", np.round(turn, 3).tolist())
+V = expm(-1j * sx)
+print("unitary:", np.allclose(V.conj().T @ V, np.eye(2)))
+print("e^(A+B) = e^A e^B:", np.allclose(expm(sx + sz), expm(sx) @ expm(sz)))</pre>
+<pre class="out">eigenvalues [1. 3.]
+trace 4  det 3.0
+A v = 3 v: True
+rebuilt: True
+A^10 on (1,0): [29525 29524]
+formula:       29525 29524
+[sx, sz] = [[0, -2], [2, 0]]
+exp of 30 degrees: [[0.866, -0.5], [0.5, 0.866]]
+unitary: True
+e^(A+B) = e^A e^B: False</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Find the eigenvalues and eigenvectors of \(\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) by hand.</summary><p>\(\det(\sigma_x-\lambda1)=\lambda^2-1=0\), so \(\lambda=\pm1\). For \(+1\): \(y=x\), giving \(\tfrac1{\sqrt2}(1,1)\). For \(-1\): \(y=-x\), giving \(\tfrac1{\sqrt2}(1,-1)\). Check: trace \(0=1-1\), determinant \(-1=1\cdot(-1)\). In section 1.4 these are the two states with certain x-spin.</p></details>
+<details class="ex"><summary>The same for \(\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}\). Is it Hermitian? Are the eigenvalues real?</summary><p>Transpose: \(\begin{pmatrix}0&i\\-i&0\end{pmatrix}\). Conjugate: \(\begin{pmatrix}0&-i\\i&0\end{pmatrix}\), the original, so yes. \(\det=\lambda^2-(-i)(i)=\lambda^2-1\), since \((-i)(i)=1\). So \(\lambda=\pm1\), real although the entries are imaginary. For \(+1\): \(-iy=x\), so \(y=ix\) and the eigenvector is \(\tfrac1{\sqrt2}(1,i)\). For \(-1\): \(\tfrac1{\sqrt2}(1,-i)\).</p></details>
+<details class="ex"><summary>Two equal pendulums joined by a weak spring obey \(\ddot x_1=-(\omega_0^2+\kappa)x_1+\kappa x_2\) and the same with 1 and 2 exchanged. Find the patterns that keep their shape.</summary>
+<p>In matrix form \(\ddot{\vb x}=-M\vb x\) with \(M=\begin{pmatrix}\omega_0^2+\kappa&-\kappa\\-\kappa&\omega_0^2+\kappa\end{pmatrix}\). Try \((1,1)\): \(M(1,1)=\omega_0^2(1,1)\). Try \((1,-1)\): \(M(1,-1)=(\omega_0^2+2\kappa)(1,-1)\). Swinging together they move at \(\omega_0\), because the spring is never stretched. Swinging opposite they move faster, at \(\sqrt{\omega_0^2+2\kappa}\). Any other start is a sum of these two, which is why the motion wanders back and forth.</p></details>
+<details class="ex"><summary>Show that an eigenvalue of a unitary matrix has length 1.</summary><p>\(U\ket v=\lambda\ket v\). The squared length of the left side is \(\braket vv\), because \(U\) keeps lengths. The squared length of the right side is \(|\lambda|^2\braket vv\). So \(|\lambda|^2=1\) and \(\lambda=e^{i\phi}\). The turn by 40° in the first figure has eigenvalues \(e^{\pm i40°}\), with complex eigenvectors \((1,\mp i)\). That is why no real arrow worked.</p></details>
+<details class="ex"><summary>Prove \(\comm A{BC}=\comm ABC+B\comm AC\), the rule used most in chapter 2.</summary><p>Right side: \((AB-BA)C+B(AC-CA)=ABC-BAC+BAC-BCA=ABC-BCA\). That is the left side. It resembles the product rule for derivatives, and \(A\) steps past \(B\) first and then past \(C\). The book lists it as (1.232e).</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: what is an eigenvector? Use the globe, then the pendulums. Then say why "the possible results of a measurement are eigenvalues" is at least a reasonable idea.</p>
+<p class="where">You can now read sections 1.2 and 1.3. Practise on book problems 1.12 and 1.13, pages 56 and 57: both ask for eigenvalues and eigenvectors of a 2×2 matrix.</p>
