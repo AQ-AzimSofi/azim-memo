@@ -1,0 +1,304 @@
+<p class="lead">A ket describes a beam in which every atom was prepared the same way. Real beams are often a mixture, and no ket can describe that. The density operator \(\rho\) can. It handles both cases, gives every average as \(\tr(\rho A)\), and leads straight to entropy and temperature.</p>
+
+<aside><p>You need: spin states and averages from <a href="#1-4">section 1.4</a>, the outer product \(\ketbra\alpha\alpha\) from <a href="#1-2">section 1.2</a>, the state for any direction from <a href="#3-2">section 3.2</a>, and <a href="#0-5">probability</a>.</p></aside>
+
+<h2>Two beams that look the same and are not</h2>
+<p>Here are two beams of silver atoms.</p>
+<table>
+<tr><th></th><th>Beam A: pure</th><th>Beam B: mixed</th></tr>
+<tr><td>How it is made</td><td>a magnet along x, lower exit blocked; every atom is \(\ket{S_x;+}=\frac1{\sqrt2}\ket++\frac1{\sqrt2}\ket-\)</td><td>straight from a hot oven; think of half the atoms as \(\ket+\) and half as \(\ket-\)</td></tr>
+<tr><td>What differs from atom to atom</td><td>nothing</td><td>which ket it has</td></tr>
+<tr><td>Chance of up along z</td><td>½</td><td>½</td></tr>
+<tr><td>Chance of up along x</td><td>1</td><td>½</td></tr>
+</table>
+<p>Along z you cannot tell them apart. Turn the magnet and you can. In A the "½ and ½" is a <strong>superposition</strong> (the book says <em>coherent linear superposition</em>): one ket with two parts, and a definite phase between the parts. In B it is a <strong>mixture</strong> (<em>incoherent</em>): two kinds of atom, and no phase between them at all.</p>
+
+<figure id="beams">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Each dot is one atom, drawn at random with the chances of quantum mechanics. For beam B the program first picks a ket, then measures. Turn the magnet from z (0°) towards x (90°). At 0° all beams give half and half. At 90° beam A sends every atom to the upper spot. Beam B never moves from half and half, at any angle. Beam C is made by a different recipe from B, and no angle tells them apart.</figcaption>
+</figure>
+<script>
+const box = K.find("#beams");
+const picture = K.svg(box, 720, 300, "Three beams of atoms sent through a magnet that can be turned");
+const say = box.querySelector(".readout");
+const pi = Math.PI;
+const beams = [
+  { name: "A: all in one ket", recipe: "every atom up along x", kets: [[1, pi / 2]], colour: "var(--red)", rho: [["½", "½"], ["½", "½"]] },
+  { name: "B: mixture", recipe: "half up, half down along z", kets: [[0.5, 0], [0.5, pi]], colour: "var(--blue)", rho: [["½", "0"], ["0", "½"]] },
+  { name: "C: another mixture", recipe: "half up, half down along x", kets: [[0.5, pi / 2], [0.5, -pi / 2]], colour: "var(--gold)", rho: [["½", "0"], ["0", "½"]] },
+];
+const chart = K.plot(box, { x: [0, 180], y: [0, 1.1], xlabel: "angle of the magnet from z towards x (degrees)", ylabel: "share of atoms in the upper spot", height: 240 });
+const upper = (direction, magnet) => Math.cos((direction - magnet) / 2) ** 2;
+const share = (beam, magnet) => beam.kets.reduce((sum, [weight, direction]) => sum + weight * upper(direction, magnet), 0);
+const atoms = 300;
+const pickKet = kets => {
+  const draw = Math.random();
+  return draw < kets[0][0] ? kets[0][1] : kets.at(-1)[1];
+};
+const spread = () => (Math.random() + Math.random() + Math.random() - 1.5) * 1.1;
+const fire = degrees => {
+  const magnet = degrees * pi / 180;
+  const results = beams.map(beam => Array.from({ length: atoms }, () => Math.random() < upper(pickKet(beam.kets), magnet)));
+  picture.innerHTML = beams.map((beam, i) => {
+    const x = 120 + i * 240, ups = results[i].filter(Boolean).length;
+    const dots = results[i].map(up => `<circle cx="${(x - 30 + 38 * spread()).toFixed(1)}" cy="${((up ? 150 : 235) + 17 * spread()).toFixed(1)}" r="2.2" fill="${beam.colour}"/>`).join("");
+    const [p, q] = beam.rho, mx = x + 62;
+    return `<text x="${x}" y="20" text-anchor="middle" style="font-size:18px;fill:${beam.colour}">${beam.name}</text><text x="${x}" y="42" text-anchor="middle">${beam.recipe}</text>
+      <rect x="${x - 98}" y="112" width="136" height="164" fill="none" stroke="var(--line)" stroke-width="2"/>${dots}
+      <text x="${x + 46}" y="155">${ups} up</text><text x="${x + 46}" y="240">${atoms - ups} down</text>
+      <text x="${x - 62}" y="86" text-anchor="end">ρ =</text><path d="M${x - 46} 60H${x - 52}V98H${x - 46}M${x + 26} 60H${x + 32}V98H${x + 26}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="${x - 30}" y="75" text-anchor="middle">${p[0]}</text><text x="${x + 10}" y="75" text-anchor="middle">${p[1]}</text><text x="${x - 30}" y="95" text-anchor="middle">${q[0]}</text><text x="${x + 10}" y="95" text-anchor="middle">${q[1]}</text>`;
+  }).join("");
+  chart.clear().line(d => share(beams[0], d * pi / 180), "var(--red)", 3).line(d => share(beams[1], d * pi / 180), "var(--blue)", 5).line(d => share(beams[2], d * pi / 180), "var(--gold)", 2, "7 7").vline(degrees)
+    .dots(results.slice(0, 2).map(r => [degrees, r.filter(Boolean).length / atoms]), "var(--ink)", 5).text(120, 0.96, "A", "var(--red)").text(120, 0.38, "B and C", "var(--blue)");
+  const a = Math.round(100 * share(beams[0], magnet));
+  say.textContent = `Magnet at ${degrees}°. Expected in the upper spot: A ${a}%, B 50%, C 50%.${degrees === 0 ? " No difference to see." : degrees === 90 ? " Now A is certain and B is still a coin toss." : ""}`;
+};
+const angle = K.slider(box, { label: "Magnet angle", min: 0, max: 180, step: 5, value: 0, format: v => v + "°" }, fire);
+K.button(box, "Send 300 new atoms", () => fire(angle.value));
+fire(0);
+</script>
+
+<aside><p>Common mistake: "a superposition means we do not know whether the atom is up or down." That sentence describes the mixture B. In beam A nothing is unknown. Every atom is in the state "up along x", and there is a magnet setting that proves it for every single atom.</p></aside>
+
+<p>Everyday version, and it is physically the same maths: light polarised at 45° and light from a lamp both lose half their brightness in a vertical polarising filter. Turn the filter. The 45° light can be made to pass fully or go dark. The lamp stays at half whatever you do. A laptop screen seen through polarised sunglasses is like A, and a light bulb is like B.</p>
+
+<h3>The words the book uses</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>ensemble</td><td>a large collection of systems, such as all atoms in a beam</td></tr>
+<tr><td><strong>pure ensemble</strong>, polarised beam</td><td>every member has the same ket</td></tr>
+<tr><td><strong>mixed ensemble</strong>, partially polarised beam</td><td>a share \(w_1\) has ket \(\ket{\alpha^{(1)}}\), a share \(w_2\) has \(\ket{\alpha^{(2)}}\), and so on</td></tr>
+<tr><td><strong>completely random ensemble</strong>, unpolarised beam</td><td>no direction preferred, like the oven beam</td></tr>
+<tr><td><strong>fractional population</strong> \(w_i\)</td><td>the share itself, a real number from 0 to 1, with \(\sum_iw_i=1\), (3.97)</td></tr>
+</table>
+<p>The kets in a mixture need not be orthogonal, and there may be more of them than the dimension. The book's example has three for spin ½: 40% up along z, 30% up along x, 30% down along y. The numbers \(w_i\) are ordinary shares, like the share of red balls in a bag. Do not confuse them with \(|c_+|^2\), which comes from an amplitude that also has a phase.</p>
+
+<h2>The density operator holds all you can find out</h2>
+<p>Measure \(A\) on many members of a mixture and average. The result is the <strong>ensemble average</strong>, written \([A]\). Two kinds of chance enter: which ket the member has, and which reading that ket gives.</p>
+<ol class="derive">
+<li>\[ [A]\equiv\sum_iw_i\mel{\alpha^{(i)}}{A}{\alpha^{(i)}}=\sum_i\sum_{a'}w_i\,|\braket{a'}{\alpha^{(i)}}|^2\,a' \]<span>Average for each ket, then average over the kets with their shares, (3.98). The second form writes the inner average as "chance times reading".</span></li>
+<li>\[ =\sum_iw_i\sum_{b'}\sum_{b''}\braket{\alpha^{(i)}}{b'}\mel{b'}{A}{b''}\braket{b''}{\alpha^{(i)}} \]<span>Insert the identity \(\sum_{b'}\ketbra{b'}{b'}=1\) on each side of \(A\). Any basis \(\ket{b'}\) will do.</span></li>
+<li>\[ =\sum_{b'}\sum_{b''}\Big(\sum_iw_i\braket{b''}{\alpha^{(i)}}\braket{\alpha^{(i)}}{b'}\Big)\mel{b'}{A}{b''} \]<span>These are all plain numbers, so reorder them. Everything about the beam is now in the bracket, and everything about the measurement is outside. This is (3.99).</span></li>
+<li>\[ \text{bracket}=\mel{b''}{\rho}{b'},\qquad\rho\equiv\sum_iw_i\ketbra{\alpha^{(i)}}{\alpha^{(i)}} \]<span>Give the beam part a name. This is (3.100) and (3.101).</span></li>
+<li>\[ [A]=\sum_{b''}\sum_{b'}\mel{b''}{\rho}{b'}\mel{b'}{A}{b''}=\sum_{b''}\mel{b''}{\rho A}{b''}=\tr(\rho A) \]<span>The sum over \(b'\) is a matrix product. The sum over \(b''\) adds up the diagonal, and that is the trace.</span></li>
+</ol>
+<div class="eq"><div>\[ \rho\equiv\sum_iw_i\ketbra{\alpha^{(i)}}{\alpha^{(i)}},\qquad[A]=\tr(\rho A) \]</div><small>(3.100), (3.102)<br>p. 172</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For the oven beam</th></tr>
+<tr><td>\(\rho\)</td><td>the <strong>density operator</strong>; as a matrix, the <strong>density matrix</strong></td><td>\(\begin{pmatrix}\frac12&0\\0&\frac12\end{pmatrix}\)</td></tr>
+<tr><td>\(w_i\)</td><td>share of the members with ket number \(i\)</td><td>½ and ½</td></tr>
+<tr><td>\(\ketbra{\alpha^{(i)}}{\alpha^{(i)}}\)</td><td>column times row: the filter for that ket</td><td>\(\begin{pmatrix}1&0\\0&0\end{pmatrix}\) for up</td></tr>
+<tr><td>\([A]\)</td><td>average reading of \(A\) over the whole ensemble</td><td>\([S_z]=0\)</td></tr>
+<tr><td>\(\tr\)</td><td>sum of the diagonal; the same in every basis</td><td>\(\tr\rho=1\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Take the filter matrix of each ket present, weight it by its share, and add. To get an average, multiply by the observable and sum the diagonal.</dd>
+<dt>Physically</dt><dd>\(\rho\) contains everything that any measurement on the ensemble can show. The diagonal entries are the chances of the readings in that basis. The off-diagonal entries carry the phase relations.</dd>
+<dt>Experiment</dt><dd>The rotatable Stern–Gerlach magnet above. Three settings, x, y and z, are enough to find the whole \(\rho\) of a spin ½ beam.</dd>
+<dt>Everyday</dt><dd>The diagonal is like a survey table: 50% this, 50% that. The off-diagonal part has no everyday match: a bag with two kinds of ball has shares and nothing more.</dd>
+</dl>
+
+<h3>Beams A and B as matrices</h3>
+\[ \begin{aligned}\rho_A&=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}\frac1{\sqrt2}(1,1)=\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix}\\ \rho_B&=\frac12\begin{pmatrix}1&0\\0&0\end{pmatrix}+\frac12\begin{pmatrix}0&0\\0&1\end{pmatrix}=\begin{pmatrix}\frac12&0\\0&\frac12\end{pmatrix}\end{aligned} \]
+<p>These are (3.111) and (3.112). The diagonals agree: that is the z measurement. The difference sits off the diagonal. Test it with \(S_x\):</p>
+\[ \begin{aligned}\tr(\rho_AS_x)&=\frac\hbar2\tr\left[\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\right]=\frac\hbar2\Big(\frac12+\frac12\Big)=\frac\hbar2\\ \tr(\rho_BS_x)&=\frac\hbar2\tr\left[\begin{pmatrix}\frac12&0\\0&\frac12\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\right]=\frac\hbar2(0+0)=0\end{aligned} \]
+<p>Now mix \(S_x+\) and \(S_x-\) atoms half and half, beam C:</p>
+\[ \frac12\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix}+\frac12\begin{pmatrix}\frac12&-\frac12\\-\frac12&\frac12\end{pmatrix}=\begin{pmatrix}\frac12&0\\0&\frac12\end{pmatrix}\qquad(3.113) \]
+<p>It is the same \(\rho\) as B. The recipes differ, but no measurement on the atoms can tell which was used. The list of kets and shares is not a fact about the beam; \(\rho\) is.</p>
+
+<h3>Rules every density operator obeys</h3>
+<ol class="derive">
+<li>\[ \rho^\dagger=\sum_iw_i^*\big(\ketbra{\alpha^{(i)}}{\alpha^{(i)}}\big)^\dagger=\rho \]<span>The shares are real, and \((\ketbra\beta\alpha)^\dagger=\ketbra\alpha\beta\). So \(\rho\) is Hermitian.</span></li>
+<li>\[ \tr\rho=\sum_iw_i\sum_{b'}\braket{b'}{\alpha^{(i)}}\braket{\alpha^{(i)}}{b'}=\sum_iw_i\braket{\alpha^{(i)}}{\alpha^{(i)}}=1 \]<span>Swap the two numbers and remove the identity \(\sum\ketbra{b'}{b'}\). Kets have length 1 and shares add to 1. This is (3.103).</span></li>
+<li>\[ \mel v\rho v=\sum_iw_i|\braket v{\alpha^{(i)}}|^2\ge0 \]<span>For any \(\ket v\). So the eigenvalues \(p_k\) of \(\rho\) are never negative, and by line 2 they add to 1. In its own basis \(\rho\) is a list of ordinary chances.</span></li>
+</ol>
+<p>A 2 × 2 Hermitian matrix has four real numbers in it, and the trace fixes one. So three numbers describe any spin ½ beam, and \([S_x],[S_y],[S_z]\) will do. Exercise 2 builds \(\rho\) from them.</p>
+
+<h2>One number tells pure from mixed</h2>
+<ol class="derive">
+<li>\[ \rho=\ketbra\alpha\alpha\;\Rightarrow\;\rho^2=\ket\alpha\braket\alpha\alpha\bra\alpha=\rho \]<span>For a pure ensemble the middle piece is the number 1. Filtering twice is the same as filtering once, (3.105).</span></li>
+<li>\[ \tr(\rho^2)=\sum_kp_k^2 \]<span>In the basis where \(\rho\) is diagonal, squaring the matrix squares its eigenvalues \(p_k\).</span></li>
+<li>\[ 1=\Big(\sum_kp_k\Big)^2=\sum_kp_k^2+\sum_{k\ne l}p_kp_l\ge\sum_kp_k^2 \]<span>Square the total chance. All cross terms are zero or positive, so dropping them can only make it smaller.</span></li>
+<li>\[ \tr(\rho^2)=1\;\Leftrightarrow\;\text{all cross terms vanish}\;\Leftrightarrow\;\text{one }p_k=1\text{, the rest }0 \]<span>If two of the \(p_k\) were above zero, their product would be too. One eigenvalue 1 and the rest 0 means \(\rho=\ketbra kk\), a pure ensemble, (3.108).</span></li>
+</ol>
+<div class="eq"><div>\[ \tr(\rho^2)=1\ \text{(pure)},\qquad0&lt;\tr(\rho^2)&lt;1\ \text{(mixed)} \]</div><small>(3.107) and text<br>p. 173</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Square the matrix and add the diagonal. If you get 1, every member has the same ket. If less, it is a mixture.</dd>
+<dt>Physically</dt><dd>Pure means there is one ket that every member passes a test for. For a mixture no single ket passes every time.</dd>
+<dt>Experiment</dt><dd>Turn the magnet and look for a setting where one spot vanishes completely. A pure beam has one; the oven beam has not.</dd>
+<dt>Everyday</dt><dd>A choir: one voice line sung by all has a clear direction. Everyone humming something different averages to a blur. The picture stops there: singers can be heard one by one, but the list of kets in a mixture cannot be recovered.</dd>
+</dl>
+
+<figure id="ball">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Mix two pure beams. Each pure state is an arrow to the edge of the circle, its average spin direction in the xz-plane. The mixture is the red point on the line between their tips, nearer the one with the larger share. On the edge: pure. Inside: mixed. At the centre: completely random. The starting values are the book's Example 4: 75% \(S_z+\) and 25% \(S_x+\).</figcaption>
+</figure>
+<script>
+const box = K.find("#ball");
+const picture = K.svg(box, 700, 320, "Two pure spin states on a circle and their mixture inside it");
+const say = box.querySelector(".readout");
+const state = { share: 75, first: 0, second: 90 };
+const x0 = 190, y0 = 165, size = 130;
+const draw = () => {
+  const w = state.share / 100;
+  const tip = degrees => [Math.sin(degrees * Math.PI / 180), Math.cos(degrees * Math.PI / 180)];
+  const [a, b] = [tip(state.first), tip(state.second)];
+  const [px, pz] = [w * a[0] + (1 - w) * b[0], w * a[1] + (1 - w) * b[1]];
+  const at = ([x, z]) => [x0 + size * x, y0 - size * z];
+  const length = Math.min(1, Math.hypot(px, pz)), big = (1 + length) / 2, small = (1 - length) / 2;
+  const purity = big ** 2 + small ** 2, sigma = -[big, small].reduce((sum, p) => sum + (p > 1e-9 ? p * Math.log(p) : 0), 0);
+  const show = v => (Math.abs(v) < 5e-4 ? 0 : v).toFixed(3).replace("-", "−");
+  const [ax, ay] = at(a), [bx, by] = at(b), [mx, my] = at([px, pz]);
+  picture.innerHTML = `<circle cx="${x0}" cy="${y0}" r="${size}" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/><path d="M${x0 - size} ${y0}H${x0 + size}M${x0} ${y0 - size}V${y0 + size}" stroke="var(--line)"/><text x="${x0 + size + 8}" y="${y0 + 5}">x</text><text x="${x0 - 4}" y="${y0 - size - 8}">z</text>
+    <path d="M${ax} ${ay}L${bx} ${by}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/>${K.arrow(x0, y0, ax, ay, "var(--blue)", 4)}${K.arrow(x0, y0, bx, by, "var(--gold)", 4)}<circle cx="${mx}" cy="${my}" r="9" fill="var(--red)"/>
+    <text x="400" y="70">ρ =</text><path d="M446 40H438V100H446M604 40H612V100H604" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="484" y="62" text-anchor="middle">${show((1 + pz) / 2)}</text><text x="566" y="62" text-anchor="middle">${show(px / 2)}</text><text x="484" y="92" text-anchor="middle">${show(px / 2)}</text><text x="566" y="92" text-anchor="middle">${show((1 - pz) / 2)}</text>
+    <text x="400" y="142">tr ρ² = ${purity.toFixed(3)}</text><text x="400" y="170">eigenvalues ${big.toFixed(3)} and ${small.toFixed(3)}</text><text x="400" y="198">σ = −tr(ρ ln ρ) = ${sigma.toFixed(3)}  (largest: ln 2 = 0.693)</text><text x="400" y="238" style="fill:var(--blue)">first beam: ${state.share}%</text><text x="400" y="262" style="fill:var(--gold)">second beam: ${100 - state.share}%</text>`;
+  say.textContent = purity > 0.9999 ? "Pure: every atom has the same ket." : purity < 0.5005 ? "Completely random: no direction is preferred." : `Mixed. The spot ratio is never better than ${(100 * big).toFixed(1)}% to ${(100 * small).toFixed(1)}%.`;
+};
+K.slider(box, { label: "Share of the first beam", min: 0, max: 100, step: 1, value: 75, format: v => v + "%" }, v => { state.share = v; draw(); });
+K.slider(box, { label: "Direction of the first", min: 0, max: 360, step: 5, value: 0, format: v => v + "°" }, v => { state.first = v; draw(); });
+K.slider(box, { label: "Direction of the second", min: 0, max: 360, step: 5, value: 90, format: v => v + "°" }, v => { state.second = v; draw(); });
+draw();
+</script>
+<p>For Example 4 the numbers are \(\rho=\frac34\begin{pmatrix}1&0\\0&0\end{pmatrix}+\frac14\begin{pmatrix}\frac12&\frac12\\\frac12&\frac12\end{pmatrix}=\begin{pmatrix}\frac78&\frac18\\\frac18&\frac18\end{pmatrix}\), (3.117), and from it \([S_x]=\hbar/8\), \([S_y]=0\), \([S_z]=3\hbar/8\), (3.118).</p>
+
+<h2>How a mixture changes in time</h2>
+<ol class="derive">
+<li>\[ i\hbar\pd{}{t}\ket{\alpha^{(i)}}=H\ket{\alpha^{(i)}},\qquad-i\hbar\pd{}{t}\bra{\alpha^{(i)}}=\bra{\alpha^{(i)}}H \]<span>The Schrödinger equation of section 2.1, and its partner for the bra. The number \(i\hbar\) gets a star; \(H\) is Hermitian. All these kets move with time. The \((i)\) in brackets is only a label.</span></li>
+<li>\[ i\hbar\pd\rho t=\sum_iw_i\Big(H\ketbra{\alpha^{(i)}}{\alpha^{(i)}}-\ketbra{\alpha^{(i)}}{\alpha^{(i)}}H\Big) \]<span>Product rule. The shares \(w_i\) do not change if the ensemble is left alone.</span></li>
+<li>\[ =H\rho-\rho H=-\comm\rho H \]<span>Take \(H\) outside the sum on each side.</span></li>
+</ol>
+<div class="eq"><div>\[ i\hbar\pd\rho t=-\comm\rho H \]</div><small>(3.121), p. 175</small></div>
+<dl class="read">
+<dt>In words</dt><dd>The ensemble changes only as far as its density operator and the energy operator fail to commute.</dd>
+<dt>Physically</dt><dd>If \(\rho\) commutes with \(H\), nothing about the ensemble changes with time, even though each member keeps evolving. The oven beam in a magnetic field is an example: \(\rho=\frac12\) commutes with everything.</dd>
+<dt>Experiment</dt><dd>Muon precession: only the polarised part of the beam gives a rising and falling count.</dd>
+<dt>Everyday</dt><dd>A busy station looks the same all day although every person in it is moving.</dd>
+</dl>
+<p>The sign is opposite to the Heisenberg equation of <a href="#2-2">section 2.2</a>. There is no conflict. That equation is for observables when the kets stand still. \(\rho\) is built from the moving kets themselves. The classical version is Liouville's theorem, (3.122): a cloud of points in the space of positions and momenta flows with \(\partial\rho_{\text{classical}}/\partial t=-[\rho_{\text{classical}},H]_{\text{classical}}\), where the bracket is the Poisson bracket. That is where the name "density" comes from.</p>
+<p>For a particle in space the same ideas hold with integrals in place of sums, (3.124). The density matrix becomes a function of two positions, (3.125):</p>
+\[ \mel{\vb x''}\rho{\vb x'}=\sum_iw_i\,\psi_i(\vb x'')\,\psi_i^*(\vb x') \]
+<p>At \(\vb x''=\vb x'\) it is \(\sum_iw_i|\psi_i(\vb x')|^2\): the chance density of finding the particle there, averaged over the mixture.</p>
+
+<h2>Entropy measures how mixed it is</h2>
+<div class="eq"><div>\[ \sigma=-\tr(\rho\ln\rho)=-\sum_kp_k\ln p_k \]</div><small>(3.127), (3.128)<br>p. 177</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Values</th></tr>
+<tr><td>\(\sigma\)</td><td>a measure of disorder; nothing to do with the Pauli matrices</td><td>0 or more</td></tr>
+<tr><td>\(p_k\)</td><td>the eigenvalues of \(\rho\), which the book writes \(\rho_{kk}^{(\text{diag})}\)</td><td>between 0 and 1</td></tr>
+<tr><td>\(\ln\rho\)</td><td>the operator with the same eigenvectors and eigenvalues \(\ln p_k\)</td><td>a term with \(p_k=0\) counts as 0</td></tr>
+</table>
+<p>Two extremes. Pure: \(p=(1,0,0,\dots)\), and \(1\ln1=0\), so \(\sigma=0\), (3.130). Completely random with \(N\) states: every \(p_k=1/N\), so \(\sigma=-N\cdot\frac1N\ln\frac1N=\ln N\), (3.129). Multiply by Boltzmann's constant \(k\) and you have the <strong>entropy</strong> of thermodynamics per member, \(S=k\sigma\), (3.133).</p>
+<dl class="read">
+<dt>In words</dt><dd>\(\sigma\) is the average surprise: how much you still do not know after being told \(\rho\).</dd>
+<dt>Physically</dt><dd>Zero when every member has the same ket, largest when all states are equally common.</dd>
+<dt>Experiment</dt><dd>Entropy differences are measured with heat and a thermometer. For \(N\) atoms with spin ½ in fully random directions, the spin part is \(Nk\ln2\).</dd>
+<dt>Everyday</dt><dd>It is the formula for information in computing, with \(\ln\) in place of \(\log_2\). A pure ensemble is a file of identical bytes and compresses to nothing. A random one does not compress.</dd>
+</dl>
+
+<h2>Temperature comes from making entropy as large as possible</h2>
+<p>Leave a system in contact with its surroundings long enough and it settles: \(\partial\rho/\partial t=0\), called <strong>thermal equilibrium</strong>. Then \(\rho\) commutes with \(H\), so both are diagonal in the energy states, and \(p_k\) is the share of members with energy \(E_k\). The book assumes, without proof, that nature picks the \(\rho\) with the largest \(\sigma\) for the given average energy \(U=\tr(\rho H)\).</p>
+<ol class="derive">
+<li>\[ \delta\sigma=-\sum_k\delta p_k(\ln p_k+1)=0 \]<span>At a maximum, a small change \(\delta p_k\) of the shares leaves \(\sigma\) unchanged to first order. The derivative of \(p\ln p\) is \(\ln p+1\).</span></li>
+<li>\[ \sum_k\delta p_k\,E_k=0,\qquad\sum_k\delta p_k=0 \]<span>Only changes that keep the average energy and the total chance are allowed, (3.137).</span></li>
+<li>\[ \ln p_k+1=-\beta E_k-\gamma \]<span>Think of lists as vectors. Line 2: \(\delta p\) is orthogonal to the lists \((E_k)\) and \((1,1,\dots)\). Line 1: every such \(\delta p\) is also orthogonal to the list \((\ln p_k+1)\). So that list has no part outside the first two: it is a combination of them, with some numbers \(-\beta\) and \(-\gamma\). This is the method of <strong>Lagrange multipliers</strong>, and it gives (3.138).</span></li>
+<li>\[ p_k=e^{-\beta E_k}\,e^{-\gamma-1} \]<span>Take the exponential, (3.139). The last factor is the same for all \(k\).</span></li>
+<li>\[ p_k=\frac{e^{-\beta E_k}}{Z},\qquad Z=\sum_le^{-\beta E_l} \]<span>Fix that factor by \(\sum_kp_k=1\). This is (3.140) and (3.142).</span></li>
+</ol>
+<div class="eq"><div>\[ \rho=\frac{e^{-\beta H}}{Z},\qquad Z=\tr\big(e^{-\beta H}\big),\qquad\beta=\frac1{kT} \]</div><small>(3.143), (3.144), (3.147)<br>p. 179</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(T\)</td><td>temperature in kelvin</td></tr>
+<tr><td>\(k\)</td><td>Boltzmann's constant, \(1.38\times10^{-23}\) joule per kelvin; \(kT\) is the typical heat energy per degree of freedom</td></tr>
+<tr><td>\(\beta\)</td><td>large when cold, small when hot</td></tr>
+<tr><td>\(Z\)</td><td>the <strong>partition function</strong>: whatever makes the shares add to 1</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>In equilibrium the share of a state falls by a factor \(e\) for every \(kT\) of extra energy. This is the <strong>canonical ensemble</strong>.</dd>
+<dt>Physically</dt><dd>Very hot, \(\beta\to0\): all states equally filled, completely random. Very cold, \(\beta\to\infty\): only the lowest state is filled, and if there is just one such state the ensemble is pure. Cooling is a way to make a pure state.</dd>
+<dt>Experiment</dt><dd>Magnetism of dilute salts against temperature, next.</dd>
+<dt>Everyday</dt><dd>The air thins out as you climb a mountain. Height costs energy \(mgh\), and the density falls roughly as \(e^{-mgh/kT}\). It is the same formula, inexact only because the air is not at one temperature.</dd>
+</dl>
+<p>Averages follow from \(Z\) alone. For the energy, \(U=\sum_kE_ke^{-\beta E_k}/Z\). Since \(\pd{}{\beta}e^{-\beta E_k}=-E_ke^{-\beta E_k}\), the top is \(-\partial Z/\partial\beta\), so \(U=-\pd{}{\beta}\ln Z\), (3.146).</p>
+
+<h3>Electron spins in a magnetic field</h3>
+<p>With \(H=\omega S_z\) from section 3.2, the energies are \(\pm\hbar\omega/2\).</p>
+<ol class="derive">
+<li>\[ \rho\doteq\frac1Z\begin{pmatrix}e^{-\beta\hbar\omega/2}&0\\0&e^{\beta\hbar\omega/2}\end{pmatrix},\qquad Z=e^{-\beta\hbar\omega/2}+e^{\beta\hbar\omega/2} \]<span>Put the two energies into (3.144). These are (3.148) and (3.149). Spin down has the lower energy, so it has the larger share.</span></li>
+<li>\[ [S_z]=\tr(\rho S_z)=\frac\hbar2\cdot\frac{e^{-\beta\hbar\omega/2}-e^{\beta\hbar\omega/2}}{e^{-\beta\hbar\omega/2}+e^{\beta\hbar\omega/2}}=-\frac\hbar2\tanh\Big(\frac{\beta\hbar\omega}2\Big) \]<span>\(\tanh x=(e^x-e^{-x})/(e^x+e^{-x})\). This is (3.150). \([S_x]=[S_y]=0\) because \(\rho\) has no off-diagonal part.</span></li>
+<li>\[ \chi B=\Big(\frac e{m_ec}\Big)[S_z]\;\Rightarrow\;\chi=\Big(\frac{|e|\hbar}{2m_ecB}\Big)\tanh\Big(\frac{\beta\hbar\omega}2\Big) \]<span>The magnetic moment is \(e/m_ec\) times the spin, and \(e\) is negative, so the moments line up with the field. \(\chi\) is the <strong>susceptibility</strong>: magnetism per unit of field. This is Brillouin's formula, (3.152).</span></li>
+</ol>
+
+<figure id="thermal">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Electron spins in a field of 1 tesla. The curve is \(\tanh(\beta\hbar\omega/2)\), the net share of spins lined up with the lowest energy. Room temperature is far off to the right, at 300 K. There only about 0.2% net are lined up, so the ensemble is almost completely random.</figcaption>
+</figure>
+<script>
+const box = K.find("#thermal");
+const chart = K.plot(box, { x: [0, 10], y: [0, 1.1], xlabel: "temperature (kelvin)", ylabel: "net alignment", height: 260 });
+const say = box.querySelector(".readout");
+const halfGapOverK = 9.274e-24 / 1.3807e-23;
+const net = T => T < 1e-3 ? 1 : Math.tanh(halfGapOverK / T);
+const draw = T => {
+  chart.clear().line(net, "var(--red)", 3).vline(T).dots([[T, net(T)]], "var(--red)", 6);
+  const p = (1 + net(T)) / 2, q = 1 - p;
+  const sigma = -(p * Math.log(p) + (q > 1e-12 ? q * Math.log(q) : 0));
+  say.textContent = `At ${T.toFixed(1)} K: ${(100 * p).toFixed(1)}% in the lower state, ${(100 * q).toFixed(1)}% in the upper. σ = ${sigma.toFixed(3)} (random: 0.693).`;
+};
+K.slider(box, { label: "Temperature", min: 0.1, max: 10, step: 0.1, value: 1, format: v => v.toFixed(1) + " K" }, draw);
+draw(1);
+</script>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+up, down = np.array([1, 0]), np.array([0, 1])
+xp, xm = (up + down) / np.sqrt(2), (up - down) / np.sqrt(2)
+pure = lambda v: np.outer(v, v.conj())
+
+beams = {
+    "A  all Sx+": pure(xp),
+    "B  half z+, half z-": (pure(up) + pure(down)) / 2,
+    "C  half x+, half x-": (pure(xp) + pure(xm)) / 2,
+    "Example 4": 0.75 * pure(up) + 0.25 * pure(xp),
+}
+Sx, Sz = np.array([[0, 1], [1, 0]]) / 2, np.diag([1, -1]) / 2      # units of hbar
+
+print(f"{'beam':22}{'[Sx]':>7}{'[Sz]':>7}{'tr rho^2':>10}{'sigma':>8}")
+for name, rho in beams.items():
+    p = np.linalg.eigvalsh(rho)
+    p = p[p > 1e-12]
+    sigma = abs(-np.sum(p * np.log(p)))
+    sx, sz, purity = [np.trace(rho @ M) for M in (Sx, Sz, rho)]
+    print(f"{name:22}{sx:7.3f}{sz:7.3f}{purity:10.3f}{sigma:8.3f}")
+
+x = 9.274e-24 * 1.0 / (1.3807e-23 * 300)        # hbar omega / 2kT at 1 tesla, 300 K
+weights = np.exp([-x, x])
+rho = np.diag(weights / weights.sum())
+print("net alignment at 300 K:", round(-2 * np.trace(rho @ Sz), 5))
+print("tanh formula:          ", round(np.tanh(x), 5))</pre>
+<pre class="out">beam                     [Sx]   [Sz]  tr rho^2   sigma
+A  all Sx+              0.500  0.000     1.000   0.000
+B  half z+, half z-     0.000  0.000     0.500   0.693
+C  half x+, half x-     0.000  0.000     0.500   0.693
+Example 4               0.125  0.375     0.812   0.335
+net alignment at 300 K: 0.00224
+tanh formula:           0.00224</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Beam 1: every atom in \(\frac1{\sqrt2}(\ket+-\ket-)\). Beam 2: half \(\ket+\), half \(\ket-\). Write both density matrices and name a measurement that separates them.</summary><p>\(\rho_1=\begin{pmatrix}\frac12&-\frac12\\-\frac12&\frac12\end{pmatrix}\), \(\rho_2=\begin{pmatrix}\frac12&0\\0&\frac12\end{pmatrix}\). Measure \(S_x\). Beam 1 gives \(-\hbar/2\) every time. Beam 2 gives each reading half the time. Measuring \(S_z\) shows nothing.</p></details>
+<details class="ex"><summary>Show that \(\rho=\frac12(1+\boldsymbol\sigma\cdot\vb P)\) with \(\vb P=\frac2\hbar([S_x],[S_y],[S_z])\) is the density matrix with those averages. (\(\boldsymbol\sigma\) here are the Pauli matrices.) What is \(\tr\rho^2\)?</summary>
+<p>Trace: \(\tr1=2\) and \(\tr\sigma_k=0\), so \(\tr\rho=1\). Averages: \(\tr(\rho S_k)=\frac12\cdot\frac\hbar2\tr(\sigma_k+\sum_lP_l\sigma_l\sigma_k)=\frac\hbar4\cdot2P_k=\frac\hbar2P_k\), using \(\tr\sigma_l\sigma_k=2\delta_{lk}\). It is Hermitian. A Hermitian 2 × 2 matrix with trace 1 has three free numbers, so these averages fix it.</p>
+<p>With \((\boldsymbol\sigma\cdot\vb P)^2=|\vb P|^2\): \(\rho^2=\frac14(1+2\boldsymbol\sigma\cdot\vb P+|\vb P|^2)\), so \(\tr\rho^2=\frac12(1+|\vb P|^2)\). It is 1 only for \(|\vb P|=1\), the edge of the circle in the second picture.</p></details>
+<details class="ex"><summary>The book leaves this to you: show that Example 4 can be made in another way.</summary>
+<p>Find the eigenvalues of \(\begin{pmatrix}7/8&1/8\\1/8&1/8\end{pmatrix}\). The trace is 1 and the determinant \(\frac7{64}-\frac1{64}=\frac3{32}\), so \(p=\frac12\pm\sqrt{\frac14-\frac3{32}}\), which is 0.895 and 0.105. Mix 89.5% of one eigenvector with 10.5% of the other. These two are orthogonal, spin along and against the direction \((1,0,3)\) in x, y, z. In the picture: any line through the red point meets the edge in two pure states, and each such line is another recipe.</p></details>
+<details class="ex"><summary>Can a pure ensemble turn into a mixed one by (3.121)?</summary><p>No. \(\rho(t)=\mathscr U\rho\,\mathscr U^\dagger\), so \(\rho(t)^2=\mathscr U\rho\,\mathscr U^\dagger\mathscr U\rho\,\mathscr U^\dagger=\mathscr U\rho^2\mathscr U^\dagger\), and \(\tr\rho^2\) does not change because \(\tr(\mathscr UX\mathscr U^\dagger)=\tr(\mathscr U^\dagger\mathscr UX)=\tr X\). A system becomes mixed only by interacting with something else that you leave out of the description. Section 3.10 has the clearest example: half of an entangled pair.</p></details>
+<details class="ex"><summary>Check \(\beta=1/kT\) with the harmonic oscillator, \(E_n=(n+\frac12)\hbar\omega\). Classical physics says \(U=kT\) at high temperature.</summary>
+<p>\(Z=e^{-\beta\hbar\omega/2}\sum_n(e^{-\beta\hbar\omega})^n=\dfrac{e^{-\beta\hbar\omega/2}}{1-e^{-\beta\hbar\omega}}\), a geometric series. Then</p>
+\[ U=-\pd{}\beta\ln Z=\frac{\hbar\omega}2+\frac{\hbar\omega}{e^{\beta\hbar\omega}-1} \]
+<p>For small \(\beta\), \(e^{\beta\hbar\omega}-1\approx\beta\hbar\omega\), and the second term becomes \(1/\beta\), much larger than the first. So \(1/\beta=kT\).</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: two beams both split half and half in a magnet. In one, every atom is the same. In the other, there are two kinds. How would you find out which is which, and why is "we just do not know the spin" right for only one of them?</p>
+<p class="where">Book problems to try next: 3.11 to 3.16, pages 241 onwards.</p>
