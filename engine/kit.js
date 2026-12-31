@@ -129,6 +129,7 @@ window.makeKit = (root, onLeave) => {
     const picture = svg(host, 640, height, label);
     const captions = append(host, `<div class="readout captions" aria-live="polite">${steps.map(step => `<p>${Lang.both(step.say)}</p>`).join("")}</div>`);
     steps.flatMap(step => [step, step.whyPicture ?? []].flat()).forEach(({ draw }) => Lang.svg(draw(1)));
+    steps.flatMap(step => step.why ?? []).flat().forEach(Lang.both);
     const scene = { step: 0, frame: 0, whyFrame: 0 };
     const play = step => {
       cancelAnimationFrame(scene.frame);

@@ -1,7 +1,7 @@
 // Japanese and English occupy the same grid cell; only visibility changes, so switching never moves the page.
 window.Lang = (() => {
   const INTERFACE = {
-    "Contents": "目次", "Back": "戻る", "Next": "次へ", "Replay": "もう一度", "Why?": "なぜ？", "In words": "ことばで読む", "# of #": "# / #",
+    So: "だから", "Contents": "目次", "Back": "戻る", "Next": "次へ", "Replay": "もう一度", "Why?": "なぜ？", "In words": "ことばで読む", "# of #": "# / #",
     "The story of this chapter": "この章の物語",
     "Tick when you can explain this": "説明できるようになったら押す", "I can explain this": "説明できる",
   };
