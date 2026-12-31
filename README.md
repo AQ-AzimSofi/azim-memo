@@ -10,7 +10,7 @@ A template for learning hard material through animations, with as few words as p
 ## Read
 
 Download the repository and open `subjects/quantum-mechanics/index.html` in a browser. It needs no server and no internet.
-For the other subject, open `subjects/愛するということ/index.html`. Start with the story of chapter 1. The button at the top right switches the language.
+For the other subject, open `subjects/愛するということ/index.html`. Start with the story of chapter 1. In quantum mechanics, the button at the top right switches the language.
 
 ## How it is organised
 
