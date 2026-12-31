@@ -190,8 +190,8 @@
 伸びる
 = turn
 回る
-= Shorter: the chances add up to 49%. Longer: 144%. But every atom is either up or down, always 100%.
-縮むと確率の合計は49%、伸びると144%になってしまいます。でも原子は必ず上か下のどちらかなので、合計は100%のはずです。
+= Say the length drops to 0.7. The chances add up to 0.7² = <strong>49%</strong>. At 1.2 they make <strong>144%</strong>. But every atom is up or down: always 100%.
+長さが0.7に縮むと、確率の合計は0.7² = <strong>49%</strong>。1.2に伸びると<strong>144%</strong>です。でも原子は必ず上か下のどちらかなので、合計は100%のはずです。
 = So time can do only one thing: <strong>turn the arrow</strong>. Its length stays 1.
 つまり、時間がたっても、できるのは<strong>矢印を回すこと</strong>だけです。長さは1のまま変わりません。
 = What must be true at every moment?
@@ -684,3 +684,25 @@ Dでは、2つの道の針を足します。同じ向きなら中性子がたく
 磁場
 = count at D
 Dに届く数
+= \(\alpha\) is only the name of the state. \(t_0\) is the start, \(t\) the time that has passed. A state in a bracket with itself, \(\braket{\ }{\ }\), is its length squared.
+\(\alpha\) は状態に付けた名前、\(t_0\) は始めの時刻、\(t\) はたった時間です。同じ状態を2つ並べた \(\braket{\ }{\ }\) は、矢印の長さの2乗を表します。
+= \(\frac{\partial}{\partial t}\): how fast it is changing right now. \(i\): a quarter turn. \(\hbar\): the constant from chapter 1, which converts energy into turning speed.
+\(\frac{\partial}{\partial t}\) は「今、どれくらいの速さで変わっているか」、\(i\) は4分の1回転です。\(\hbar\) は1章で出てきた定数で、エネルギーを回る速さに直します。
+= \(c_{a'}\) is the hand of one part, and \(E_{a'}\) is the energy of that part. \(\exp(-i\times\text{angle})\) means “turn clockwise by this angle”. So the angle is \(E_{a'}t/\hbar\): speed times time.
+\(c_{a'}\) は成分ごとの針、\(E_{a'}\) はその成分のエネルギーです。\(\exp(-i\times\text{角度})\) は「その角度だけ時計回りに回す」という意味です。つまり、角度は \(E_{a'}t/\hbar\)、速さ × 時間になっています。
+= \(S_x\) is the left or right reading of the spin. One atom gives \(+\hbar/2\) or \(-\hbar/2\): chapter 1 simply wrote +1 and −1 for these. \(\avg{\ }\) is the average over many atoms. \(\omega\) is the energy difference divided by \(\hbar\).
+\(S_x\) はスピンの左右を測った値です。原子1個なら \(+\hbar/2\) か \(-\hbar/2\) で、1章ではこれを+1と−1と書いていました。\(\avg{\ }\) はたくさんの原子の平均、\(\omega\) はエネルギーの差を \(\hbar\) で割ったものです。
+= \(A\) is any question, written as a matrix. The small (S) and (H) stand for Schrödinger and Heisenberg. \(\equiv\) means “we define it like this”.
+\(A\) は「何を測るか」を表す行列です。小さな (S) と (H) は、シュレーディンガーとハイゼンベルクの頭文字です。\(\equiv\) は「こう決める」という意味です。
+= \(m\): mass. \(\vb x\): place. \(\vb p\): momentum. \(V\): the energy of height. \(\nabla\) is the slope, and a force pushes down the slope, hence the minus. \(\avg{\ }\): the average over the cloud.
+\(m\) は質量、\(\vb x\) は位置、\(\vb p\) は運動量、\(V\) は高さのエネルギーです。\(\nabla\) は坂の傾きを表します。力は坂を下る向きに働くので、マイナスが付きます。\(\avg{\ }\) は雲全体の平均です。
+= \(n\) is the number of the step. \(\omega\) is how fast the spring swings, and \(\hbar\omega\) is the height of one step. Where does the ½ come from? It is the cheapest mix of motion and height, as the picture above showed.
+\(n\) は段の番号です。\(\omega\) はばねが揺れる速さ、\(\hbar\omega\) は1段の高さです。½は、動きと高さのエネルギーの合計をいちばん小さくしたときに残る分です。
+= \(\psi(\vb x',t)\) is the hand at place \(\vb x'\) at time \(t\). \(\nabla'^2\) compares a place with its neighbours: that is the bending. \(m\) is the mass, \(V\) the energy of height.
+\(\psi(\vb x',t)\) は、時刻 \(t\) に場所 \(\vb x'\) にある針です。\(\nabla'^2\) はその場所を両隣と比べる記号で、波の曲がり具合を表します。\(m\) は質量、\(V\) は高さのエネルギーです。
+= The left side is the hand for “from place \(x_1\) at time \(t_1\) to place \(x_N\) at time \(t_N\)”. \(\sum\) means add them all. \(\exp[iS/\hbar]\) is a hand of length 1, turned by the angle \(S/\hbar\). \(\sim\): equal up to a constant factor.
+左側は「時刻 \(t_1\) に \(x_1\) を出て、時刻 \(t_N\) に \(x_N\) に着く」ことを表す針です。\(\sum\) は全部足すという意味です。\(\exp[iS/\hbar]\) は、角度 \(S/\hbar\) だけ回した長さ1の針です。\(\sim\) は「定数倍を除いて同じ」という意味です。
+= \(\phi\) is how far the hand has turned on each road, ABD or ACD. \(m_n\): mass of the neutron. \(g\): gravity. \(l_1\) and \(l_2\): the two sides of the loop. \(\bar\lambda\): the wavelength of the neutron divided by \(2\pi\).
+\(\phi\) は、ABDとACDの道でそれぞれ針が回った角度です。\(m_n\) は中性子の質量、\(g\) は重力の強さ、\(l_1\) と \(l_2\) は道で囲んだ形の2辺の長さです。\(\bar\lambda\) は中性子の波長を \(2\pi\) で割ったものです。
+= \(\oint\) means add up once around the whole loop, in small steps \(d\vb s\). \(\vb A\) is the swirl. \(\Phi_B\) is the total magnetic field through the loop. \(e\) is the size of the electron's charge. \(c\), the speed of light, is there because of the units the book uses.
+\(\oint\) は、小さな一歩 \(d\vb s\) ごとの値を、ぐるっと1周足すという意味です。\(\vb A\) は渦、\(\Phi_B\) は輪の中を通る磁場の合計、\(e\) は電子の電気の量です。\(c\) は光の速さで、この本の単位の決め方のために入っています。

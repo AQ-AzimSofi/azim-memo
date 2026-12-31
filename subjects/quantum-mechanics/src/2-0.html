@@ -8,11 +8,13 @@
 <figure id="s1"></figure>
 <div class="eq"><div>\[ \braket{\alpha,t_0}{\alpha,t_0}=1\;\Rightarrow\;\braket{\alpha,t_0;t}{\alpha,t_0;t}=1 \]</div><small>(2.10), p. 63</small></div>
 <p class="aloud">"If the arrow had length 1 at the start, it has length 1 at every later time."</p>
+<p class="symbols">\(\alpha\) is only the name of the state. \(t_0\) is the start, \(t\) the time that has passed. A state in a bracket with itself, \(\braket{\ }{\ }\), is its length squared.</p>
 
 <h2>2. What decides the speed?</h2>
 <figure id="s2"></figure>
 <div class="eq"><div>\[ i\hbar\,\frac{\partial}{\partial t}\ket{\alpha,t_0;t}=H\ket{\alpha,t_0;t} \]</div><small>(2.27), p. 65</small></div>
 <p class="aloud">"How the state changes right now is decided by its energy." This is the Schrödinger equation. H is the energy question, written as a matrix.</p>
+<p class="symbols">\(\frac{\partial}{\partial t}\): how fast it is changing right now. \(i\): a quarter turn. \(\hbar\): the constant from chapter 1, which converts energy into turning speed.</p>
 <details class="ex"><summary>From this equation to a turning hand, three lines</summary><ol class="derive">
 <li>\[ i\hbar\,\dv{c}{t}=E\,c \]<span>Take a state with one sure energy. Then H just gives back the number \(E\), and only its hand \(c\) is left to follow.</span></li>
 <li>\[ \dv{c}{t}=-\frac{iE}{\hbar}\,c \]<span>Divide by \(i\hbar\), using \(1/i=-i\). The push is \(-i\), a right angle, times \(E/\hbar\), times the hand itself.</span></li>
@@ -23,11 +25,13 @@
 <figure id="s3"></figure>
 <div class="eq"><div>\[ c_{a'}(t)=c_{a'}(t=0)\,\exp\!\left(\frac{-iE_{a'}t}{\hbar}\right) \]</div><small>(2.39), p. 67</small></div>
 <p class="aloud">"Each part keeps its length and turns at the speed of its own energy."</p>
+<p class="symbols">\(c_{a'}\) is the hand of one part, and \(E_{a'}\) is the energy of that part. \(\exp(-i\times\text{angle})\) means “turn clockwise by this angle”. So the angle is \(E_{a'}t/\hbar\): speed times time.</p>
 
 <h2>4. A magnet between two big magnets</h2>
 <figure id="s4"></figure>
 <div class="eq"><div>\[ \avg{S_x}=\left(\frac\hbar2\right)\cos\omega t \]</div><small>(2.61), p. 71</small></div>
 <p class="aloud">"The average left or right reading swings back and forth, at the speed set by the difference of the two energies."</p>
+<p class="symbols">\(S_x\) is the left or right reading of the spin. One atom gives \(+\hbar/2\) or \(-\hbar/2\): chapter 1 simply wrote +1 and −1 for these. \(\avg{\ }\) is the average over many atoms. \(\omega\) is the energy difference divided by \(\hbar\).</p>
 <h3>Your turn: stop it at "front"</h3>
 <figure id="precess"><p class="readout" aria-live="polite"></p><figcaption>Move the time until "front" is 100%. Then double the field. How much time do you need now?</figcaption></figure>
 <script>
@@ -54,16 +58,19 @@ draw();
 <figure id="s5"></figure>
 <div class="eq"><div>\[ A^{(H)}(t)\equiv\mathcal U^\dagger(t)\,A^{(S)}\,\mathcal U(t) \]</div><small>(2.84), p. 77</small></div>
 <p class="aloud">"Keep the state still, and turn the question the other way." U means "let the time t pass", and U† undoes it.</p>
+<p class="symbols">\(A\) is any question, written as a matrix. The small (S) and (H) stand for Schrödinger and Heisenberg. \(\equiv\) means “we define it like this”.</p>
 
 <h2>6. Where did Newton go?</h2>
 <figure id="s6"></figure>
 <div class="eq"><div>\[ m\frac{d^2}{dt^2}\avg{\vb x}=\frac{d\avg{\vb p}}{dt}=-\avg{\nabla V(\vb x)} \]</div><small>(2.110), p. 81</small></div>
 <p class="aloud">"Mass times the acceleration of the middle is the average force." Newton's law, for averages.</p>
+<p class="symbols">\(m\): mass. \(\vb x\): place. \(\vb p\): momentum. \(V\): the energy of height. \(\nabla\) is the slope, and a force pushes down the slope, hence the minus. \(\avg{\ }\): the average over the cloud.</p>
 
 <h2>7. Can it lie still at the bottom?</h2>
 <figure id="s7"></figure>
 <div class="eq"><div>\[ E_n=\left(n+\tfrac12\right)\hbar\omega\qquad(n=0,1,2,3,\dots) \]</div><small>(2.143), p. 86</small></div>
 <p class="aloud">"Half a step at the bottom, and then whole steps up."</p>
+<p class="symbols">\(n\) is the number of the step. \(\omega\) is how fast the spring swings, and \(\hbar\omega\) is the height of one step. Where does the ½ come from? It is the cheapest mix of motion and height, as the picture above showed.</p>
 <details class="ex"><summary>Why the steps are exactly equal, five lines</summary><ol class="derive">
 <li>\[ H=\hbar\omega\left(N+\tfrac12\right),\quad N=a^\dagger a \]<span>(2.127), p. 84. The energy of the spring, rewritten. N asks "which step are you on?"</span></li>
 <li>\[ aa^\dagger-a^\dagger a=1 \]<span>(2.124), p. 84. This is chapter 1's \(\comm xp=i\hbar\) in other clothes: the order matters, and the difference is exactly 1.</span></li>
@@ -76,6 +83,7 @@ draw();
 <figure id="s8"></figure>
 <div class="eq"><div>\[ i\hbar\frac{\partial}{\partial t}\psi(\vb x',t)=-\left(\frac{\hbar^2}{2m}\right)\nabla'^2\psi(\vb x',t)+V(\vb x')\,\psi(\vb x',t) \]</div><small>(2.183), p. 92</small></div>
 <p class="aloud">"How each hand turns: how much the wave bends here, plus how high it is here."</p>
+<p class="symbols">\(\psi(\vb x',t)\) is the hand at place \(\vb x'\) at time \(t\). \(\nabla'^2\) compares a place with its neighbours: that is the bending. \(m\) is the mass, \(V\) the energy of height.</p>
 <h3>Your turn: find the energies that fit</h3>
 <figure id="shoot"><p class="readout" aria-live="polite"></p><figcaption>The curve starts from nothing on the left and follows the equation. Change the energy until it also fades to nothing on the right. How many such energies can you find?</figcaption></figure>
 <script>
@@ -110,6 +118,7 @@ draw(0.8);
 <figure id="s9"></figure>
 <div class="eq"><div>\[ \braket{x_N,t_N}{x_1,t_1}\sim\sum_{\text{all paths}}\exp\left[\frac{iS(N,1)}{\hbar}\right] \]</div><small>(2.302), p. 116</small></div>
 <p class="aloud">"To get from here to there, add one hand for every path. S tells how far each hand has turned."</p>
+<p class="symbols">The left side is the hand for “from place \(x_1\) at time \(t_1\) to place \(x_N\) at time \(t_N\)”. \(\sum\) means add them all. \(\exp[iS/\hbar]\) is a hand of length 1, turned by the angle \(S/\hbar\). \(\sim\): equal up to a constant factor.</p>
 <h3>Your turn: make it a ball</h3>
 <figure id="paths"><p class="readout" aria-live="polite"></p><figcaption>Red paths have hands within a quarter turn of the middle one. Make the particle heavier, and watch which paths are left.</figcaption></figure>
 <script>
@@ -137,11 +146,13 @@ draw(1);
 <figure id="s10"></figure>
 <div class="eq"><div>\[ \phi_{ABD}-\phi_{ACD}=-\frac{(m_n^2\,g\,l_1l_2\,\bar\lambda\,\sin\delta)}{\hbar^2} \]</div><small>(2.337), p. 124</small></div>
 <p class="aloud">"How far apart the two hands end up: it grows with the size of the loop and with its tilt δ."</p>
+<p class="symbols">\(\phi\) is how far the hand has turned on each road, ABD or ACD. \(m_n\): mass of the neutron. \(g\): gravity. \(l_1\) and \(l_2\): the two sides of the loop. \(\bar\lambda\): the wavelength of the neutron divided by \(2\pi\).</p>
 
 <h2>11. No force, no effect?</h2>
 <figure id="s11"></figure>
 <div class="eq"><div>\[ \left(\frac e{\hbar c}\right)\oint\vb A\cdot d\vb s=\left(\frac e{\hbar c}\right)\Phi_B \]</div><small>(2.390), p. 134<br>right-hand side</small></div>
 <p class="aloud">"The angle between the two hands is set by the magnetism shut inside the loop."</p>
+<p class="symbols">\(\oint\) means add up once around the whole loop, in small steps \(d\vb s\). \(\vb A\) is the swirl. \(\Phi_B\) is the total magnetic field through the loop. \(e\) is the size of the electron's charge. \(c\), the speed of light, is there because of the units the book uses.</p>
 
 <h2>The whole chapter in one picture</h2>
 <figure id="s12"></figure>
@@ -199,7 +210,7 @@ const whyTurn = t => atomsAfter(110, 5, "shrink", part(t, 0, 0.22)) + fade(part(
 K.story("#s1", { label: "Shrinking, growing and turning, tested against the 100 percent rule", steps: [
   { say: "Here is an arrow, and the clock starts. What kinds of change can we imagine?", secs: 3, draw: t => clock(110, 140, 75, t) + trial(280, 230, 190, 1, 35) },
   { say: "Guess: it could shrink, grow, or turn. Which of these can really happen?", secs: 4, draw: t => [["shrink", 1 - 0.4 * wave(t), 40], ["grow", 1 + 0.25 * wave(t), 40], ["turn", 1, 40 + 35 * Math.sin(2 * Math.PI * t)]].map(([name, scale, a], i) => trial(40 + i * 210, 210, 130, scale, a) + words(100 + i * 210, 256, name, INK, 19)).join("") },
-  { say: "Shorter: the chances add up to 49%. Longer: 144%. But every atom is either up or down, always 100%.", secs: 4, draw: t => { const p = ease(part(t, 0.1, 0.7)), low = 1 - 0.3 * p, high = 1 + 0.2 * p; return trial(50, 160, 130, low, 40) + total(50, 205, 170, low, 40) + words(220, 192, "100%", SOFT, 14) + words(135, 262, `${Math.round(100 * low * low)}%`, INK, 20) + trial(350, 160, 130, high, 40) + total(350, 205, 170, high, 40) + words(520, 192, "100%", SOFT, 14) + words(435, 262, `${Math.round(100 * high * high)}%`, INK, 20); } },
+  { say: "Say the length drops to 0.7. The chances add up to 0.7² = <strong>49%</strong>. At 1.2 they make <strong>144%</strong>. But every atom is up or down: always 100%.", secs: 4, draw: t => { const p = ease(part(t, 0.1, 0.7)), low = 1 - 0.3 * p, high = 1 + 0.2 * p; return trial(50, 160, 130, low, 40) + total(50, 205, 170, low, 40) + words(220, 192, "100%", SOFT, 14) + words(135, 262, `${low.toFixed(1)}² = ${Math.round(100 * low * low)}%`, INK, 20) + trial(350, 160, 130, high, 40) + total(350, 205, 170, high, 40) + words(520, 192, "100%", SOFT, 14) + words(435, 262, `${high.toFixed(1)}² = ${Math.round(100 * high * high)}%`, INK, 20); } },
   { why: [["What must be true at every moment?", "Each atom comes out as up or down. Nothing else can happen, so the chances add up to 100%."], ["What if the arrow became shorter?", "10 atoms go in and only 5 come out. Atoms would vanish."], ["And longer?", "10 go in and 14 come out. Atoms would appear from nowhere."], ["Does this hold even while nobody measures?", "We could measure at any moment, and each time the total must be 100%. So the length has to be right at all times."], ["So", "Time may not change the length. The only thing left is to turn the arrow."]],
     whyPicture: { height: 290, secs: 10, draw: whyTurn },
     say: "So time can do only one thing: <strong>turn the arrow</strong>. Its length stays 1.", secs: 5, draw: t => { const a = 45 + 40 * Math.sin(2 * Math.PI * t); return trial(80, 230, 190, 1, a) + total(380, 120, 190, 1, a) + words(570, 184, "100%", INK, 20); } },

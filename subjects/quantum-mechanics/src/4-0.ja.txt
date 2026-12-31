@@ -866,3 +866,25 @@ Aが半回転だけ先に進むと？
 2つを区別できるのは、逆再生すると変わってしまうものだけです。磁石はそうですが、止まっている電荷は違います。
 = before turning
 回す前
+= \(G\) is the partner of the change: momentum for shifts, angular momentum for turns. \(H\) is the energy question. \([G,H]\) is \(GH-HG\), “does the order matter?”. \(\frac{dG}{dt}\) is how fast \(G\) changes, and \(\Rightarrow\) means “therefore”.
+\(G\) は変化とペアになる量です。ずらすなら運動量、回すなら角運動量です。\(H\) はエネルギーを測ることを表します。\([G,H]\) は \(GH-HG\)、つまり「順番で差が出るか」です。\(\frac{dG}{dt}\) は \(G\) が変わる速さ、\(\Rightarrow\) は「だから」という意味です。
+= \(\ket n\) is a state with one sure energy \(E_n\); \(n\) is only its number. \(\mathscr S\ket n\) is the same state after the change.
+\(\ket n\) は、エネルギーが \(E_n\) に決まっている状態です。\(n\) はただの番号です。\(\mathscr S\ket n\) は、変化させたあとの状態を表します。
+= \(\psi(\vb x')\) is the arrow at place \(\vb x'\), and \(-\vb x'\) is the place opposite, on the other side of the middle. \(\pm\): plus for even, minus for odd.
+\(\psi(\vb x')\) は場所 \(\vb x'\) にある矢印です。\(-\vb x'\) は、真ん中をはさんで反対側の場所を表します。\(\pm\) は、偶ならプラス、奇ならマイナスです。
+= \(R\): right. \(S\): the even wave. \(A\): the odd wave. Why \(1/\sqrt2\)? It is the 0.71 of chapter 1, scene 4: with two equal parts it keeps the whole arrow at length 1.
+\(R\) は右、\(S\) は偶の波、\(A\) は奇の波です。\(1/\sqrt2\) は、1章のシーン4で測った0.71のことです。2つの成分が同じ長さで、全体の長さが1のとき、それぞれの長さがこの値になります。
+= \(E_A\) and \(E_S\) are the energies of the two waves. \(\omega\) is how fast one arrow gets ahead of the other. When it is half a turn ahead, N is on the left.
+\(E_A\) と \(E_S\) は2つの波のエネルギーです。\(\omega\) は、片方の矢印がもう片方を引き離していく速さです。半回転分の差がつくと、Nは左にいます。
+= Here \(\pi\) is not 3.14. It is the name of the flip of space. \(\pi^\dagger\dots\pi\) means “measure it in the flipped state”. \(\vb p\) is momentum, \(\vb J\) is angular momentum, and spin is one kind of it.
+ここの \(\pi\) は3.14ではなく、空間を反転する操作の名前です。\(\pi^\dagger\dots\pi\) は「反転した状態で測る」という意味です。\(\vb p\) は運動量、\(\vb J\) は角運動量で、スピンも角運動量の一種です。
+= \(a\) is the distance between two atoms, and \(\tau(a)\) shifts everything by that much. \(\theta\) is the extra turn from one atom to the next. \(e^{-i\theta}\) means “turn by the angle \(\theta\)”.
+\(a\) は隣の原子までの距離、\(\tau(a)\) は全体を \(a\) だけずらす操作です。\(\theta\) は、隣の原子に移るたびに増える回転の角度です。\(e^{-i\theta}\) は「角度 \(\theta\) だけ回す」という意味です。
+= \(E_0\) is the energy of an electron at one atom. \(\Delta\) tells how easily it leaks to a neighbour, and the 2 is there because there are two neighbours. \(k\) is the turn per metre, so \(ka\) is the turn per atom.
+\(E_0\) は、電子が1つの原子にいるときのエネルギーです。\(\Delta\) は隣への染み出しやすさで、左右に隣が2つあるので2が付きます。\(k\) は1メートルあたりの回転なので、\(ka\) が原子1個あたりの回転になります。
+= The star in \(\psi^*\) means “flip every \(i\)”. \(u_n\) is the shape of the wave, and \(e^{-iE_nt/\hbar}\) is its turning in time (chapter 2). \(-t\) is the clock running backwards.
+\(\psi^*\) の星印は「\(i\) を全部 \(-i\) に変える」という意味です。\(u_n\) は波の形、\(e^{-iE_nt/\hbar}\) は時間とともに回る部分です（2章）。\(-t\) は、時間を逆に進めることを表します。
+= \(\Theta\) is the reversal, and \(\Theta^2\) means doing it twice. −1 is the half turn that two quarter turns make.
+\(\Theta\) は逆にする操作、\(\Theta^2\) はそれを2回することです。4分の1回転を2回で半回転。それが−1です。
+= \(e^{i\delta}\ket n\) is the same state, only turned by some angle \(\delta\). So the left half says “the state is its own reverse”.
+\(e^{i\delta}\ket n\) は、同じ状態を角度 \(\delta\) だけ回したものです。つまり左の式は「逆にしても同じ状態」という意味です。
