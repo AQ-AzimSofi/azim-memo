@@ -2,7 +2,7 @@
 // A subject with language: "ja" is written in Japanese only: its text gets furigana, and nothing is translated or switched.
 window.Lang = (() => {
   const INTERFACE = {
-    So: "だから", so: "だから", "# of # lessons ticked.": "#ページ読み終わりました（全部で#ページ）。", "This lesson is not written yet.": "このページは、まだ書いていません。", Play: "再生", Pause: "一時停止", "Contents": "目次", "Back": "戻る", "Next": "次へ", "Replay": "もう一度", "Why?": "なぜ？", "In words": "ことばで読む", "# of #": "# / #",
+    So: "だから", "# of # lessons ticked.": "#ページ読み終わりました（全部で#ページ）。", "This lesson is not written yet.": "このページは、まだ書いていません。", Play: "再生", Pause: "一時停止", "Contents": "目次", "Back": "戻る", "Next": "次へ", "Replay": "もう一度", "Why?": "なぜ？", "In words": "ことばで読む", "# of #": "# / #",
     "The story of this chapter": "この章の物語",
     "Tick when you can explain this": "説明できるようになったら押す", "I can explain this": "説明できる",
   };
