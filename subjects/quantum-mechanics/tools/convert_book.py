@@ -1,6 +1,6 @@
 """Convert jjsakurai.pdf into one Markdown file per section under book/.
 
-Usage: python tools/convert_book.py
+Usage: python subjects/quantum-mechanics/tools/convert_book.py
 """
 import re
 import shutil
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import fitz
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 PDF_PATH = ROOT / "jjsakurai.pdf"
 BOOK_DIR = ROOT / "book"
 

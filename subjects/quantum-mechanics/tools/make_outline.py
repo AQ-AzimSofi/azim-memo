@@ -1,10 +1,10 @@
-"""Write course/outline.js from the PDF bookmarks plus the foundations chapter."""
+"""Write outline.js from the PDF bookmarks plus the foundations chapter."""
 import json
 from pathlib import Path
 
 import fitz
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 FOUNDATIONS = [
     "Reading equations: symbols, sums, units and size",
     "Complex numbers and the turning arrow",
@@ -59,7 +59,7 @@ def main():
                 "pages": f"{page - 23} to {toc[i + 1][2] - 23}",
             })
     text = "window.OUTLINE = " + json.dumps(chapters, ensure_ascii=False, indent=1) + ";\n"
-    (ROOT / "course" / "outline.js").write_text(text, encoding="utf-8")
+    (ROOT / "subjects" / "quantum-mechanics" / "outline.js").write_text(text, encoding="utf-8")
     print(sum(len(chapter["lessons"]) for chapter in chapters), "lessons")
 
 
