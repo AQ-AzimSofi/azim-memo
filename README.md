@@ -1,24 +1,52 @@
-# Visual quantum mechanics
+# Visual learning
 
-Learning quantum mechanics with as few words as possible: animations first, Japanese and English side by side.
+A template for learning hard material through animations, with as few words as possible, in Japanese and English.
+The first subject is quantum mechanics.
 
-It follows the order of *Modern Quantum Mechanics* (3rd ed.) by J. J. Sakurai and Jim Napolitano. The book itself is not here.
-Equation and page numbers point to it, so you need your own copy to follow them.
+## Read
 
-## Open it
+Download the repository and open `subjects/quantum-mechanics/index.html` in a browser. It needs no server and no internet.
+Start with 1.0, the story of chapter 1. The button at the top right switches the language.
 
-Download the repository and open `course/index.html` in a browser. It needs no server and no internet.
-Start with 1.0, the story of chapter 1. The button at the top right switches between Japanese and English.
+## How it is organised
 
-## What is inside
+| Folder | What it holds | Reused by every subject |
+| --- | --- | --- |
+| `engine/` | The page player: steps, なぜ？ panels, language switch, plots, styles | yes |
+| `engine/visuals/` | The pictures, in packs. Open `engine/gallery.html` to see them all | yes |
+| `rules/` | How to teach (`teaching.md`) and how to write a page (`pages.md`) | yes |
+| `tools/` | Builds a page and checks it | yes |
+| `subjects/` | One folder per subject: only its content and settings | no |
 
-- **Story pages** (1.0 and so on): one chapter as a chain of problems and repairs, told in animated steps. なぜ？ draws the reasoning
-  behind each conclusion.
-- **Lessons** (one per section of the book, in English): the equations read symbol by symbol, derivations, numpy checks and exercises.
+Pages use a picture by its name. Improve it once in `engine/visuals/`, and every page that uses it gets the better one.
 
-## State
+## Start a new subject
 
-Work in progress, written with Claude (an AI) for one learner. It has mistakes that nobody has found yet.
+1. Copy `subjects/_starter` to `subjects/<name>`, and set the title in `subject.js` and the chapters in `outline.js`.
+2. Copy `rules/CLAUDE.example.md` to `CLAUDE.md` and describe the learner and the source.
+3. Write `src/1-0.html`, and its Japanese in `src/1-0.ja.txt`.
+4. Build and check it, then open `index.html`.
+
+```
+node tools/build.mjs <name> 1-0
+node tools/check.mjs <name> 1-0 --shot shots
+```
+
+The check presses every button, switches the language at three window widths, and reports anything that moved or has no Japanese.
+The tools need Node, Python and Chrome in its default Windows location.
+
+## Add a picture
+
+Add a function to a pack in `engine/visuals/`, with a line in `show` so that it appears in the gallery. For a new pack, add its name to
+the list in `engine/load.js`. Keep a picture in its page until a second page needs it.
+
+## State of the quantum mechanics subject
+
+It follows the order of *Modern Quantum Mechanics* (3rd ed.) by J. J. Sakurai and Jim Napolitano. The book itself is not here. Equation
+and page numbers point to it, so you need your own copy to follow them. This is an independent study project, not connected to the authors
+or the publisher.
+
+It is written with Claude (an AI) for one learner, and it has mistakes that nobody has found yet.
 
 | Part | State |
 | --- | --- |
@@ -27,10 +55,4 @@ Work in progress, written with Claude (an AI) for one learner. It has mistakes t
 | Stories of chapters 2 to 4 | Being written |
 | Chapters 5 to 8 | Unchecked drafts, some lessons missing |
 
-## Build
-
-Edit `course/src/`, then run `node tools/build_course.mjs 1-0`. Check a story page with `node tools/check_story.mjs 1-0`.
-Both use Chrome in its default Windows location. The format is described in `course/AUTHORING.md`.
-
-This is an independent study project, not connected to the authors or the publisher of the book.
-KaTeX (MIT) and the Literata font (OFL) are included; their licences are in `course/vendor/`.
+KaTeX (MIT) and the Literata font (OFL) are included. Their licences are in `engine/vendor/`.
