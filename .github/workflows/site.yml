@@ -47,7 +47,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r tools/requirements.txt
       - name: Build every page
-        run: ls "subjects/$SUBJECT/src/"*.html | xargs -d '\n' -n 1 basename -s .html | xargs -P 4 -n 19 node tools/build.mjs "$SUBJECT"
+        # The old output goes first, so a page without a source shows up as deleted below.
+        run: |
+          rm -f "subjects/$SUBJECT/lessons/"*.js
+          ls "subjects/$SUBJECT/src/"*.html | xargs -d '\n' -n 1 basename -s .html | xargs -P 4 -n 19 node tools/build.mjs "$SUBJECT"
       - name: Compare with the committed pages
         run: |
           git add -A subjects
