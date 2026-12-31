@@ -24,6 +24,9 @@ Equations do not count as text. Show them, and tie each symbol to the thing in t
 - **Guess before the answer.** Put a quiz step before each surprise. Headings must not give the answer away.
 - **Say what the things are.** Before an experiment or example starts, show every object in it: what it is, why it is there, and what the
   words used about it mean.
+- **Never treat anything as obvious (当たり前).** A number, symbol, unit or word must not simply appear. Before it is used, show where it
+  comes from: measured from the picture, computed in a visible step, or openly chosen ("we decide that the arrow has length 1"). This
+  holds for small things too, such as 0.71, +1, ¼ or 50% = 0.5. Check every number on the page: could the reader ask "why that one?"
 - **Show how each conclusion was reached (なぜなぜ分析).** What we saw, what would happen if the other idea were true, what really happened,
   so that idea fails, therefore this one. Draw it, with the written chain behind a click. Say when the evidence does not settle it.
 - **Write each language from the idea.** Do not translate sentence by sentence. Japanese is simple, conversational and polite, with
