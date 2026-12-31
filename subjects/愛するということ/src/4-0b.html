@@ -1,11 +1,11 @@
-<p class="lead">規律、集中、忍耐。ここまでは、ピアノにも大工にも必要なことでした。最後に、愛だけに特別に必要なことを見ていきます。この本の、いちばん最後の話です。</p>
+<p class="lead">規律、集中、忍耐。ここまでは、ピアノにも大工にも必要なことでした。最後に、愛のために特に大切なことを見ていきます。この本の、いちばん最後の話です。</p>
 
 <h2>話の前に：残りの半分</h2>
 <figure id="s0"></figure>
 <details class="ex"><summary>このページに出てくることば</summary>
 <table>
 <tr><th>ことば</th><th>ここでの意味</th></tr>
-<tr><td>ナルシシズム</td><td>自分の中にあるものだけが本当で、外の世界は自分に得か損かでしか見えないこと。</td></tr>
+<tr><td>ナルシシズム</td><td>自分の中にあるものだけが本当で、外の世界は、自分の役に立つか、危ないかでしか見えないこと。</td></tr>
 <tr><td>客観</td><td>自分の望みやこわさと分けて、ありのままに見ること。</td></tr>
 <tr><td>信念</td><td>「こうだ」と信じて、よりどころにしている気持ち。</td></tr>
 <tr><td>根拠</td><td>そう言える理由。</td></tr>
@@ -28,7 +28,6 @@
 
 <h2>5. 本当にこわいのは、どっち？</h2>
 <figure id="s5"></figure>
-<p class="aloud">愛するとは、何の保証もないのに行動すること。</p>
 
 <h2>6. 愛するときだけ、目をさます？</h2>
 <figure id="s6"></figure>
@@ -42,12 +41,13 @@
 
 <h2>この本を1枚で</h2>
 <figure id="all"></figure>
+<p class="aloud">愛するとは、何の保証もないのに行動すること。</p>
 
 <h2>本に書いてあることと、足したこと</h2>
 <table>
 <tr><th>本にある</th><td>病院に電話する人の例、客観と謙虚さ、根拠のない信念と理にかなった信念、科学者の例、教育と洗脳の違い、愛することへのこわさ、能動性、公平と愛の違い、社会を変える必要。</td></tr>
 <tr><th>このページで足した</th><td>ゆがんだ鏡の絵、川を飛びこえる絵、4つの明かりの絵、機械と人の上下の絵、本全体をまとめた1枚。</td></tr>
-<tr><th>意見として読むところ</th><td>「愛がただ1つの答えだ」というのは、フロムの結論です。フロム自身、これを「信念」と呼んでいます。ただし、観察にもとづいた、理にかなった信念だと言います。</td></tr>
+<tr><th>意見として読むところ</th><td>「愛がただ1つの答えだ」というのは、フロムの結論です。本人は、それを証明しようとしたと書いています。「理にかなった信念」と呼んでいるのは、愛が社会に広がる可能性を信じることのほうです。</td></tr>
 </table>
 
 <h2>自分のことばで</h2>
@@ -66,7 +66,7 @@ const clinic = x => box(x - 50, 130, 100, 100, INK, "var(--sky)") + stroke(`M${x
 K.story("#s1", { label: "病院への電話", steps: [
   { say: "ある人が病院に電話します。医者は「今日は<strong>時間がありません</strong>」と答えます。", draw: t => ground + me(150) + under(150, "患者") + clinic(565) + you(400) + under(400, "医者", BLUE) + fade(ease(t), bubble(400, 88, 190, "時間がありません", BLUE)) },
   { say: "その人は言います。「でも先生、うちから病院まで、<strong>たった5分</strong>なんですよ」。ここでクイズです。何がおかしいのでしょうか。", draw: () => ground + me(150) + under(150, "患者") + clinic(565) + you(400) + under(400, "医者", BLUE) + bubble(150, 88, 190, "たった5分ですよ") + ask(275, 170) },
-  { say: "5分で助かるのは、<strong>自分</strong>だけです。この人の世界には、自分しかいません。", secs: 3, draw: t => ground + me(150) + under(150, "患者") + fade(blend(1, 0.12, ease(t)), clinic(565) + you(400) + under(400, "医者", BLUE)) + `<circle cx="150" cy="180" r="${blend(200, 56, ease(t))}" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="7 7"/>`,
+  { say: "近くて時間が節約できるのは、<strong>自分</strong>だけです。この人の世界には、自分しかいません。", secs: 3, draw: t => ground + me(150) + under(150, "患者") + fade(blend(1, 0.12, ease(t)), clinic(565) + you(400) + under(400, "医者", BLUE)) + `<circle cx="150" cy="180" r="${blend(200, 56, ease(t))}" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="7 7"/>`,
     why: [["ただ、わがままなだけでは？", "わがままな人は、相手の都合を知っていて無視します。この人は、相手に都合があること自体が見えていません（この区別は、このページで足しました）。"], ["自分は大丈夫？", "フロムは、程度は違っても、だれもがこうだと言います。"], ["So", "愛する前に、まず「自分の外に、別の人がいる」と見えなければなりません。"]] },
 ] });
 
@@ -74,7 +74,7 @@ const wavy = (x, y) => `<path d="M${x - 24} ${y}C${x - 52} ${y - 26} ${x - 6} ${
 K.story("#s2", { label: "ゆがんだ鏡と本物", steps: [
   { say: "人は相手を、<strong>ゆがんだ鏡</strong>に映して見ています。鏡をゆがめるのは、自分の望みと、こわさです。", secs: 3, draw: t => ground + me(110) + box(250, 70, 120, 165, INK, "var(--sky)") + fade(ease(t), wavy(310, 226)) + you(520) + under(310, "見えている姿", SOFT) + under(520, "本物", BLUE) },
   { say: "「好きな人のことだけは、ありのままに見る。<strong>ほかの人はどうでもいい</strong>」。ここでクイズです。できるでしょうか。", draw: () => ground + me(110) + you(300) + [395, 475, 555].map(x => wavy(x, 230)).join("") + ask(220, 130) },
-  { say: "できません。見る力は1つだけです。<strong>みんな</strong>をありのままに見る練習が、好きな人を見る力になります。", secs: 3, draw: t => ground + me(110) + you(300) + [395, 475, 555].map(x => fade(1 - ease(t), wavy(x, 230)) + fade(ease(t), person(x, FLOOR, BLUE, 0.9))).join(""),
+  { say: "できません。見る力は1つだけです。<strong>みんな</strong>をありのままに見る練習が、好きな人を見る力になります。", secs: 3, draw: t => ground + me(110) + you(300) + [395, 475, 555].map(x => fade(1 - ease(t), wavy(x, 230)) + fade(ease(t), person(x, FLOOR, SOFT, 0.9))).join(""),
     why: [["何があれば、ゆがみが減る？", "謙虚さです。自分が何でも知っていて、何でもできるという、子どもの夢からさめることです。"], ["「見る力」には名前がある？", "客観的に考える力を、フロムは理性と呼びます。"], ["So", "愛は気持ちの話に見えて、半分は「正しく見る」練習です。"]] },
 ] });
 
@@ -82,7 +82,7 @@ const CROWD = [80, 125, 170, 215];
 K.story("#s3", { label: "2つの信じ方", steps: [
   { say: "「えらい人が言ったから」「みんなが言うから」信じる。フロムはこれを<strong>根拠のない信念</strong>と呼びます。", secs: 3, draw: t => split + ground + CROWD.map((x, i) => fade(part(t, i * 0.15, i * 0.15 + 0.2), person(x, FLOOR, SOFT, 0.7) + stroke(`M${x} 160V130`, SOFT, 2))).join("") + me(265, 0.9) + under(160, "みんなが言うから") + fade(part(t, 0.6, 1), card(150, 84, 190, "これは本当だ", SOFT, 44)) },
   { say: "ここでクイズです。科学者は、証明する前から自分の考えを信じて、何年も実験します。これも、<strong>根拠がない</strong>のでしょうか。", draw: () => split + ground + CROWD.map(x => person(x, FLOOR, SOFT, 0.7)).join("") + me(265, 0.9) + under(160, "みんなが言うから") + card(150, 84, 190, "これは本当だ", SOFT, 44) + me(480) + under(480, "科学者") + ask(570, 150) },
-  { say: "いいえ。自分で見て、考えた<strong>経験</strong>から来ています。これが<strong>理にかなった信念</strong>です。愛に必要なのは、こちらです。", secs: 3, draw: t => split + ground + CROWD.map(x => person(x, FLOOR, SOFT, 0.7)).join("") + me(265, 0.9) + under(160, "みんなが言うから") + under(480, "自分で確かめたから") + many(3, i => fade(part(t, i * 0.2, i * 0.2 + 0.25), box(410, 206 - i * 26, 140, 24, RED, "var(--sky)") + words(480, 223 - i * 26, ["見た", "考えた", "試した"][i], INK, 16))) + me(480, 0.8, blend(230, 152, ease(part(t, 0, 0.6)))),
+  { say: "いいえ。自分で見て、考えた<strong>経験</strong>から来ています。愛に必要なのも、この<strong>理にかなった信念</strong>です。", secs: 3, draw: t => split + ground + CROWD.map(x => person(x, FLOOR, SOFT, 0.7)).join("") + me(265, 0.9) + under(160, "みんなが言うから") + under(480, "自分で確かめたから") + many(3, i => fade(part(t, i * 0.2, i * 0.2 + 0.25), box(410, 206 - i * 26, 140, 24, RED, "var(--sky)") + words(480, 223 - i * 26, ["見た", "考えた", "試した"][i], INK, 16))) + me(480, 0.8, blend(230, 152, ease(part(t, 0, 0.6)))),
     why: [["力のある人を信じるのは？", "それは信じているのではなく、従っているだけだと言います。今ある力だけを見て、これから育つものを見ていないからです。"], ["自分を信じるとは？", "気持ちや考えが変わっても、変わらない芯が自分にあると知っていることです。だから約束ができます。"], ["So", "信じることは、考えるのをやめることではありません。考えた先にあるものです。"]] },
 ] });
 
@@ -114,7 +114,7 @@ K.story("#s6", { label: "生活の4つの明かり", steps: [
 
 const apple = (x, y, colour) => dot(x, y, colour, 14) + stroke(`M${x} ${y - 14}q2 -9 9 -11`, SOFT, 3);
 K.story("#s7", { label: "公平な交換と愛", steps: [
-  { say: "1つもらったら、1つ返します。だれもだましません。これが<strong>公平</strong>です。", secs: 4, draw: t => ground + me(170) + you(470) + apple(blend(205, 435, ease(part(t, 0, 0.5))), 160, INK) + apple(blend(435, 205, ease(part(t, 0.5, 1))), 195, BLUE) },
+  { say: "1つもらったら、だまさずに1つ返します。これが<strong>公平</strong>です。", secs: 4, draw: t => ground + me(170) + you(470) + apple(blend(205, 435, ease(part(t, 0, 0.5))), 160, INK) + apple(blend(435, 205, ease(part(t, 0.5, 1))), 195, BLUE) },
   { say: "ここでクイズです。相手がくれた分だけ、同じだけ返す。これは<strong>愛</strong>でしょうか。", draw: () => ground + me(170) + you(470) + apple(205, 195, BLUE) + apple(435, 160, INK) + ask(320, 170) },
   { say: "公平は大事ですが、愛とは<strong>別のもの</strong>です。公平なふたりは、離れたままでも交換できます。", secs: 3, draw: t => split + ground + me(70) + you(250) + wall(160, FLOOR, 5) + under(160, "公平") + me(blend(400, 445, ease(t))) + you(blend(560, 515, ease(t))) + under(480, "愛", RED) + fade(part(t, 0.6, 1), heart(480, 175, 0.9)),
     why: [["公平は、悪いこと？", "いいえ。力やうそで取るより、ずっといい。フロムは、資本主義の社会がした大きな貢献だと認めています。"], ["何が足りない？", "相手への責任と、「この人と自分は1つだ」という感じです。"], ["So", "「私はこれだけしたのに」と数えているとき、それは公平の計算で、愛の話ではありません。"]] },
