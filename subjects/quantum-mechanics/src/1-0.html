@@ -65,6 +65,7 @@ draw(0);
 <figure id="s6"></figure>
 <div class="eq"><div>\[ A\ket{a'}=a'\ket{a'} \]</div><small>(1.19), p. 11</small></div>
 <p class="aloud">"Ask a state that is already sure, and you get its reading, with the state unharmed."</p>
+<p class="symbols">\(A\): the matrix of the measuring machine. \(\ket{a'}\): an arrow whose answer is certain, here “up” or “down”. \(a'\): the reading it gives, here +1 or −1. The mark ′ only says “one of the possible ones”.</p>
 
 <h2>7. The order of questions matters</h2>
 <figure id="s7"></figure>
@@ -110,7 +111,7 @@ draw(1);
 <p class="where">More detail: <a href="#1-1">1.1</a> for scenes 1, 2 and 5, <a href="#1-2">1.2</a> for 3 and 6, <a href="#1-4">1.4</a> for 4, 7 and 9, <a href="#1-6">1.6</a> and <a href="#1-7">1.7</a> for 8.</p>
 
 <script>
-const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, chain, ray, sweep, twoWay, gauge, poles, barMagnet } = K.draw;
+const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, chain, ray, sweep, twoWay, gauge, poles, barMagnet, view, sixWays } = K.draw;
 
 const whyOneMagnet = t => many(23, i => { const x = 34 + (i % 8) * 46, y = 50 + Math.floor(i / 8) * 54, gone = part(t, 0.1 + i * 0.018, 0.16 + i * 0.018); return fade(1 - 0.8 * gone, barMagnet(x, y, 90, 30) + barMagnet(x + 15, y, 270, 30)) + fade(gone, words(x + 8, y + 7, "0", INK, 20)); })
   + words(205, 222, "46", BLUE, 24) + fade(part(t, 0.6, 0.66), words(255, 222, "= 0", INK, 24)) + words(425, 118, "+", INK, 34) + barMagnet(500, 106, 90, 84) + words(500, 222, "1", GOLD, 24)
@@ -307,13 +308,12 @@ const whyNoRoom = t => {
     + fade(part(t, 0.62, 0.68), words(360, 138, "on the “right” line", BLUE, 16, "start") + gauge(382, 178, true, 1, BLUE)) + fade(part(t, 0.74, 0.8), words(360, 230, "what really happens", INK, 16, "start") + gauge(382, 270, true, 0.5, BLUE)) + fade(part(t, 0.86, 0.93), cross(365, 148, 150, 50));
 };
 const PAIRS = [["up / down", RED], ["right / left", BLUE], ["front / back", GREEN]];
-const ROOM = { up: [320, 45], right: [470, 155], front: [235, 240], down: [320, 265], left: [170, 155], back: [405, 70] };
+// Starts face on, like the flat sheet, and walks around until the third pair shows.
 const inSpace = t => {
-  const at = name => ROOM[name], tour = ["up", "right", "front", "up"], leg = Math.min(2, Math.floor(3 * t)), p = ease(part(3 * t - leg, 0.25, 0.8));
-  const tipAt = [0, 1].map(k => 320 * (k === 0) + 155 * (k === 1) + 0.72 * (blend(at(tour[leg])[k], at(tour[leg + 1])[k], p) - (k ? 155 : 320)));
-  return [["up", "down", RED], ["right", "left", BLUE], ["front", "back", GREEN]].map(([from, to, colour]) => stroke(`M${at(from).join(" ")}L${at(to).join(" ")}`, colour, 3)).join("")
-    + words(320, 34, "up", RED, 18) + words(320, 290, "down", RED, 18) + words(498, 161, "right", BLUE, 18) + words(142, 161, "left", BLUE, 18) + words(212, 262, "front", GREEN, 18) + words(430, 66, "back", GREEN, 18)
-    + dot(320, 155, INK, 7) + K.arrow(320, 155, ...tipAt, INK, 7);
+  const walk = ease(part(t, 0.12, 0.45)), see = view({ y: 138, size: 94, yaw: 32 * walk, pitch: 24 * walk });
+  const toRight = 90 * ease(part(t, 0.5, 0.65)), toFront = 90 * ease(part(t, 0.78, 0.93));
+  const tipInSpace = [Math.sin(rad(toRight)) * Math.cos(rad(toFront)), Math.cos(rad(toRight)), Math.sin(rad(toRight)) * Math.sin(rad(toFront))].map(value => 0.8 * value);
+  return sixWays(see, part(t, 0.24, 0.36), tipInSpace);
 };
 const shareTable = t => PAIRS.map(([name, colour], i) => words(255 + i * 150, 38, name, colour, 16)).join("")
   + ["up atom", "right atom", "front atom"].map((name, row) => { const y = 72 + row * 72, shown = part(t, row * 0.25, row * 0.25 + 0.15); return fade(shown, words(170, y + 19, name, PAIRS[row][1], 17, "end") + PAIRS.map(([, colour], i) => { const share = i === row ? 1 : 0.5; return `<rect x="${200 + i * 150}" y="${y}" width="${110 * share}" height="26" fill="${colour}"/><rect x="${200 + i * 150}" y="${y}" width="110" height="26" fill="none" stroke="${INK}" stroke-width="2"/>` + words(255 + i * 150, y + 46, i === row ? "100%" : "50%", INK, 15); }).join("")); }).join("");
@@ -334,8 +334,8 @@ const onRightLine = (x, vertical, colour, shown, cast) => fade(shown, stroke(`M$
   + fade(cast, stroke(vertical ? `M${x} 53L${x + 46} 99` : `M${x + 92} 145L${x + 46} 99`, SOFT, 1.5, "3 4") + stroke(`M${x} 145L${x + 46} 99`, colour, 7) + words(x + 56, 108, "0.5", colour, 17, "start")));
 const whyQuarter = t => onRightLine(60, false, RED, part(t, 0, 0.04), part(t, 0.05, 0.12)) + onRightLine(260, true, GOLD, part(t, 0.12, 0.16), part(t, 0.17, 0.24)) + fade(part(t, 0.26, 0.3), words(425, 80, "shadows on", INK, 16, "start") + words(425, 104, "the “right” line", BLUE, 16, "start"))
   + (t > 0.3 ? meet(40, "right", BLUE, 0, 1, 100, part(t, 0.3, 0.5)) : "") + (t > 0.5 ? meet(260, "left", INK, 180, 0, 0, part(t, 0.5, 0.7)) : "") + (t > 0.7 ? meet(470, "front", GREEN, 90, 0.71, 50, part(t, 0.7, 0.92)) : "") + fade(part(t, 0.94, 1), ring(535, 190, 21));
-K.story("#s5", { height: 300, label: "Right, left, front and back differ only in where the hand of the down part points", steps: [
-  { say: "Up/down and right/left are two pairs. Space has a third one: <strong>front/back</strong>.", secs: 6, draw: inSpace },
+K.story("#s5", { height: 330, label: "Right, left, front and back differ only in where the hand of the down part points", steps: [
+  { say: "Up/down and right/left are two pairs. Space has a third one: <strong>front/back</strong>.", secs: 8, draw: inSpace },
   { say: "No direction in space is special, so all three behave alike. <strong>One pair is sure, the other two are 50/50.</strong>", secs: 4, draw: shareTable },
   { say: "Back to the sheet. A “right” atom never comes out left, so “left” has no shadow on “right”: they stand at <strong>90°</strong>.", secs: 3.5, draw: rightAngle },
   { say: "Compare their parts. The up part is the same. <strong>Only the sign of the down part differs.</strong>", secs: 3, draw: t => twoParts(110, "right", BLUE, 1, part(t, 0, 0.3)) + twoParts(420, "left", INK, -1, part(t, 0.4, 0.7)) },
@@ -349,9 +349,37 @@ K.story("#s5", { height: 300, label: "Right, left, front and back differ only in
 ] });
 
 // Scene 6: the matrix diag(+1, -1)
-const plane = stroke("M130 140H350M240 30V250") + words(358, 145, "up", RED, 17, "start") + words(250, 32, "down", GOLD, 17, "start");
-const inside = (degrees, colour, width, scale = 1) => K.arrow(240, 140, 240 + 95 * scale * Math.cos(rad(degrees)), 140 - 95 * scale * Math.sin(rad(degrees)), colour, width);
-const legend = words(420, 70, "arrow in", BLUE, 18, "start") + words(420, 98, "arrow out", INK, 18, "start");
+// The example arrow has the parts 0.8 and 0.6, because 0.64 + 0.36 = 1.
+const EXAMPLE = Math.atan2(0.6, 0.8) * 180 / Math.PI;
+const partSheet = (x, y, r) => stroke(`M${x - 0.2 * r} ${y}H${x + 1.2 * r}M${x} ${y + 1.05 * r}V${y - 1.1 * r}`, SOFT, 1.5) + words(x + 1.27 * r, y + 6, "up", RED, 16, "start") + words(x + 8, y - 1.05 * r, "down", GOLD, 16, "start");
+const partBars = (x, y, r, up, down) => stroke(`M${x} ${y}H${x + r * up}`, RED, 7) + stroke(`M${x} ${y}V${y - r * down}`, GOLD, 7) + stroke(`M${x + r * up} ${y}V${y - r * down}H${x}`, SOFT, 1.5, "3 4");
+const inAndOut = (x, y, r, degrees) => partSheet(x, y, r) + ray(x, y, r, -degrees, INK, 7) + ray(x, y, r, degrees, SOFT, 4);
+const bracket = (x, y, half, tall) => stroke(`M${x - half + 8} ${y - tall}H${x - half}V${y + tall}H${x - half + 8}M${x + half - 8} ${y - tall}H${x + half}V${y + tall}H${x + half - 8}`, INK, 2.5);
+const column = (x, y, up, down) => bracket(x, y, 32, 42) + words(x, y - 12, up, RED, 21) + words(x, y + 28, down, GOLD, 21);
+const table = (x, y) => bracket(x, y, 62, 42) + words(x - 30, y - 12, "+1", RED, 21) + words(x + 30, y - 12, "0", SOFT, 21) + words(x - 30, y + 28, "0", SOFT, 21) + words(x + 30, y + 28, "−1", GOLD, 21);
+const oldAndNew = stroke("M420 62H450", SOFT, 4) + words(462, 68, "before", SOFT, 17, "start") + stroke("M420 92H450", INK, 7) + words(462, 98, "after the table", INK, 17, "start");
+const arrowAsNumbers = t => partSheet(60, 190, 130) + K.arrow(60, 190, 164, 112, INK, 5) + fade(part(t, 0.1, 0.3), partBars(60, 190, 130, 0.8, 0.6) + words(112, 214, "0.8", RED, 18) + words(50, 156, "0.6", GOLD, 18, "end"))
+  + fade(part(t, 0.4, 0.55), K.arrow(270, 140, 320, 140, SOFT, 3) + column(385, 140, "0.8", "0.6") + words(430, 134, "up part", RED, 16, "start") + words(430, 170, "down part", GOLD, 16, "start"))
+  + fade(part(t, 0.7, 0.85), words(430, 245, "0.8² + 0.6² = 0.64 + 0.36 = 1", INK, 18));
+const machineFacts = t => meter(190, 150, false, INK) + words(190, 210, "measuring machine", INK, 16) + dot(blend(50, 150, ease(part(t, 0, 0.25))), 150, INK, 7)
+  + fade(part(t, 0.25, 0.4), K.arrow(230, 138, 310, 88, RED, 4) + K.arrow(230, 162, 310, 212, GOLD, 4) + words(350, 92, "up", RED, 22) + words(350, 222, "down", GOLD, 22))
+  + fade(part(t, 0.55, 0.7), words(410, 92, "→", SOFT, 22) + words(480, 94, "+1", RED, 32)) + fade(part(t, 0.7, 0.85), words(410, 222, "→", SOFT, 22) + words(480, 224, "−1", GOLD, 32));
+const eachTimesReading = t => { const flip = 1 - 2 * ease(part(t, 0.5, 0.8)); return words(40, 100, "0.8 × (+1)", RED, 22, "start") + fade(part(t, 0.15, 0.3), words(172, 100, "= 0.8", RED, 22, "start")) + words(40, 180, "0.6 × (−1)", GOLD, 22, "start") + fade(part(t, 0.4, 0.5), words(172, 180, "= −0.6", GOLD, 22, "start"))
+  + partSheet(400, 150, 120) + ray(400, 150, 120, EXAMPLE, SOFT, 4) + partBars(400, 150, 120, 0.8, 0.6 * flip) + K.arrow(400, 150, 496, 150 - 72 * flip, INK, 5); };
+const readTheTable = t => { const second = t > 0.5, y = second ? 112 : 72; return `<rect x="96" y="${y}" width="128" height="34" fill="${second ? GOLD : RED}" opacity="${part(t, 0.1, 0.2) * 0.25}"/>` + table(160, 110) + column(270, 110, "0.8", "0.6") + words(325, 117, "=", SOFT, 22) + bracket(385, 110, 38, 42)
+  + fade(part(t, 0.4, 0.5), words(385, 98, "0.8", RED, 21)) + fade(part(t, 0.85, 0.95), words(385, 138, "−0.6", GOLD, 21)) + words(160, 48, "matrix", INK, 17) + words(270, 48, "before", SOFT, 17) + words(385, 48, "after the table", INK, 17)
+  + fade(part(t, 0.15, 0.3), words(98, 215, "(+1) × 0.8 + 0 × 0.6 = 0.8", RED, 20, "start")) + fade(part(t, 0.6, 0.75), words(98, 255, "0 × 0.8 + (−1) × 0.6 = −0.6", GOLD, 20, "start")); };
+const atomOrPaper = t => words(24, 40, "real atom", INK, 17, "start") + stroke("M28 145H114M40 157V77", SOFT, 1.5) + words(119, 151, "up", RED, 16, "start") + words(48, 80, "down", GOLD, 16, "start") + ray(40, 145, 62, EXAMPLE, INK, 5) + K.arrow(148, 100, 178, 100, SOFT, 3) + meter(215, 100, false, INK)
+  + fade(part(t, 0.15, 0.35), K.arrow(255, 90, 320, 66, RED, 4) + K.arrow(255, 110, 320, 134, GOLD, 4) + K.arrow(350, 84, 350, 44, RED, 6) + K.arrow(350, 116, 350, 156, GOLD, 6) + words(380, 72, "0.8² = 64%", RED, 19, "start") + words(380, 142, "0.6² = 36%", GOLD, 19, "start"))
+  + stroke("M24 176H616", LINE, 1.5) + fade(part(t, 0.5, 0.65), words(24, 205, "calculation on paper", INK, 17, "start") + table(105, 254) + words(190, 262, "×", SOFT, 24) + ray(220, 278, 64, EXAMPLE, SOFT, 5) + words(312, 262, "=", SOFT, 24)) + fade(part(t, 0.75, 0.9), ray(345, 236, 64, -EXAMPLE, INK, 5) + words(440, 258, "not the atom", INK, 18, "start"));
+const tryDirections = t => inAndOut(180, 150, 115, EXAMPLE + 27 * Math.sin(2 * Math.PI * t)) + oldAndNew;
+const settle = (to, reading, colour) => t => inAndOut(180, 150, 115, blend(EXAMPLE, to, ease(part(t, 0, 0.6)))) + oldAndNew + fade(part(t, 0.65, 1), words(420, 185, `× (${reading})`, colour, 32, "start"));
+const sureOrNot = t => [["up", 0, 1], ["down", 90, 0], ["0.8 and 0.6", EXAMPLE, 0.64]].map(([name, degrees, share], i) => { const x = 40 + i * 205, isSure = i < 2; return fade(part(t, i * 0.2, i * 0.2 + 0.15), words(x + 62, 24, name, INK, 17) + inAndOut(x + 15, 118, 66, degrees))
+  + fade(part(t, 0.6, 0.75), `<rect x="${x}" y="212" width="${125 * share}" height="22" fill="${RED}"/><rect x="${x + 125 * share}" y="212" width="${125 * (1 - share)}" height="22" fill="${GOLD}"/><rect x="${x}" y="212" width="125" height="22" fill="none" stroke="${INK}" stroke-width="2"/>` + words(x + 62, 258, isSure ? "100%" : "64% / 36%", INK, 17))
+  + fade(part(t, 0.8, 0.95), words(x + 62, 286, isSure ? "answer is certain" : "not decided yet", isSure ? INK : SOFT, 17)); }).join("");
+const asEquation = t => words(140, 40, "A", INK, 26) + words(250, 40, "|a′⟩", INK, 26) + words(312, 40, "=", SOFT, 24) + words(385, 40, "a′", INK, 26) + words(480, 40, "|a′⟩", INK, 26)
+  + [["1", "0", "+1", RED, 112], ["0", "1", "−1", GOLD, 217]].map(([up, down, reading, colour, y], i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), table(140, y) + column(250, y, up, down) + words(312, y + 7, "=", SOFT, 24) + words(385, y + 9, `(${reading})`, colour, 28) + column(480, y, up, down))).join("")
+  + fade(part(t, 0.7, 0.9), words(140, 288, "matrix", INK, 16) + words(385, 288, "eigenvalue", INK, 16) + words(520, 288, "eigenvector", INK, 16));
 const whyTwoSpots = t => {
   const fly = ease(part(t, 0.3, 0.5));
   return stroke("M30 170H150", RED, 5) + stroke("M50 190V60", GOLD, 5) + words(160, 176, "up", RED, 17, "start") + words(50, 48, "down", GOLD, 17)
@@ -359,11 +387,20 @@ const whyTwoSpots = t => {
     + (t > 0.58 ? stroke("M500 30V220", INK, 5) + K.arrow(420, 95, 488, 65, RED, 4) + K.arrow(420, 155, 488, 185, GOLD, 4) + many(40, i => part(t, 0.6, 0.78) > i / 40 ? dot(508 + noise(i) * 28, (i % 2 ? 185 : 65) + jitter(i + 50, 18), i % 2 ? GOLD : RED, 4, 0.85) : "") + words(560, 72, "+1", RED, 24, "start") + words(560, 192, "−1", GOLD, 24, "start") : "")
     + fade(part(t, 0.82, 0.86), words(530, 134, "?", SOFT, 28)) + fade(part(t, 0.88, 0.94), cross(512, 106, 36, 36));
 };
-K.story("#s6", { label: "A matrix turns most arrows but keeps its own axes", steps: [
-  { say: "What did each magnet need? <strong>Axes</strong>, and a <strong>reading</strong> on each. Let us simply agree: up reads +1, down reads −1.", secs: 2.5, draw: t => plane + fade(ease(t), stroke("M240 140H335", RED, 7) + stroke("M240 140V45", GOLD, 7) + words(420, 120, "up reads +1", RED, 20, "start") + words(420, 160, "down reads −1", GOLD, 20, "start")) },
-  { say: "A matrix stores exactly that. Feed it an arrow and another arrow comes out, usually pointing elsewhere.", secs: 5, draw: t => { const a = blend(20, 70, ease(t)); return plane + legend + inside(-a, INK, 7) + inside(a, BLUE, 4); } },
-  { say: "Feed it “up”: it stays put. Reading +1. An arrow that keeps its line is an <strong>eigenvector</strong>.", secs: 3, draw: t => { const a = 40 * (1 - ease(part(t, 0, 0.6))); return plane + legend + inside(-a, INK, 9) + inside(a, BLUE, 4) + fade(part(t, 0.65, 1), words(420, 170, "× (+1)", RED, 28, "start")); } },
-  { say: "Feed it “down”: flipped, but on the same line. Reading −1. That number is the <strong>eigenvalue</strong>.", secs: 3, draw: t => { const a = blend(50, 90, ease(part(t, 0, 0.6))); return plane + legend + inside(-a, INK, 9) + inside(a, BLUE, 4) + fade(part(t, 0.65, 1), words(420, 170, "× (−1)", GOLD, 28, "start")); } },
+K.story("#s6", { height: 300, label: "A matrix turns most arrows but keeps its own axes", steps: [
+  { say: "We can already write an atom's state as two numbers. Our example has parts 0.8 and 0.6, chosen because their squares add up to exactly 1.", secs: 5, draw: arrowAsNumbers },
+  { say: "Can the <strong>machine</strong> be written as numbers too? It only says “up” or “down”, so we agree to write up as +1 and down as −1.", secs: 5, draw: machineFacts },
+  { why: [["Why multiply?", "The machine has two facts: its two directions, and the reading for each. Multiplying each part by its own reading puts both facts into one calculation."], ["Is this a law of nature?", "Not yet. So far it is only a way of writing that we chose. Whether it is useful, we see in a moment."], ["So", "We try it: up part × (+1), down part × (−1)."]],
+    say: "Now combine the two: <strong>multiply each part by its own reading</strong>. The up part stays, and the down part turns over.", secs: 5, draw: eachTimesReading },
+  { say: "Written as a table, this calculation is a <strong>matrix</strong>: go along one row, multiply, then add. A 0 means “do not mix in the other part”.", secs: 8, draw: readTheTable },
+  { say: "Careful: the new arrow is <strong>not the atom after measuring</strong>, which is either up or down. The matrix is only a calculation on paper.", secs: 7, draw: atomOrPaper },
+  { say: "Then what is the new arrow good for? Compare it with the old one: most arrows come out pointing elsewhere.", secs: 6, draw: tryDirections },
+  { say: "Quiz: is there an arrow that <strong>stays on its own line</strong>?", secs: 6, draw: tryDirections },
+  { say: "The first is “up”: it has no down part to turn over. So nothing changes, and it is simply multiplied by <strong>+1</strong>.", secs: 3.5, draw: settle(0, "+1", RED) },
+  { why: [["The arrow turned over. Is it still “down”?", "Yes. A chance is a part squared, and (−1)² = 1. So it is still 100% down."], ["But a minus sign turned “right” into “left”.", "There, only one of the two parts changed sign. Here the whole arrow does, so every chance stays the same."], ["So", "What matters is the line, not which way along it."]],
+    say: "The second is “down”: it turns over, but stays on the same line. It is the old arrow multiplied by <strong>−1</strong>.", secs: 3.5, draw: settle(90, "−1", GOLD) },
+  { say: "Now measure all three. <strong>The arrows that stay on their line are the ones whose answer is certain.</strong> The other one is still undecided.", secs: 6, draw: sureOrNot },
+  { say: "As an equation: matrix × arrow = number × the same arrow. Such an arrow is an <strong>eigenvector</strong>, and its number, the reading, is the <strong>eigenvalue</strong>.", secs: 6, draw: asEquation },
   { why: [["Why are the readings the eigenvalues?", "Because we built the matrix that way: it holds each axis together with its reading. An arrow on an axis comes back multiplied by exactly that reading."], ["Why are there only two?", "Our arrow has two parts, up and down, so there are two axes. Each axis has one reading."], ["So", "There are only two possible readings, +1 and −1, and the plate shows two spots."]],
     whyPicture: { height: 235, secs: 9, draw: whyTwoSpots },
     say: "Two eigenvalues, so two spots. There was never a third number for an atom to land on.", secs: 3, draw: t => stroke("M320 24V256", INK, 5) + many(60, i => { const p = part(t, i / 60 * 0.6, i / 60 * 0.6 + 0.3), top = i % 2 === 0; return p === 0 ? "" : dot(blend(60, 326 + noise(i) * 34, p), blend(140, (top ? 65 : 215) + (noise(i + 9) - 0.5) * 20, p), top ? RED : GOLD, 4, 0.8); }) + words(400, 72, "+1", RED, 28, "start") + words(400, 222, "−1", GOLD, 28, "start") },
