@@ -1,0 +1,298 @@
+<p class="lead">Far from the target the wave is very simple: the original beam, plus a round wave spreading out from the target. The round wave is stronger in some directions than others, and that strength is one complex number per direction, the <strong>scattering amplitude</strong> \(f\). Its squared length is the differential cross section.</p>
+
+<aside><p>You need: the <a href="#6-1">Lippmann–Schwinger equation and the cross section</a>, <a href="#0-2">complex numbers</a>, <a href="#0-7">waves</a> and <a href="#0-8">Fourier transforms and the delta function</a>. Integration in the complex plane is taught here from the start.</p></aside>
+
+<h2>The question: what does the wave look like at the detector?</h2>
+<p>Section 6.1 ended with an equation for the true wave. Rename \(\hbar\varepsilon\) as \(\varepsilon\), since all that matters is that it is small and positive, and write both signs at once:</p>
+<div class="eq"><div>\[ \ket{\psi^{(\pm)}}=\ket i+\frac{1}{E-H_0\pm i\varepsilon}V\ket{\psi^{(\pm)}} \]</div><small>(6.35), p. 376</small></div>
+<p>A detector stands at a position \(\vb x\), so take the inner product with \(\bra{\vb x}\). Slip in \(\int\dd^3x'\,\ketbra{\vb x'}{\vb x'}=1\) after the fraction:</p>
+<div class="eq"><div>\[ \braket{\vb x}{\psi^{(\pm)}}=\braket{\vb x}{i}+\int\dd^3x'\,\mel{\vb x}{\frac1{E-H_0\pm i\varepsilon}}{\vb x'}\mel{\vb x'}{V}{\psi^{(\pm)}} \]</div><small>(6.36), p. 376</small></div>
+<p>Here \(\vb x'\) runs over points of the target and \(\vb x\) is where you look. The unknown wave sits inside the integral, so this is called an <strong>integral equation</strong>. The piece in the middle says how a disturbance at \(\vb x'\) is felt at \(\vb x\). Pull it out and name it:</p>
+<div class="eq"><div>\[ G_\pm(\vb x,\vb x')\equiv\frac{\hbar^2}{2m}\mel{\vb x}{\frac1{E-H_0\pm i\varepsilon}}{\vb x'} \]</div><small>(6.37), p. 376</small></div>
+<p>It is a <strong>Green's function</strong>: the response at \(\vb x\) to a poke at one single point \(\vb x'\). Drop a pebble in a pond: the ring of ripples is the pond's Green's function. If you know the response to one pebble, you can add up any pattern of pebbles.</p>
+
+<h2>First tool: integrals along a loop in the complex plane</h2>
+<p>To find \(G_\pm\) we meet an integral that blows up at two points. The way round is to leave the real axis. This is Appendix F of the book, cut down to what is needed.</p>
+<p>A function of a complex number \(z=x+iy\) is <strong>analytic</strong> where it has one well-defined slope, whichever way you step. Any formula built from \(z\) alone, with no \(z^*\), such as \(z^2\) or \(e^{iz}\), is analytic except where it blows up. An integral \(\int f\,\dd z\) along a path means: chop the path into small complex steps \(\dd z\), multiply each by the value of \(f\) there, and add.</p>
+<p><strong>Fact 1. Around a closed loop with no blow-up inside, the sum is zero.</strong> Why: near any point \(f(z)\approx a+bz\). Around a tiny square of side \(h\) the constant \(a\) gives \(a(h+ih-h-ih)=0\). For \(bz\) the four sides give \(b\) times (step × midpoint). With the corner at 0:</p>
+<ol class="derive">
+<li>\[ h\cdot\tfrac h2+ih\big(h+\tfrac{ih}2\big)-h\big(\tfrac h2+ih\big)-ih\cdot\tfrac{ih}2 \]<span>Bottom, right, top, left. Each side: direction of travel times the midpoint of that side.</span></li>
+<li>\[ =\tfrac{h^2}2+ih^2-\tfrac{h^2}2-\tfrac{h^2}2-ih^2+\tfrac{h^2}2=0 \]<span>All terms cancel. The errors left over are of order \(h^3\) per square.</span></li>
+<li>\[ \oint_Cf\,\dd z=\sum_{\text{tiny squares}}0=0 \]<span>Fill the loop with squares. Shared edges are walked in both directions and cancel, so only the outer loop is left. There are about \(1/h^2\) squares with errors \(h^3\), which vanish as \(h\to0\). This is the Cauchy–Goursat theorem.</span></li>
+</ol>
+<p>So you may bend a path freely, as long as you do not drag it across a blow-up.</p>
+<p><strong>Fact 2. A loop once around a simple blow-up gives \(2\pi i\) times its strength.</strong> The blow-up \(\frac{f(z)}{z-z_0}\) is called a <strong>simple pole</strong> at \(z_0\), and \(f(z_0)\) its <strong>residue</strong>.</p>
+<ol class="derive">
+<li>\[ z=z_0+re^{i\varphi},\qquad\dd z=ire^{i\varphi}\,\dd\varphi \]<span>By fact 1, shrink the loop to a small circle of radius \(r\) around \(z_0\), walked anticlockwise. Differentiate \(e^{i\varphi}\): a factor \(i\) comes down.</span></li>
+<li>\[ \oint\frac{f(z)}{z-z_0}\dd z=\int_0^{2\pi}\frac{f(z_0)}{re^{i\varphi}}\,ire^{i\varphi}\,\dd\varphi \]<span>For a tiny circle \(f\) is just its centre value.</span></li>
+<li>\[ =if(z_0)\int_0^{2\pi}\dd\varphi=2\pi i\,f(z_0) \]<span>\(re^{i\varphi}\) cancels. Going outwards, \(1/z\) turns back exactly as fast as the step \(\dd z\) turns forward, so all steps add in the same direction.</span></li>
+</ol>
+<div class="eq"><div>\[ \oint_C\frac{f(z)}{z-z_0}\dd z=2\pi i\,f(z_0) \]</div><small>(6.45), p. 377</small></div>
+<p>Walk clockwise and the sign flips. With several poles inside, add their contributions: the <strong>residue theorem</strong>, (F.13).</p>
+
+<h2>The ripple from one point</h2>
+<p>Now use it. Write \(R=|\vb x-\vb x'|\) for the distance from the poke to you.</p>
+<ol class="derive">
+<li>\[ G_\pm=\frac{\hbar^2}{2m}\sum_{\vb k'}\frac{e^{i\vb k'\cdot\vb x}}{L^{3/2}}\,\frac{1}{E-\hbar^2k'^2/2m\pm i\varepsilon}\,\frac{e^{-i\vb k'\cdot\vb x'}}{L^{3/2}} \]<span>(6.38) to (6.41). Insert complete sets of plane waves. They are eigenvectors of \(H_0\), so the fraction becomes a number and \(\delta_{\vb k'\vb k''}\) removes one of the two sums.</span></li>
+<li>\[ =\frac1{L^3}\sum_{\vb k'}\frac{e^{i\vb k'\cdot(\vb x-\vb x')}}{k^2-k'^2\pm i\varepsilon} \]<span>(6.42). Put \(E=\hbar^2k^2/2m\) and cancel \(\hbar^2/2m\). \(\varepsilon\) absorbs a positive factor and keeps its name.</span></li>
+<li>\[ =\frac1{(2\pi)^3}\int\dd^3k'\,\frac{e^{i\vb k'\cdot(\vb x-\vb x')}}{k^2-k'^2\pm i\varepsilon} \]<span>(6.43). The allowed \(\vb k'\) are \(2\pi/L\) apart in each direction, so each has a cell of volume \((2\pi/L)^3\). A sum times cell volume is an integral.</span></li>
+<li>\[ \int_{-1}^{1}\dd\mu\,e^{ik'R\mu}=\frac{e^{ik'R}-e^{-ik'R}}{ik'R} \]<span>Use spherical coordinates with the axis along \(\vb x-\vb x'\) and \(\mu=\cos\theta\). The integral around the axis gives \(2\pi\).</span></li>
+<li>\[ G_\pm=\frac1{8\pi^2}\frac1{iR}\int_{-\infty}^{\infty}k'\dd k'\,\frac{e^{ik'R}-e^{-ik'R}}{k^2-k'^2\pm i\varepsilon} \]<span>(6.44). The volume element \(k'^2\) loses one \(k'\) to step 4. The integrand is the same for \(k'\) and \(-k'\), so integrate over the whole line and halve.</span></li>
+</ol>
+<p class="where">The book says at step 4 that angles are measured "relative to the \(\vb k'\) direction". It has to be the direction of \(\vb x-\vb x'\), because \(\vb k'\) is what we integrate over.</p>
+<p>With \(\varepsilon=0\) the fraction blows up at \(k'=\pm k\), right on the path. The \(\pm i\varepsilon\) moves the poles off it. Write the denominator as \(-(k'-k_0)(k'+k_0)\) with \(k_0=k\pm i\varepsilon\).</p>
+<ol class="derive">
+<li>\[ e^{ik'R}=e^{i\,\mathrm{Re}(k')R}\,e^{-\mathrm{Im}(k')R} \]<span>High above the real axis the first exponential dies. So add a huge half circle on top: it contributes nothing and closes the loop.</span></li>
+<li>\[ \text{for }G_+:\quad\oint\frac{k'e^{ik'R}}{-(k'-k_0)(k'+k_0)}\dd k'=2\pi i\,\frac{k_0e^{ik_0R}}{-2k_0}\to-\pi i\,e^{ikR} \]<span>With \(+i\varepsilon\) the pole above the axis is \(k_0=k+i\varepsilon\). Put \(k'=k_0\) in everything except the factor that blows up, then let \(\varepsilon\to0\).</span></li>
+<li>\[ \text{for }G_-:\quad2\pi i\,\frac{(-k)e^{-ikR}}{-(-2k)}=-\pi i\,e^{-ikR} \]<span>With \(-i\varepsilon\) the pole above the axis is \(-k_0=-k+i\varepsilon\) instead. Both lines are (6.46).</span></li>
+<li>\[ \int\frac{-k'e^{-ik'R}}{k^2-k'^2\pm i\varepsilon}\dd k'=-\pi i\,e^{\pm ikR} \]<span>The second term gives the same: replace \(k'\) by \(-k'\) and it turns into the first. (The book closes the loop below instead, which also works.)</span></li>
+<li>\[ G_\pm=\frac{1}{8\pi^2}\frac1{iR}\,(-2\pi i)\,e^{\pm ikR}=-\frac1{4\pi}\frac{e^{\pm ikR}}{R} \]<span>Add both terms and tidy.</span></li>
+</ol>
+<div class="eq"><div>\[ G_\pm(\vb x,\vb x')=-\frac1{4\pi}\frac{e^{\pm ik|\vb x-\vb x'|}}{|\vb x-\vb x'|} \]</div><small>(6.47), p. 378</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(|\vb x-\vb x'|\)</td><td>distance from the poked point to you</td></tr>
+<tr><td>\(e^{\pm ikR}\)</td><td>the arrow turns once per wavelength of distance. Together with the time factor \(e^{-i\omega t}\), plus means crests move outwards, minus means they move inwards</td></tr>
+<tr><td>\(1/R\)</td><td>the wave thins out as it spreads. Squared it is \(1/R^2\), and the sphere it covers grows as \(R^2\), so nothing is lost</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Poke one point at a fixed energy and a round wave leaves it, weakening as one over the distance.</dd>
+<dt>Physically</dt><dd>The tiny \(\pm i\varepsilon\), which came from "switch on slowly in the past" or "switch off slowly in the future", decides between a wave that leaves and a wave that arrives. The direction of time went into the sign of \(\varepsilon\) and comes out as the direction of travel.</dd>
+<dt>Experiment</dt><dd>Two narrow slits or two atoms each send out such a wave. Their overlap gives the fringes.</dd>
+<dt>Everyday</dt><dd>The rings around a raindrop on a pond, or the sound of a hand clap. In three dimensions the law is \(1/R\). On a pond, which is flat, waves weaken more slowly.</dd>
+</dl>
+<figure id="poles">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: the complex \(k'\) plane with the closed path for the term \(e^{ik'R}\). Flip the sign of \(\varepsilon\) and the other pole is caught inside. Bottom: the wave that results, \(\mathrm{Re}[G\,e^{-i\omega t}]\) along the distance \(R\). The caught pole decides whether the crests run away from the point or towards it.</figcaption>
+</figure>
+<script>
+const box = K.find("#poles");
+const plane = K.svg(box, 700, 250, "Complex plane with two poles and a closed half-circle path");
+const graph = K.plot(box, { x: [0, 30], y: [-0.4, 0.4], xlabel: "distance R, in units of 1/k", ylabel: "wave", height: 230 });
+const say = box.querySelector(".readout");
+const state = { sign: 1 };
+const drawPlane = () => {
+  const cx = 350, cy = 190, big = 160, near = 65, lift = 24;
+  const pole = (x, up) => {
+    const caught = up > 0;
+    return `<circle cx="${cx + x}" cy="${cy - up * lift}" r="8" fill="${caught ? "var(--red)" : "var(--soft)"}"/><text x="${cx + x + (x > 0 ? 14 : -14)}" y="${cy - up * lift + 5}" text-anchor="${x > 0 ? "start" : "end"}" style="fill:${caught ? "var(--red)" : "var(--soft)"}">${x > 0 ? "+k" : "−k"}${caught ? ", inside" : ", outside"}</text>`;
+  };
+  plane.innerHTML = `<path d="M130 ${cy}H590M${cx} 12V242" stroke="var(--line)" stroke-width="2"/><text x="596" y="${cy + 5}">Re k′</text><text x="${cx + 8}" y="20">Im k′</text>`
+    + `<path d="M${cx - big} ${cy}H${cx + big}A${big} ${big} 0 0 0 ${cx - big} ${cy}Z" fill="var(--sky)" stroke="var(--blue)" stroke-width="3"/>`
+    + K.arrow(cx - 60, cy, cx - 20, cy, "var(--blue)", 3) + K.arrow(cx + 60, cy, cx + 100, cy, "var(--blue)", 3)
+    + `<text x="${cx + 125}" y="60" style="fill:var(--blue)">half circle: adds nothing</text>`
+    + pole(near, state.sign) + pole(-near, -state.sign);
+  say.textContent = state.sign > 0 ? "+iε: the pole at +k is caught. G₊ = −e^(+ikR)/4πR, an outgoing wave." : "−iε: the pole at −k is caught. G₋ = −e^(−ikR)/4πR, an incoming wave.";
+};
+K.button(box, "Flip the sign of ε", () => { state.sign = -state.sign; drawPlane(); });
+drawPlane();
+K.animate(box, t => {
+  graph.clear().line(R => -Math.cos(state.sign * R - 2.5 * t) / R, "var(--red)");
+});
+</script>
+<p>\(G_\pm\) solves \((\nabla^2+k^2)G_\pm=\delta^{(3)}(\vb x-\vb x')\), equation (6.48), the <strong>Helmholtz equation</strong> with a point source. Away from the point it is a free wave with energy \(E\).</p>
+<aside><p>If you read Appendix F: its worked example (F.14) has a sign slip. The denominator \(q^2-k^2+i\varepsilon\) is zero at \(k=\pm\sqrt{q^2+i\varepsilon}\), so the pole in the upper half is near \(+q\) and the answer is \(-\pi i\,e^{iqa}\). The appendix writes \(\sqrt{q^2-i\varepsilon}\) and gets \(\pi i\,e^{-iqa}\). Equation (6.46) in the main text is right, and the numpy check below confirms it.</p></aside>
+
+<h2>Every point of the target sends out its own ripple</h2>
+<p>For an ordinary potential, one that depends only on position (the book says <strong>local</strong>, (6.50)), \(\mel{\vb x'}V\psi=V(\vb x')\braket{\vb x'}{\psi}\). Then</p>
+<div class="eq"><div>\[ \begin{aligned}\braket{\vb x}{\psi^{(\pm)}}=&\braket{\vb x}{i}\\&-\frac{2m}{\hbar^2}\int\dd^3x'\frac{e^{\pm ik|\vb x-\vb x'|}}{4\pi|\vb x-\vb x'|}V(\vb x')\braket{\vb x'}{\psi^{(\pm)}}\end{aligned} \]</div><small>(6.52), p. 379</small></div>
+<p>Read it: the wave where you stand is the beam, plus a ripple from every point of the target. Each ripple starts with strength (potential there) × (wave there).</p>
+<h3>Standing far away</h3>
+<p>The detector is a metre away and the target is at most a few atoms wide. So use \(r=|\vb x|\gg|\vb x'|\). Let \(\hat{\vb r}\) be the unit vector towards the detector.</p>
+<ol class="derive">
+<li>\[ |\vb x-\vb x'|=\sqrt{r^2-2\,\vb x\cdot\vb x'+r'^2}=r\sqrt{1-\frac{2\hat{\vb r}\cdot\vb x'}{r}+\frac{r'^2}{r^2}} \]<span>Multiply out \((\vb x-\vb x')\cdot(\vb x-\vb x')\) and take \(r\) out of the root.</span></li>
+<li>\[ \approx r\Big(1-\frac{\hat{\vb r}\cdot\vb x'}{r}\Big)=r-\hat{\vb r}\cdot\vb x' \]<span>(6.54). \(\sqrt{1-u}\approx1-u/2\) for small \(u\), and \(r'^2/r^2\) is negligible. In words: a point that sits closer to the detector by some distance has that much less to travel.</span></li>
+<li>\[ e^{ik|\vb x-\vb x'|}\approx e^{ikr}e^{-i\vb k'\cdot\vb x'},\qquad\vb k'\equiv k\hat{\vb r} \]<span>(6.56). \(\vb k'\) is the wave vector of a particle flying to the detector with unchanged energy.</span></li>
+<li>\[ \frac1{|\vb x-\vb x'|}\approx\frac1r \]<span>A nanometre in a metre changes the strength by a billionth, so drop it here. It cannot be dropped in the exponent, where a nanometre can be many wavelengths.</span></li>
+<li>\[ \braket{\vb x}{\psi^{(+)}}\to\frac1{L^{3/2}}\Big[e^{i\vb k\cdot\vb x}+\frac{e^{ikr}}rf(\vb k',\vb k)\Big] \]<span>Put steps 3 and 4 into (6.52) with \(\ket i=\ket{\vb k}\). Everything that depends only on the direction is collected in \(f\).</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}\braket{\vb x}{\psi^{(+)}}&\to\frac{1}{L^{3/2}}\left[e^{i\vb k\cdot\vb x}+\frac{e^{ikr}}{r}f(\vb k',\vb k)\right]\\[4pt]f(\vb k',\vb k)&=-\frac{mL^3}{2\pi\hbar^2}\mel{\vb k'}{V}{\psi^{(+)}}\end{aligned} \]</div><small>(6.57), (6.58), p. 380</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In the lab</th></tr>
+<tr><td>\(e^{i\vb k\cdot\vb x}\)</td><td>the beam, flat wavefronts</td><td>particles that fly past</td></tr>
+<tr><td>\(e^{ikr}/r\)</td><td>round wave leaving the target</td><td>particles knocked out of the beam</td></tr>
+<tr><td>\(\vb k\), \(\vb k'\)</td><td>wave vectors before and after; same length, new direction</td><td>direction of the beam pipe; direction of the detector</td></tr>
+<tr><td>\(f(\vb k',\vb k)\)</td><td>the scattering amplitude: a complex number per direction, with the unit of length</td><td>\(|f|^2\) is what is counted</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Far away there is the beam and a round wave, and \(f\) says how strong and with what timing the round wave goes out in each direction.</dd>
+<dt>Physically</dt><dd>All the detail of the target has been squeezed into one function of angle. A detector can learn nothing about the target that is not in \(f\).</dd>
+<dt>Experiment</dt><dd>Move the detector around the target and count. You get \(|f|^2\) angle by angle. The phase of \(f\) is lost, which makes the way back to the target hard. X-ray crystallographers call this the phase problem.</dd>
+<dt>Everyday</dt><dd>Water waves meeting a post: straight waves carry on, and rings spread out from the post.</dd>
+</dl>
+
+<h3>Why \(|f|^2\) is the cross section</h3>
+<p>The book compares (6.58) with (6.30): the constants are the same, so \(\dv\sigma\Omega=|f|^2\). You can also see it directly by counting:</p>
+<ol class="derive">
+<li>\[ j_{\text{beam}}=\frac{1}{L^3}v \]<span>Flux is density times speed. The beam has \(|e^{i\vb k\cdot\vb x}|^2=1\).</span></li>
+<li>\[ j_{\text{round}}=\frac1{L^3}\frac{|f|^2}{r^2}v \]<span>Same speed, density \(|f|^2/r^2\).</span></li>
+<li>\[ \text{clicks per second}=j_{\text{round}}\times r^2\dd\Omega=\frac{v}{L^3}|f|^2\dd\Omega \]<span>A detector at distance \(r\) covering \(\dd\Omega\) has area \(r^2\dd\Omega\). The distance cancels.</span></li>
+<li>\[ \dv\sigma\Omega=\frac{\text{clicks per second}}{j_{\text{beam}}\,\dd\Omega}=|f|^2 \]<span>Definition of the cross section from section 6.1.</span></li>
+</ol>
+<div class="eq"><div>\[ \dv\sigma\Omega=|f(\vb k',\vb k)|^2 \]</div><small>(6.59), p. 381</small></div>
+<p>In words: beam area per unit solid angle is the squared length of the outgoing amplitude. The next four sections are four ways to compute \(f\).</p>
+
+<figure id="waves">
+<p class="readout" aria-live="polite"></p>
+<figcaption>An exact solution, not a sketch: a beam from the left meets a hard ball it cannot enter. Red is a positive real part of the wave, blue negative. Look at the round wave alone, and note that it is strong straight ahead: there it has to cancel the beam to make the shadow. "Run from the future" shows \(\psi^{(-)}\), where the round wave comes in.</figcaption>
+</figure>
+<script>
+const box = K.find("#waves");
+const wide = 280, high = 176, unit = 40 / wide;
+const canvas = document.createElement("canvas");
+canvas.width = wide; canvas.height = high; canvas.style.cssText = "display:block;width:100%;image-rendering:auto";
+canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "Wave pattern around a ball");
+box.prepend(canvas);
+const pen = canvas.getContext("2d");
+const say = box.querySelector(".readout");
+const probe = name => {
+  const mark = K.append(box, `<i style="color:var(${name})"></i>`);
+  const rgb = getComputedStyle(mark).color.match(/[\d.]+/g).slice(0, 3).map(Number);
+  mark.remove();
+  return rgb;
+};
+const colours = { up: probe("--red"), down: probe("--blue") };
+const jList = (x, top) => {
+  const values = Array(top + 32).fill(0);
+  values[top + 30] = 1e-30;
+  for (const l of Array.from({ length: top + 30 }, (_, i) => top + 29 - i)) values[l] = (2 * l + 3) / x * values[l + 1] - values[l + 2];
+  const s0 = Math.sin(x) / x, s1 = Math.sin(x) / (x * x) - Math.cos(x) / x;
+  const scale = Math.abs(s0) > Math.abs(s1) ? s0 / values[0] : s1 / values[1];
+  return values.slice(0, top + 1).map(v => v * scale);
+};
+const hList = (x, top) => {
+  const list = [[Math.sin(x) / x, -Math.cos(x) / x], [Math.sin(x) / (x * x) - Math.cos(x) / x, -Math.cos(x) / (x * x) - Math.sin(x) / x]];
+  for (const l of Array.from({ length: Math.max(0, top - 1) }, (_, i) => i + 1)) list.push(K.c.sub(K.c.scale(list[l], (2 * l + 1) / x), list[l - 1]));
+  return list;
+};
+const field = { beam: [], round: [] };
+const solve = ka => {
+  const top = Math.ceil(ka + 5);
+  const jBall = jList(ka, top), hBall = hList(ka, top);
+  const turn = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  const weight = jBall.map((j, l) => K.c.mul(K.c.scale(turn[l % 4], -(2 * l + 1) * j / K.c.abs2(hBall[l])), K.c.conj(hBall[l])));
+  field.beam = []; field.round = [];
+  for (const row of Array(high).keys()) for (const col of Array(wide).keys()) {
+    const z = (col - (wide - 1) / 2) * unit, x = (row - high / 2 + 0.5) * unit, r = Math.hypot(z, x), c = z / r;
+    if (r < ka) { field.beam.push(null); field.round.push(null); continue; }
+    const h = hList(r, top), P = [1, c];
+    const sum = [0, 0];
+    for (const l of Array(top + 1).keys()) {
+      if (l > 1) P.push(((2 * l - 1) * c * P[l - 1] - (l - 1) * P[l - 2]) / l);
+      const term = K.c.scale(K.c.mul(weight[l], h[l]), P[l]);
+      sum[0] += term[0]; sum[1] += term[1];
+    }
+    field.beam.push([Math.cos(z), Math.sin(z)]);
+    field.round.push(sum);
+  }
+};
+const views = ["beam and round wave", "round wave alone", "chance density"];
+const state = { view: 0, past: true, seconds: 0 };
+const paint = seconds => {
+  state.seconds = seconds;
+  const image = pen.createImageData(wide, high), a = Math.cos(3 * seconds), b = Math.sin(3 * seconds);
+  for (const row of Array(high).keys()) for (const col of Array(wide).keys()) {
+    const at = row * wide + col, mirrored = row * wide + wide - 1 - col;
+    const source = state.past ? at : mirrored;
+    const flip = state.past ? 1 : -1;
+    const round = field.round[source];
+    if (!round) { image.data.set([128, 128, 128, 90], 4 * at); continue; }
+    const beam = field.beam[source];
+    const re = round[0] + (state.view === 1 ? 0 : beam[0]), im = flip * (round[1] + (state.view === 1 ? 0 : beam[1]));
+    const value = state.view === 2 ? (re * re + im * im) / 3 : (re * a + im * b) * 0.75;
+    image.data.set([...(value > 0 ? colours.up : colours.down), Math.min(255, 255 * Math.abs(value))], 4 * at);
+  }
+  pen.putImageData(image, 0, 0);
+};
+const describe = () => { say.textContent = `Showing: ${views[state.view]}${state.past ? "" : ", run from the future"}. Beam travels to the right.`; };
+const refresh = () => { describe(); paint(state.seconds); };
+solve(4);
+K.slider(box, { label: "Ball radius, in units of 1/k", min: 0.5, max: 7, step: 0.5, value: 4 }, v => { solve(v); refresh(); });
+K.button(box, "Change what is shown", () => { state.view = (state.view + 1) % 3; refresh(); });
+K.button(box, "Run from the future", button => { state.past = !state.past; button.textContent = state.past ? "Run from the future" : "Run from the past"; refresh(); });
+describe();
+K.animate(box, paint);
+</script>
+
+<h2>But a real particle is a packet</h2>
+<p>The beam wave above fills all of space for all time. A real particle arrives as a <strong>wave packet</strong>, a wave of limited length. The book's Figure 6.3 shows the story: a packet comes in; later there is the same packet moving on, plus a thin round shell moving out. The steady wave gives the same \(f\) as long as the packet is much wider than the target. Then, while it passes, the target cannot tell it from an endless wave. In practice this holds easily: a packet a micrometre wide is ten thousand atoms wide.</p>
+
+<h2>The optical theorem: the shadow knows the total</h2>
+<div class="eq"><div>\[ \mathrm{Im}\,f(\theta=0)=\frac{k\,\sigma_{\text{tot}}}{4\pi} \]</div><small>(6.60), p. 381</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(f(\theta=0)\)</td><td>amplitude straight ahead, \(\vb k'=\vb k\)</td></tr>
+<tr><td>\(\mathrm{Im}\)</td><td>imaginary part: the part of the arrow a quarter turn away from the beam</td></tr>
+<tr><td>\(\sigma_{\text{tot}}=\int\dd\Omega\,\dv\sigma\Omega\)</td><td>total cross section: beam area removed in all directions together</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The amplitude in one single direction, dead ahead, tells you the total scattered in all directions.</dd>
+<dt>Physically</dt><dd>Particles are not lost. What appears at the sides must be missing from the beam. The beam can only be dimmed by a wave that cancels it, and the only wave that travels along with it is the scattered wave at \(\theta=0\). So that wave must be exactly strong enough to remove what the sides receive.</dd>
+<dt>Experiment</dt><dd>Total cross sections are often measured this way round: put the target in, and see how much of the beam is missing behind it.</dd>
+<dt>Everyday</dt><dd>Your shadow. The dark area is as large as the light you block. The wave picture adds one thing: darkness is light plus light that cancels.</dd>
+</dl>
+
+<h3>The shadow, computed</h3>
+<p>This short calculation is not in the book at this point. It shows directly why the imaginary part appears. Put a screen far behind the target at distance \(z\) and look at a point a small distance \(\rho\) off the axis.</p>
+<ol class="derive">
+<li>\[ r=\sqrt{z^2+\rho^2}\approx z+\frac{\rho^2}{2z} \]<span>Same root approximation as before, for \(\rho\ll z\).</span></li>
+<li>\[ \Big|e^{ikz}+\frac{e^{ikr}}rf\Big|^2\approx1+\frac2z\,\mathrm{Re}\big[f\,e^{ik\rho^2/2z}\big] \]<span>\(|a+b|^2=|a|^2+2\,\mathrm{Re}(a^*b)+|b|^2\). The last term is of order \(1/z^2\), far weaker. Near the axis \(f\approx f(0)\).</span></li>
+<li>\[ \int_0^\infty e^{ik\rho^2/2z}\,2\pi\rho\,\dd\rho=2\pi\frac zk\int_0^\infty e^{iu}\dd u=2\pi\frac zk\,i \]<span>Put \(u=k\rho^2/2z\). \(\int_0^\infty e^{iu}\dd u=i\) if the far end is faded out gently, the same trick as \(\varepsilon\): \(\int_0^\infty e^{iu-\varepsilon u}\dd u=\frac1{\varepsilon-i}\to i\).</span></li>
+<li>\[ \text{change in area of light}=\frac2z\mathrm{Re}\Big[f(0)\,\frac{2\pi iz}{k}\Big]=-\frac{4\pi}k\mathrm{Im}f(0) \]<span>\(\mathrm{Re}(if)=-\mathrm{Im}f\). The screen is missing an area \(\frac{4\pi}k\mathrm{Im}f(0)\) of beam.</span></li>
+<li>\[ \frac{4\pi}k\,\mathrm{Im}f(0)=\sigma_{\text{tot}} \]<span>Missing area = scattered area. This is (6.60).</span></li>
+</ol>
+
+<h3>The book's proof, from the Lippmann–Schwinger equation</h3>
+<ol class="derive">
+<li>\[ \bra{\vb k}=\bra{\psi^{(+)}}-\bra{\psi^{(+)}}V\frac1{E-H_0-i\varepsilon} \]<span>The bra version of (6.35), solved for \(\bra{\vb k}\). Conjugation turns \(+i\varepsilon\) into \(-i\varepsilon\).</span></li>
+<li>\[ \mel{\vb k}V{\psi^{(+)}}=\mel{\psi^{(+)}}V{\psi^{(+)}}-\bra{\psi^{(+)}}V\frac1{E-H_0-i\varepsilon}V\ket{\psi^{(+)}} \]<span>(6.61). Multiply from the right by \(V\ket{\psi^{(+)}}\). The first term is real, because \(V\) is Hermitian.</span></li>
+<li>\[ \mathrm{Im}\frac1{x-i\varepsilon}=\mathrm{Im}\frac{x+i\varepsilon}{x^2+\varepsilon^2}=\frac{\varepsilon}{x^2+\varepsilon^2}\to\pi\,\delta(x) \]<span>Multiply top and bottom by \(x+i\varepsilon\), then use the narrowing peak of area \(\pi\) from (6.14). Here \(x=E-H_0\), one number for each eigenstate of \(H_0\).</span></li>
+<li>\[ \mathrm{Im}\mel{\vb k}V{\psi^{(+)}}=-\pi\bra{\vb k}T^\dagger\delta(E-H_0)T\ket{\vb k} \]<span>(6.67), with \(V\ket{\psi^{(+)}}=T\ket{\vb k}\).</span></li>
+<li>\[ \mathrm{Im}f(\vb k,\vb k)=\frac{mL^3}{2\hbar^2}\sum_{\vb k'}|\mel{\vb k'}T{\vb k}|^2\,\delta\Big(E-\frac{\hbar^2k'^2}{2m}\Big) \]<span>(6.68). Multiply by \(-mL^3/2\pi\hbar^2\) from (6.58), and insert a complete set of \(\ket{\vb k'}\).</span></li>
+<li>\[ =\frac{mL^3}{2\hbar^2}\Big(\frac{2\pi\hbar^2}{mL^3}\Big)^2\frac{L^3}{(2\pi)^3}\int\dd^3k'\,|f|^2\,\delta\Big(E-\frac{\hbar^2k'^2}{2m}\Big) \]<span>\(|T|=\frac{2\pi\hbar^2}{mL^3}|f|\) from (6.58), and sum to integral as in (6.43). All \(L\) cancel.</span></li>
+<li>\[ \int_0^\infty k'^2\dd k'\,\delta\Big(E-\frac{\hbar^2k'^2}{2m}\Big)=\frac{k^2}{\hbar^2k/m}=\frac{mk}{\hbar^2} \]<span>A delta function of \(g(k')\) gives one over the slope of \(g\), here \(\hbar^2k/m\), and sets \(k'=k\).</span></li>
+<li>\[ \mathrm{Im}f(\vb k,\vb k)=\frac{\hbar^2}{4\pi m}\cdot\frac{mk}{\hbar^2}\int\dd\Omega\,|f|^2=\frac k{4\pi}\sigma_{\text{tot}} \]<span>(6.69). The constant is \(\frac{4\pi^2\hbar^2}{2m\cdot8\pi^3}=\frac{\hbar^2}{4\pi m}\).</span></li>
+</ol>
+<p>The book gets step 3 by a contour argument, and the result is worth knowing. If a pole sits just above the path, let the path dip below it in a small half circle. The straight parts give the <strong>principal value</strong> \(\mathcal P\), the integral with a tiny gap cut out evenly around the pole. The half circle is half of a full loop, so it gives \(\pi i\) instead of \(2\pi i\):</p>
+<div class="eq"><div>\[ \int_{-\infty}^\infty\frac{f(x)}{x-x_0}\dd x=\mathcal P\!\int_{-\infty}^{\infty}\frac{f(x)}{x-x_0}\dd x+i\pi f(x_0) \]</div><small>(6.65), p. 382</small></div>
+<aside><p>Misprints here in the third edition. In (6.62) a stray "= 0" stands at the end of the first line. In (6.64) the bracket should be \(i\delta e^{i\varphi}\dd\varphi\), without the extra \(\varphi\); only then does the result \(i\pi f(x_0)\) follow. In (6.66) the principal-value part is left out; it is real, so it does not affect the imaginary part. In (6.68) the last symbol is a Dirac delta function, not a Kronecker delta.</p></aside>
+
+<h2>Check it in numpy</h2>
+<p>First the contour result, by brute force along the real line with a small \(\varepsilon\). Then the shadow: a scatterer that sends the same amplitude in all directions, and the light missing on a screen behind it.</p>
+<pre class="py">import numpy as np
+# 1. The integral in (6.46), k = 1, R = 2
+k, R, eps = 1.0, 2.0, 0.05
+q = np.arange(-4000, 4000, 0.002) + 0.001
+line = np.sum(q * np.exp(1j * q * R) / (k**2 - q**2 + 1j * eps)) * 0.002
+k0 = np.sqrt(k**2 + 1j * eps)
+print("along the line :", np.round(line, 3))
+print("from the pole  :", np.round(-np.pi * 1j * np.exp(1j * k0 * R), 3))
+
+# 2. Missing light behind a scatterer with f = 1/(-1 - i), k = 1
+f = 1 / (-1 - 1j)
+z = 1e5
+rho = np.linspace(0, 40000, 2_000_001)
+r = np.hypot(z, rho)
+light = abs(np.exp(1j * k * (z - r)) + f / r)**2 - 1
+fade = np.exp(-(rho / 8000)**2)                # soft edge of the beam
+missing = -np.sum(light * fade * 2 * np.pi * rho) * (rho[1] - rho[0])
+print("missing area   :", round(missing, 2))
+print("4 pi |f|^2     :", round(4 * np.pi * abs(f)**2, 2))
+print("4 pi Im f / k  :", round(4 * np.pi * f.imag / k, 2))</pre>
+<pre class="out">along the line : (2.717+1.245j)
+from the pole  : (2.717+1.245j)
+missing area   : 6.29
+4 pi |f|^2     : 6.28
+4 pi Im f / k  : 6.28</pre>
+<p>The three areas agree closely. The small difference comes from the soft edge used to fade out the beam.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>What unit does \(f\) have, and how do you see it in (6.57)?</summary><p>\(e^{i\vb k\cdot\vb x}\) has no unit, so \(f/r\) has none, so \(f\) is a length. Then \(|f|^2\) is an area, as a cross section must be.</p></details>
+<details class="ex"><summary>Use the residue theorem to find \(\int_{-\infty}^\infty\frac{\dd x}{x^2+1}\).</summary><p>Close the path with a large half circle above. There the integrand is about \(1/R^2\) and the length \(\pi R\), so it adds nothing. \(x^2+1=(x-i)(x+i)\): the pole inside is \(z_0=i\), with \(f(z)=\frac1{z+i}\) and residue \(\frac1{2i}\). The integral is \(2\pi i\cdot\frac1{2i}=\pi\). This is (6.14) with \(\varepsilon=1\).</p></details>
+<details class="ex"><summary>A target scatters equally in all directions with amplitude \(f\). What is the largest cross section it can have?</summary><p>\(\sigma=4\pi|f|^2\), and the optical theorem says \(\mathrm{Im}f=k\sigma/4\pi=k|f|^2\). Since \(\mathrm{Im}f\le|f|\), you get \(k|f|^2\le|f|\), so \(|f|\le1/k\) and \(\sigma\le4\pi/k^2=\lambda^2/\pi\). The limit is set by the wavelength, not by the size of the target. Section 6.7 is about reaching it.</p></details>
+<details class="ex"><summary>Someone claims a target with \(f=a\), a real constant. What is wrong?</summary><p>Then \(\sigma_{\text{tot}}=4\pi a^2\ne0\), but \(\mathrm{Im}f(0)=0\), which demands \(\sigma_{\text{tot}}=0\). Particles would appear at the sides without leaving the beam. A real \(f\) can only be an approximation for \(ka\ll1\), where the missing imaginary part \(ka^2\) is small compared with \(a\).</p></details>
+<details class="ex"><summary>Why may you replace \(1/|\vb x-\vb x'|\) by \(1/r\) but not \(e^{ik|\vb x-\vb x'|}\) by \(e^{ikr}\)?</summary><p>The first is a matter of relative size: a shift of \(x'\) changes \(1/r\) by the tiny fraction \(x'/r\). The second is a matter of angle: the arrow turns by \(k\,\hat{\vb r}\cdot\vb x'\), which is compared with one full turn, not with \(r\). If the target is about a wavelength wide, the turn is large however far away you stand. These turns are what makes the pattern depend on angle.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: why does a shadow prove that the target sent out a wave straight ahead? And why does knowing that one wave tell you how much was scattered altogether?</p>
+<p class="where">Book problems to try next: 6.1 (the one-dimensional Green's function), page 424. Problem 6.2 uses the optical theorem but needs section 6.3 first.</p>
