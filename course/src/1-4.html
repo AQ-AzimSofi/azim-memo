@@ -1,0 +1,298 @@
+<p class="lead">A measurement returns one eigenvalue, chosen by chance, and leaves the system in the matching eigenstate. The chance is the squared size of an inner product. The uncertainty relation follows from this rule: the spreads of two readings have a floor under their product, and the floor is set by how much the two operators fail to commute.</p>
+
+<aside><p>You need: <a href="#0-5">averages and spread</a>, the completeness relation and projections from <a href="#1-3">section 1.3</a>, and the magnet chains of <a href="#1-1">section 1.1</a>.</p></aside>
+
+<h2>Measuring picks one eigenstate, by chance</h2>
+<p>Before the measurement the state is a sum over the certain states of \(A\), as in section 1.3. The measurement throws it into one of them:</p>
+<div class="eq"><div>\[ \ket\alpha=\sum_{a'}\ket{a'}\braket{a'}{\alpha}\;\xrightarrow{\;A\text{ measurement}\;}\;\ket{a'} \]</div><small>(1.94), (1.95), p. 22</small></div>
+<p>and the reading on the instrument is \(a'\). Which one? The theory does not say in advance. It gives the chance:</p>
+<div class="eq"><div>\[ \text{Probability for }a'=\left|\braket{a'}{\alpha}\right|^2 \]</div><small>(1.97), p. 22</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>\(S_x+\) atom, z magnet</th></tr>
+<tr><td>\(\ket\alpha\)</td><td>the state before, with length 1</td><td>\(\tfrac1{\sqrt2}\ket++\tfrac1{\sqrt2}\ket-\)</td></tr>
+<tr><td>\(\bra{a'}\)</td><td>the test: "is it \(a'\)?"</td><td>\(\bra+\)</td></tr>
+<tr><td>\(\braket{a'}\alpha\)</td><td>the amplitude, a complex number</td><td>\(1/\sqrt2\)</td></tr>
+<tr><td>\(|\;|^2\)</td><td>its squared length, a chance between 0 and 1</td><td>½</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The chance of a reading is the squared length of the state's part along that reading's axis.</dd>
+<dt>Physically</dt><dd>If the state is already \(\ket{a'}\), the chance is 1 and nothing changes, (1.96). Measuring again right away gives the same answer. In every other case the measurement changes the state.</dd>
+<dt>Experiment</dt><dd>One atom gives one spot and tells you nothing about the chance. You need many atoms, all prepared the same way. The book calls such a collection a <strong>pure ensemble</strong>. The \(S_z+\) beam after a magnet with one exit blocked is one.</dd>
+<dt>Everyday</dt><dd>A weather forecast of 30% also needs many days to check. The link breaks on the reason: rain is uncertain because we do not know the air well enough. Here the state \(\ket\alpha\) is already the complete description.</dd>
+</dl>
+<aside><p>This rule is a <strong>postulate</strong>. The book does not prove it and nobody can derive it from the rest of the section. It is accepted because a century of experiments agree with it. What you can check is that it makes sense: chances are never negative, and by (1.67) they add to 1.</p></aside>
+<p>Keeping one result and discarding the others is a <strong>selective measurement</strong>, or filtration. In the mathematics it is the projection operator: \(\Lambda_{a'}\ket\alpha=\ket{a'}\braket{a'}\alpha\), (1.100). The length of the result has shrunk. Its squared length is the share of the beam that got through.</p>
+
+<h2>The average reading</h2>
+<div class="eq"><div>\[ \avg A\equiv\mel\alpha A\alpha \]</div><small>(1.98), p. 23</small></div>
+<p>The book defines this as the <strong>expectation value</strong> of \(A\). Here is why it deserves the name "average".</p>
+<ol class="derive">
+<li>\[ \mel\alpha A\alpha=\sum_{a'}\sum_{a''}\braket\alpha{a''}\mel{a''}A{a'}\braket{a'}\alpha \]<span>Insert the identity on each side of \(A\).</span></li>
+<li>\[ =\sum_{a'}\sum_{a''}\braket\alpha{a''}\,a'\delta_{a''a'}\,\braket{a'}\alpha \]<span>Along its own axes \(A\) is diagonal, (1.87).</span></li>
+<li>\[ =\sum_{a'}a'\braket\alpha{a'}\braket{a'}\alpha \]<span>The delta keeps only \(a''=a'\).</span></li>
+<li>\[ =\sum_{a'}\underbrace{a'}_{\text{reading}}\;\underbrace{\left|\braket{a'}\alpha\right|^2}_{\text{its chance}} \]<span>The two inner products are conjugates. This is (1.99): each reading times its chance, added up. That is how you compute any average.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Sandwich the operator between the state and itself, and you get the mean of many readings.</dd>
+<dt>Physically</dt><dd>It is a property of a large number of measurements. A single measurement never has to show it.</dd>
+<dt>Experiment</dt><dd>For \(S_z\) the average can be anything from \(-\hbar/2\) to \(+\hbar/2\), while every single spot is at one of the two ends.</dd>
+<dt>Everyday</dt><dd>The average number of children per family may be 1.7. No family has 1.7 children.</dd>
+</dl>
+<figure id="average">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Atoms whose spin surely reads + along a direction tilted by θ from z, measured by a z magnet. The state is \(\cos\frac\theta2\ket++\sin\frac\theta2\ket-\) (derived in <a href="#1-5">section 1.5</a>). Red bars: predicted chances. Dots: what the measured atoms did. Gold line: the average. It sits where no atom ever lands, except at 0° and 180°.</figcaption>
+</figure>
+<script>
+const box = K.find("#average");
+const chart = K.plot(box, { x: [-0.75, 0.75], y: [0, 1.1], xlabel: "reading of Sz, in units of ħ", ylabel: "chance", height: 270 });
+const say = box.querySelector(".readout");
+const run = { theta: 60, up: null, atoms: 100 };
+const draw = () => {
+  const up = Math.cos(run.theta * Math.PI / 360) ** 2, mean = up - 0.5, spread = Math.sqrt(0.25 - mean ** 2);
+  chart.clear().bars([[-0.5, 1 - up], [0.5, up]], "var(--red)", 0.12);
+  chart.vline(mean, "var(--gold)").text(mean + 0.02, 1.02, "average", "var(--gold)");
+  const measured = run.up === null ? "" : ` In this run of ${run.atoms} atoms: ${((2 * run.up - run.atoms) / (2 * run.atoms)).toFixed(3)} ħ.`;
+  if (run.up !== null) chart.dots([[-0.5, 1 - run.up / run.atoms], [0.5, run.up / run.atoms]], "var(--ink)", 6);
+  say.textContent = `Average ${mean.toFixed(3)} ħ, spread ${spread.toFixed(3)} ħ.${measured}`;
+};
+K.slider(box, { label: "Tilt θ of the prepared spin", min: 0, max: 180, step: 5, value: 60, format: v => v + "°" }, v => { run.theta = v; run.up = null; draw(); });
+K.button(box, "Measure 100 atoms", () => {
+  const chance = Math.cos(run.theta * Math.PI / 360) ** 2;
+  run.up = Array.from({ length: run.atoms }, () => Math.random() < chance).filter(Boolean).length;
+  draw();
+});
+draw();
+</script>
+
+<h2>Experiment fixes the operators for spin along x and y</h2>
+<p>In section 1.1 the kets for \(S_x\) and \(S_y\) were guesses with a question mark. The probability rule turns them into results.</p>
+<ol class="derive">
+<li>\[ \left|\braket+{S_x;+}\right|=\left|\braket-{S_x;+}\right|=\tfrac1{\sqrt2} \]<span>An \(S_x+\) beam splits half and half at a z magnet, and the chance is the square. (1.101)</span></li>
+<li>\[ \ket{S_x;+}=\tfrac1{\sqrt2}\ket++\tfrac1{\sqrt2}e^{i\delta_1}\ket- \]<span>The lengths are fixed, one relative angle \(\delta_1\) is open. The overall angle has no effect on any chance, so the first number is chosen real. (1.102)</span></li>
+<li>\[ \ket{S_x;-}=\tfrac1{\sqrt2}\ket+-\tfrac1{\sqrt2}e^{i\delta_1}\ket- \]<span>It must be orthogonal to \(\ket{S_x;+}\): \(\tfrac12-\tfrac12e^{-i\delta_1}e^{i\delta_1}=0\). (1.103)</span></li>
+<li>\[ S_x=\tfrac\hbar2\big[\ketbra{S_x;+}{S_x;+}-\ketbra{S_x;-}{S_x;-}\big] \]<span>An observable is "reading times filter", (1.88).</span></li>
+<li>\[ \begin{aligned}\ketbra{S_x;\pm}{S_x;\pm}=\tfrac12\big[&\ketbra+++\ketbra--\\&\pm e^{-i\delta_1}\ketbra+-\pm e^{i\delta_1}\ketbra-+\big]\end{aligned} \]<span>Multiply out ket times bra. The bra carries the conjugate \(e^{-i\delta_1}\).</span></li>
+<li>\[ S_x=\tfrac\hbar2\big[e^{-i\delta_1}\ketbra+-+e^{i\delta_1}\ketbra-+\big] \]<span>Subtract: the first two terms cancel, the last two double. (1.104)</span></li>
+<li>\[ \ket{S_y;\pm}=\tfrac1{\sqrt2}\ket+\pm\tfrac1{\sqrt2}e^{i\delta_2}\ket- \]<span>The same argument for y, with its own angle \(\delta_2\). (1.105)</span></li>
+<li>\[ \left|\braket{S_y;\pm}{S_x;+}\right|=\tfrac12\left|1\pm e^{i(\delta_1-\delta_2)}\right|=\tfrac1{\sqrt2} \]<span>An \(S_x+\) beam also splits half and half at a y magnet. (1.107), (1.108)</span></li>
+<li>\[ \tfrac14\big(2\pm2\cos(\delta_1-\delta_2)\big)=\tfrac12\;\Rightarrow\;\cos(\delta_1-\delta_2)=0\;\Rightarrow\;\delta_2-\delta_1=\pm\tfrac\pi2 \]<span>Square both sides and use \(|1\pm e^{ix}|^2=2\pm2\cos x\). (1.109)</span></li>
+</ol>
+<p>So \(S_x\) and \(S_y\) cannot both have real matrices. Choose \(\delta_1=0\). For right-handed axes \(\delta_2=+\pi/2\), which chapter 3 shows. The question marks are gone:</p>
+<div class="eq"><div>\[ \ket{S_x;\pm}=\tfrac1{\sqrt2}\ket+\pm\tfrac1{\sqrt2}\ket-,\qquad \ket{S_y;\pm}=\tfrac1{\sqrt2}\ket+\pm\tfrac i{\sqrt2}\ket- \]</div><small>(1.110), p. 25</small></div>
+<div class="eq"><div>\[ \begin{aligned}S_x&=\tfrac\hbar2\big[\ketbra+-+\ketbra-+\big]\doteq\tfrac\hbar2\begin{pmatrix}0&1\\1&0\end{pmatrix}\\ S_y&=\tfrac\hbar2\big[-i\ketbra+-+i\ketbra-+\big]\doteq\tfrac\hbar2\begin{pmatrix}0&-i\\i&0\end{pmatrix}\end{aligned} \]</div><small>(1.111), p. 26</small></div>
+<p>The matrices are my addition here. The book writes them in chapter 3 as the Pauli matrices. Note that \(\ket{S_x;-}\) here is minus the one in (1.9b). That is the same physical state. Adding and subtracting the two lines gives \(S_\pm=S_x\pm iS_y\), (1.112).</p>
+
+<h2>The commutator measures how much order matters</h2>
+<div class="eq"><div>\[ \comm AB\equiv AB-BA,\qquad\{A,B\}\equiv AB+BA \]</div><small>(1.115), p. 26</small></div>
+<p>The first is the <strong>commutator</strong>: "B first, then A" minus "A first, then B". It is zero when order does not matter. The second is the <strong>anticommutator</strong>. For spin ½:</p>
+<ol class="derive">
+<li>\[ S_xS_y=\tfrac{\hbar^2}4\big[\ketbra+-+\ketbra-+\big]\big[-i\ketbra+-+i\ketbra-+\big] \]<span>Put in (1.111).</span></li>
+<li>\[ =\tfrac{\hbar^2}4\big[\,i\ketbra++-i\ketbra--\big]=\tfrac{i\hbar}2S_z \]<span>Four products. Two contain \(\braket-+=0\) or \(\braket+-=0\) and vanish. The other two contain \(\braket--=1\) or \(\braket++=1\). The last step is (1.90).</span></li>
+<li>\[ S_yS_x=\tfrac{\hbar^2}4\big[-i\ketbra+++i\ketbra--\big]=-\tfrac{i\hbar}2S_z \]<span>The same work in the other order gives the opposite sign.</span></li>
+<li>\[ \comm{S_x}{S_y}=i\hbar S_z,\qquad\{S_x,S_y\}=0 \]<span>Subtract, and add.</span></li>
+</ol>
+<p>The other pairs work the same way. The book writes them all at once:</p>
+<div class="eq"><div>\[ \comm{S_i}{S_j}=i\varepsilon_{ijk}\hbar S_k,\qquad\{S_i,S_j\}=\tfrac12\hbar^2\delta_{ij} \]</div><small>(1.113), (1.114), p. 26</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(i,j,k\) as indices</td><td>1, 2, 3 for x, y, z. The \(i\) in front is the imaginary unit. The book uses one letter for both.</td></tr>
+<tr><td>\(\varepsilon_{ijk}\)</td><td>\(+1\) for the order xyz, yzx, zxy; \(-1\) for the reverse order; 0 if two are equal</td></tr>
+<tr><td>repeated \(k\)</td><td>add over \(k=1,2,3\) without writing the sum</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Swap two different spin questions and the difference is the third spin component, times \(i\hbar\).</dd>
+<dt>Physically</dt><dd>The three components are tied together. This relation holds for every kind of angular momentum and chapter 3 is built on it. The anticommutator one is special to spin ½.</dd>
+<dt>Experiment</dt><dd>The chain z, x, z of Figure 1.3c: asking x in between changes the answer for z.</dd>
+<dt>Everyday</dt><dd>Turn a book a quarter turn about the vertical, then a quarter turn about the line pointing away from you. Do it in the other order, and the book ends up differently. Rotations do not commute, and chapter 3 shows that this is the same fact.</dd>
+</dl>
+<p>The squared total spin is \(\vb S^2\equiv S_x^2+S_y^2+S_z^2\), (1.116). By the anticommutator with \(i=j\), each square is \(\hbar^2/4\) times the identity, so</p>
+<div class="eq"><div>\[ \vb S^2=\tfrac34\hbar^2,\qquad\comm{\vb S^2}{S_i}=0 \]</div><small>(1.117), (1.118), p. 26</small></div>
+<p>The "length" of the spin is \(\sqrt{3/4}\,\hbar\approx0.87\hbar\), yet no component ever reads more than \(0.5\hbar\). A spin never lies completely along any axis.</p>
+
+<h2>Compatible questions can share their certain states</h2>
+<p>\(A\) and \(B\) are <strong>compatible</strong> if \(\comm AB=0\), and <strong>incompatible</strong> if not, (1.119), (1.120). First take a case where all readings \(a'\) are different.</p>
+<ol class="derive">
+<li>\[ 0=\mel{a''}{\comm AB}{a'}=\mel{a''}{AB}{a'}-\mel{a''}{BA}{a'} \]<span>The commutator is zero, so every matrix element of it is.</span></li>
+<li>\[ =a''\mel{a''}B{a'}-a'\mel{a''}B{a'}=(a''-a')\mel{a''}B{a'} \]<span>In the first term \(A\) acts to the left on its own bra, in the second to the right on its own ket. This is (1.121).</span></li>
+<li>\[ a''\ne a'\;\Rightarrow\;\mel{a''}B{a'}=0 \]<span>The bracket is not zero. So \(B\) is diagonal along the axes of \(A\). (1.122), the book's Theorem 2.</span></li>
+<li>\[ B\ket{a'}=\sum_{a''}\ket{a''}\mel{a''}B{a'}=\mel{a'}B{a'}\,\ket{a'} \]<span>Insert the identity. One term survives. So \(\ket{a'}\) is an eigenket of \(B\) too, with \(b'=\mel{a'}B{a'}\). (1.124), (1.125)</span></li>
+</ol>
+<p>The state is written \(\ket{a',b'}\): sure of both answers. The second reading takes nothing away from the first:</p>
+<div class="eq"><div>\[ \ket\alpha\xrightarrow{A}\ket{a',b'}\xrightarrow{B}\ket{a',b'}\xrightarrow{A}\ket{a',b'} \]</div><small>(1.133), p. 29</small></div>
+<h3>When one label is not enough</h3>
+<p>Sometimes several independent states share the same reading \(a'\). The eigenvalue is then <strong>degenerate</strong>, and "the state that reads \(a'\)" does not name one state. A second, compatible observable tells them apart, just as a surname needs a first name. Shared eigenkets still exist: inside the group of states with equal \(a'\), choose the combinations that make \(B\) diagonal. A longest possible list of compatible observables \(A,B,C,\dots\) (the book: a <strong>maximal set</strong>) names every state, and one letter \(K'\) stands for the whole list of readings, (1.130). Orthonormality and completeness hold for \(\ket{K'}\) as before, (1.131), (1.132).</p>
+<p>The standard example comes in chapter 3: an electron's orbit needs both the size of its angular momentum (number \(l\)) and one component of it (number \(m_l\)).</p>
+<h3>When questions are incompatible</h3>
+<p>Suppose a complete set of shared eigenkets existed. Then \(AB\ket{a',b'}=a'b'\ket{a',b'}=BA\ket{a',b'}\) for every member, (1.135) to (1.137). Every state is a sum of members, so \(AB=BA\) for every state, and the two would commute. So incompatible observables have <em>no complete</em> set of shared certain states. A few shared ones may exist: an electron with \(l=0\) has zero for all components of its orbital angular momentum, although those do not commute.</p>
+
+<h2>Recording the middle answer changes the final one</h2>
+<p>Three filters in a row: \(A\) selects \(a'\), then \(B\), then \(C\) selects \(c'\) (Figure 1.8, p. 30). Compare two experiments. In the first, \(B\) records which \(b'\) occurs, and you add the results for all \(b'\). In the second, \(B\) is not there.</p>
+<div class="eq"><div>\[ \text{recorded:}\quad\sum_{b'}\left|\braket{c'}{b'}\right|^2\left|\braket{b'}{a'}\right|^2 \]\[ \text{not recorded:}\quad\left|\braket{c'}{a'}\right|^2=\Big|\sum_{b'}\braket{c'}{b'}\braket{b'}{a'}\Big|^2 \]</div><small>(1.139), (1.140), pp. 30 and 31</small></div>
+<dl class="read">
+<dt>In words</dt><dd>If the route is recorded, square first and then add. If not, add first and then square.</dd>
+<dt>Physically</dt><dd>Amplitudes of routes can cancel. Chances, being positive, cannot. A record of the route removes the cancelling. The book calls this the heart of quantum mechanics.</dd>
+<dt>Experiment</dt><dd>\(a'\) is z+, \(B\) is x, \(c'\) is z−. Recorded: \(\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12\). Not recorded: \(\left(\tfrac12-\tfrac12\right)^2=0\).</dd>
+<dt>Everyday</dt><dd>Noise-cancelling headphones add two sounds that are out of step and get silence. Two loudspeakers that play unrelated noise only get louder. Adding amplitudes is ordinary for waves. What is new is that one atom at a time does it.</dd>
+</dl>
+<figure id="routes">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Start: surely + along z. Finish: a test for − along z. In the middle: a magnet tilted by β, with two routes. Each arrow is the amplitude of one route, the product of its two inner products. Without a record the arrows add, and they cancel at every β. With a record, their squares add. At β = 0° and 180° the middle question is compatible with the others, and both ways agree.</figcaption>
+</figure>
+<script>
+const box = K.find("#routes");
+const picture = K.svg(box, 700, 210, "Amplitudes of the two routes and the resulting chances");
+const say = box.querySelector(".readout");
+const draw = beta => {
+  const half = beta * Math.PI / 360;
+  const amplitude = Math.sin(half) * Math.cos(half);
+  const zero = 420, scale = 340;
+  const row = (y, value, colour, name) => `<text x="8" y="${y + 5}">${name}</text>${K.arrow(zero, y, zero + scale * value, y, colour, 6)}<text x="690" y="${y + 5}" text-anchor="end">${value.toFixed(3)}</text>`;
+  const recorded = 2 * amplitude ** 2;
+  const bar = (y, value, name) => `<text x="8" y="${y + 14}">${name}</text><rect x="230" y="${y}" width="370" height="18" fill="none" stroke="var(--line)"/><rect x="230" y="${y}" width="${370 * value}" height="18" fill="var(--gold)"/><text x="690" y="${y + 14}" text-anchor="end">${(100 * value).toFixed(1)}%</text>`;
+  picture.innerHTML = `<path d="M${zero} 10V95" stroke="var(--line)" stroke-width="2"/>` + row(32, amplitude, "var(--red)", "route + : amplitude") + row(74, -amplitude, "var(--blue)", "route − : amplitude")
+    + bar(118, 0, "not recorded: (sum)²") + bar(158, recorded, "recorded: sum of squares");
+  say.textContent = `Middle magnet at ${beta}°. Chance to end in −: 0% without a record, ${(100 * recorded).toFixed(1)}% with one.`;
+};
+K.slider(box, { label: "Tilt β of the middle magnet", min: 0, max: 180, step: 5, value: 90, format: v => v + "°" }, draw);
+draw(90);
+</script>
+
+<h2>Spread: how unsure a state is about a question</h2>
+<div class="eq"><div>\[ \Delta A\equiv A-\avg A \]</div><small>(1.143), p. 31</small></div>
+<p>Careful: in this book \(\Delta A\) is an <strong>operator</strong>, "the reading minus its average". In most other books \(\Delta A\) is a number, the standard deviation. The spread is the average of its square, called <strong>dispersion</strong> or variance:</p>
+<ol class="derive">
+<li>\[ \avg{(\Delta A)^2}=\avg{A^2-2A\avg A+\avg A^2} \]<span>Square the bracket. \(\avg A\) is a plain number, so it commutes with \(A\).</span></li>
+<li>\[ =\avg{A^2}-2\avg A\avg A+\avg A^2 \]<span>The average of a sum is the sum of averages, and numbers come out.</span></li>
+<li>\[ =\avg{A^2}-\avg A^2 \]<span>Average of the square minus square of the average. (1.144)</span></li>
+</ol>
+<p>It is zero exactly when the state is an eigenstate: all readings equal. For an \(S_z+\) atom, \(\avg{S_x}=0\) and \(S_x^2=\hbar^2/4\), so the dispersion of \(S_x\) is \(\hbar^2/4\), (1.145), while that of \(S_z\) is zero. \(S_z\) is sharp and \(S_x\) is as fuzzy as it can be.</p>
+
+<h2>The uncertainty relation</h2>
+<div class="eq"><div>\[ \avg{(\Delta A)^2}\avg{(\Delta B)^2}\ge\tfrac14\left|\avg{\comm AB}\right|^2 \]</div><small>(1.146), p. 32</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For \(A=S_x,\;B=S_y\)</th></tr>
+<tr><td>\(\avg{(\Delta A)^2}\)</td><td>spread of the \(A\) readings, squared</td><td>\(\hbar^2/4\) for an \(S_z+\) atom</td></tr>
+<tr><td>\(\avg{(\Delta B)^2}\)</td><td>the same for \(B\), on other atoms prepared the same way</td><td>\(\hbar^2/4\)</td></tr>
+<tr><td>\(\avg{\comm AB}\)</td><td>average of the commutator in this state</td><td>\(i\hbar\avg{S_z}=i\hbar^2/2\)</td></tr>
+<tr><td>\(\ge\)</td><td>a floor: the product cannot be smaller</td><td>\(\hbar^4/16\ge\hbar^4/16\)</td></tr>
+</table>
+<p>The proof has four parts. Each is short.</p>
+
+<h3>Part 1: the Schwarz inequality</h3>
+<p>For ordinary arrows, \(\vb a\cdot\vb b=|\vb a||\vb b|\cos\theta\), and a cosine is never larger than 1. So \(|\vb a|^2|\vb b|^2\ge|\vb a\cdot\vb b|^2\), (1.148). A shadow is never longer than the stick. The same holds for kets:</p>
+<div class="eq"><div>\[ \braket\alpha\alpha\braket\beta\beta\ge\left|\braket\alpha\beta\right|^2 \]</div><small>(1.147), p. 32</small></div>
+<ol class="derive">
+<li>\[ \big(\bra\alpha+\lambda^*\bra\beta\big)\cdot\big(\ket\alpha+\lambda\ket\beta\big)\ge0 \]<span>The squared length of any ket is never negative, here the ket \(\ket\alpha+\lambda\ket\beta\). It holds for every complex number \(\lambda\). (1.149)</span></li>
+<li>\[ \braket\alpha\alpha+\lambda\braket\alpha\beta+\lambda^*\braket\beta\alpha+|\lambda|^2\braket\beta\beta\ge0 \]<span>Multiply out.</span></li>
+<li>\[ \lambda=-\frac{\braket\beta\alpha}{\braket\beta\beta} \]<span>Choose this \(\lambda\). It subtracts from \(\ket\alpha\) its part along \(\ket\beta\), so what is left is the shortest possible. (If \(\ket\beta\) is the null ket we cannot divide, but then both sides of the inequality are 0 and there is nothing to prove.)</span></li>
+<li>\[ \lambda\braket\alpha\beta=-\frac{\braket\beta\alpha\braket\alpha\beta}{\braket\beta\beta}=-\frac{|\braket\alpha\beta|^2}{\braket\beta\beta} \]<span>The second term. I used \(\braket\beta\alpha=\braket\alpha\beta^*\) and \(z^*z=|z|^2\). The result is real, so its conjugate, the third term, is the same.</span></li>
+<li>\[ |\lambda|^2\braket\beta\beta=\frac{|\braket\alpha\beta|^2}{\braket\beta\beta^2}\braket\beta\beta=+\frac{|\braket\alpha\beta|^2}{\braket\beta\beta} \]<span>The fourth term. It cancels one of the two negative ones.</span></li>
+<li>\[ \braket\alpha\alpha-\frac{|\braket\alpha\beta|^2}{\braket\beta\beta}\ge0 \]<span>Add everything.</span></li>
+<li>\[ \braket\alpha\alpha\braket\beta\beta\ge|\braket\alpha\beta|^2 \]<span>Multiply by \(\braket\beta\beta\), which is positive, and move the second term over. Equality holds only when the leftover ket is zero, that is when \(\ket\alpha\) is a multiple of \(\ket\beta\).</span></li>
+</ol>
+
+<h3>Part 2: use it on the two deviations</h3>
+<ol class="derive">
+<li>\[ \ket\alpha=\Delta A\ket\psi,\qquad\ket\beta=\Delta B\ket\psi \]<span>\(\ket\psi\) is the state of the system. The book writes a blank ket \(\ket{\;}\), to stress that any state will do. (1.151)</span></li>
+<li>\[ \braket\alpha\alpha=\mel\psi{(\Delta A)^\dagger\Delta A}\psi=\avg{(\Delta A)^2} \]<span>\(A\) is Hermitian and \(\avg A\) is real, so \(\Delta A\) is Hermitian and the dagger can go. In the same way \(\braket\beta\beta=\avg{(\Delta B)^2}\).</span></li>
+<li>\[ \braket\alpha\beta=\mel\psi{\Delta A\,\Delta B}\psi=\avg{\Delta A\,\Delta B} \]<span>The mixed term.</span></li>
+<li>\[ \avg{(\Delta A)^2}\avg{(\Delta B)^2}\ge\left|\avg{\Delta A\,\Delta B}\right|^2 \]<span>Schwarz. (1.152)</span></li>
+</ol>
+
+<h3>Part 3: split the product into an imaginary and a real part</h3>
+<ol class="derive">
+<li>\[ \Delta A\,\Delta B=\tfrac12\comm{\Delta A}{\Delta B}+\tfrac12\{\Delta A,\Delta B\} \]<span>Write out the right side: \(\tfrac12(\Delta A\Delta B-\Delta B\Delta A)+\tfrac12(\Delta A\Delta B+\Delta B\Delta A)\). (1.153)</span></li>
+<li>\[ \comm{\Delta A}{\Delta B}=\comm AB \]<span>\(\Delta A\) differs from \(A\) by a number, and numbers commute with everything, so they add nothing.</span></li>
+<li>\[ \comm AB^\dagger=(AB)^\dagger-(BA)^\dagger=BA-AB=-\comm AB \]<span>The dagger reverses the order, and \(A,B\) are Hermitian. An operator that changes sign under the dagger is <strong>anti-Hermitian</strong>. (1.154)</span></li>
+<li>\[ C^\dagger=-C\;\Rightarrow\;\avg C^*=\mel\psi C\psi^*=\mel\psi{C^\dagger}\psi=-\avg C \]<span>By (1.53). A number whose conjugate is its own negative is purely imaginary. For a Hermitian operator the same line gives \(\avg C^*=\avg C\), purely real. These are the book's Lemmas 3 and 2.</span></li>
+<li>\[ \{\Delta A,\Delta B\}^\dagger=\{\Delta A,\Delta B\} \]<span>Swapping the order in a sum changes nothing. So this one is Hermitian, and its average is real.</span></li>
+<li>\[ \avg{\Delta A\,\Delta B}=\underbrace{\tfrac12\avg{\comm AB}}_{\text{imaginary}}+\underbrace{\tfrac12\avg{\{\Delta A,\Delta B\}}}_{\text{real}} \]<span>Take the average of step 1. (1.155)</span></li>
+</ol>
+
+<h3>Part 4: put together</h3>
+<ol class="derive">
+<li>\[ \left|\avg{\Delta A\,\Delta B}\right|^2=\tfrac14\left|\avg{\comm AB}\right|^2+\tfrac14\left|\avg{\{\Delta A,\Delta B\}}\right|^2 \]<span>The squared length of a complex number is (real part)² + (imaginary part)². (1.156)</span></li>
+<li>\[ \avg{(\Delta A)^2}\avg{(\Delta B)^2}\ge\tfrac14\left|\avg{\comm AB}\right|^2 \]<span>Put this into (1.152). Then drop the last term. It is never negative, so the left side is at least as large as what remains. This is (1.146).</span></li>
+</ol>
+<p>The book says that dropping the term makes the inequality "stronger". It would be clearer to say that it stays true and says <em>less</em>: we gave away some information in exchange for a simple formula.</p>
+<dl class="read">
+<dt>In words</dt><dd>Spread in A times spread in B cannot go below a floor, and the floor is set by how much the order of A and B matters in this state.</dd>
+<dt>Physically</dt><dd>It is a statement about <em>states</em>. Wherever the floor is above zero, no preparation can give sharp readings for both questions. It needs no story about a clumsy measurement that disturbs the atom.</dd>
+<dt>Experiment</dt><dd>Prepare many atoms the same way. Send half of them to an x magnet and half to a y magnet. Compute the two spreads. No atom is measured twice, and the floor still holds.</dd>
+<dt>Everyday</dt><dd>For spin there is no honest everyday match. For position and momentum, in section 1.6, there is one: a very short sound has no clear pitch. The mathematics there is the same.</dd>
+</dl>
+<figure id="floor">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Spin prepared along a direction given by θ (tilt from z) and φ (angle round z from x). Top bar: the product of the spreads of \(S_x\) and \(S_y\), in units of \(\hbar^4/16\). Below: the floor from the commutator, and the anticommutator term that the proof dropped. For spin ½ the two together equal the product exactly, because \(\Delta A\ket\psi\) and \(\Delta B\ket\psi\) are both orthogonal to \(\ket\psi\), and two dimensions leave only one such line. So Schwarz is an equality. Try θ = 90°: the floor is zero. At φ = 0° the product is zero too, but at φ = 45° it is not.</figcaption>
+</figure>
+<script>
+const box = K.find("#floor");
+const picture = K.svg(box, 700, 190, "Uncertainty product compared with its floor");
+const say = box.querySelector(".readout");
+const spin = { theta: 60, phi: 30 };
+const draw = () => {
+  const t = spin.theta * Math.PI / 180, f = spin.phi * Math.PI / 180;
+  const psi = [[Math.cos(t / 2), 0], K.c.polar(Math.sin(t / 2), f)];
+  const cross = K.c.mul(K.c.conj(psi[0]), psi[1]);
+  const x = 2 * cross[0], y = 2 * cross[1], z = K.c.abs2(psi[0]) - K.c.abs2(psi[1]);
+  const spreadX = 1 - x * x, spreadY = 1 - y * y, floor = z * z, dropped = (x * y) ** 2;
+  const width = 400, left = 230;
+  const bar = (at, value, from, colour, name) => `<text x="8" y="${at + 17}">${name}</text><rect x="${left}" y="${at}" width="${width}" height="24" fill="none" stroke="var(--line)"/><rect x="${left + width * from}" y="${at}" width="${Math.max(0, width * value)}" height="24" fill="${colour}"/><text x="${left + width + 10}" y="${at + 17}">${value.toFixed(3)}</text>`;
+  picture.innerHTML = bar(14, spreadX * spreadY, 0, "var(--red)", "spread x × spread y") + bar(64, floor, 0, "var(--blue)", "commutator floor") + bar(114, dropped, floor, "var(--gold)", "dropped term")
+    + `<path d="M${left + width * floor} 8V146" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 4"/><text x="${left}" y="172" style="fill:var(--soft)">0</text><text x="${left + width}" y="172" text-anchor="end" style="fill:var(--soft)">1 (× ħ⁴/16)</text>`;
+  say.textContent = `Spread²: Sx ${spreadX.toFixed(3)}, Sy ${spreadY.toFixed(3)} (× ħ²/4). Product ${(spreadX * spreadY).toFixed(3)} ≥ floor ${floor.toFixed(3)}.`;
+};
+K.slider(box, { label: "Tilt θ", min: 0, max: 180, step: 5, value: 60, format: v => v + "°" }, v => { spin.theta = v; draw(); });
+K.slider(box, { label: "Angle φ", min: 0, max: 360, step: 5, value: 30, format: v => v + "°" }, v => { spin.phi = v; draw(); });
+draw();
+</script>
+<aside><p>The right side depends on the state, so it can be zero even when \(\comm AB\ne0\). An \(S_x+\) atom has \(\avg{S_z}=0\): no floor, and indeed the spread of \(S_x\) is zero. For position and momentum the commutator is a plain number, \(i\hbar\), and then the floor is the same for every state.</p></aside>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+Sx = np.array([[0, 1], [1, 0]]) / 2          # hbar = 1
+Sy = np.array([[0, -1j], [1j, 0]]) / 2
+Sz = np.array([[1, 0], [0, -1]]) / 2
+print("[Sx,Sy] = i Sz:", np.allclose(Sx @ Sy - Sy @ Sx, 1j * Sz))
+print("S^2 =", np.diag(Sx @ Sx + Sy @ Sy + Sz @ Sz).real)
+
+rng = np.random.default_rng(5)
+def random_hermitian(n):
+    M = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))
+    return M + M.conj().T
+
+mean = lambda A, s: np.vdot(s, A @ s)
+def ratio(n):                                # product of spreads / floor
+    A, B = random_hermitian(n), random_hermitian(n)
+    s = rng.normal(size=n) + 1j * rng.normal(size=n)
+    s = s / np.linalg.norm(s)
+    spread = lambda X: (mean(X @ X, s) - mean(X, s)**2).real
+    return spread(A) * spread(B) / (abs(mean(A @ B - B @ A, s))**2 / 4)
+print("smallest ratio in 20000 tries:", round(min(ratio(3) for _ in range(20000)), 3))
+
+up, down = np.array([1, 0]), np.array([0, 1])
+routes = [np.array([1, 1]) / 2**0.5, np.array([1, -1]) / 2**0.5]
+amplitude = [np.vdot(down, b) * np.vdot(b, up) for b in routes]
+print("not recorded:", round(float(abs(sum(amplitude))**2), 3),
+      " recorded:", round(float(sum(abs(np.array(amplitude))**2)), 3))</pre>
+<pre class="out">[Sx,Sy] = i Sz: True
+S^2 = [0.75 0.75]
+smallest ratio in 20000 tries: 1.001
+not recorded: 0.0  recorded: 0.5</pre>
+<p>Random operators, random states, twenty thousand tries: the ratio never falls below 1.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>1. A beam is in the state \(\ket\alpha=\tfrac35\ket++\tfrac{4i}5\ket-\). Find \(\avg{S_z}\) and the dispersion of \(S_z\).</summary>
+<p>Chances: \(9/25\) up and \(16/25\) down. \(\avg{S_z}=\tfrac\hbar2\left(\tfrac9{25}-\tfrac{16}{25}\right)=-\tfrac7{50}\hbar=-0.14\hbar\). \(S_z^2=\hbar^2/4\) for both readings, so the dispersion is \(\tfrac{\hbar^2}4-(0.14\hbar)^2=0.2304\hbar^2\). The spread is its root, \(0.48\hbar\).</p></details>
+<details class="ex"><summary>2. Check the uncertainty relation for \(A=S_x\), \(B=S_y\) in the state \(S_x+\). (Part of the book's problem 1.3.)</summary>
+<p>\(S_x\) is sharp: its dispersion is 0, so the left side is 0. Right side: \(\avg{\comm{S_x}{S_y}}=i\hbar\avg{S_z}\), and an \(S_x+\) atom has \(\avg{S_z}=0\). So \(0\ge0\). Fine.</p></details>
+<details class="ex"><summary>3. Show that recorded and not recorded agree if \(\comm AB=0\) and there is no degeneracy. The book leaves this to you, (1.142).</summary>
+<p>Then \(\ket{a'}\) is itself one of the eigenkets of \(B\), say \(\ket{b_0}\). So \(\braket{b'}{a'}\) is 1 for \(b'=b_0\) (up to a phase) and 0 for all others. Each sum has one term only. Recorded: \(|\braket{c'}{b_0}|^2\cdot1\). Not recorded: \(|\braket{c'}{b_0}\cdot1|^2\). Equal: with one route there is nothing to cancel. If \(\comm BC=0\), the same argument works for \(\braket{c'}{b'}\).</p></details>
+<details class="ex"><summary>4. Take \(A=\begin{pmatrix}1&0&0\\0&1&0\\0&0&2\end{pmatrix}\) and \(B=\begin{pmatrix}0&1&0\\1&0&0\\0&0&5\end{pmatrix}\). Do they commute? Find shared eigenkets and label them \(\ket{a',b'}\).</summary>
+<p>\(A\) is a multiple of the identity on the first two axes and \(B\) mixes only those two, so yes. The reading \(a'=1\) is degenerate, and the first two axes are not eigenkets of \(B\). The right combinations are \(\tfrac1{\sqrt2}(1,1,0)\) with \(b'=1\) and \(\tfrac1{\sqrt2}(1,-1,0)\) with \(b'=-1\). The third is \((0,0,1)\). So the states are \(\ket{1,1},\ket{1,-1},\ket{2,5}\), and the pair of labels names each one.</p></details>
+<details class="ex"><summary>5. Which states reach the floor exactly, so that (1.146) is an equality? (Part b of problem 1.20.)</summary>
+<p>Two steps lost something. Schwarz is an equality if \(\Delta A\ket\psi=c\,\Delta B\ket\psi\) for some number \(c\). The dropped term is zero if \(\avg{\{\Delta A,\Delta B\}}=0\). Put the first in: \(\avg{\Delta A\Delta B}=c^*\avg{(\Delta B)^2}\) and \(\avg{\Delta B\Delta A}=c\,\avg{(\Delta B)^2}\). Their sum is \((c+c^*)\avg{(\Delta B)^2}\), which is zero if \(c\) is purely imaginary. For position and momentum this condition gives the Gaussian packet of section 1.7.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: someone says "the uncertainty principle means that looking at a particle disturbs it". What is wrong or missing in that? Use the experiment where no atom is measured twice.</p>
+<p class="where">Book problems to try next: 1.3 (p. 55), 1.10 (p. 56), 1.14 and 1.15 (p. 57), 1.20 and 1.21 (p. 58).</p>
