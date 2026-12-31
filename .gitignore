@@ -2,11 +2,15 @@
 *.pdf
 /book/
 /pages/
+/subjects/*/book/
+/subjects/*/text.txt
 
 # Private study notes
 /CLAUDE.md
 /progress.md
 /RESUME.md
+/subjects/*/CLAUDE.md
+/subjects/*/progress.md
 
 # Temporary pages of the checker, and writing-tool records
 /subjects/*/_*.html

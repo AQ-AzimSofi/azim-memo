@@ -92,6 +92,11 @@ One per chapter: `src/<n>-0.html` and `<n>-0.ja.txt`. Read `teaching.md`, then `
 - Check: `node tools/check.mjs <subject> <n>-0 --shot <folder>`. It presses every button, switches language at three widths, reports anything
   that moved, overflowed or has no Japanese, and saves sheets of every step. Look at every sheet.
 
+## Subjects in Japanese only
+
+With `language: "ja"` in `subject.js`, write the page itself in Japanese. There is no `.ja.txt`, and the language button is hidden. Furigana
+still comes from `ruby`, in text and tables but not inside pictures, so keep labels to easy words. `source` in `outline.js` says which part of the book a page follows.
+
 ## Japanese
 
 `src/<id>.ja.txt` holds pairs of lines: `= ` plus the exact English HTML of the element, caption or label, then the Japanese line.
