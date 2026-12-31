@@ -1,0 +1,279 @@
+<p class="lead">Pick one measurement. Its certain states are at right angles to each other and together they span the whole space, so they serve as axes. Once the axes are chosen, every state becomes a column of numbers and every operator becomes a matrix of numbers, and you can compute.</p>
+
+<aside><p>You need: <a href="#0-3">inner products and bases</a>, <a href="#0-4">eigenvectors</a>, and the bra-ket rules of <a href="#1-2">section 1.2</a>.</p></aside>
+
+<h2>Hermitian operators give real readings and separate states</h2>
+<p>Recall that \(A\) is <strong>Hermitian</strong> when \(A=A^\dagger\): transposing and conjugating changes nothing. The book's Theorem 1 (p. 16) says two things about such an operator:</p>
+<ul>
+<li>its eigenvalues are real numbers;</li>
+<li>eigenkets with different eigenvalues are orthogonal.</li>
+</ul>
+<p>Both come out of one short calculation. Primes are only labels here: \(a'\) and \(a''\) are any two eigenvalues, perhaps the same one.</p>
+<ol class="derive">
+<li>\[ A\ket{a'}=a'\ket{a'} \]<span>\(\ket{a'}\) is the state that surely reads \(a'\). This is (1.55).</span></li>
+<li>\[ \bra{a''}A^\dagger=a''^*\bra{a''} \]<span>Write step 1 for \(a''\) and take the bra partner of both sides. The operator gets a dagger, the number gets a star.</span></li>
+<li>\[ \bra{a''}A=a''^*\bra{a''} \]<span>\(A\) is Hermitian, so the dagger can go. This is (1.56), and it is the only place where Hermitian is used.</span></li>
+<li>\[ \mel{a''}{A}{a'}=a'\braket{a''}{a'} \]<span>Put \(\bra{a''}\) in front of step 1. A number may move to the front.</span></li>
+<li>\[ \mel{a''}{A}{a'}=a''^*\braket{a''}{a'} \]<span>Put \(\ket{a'}\) behind step 3. The left side is the same as in step 4.</span></li>
+<li>\[ (a'-a''^*)\braket{a''}{a'}=0 \]<span>Subtract step 5 from step 4. This is (1.57). A product is zero, so one of its factors must be.</span></li>
+<li>\[ a''=a':\quad(a'-a'^*)\braket{a'}{a'}=0\;\Rightarrow\;a'=a'^* \]<span>Choose the same state twice. Its squared length is not zero, so the bracket is. A number equal to its own conjugate is real. (1.58)</span></li>
+<li>\[ a''\ne a':\quad(a'-a'')\braket{a''}{a'}=0\;\Rightarrow\;\braket{a''}{a'}=0 \]<span>Now choose two different readings. The star is gone because of step 7. The bracket is not zero, so the inner product is. (1.59)</span></li>
+</ol>
+<p>Scale every eigenket to length 1 and both facts fit in one line:</p>
+<div class="eq"><div>\[ \braket{a''}{a'}=\delta_{a''a'} \]</div><small>(1.60), p. 17</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For spin along z</th></tr>
+<tr><td>\(\braket{a''}{a'}\)</td><td>how much of one certain state is in another</td><td>\(\braket{+}{-}\)</td></tr>
+<tr><td>\(\delta_{a''a'}\)</td><td>the <strong>Kronecker delta</strong>: 1 if the two labels are equal, 0 if not. In code <code>int(i == j)</code></td><td>\(\braket{+}{+}=1,\;\braket{+}{-}=0\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Each certain state has length 1 and contains nothing of the others. The word for such a set is <strong>orthonormal</strong>.</dd>
+<dt>Physically</dt><dd>Different readings exclude each other. An atom that surely reads "up" has no chance of reading "down".</dd>
+<dt>Experiment</dt><dd>Figure 1.3a: \(S_z+\) atoms into a second z magnet, and no \(S_z-\) beam comes out.</dd>
+<dt>Everyday</dt><dd>A coin on the table shows heads or tails, never some of each. The match stops there: a coin has no states in between, while kets have a whole range of mixtures.</dd>
+</dl>
+<aside><p><strong>What the theorem leaves open.</strong> If two different eigenkets share the <em>same</em> eigenvalue, step 8 says nothing about them. That case is called <strong>degenerate</strong> and comes back in section 1.4. You can still choose them at right angles.</p></aside>
+
+<h2>Certain states are the axes of the space</h2>
+<p>Do the eigenkets of \(A\) reach every state? The book makes this true by construction: the space was <em>defined</em> as everything you can build from them (p. 17). For a Hermitian matrix of finite size, mathematics also proves it. A set that reaches everything is called <strong>complete</strong>.</p>
+<p>So any state can be written along these axes. The question is how to find the coefficients.</p>
+<ol class="derive">
+<li>\[ \ket\alpha=\sum_{a'}c_{a'}\ket{a'} \]<span>The set is complete, so some coefficients exist. (1.61)</span></li>
+<li>\[ \braket{a''}{\alpha}=\sum_{a'}c_{a'}\braket{a''}{a'} \]<span>Put one chosen bra \(\bra{a''}\) in front of both sides. It goes inside the sum, past the numbers.</span></li>
+<li>\[ \braket{a''}{\alpha}=\sum_{a'}c_{a'}\,\delta_{a''a'}=c_{a''} \]<span>By (1.60) all terms are zero except the one with \(a'=a''\). The delta picks one item out of the sum, like an index into an array.</span></li>
+</ol>
+<div class="eq"><div>\[ c_{a'}=\braket{a'}{\alpha},\qquad \ket\alpha=\sum_{a'}\ket{a'}\braket{a'}{\alpha} \]</div><small>(1.62), (1.63), p. 17</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\braket{a'}{\alpha}\)</td><td>one complex number: how much of \(\ket{a'}\) is in \(\ket\alpha\), and with what angle</td></tr>
+<tr><td>\(\ket{a'}\braket{a'}{\alpha}\)</td><td>that much of \(\ket{a'}\): the part of \(\ket\alpha\) along this axis</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Measure how much of each axis is in the state. Then add up the parts. You get the state back.</dd>
+<dt>Physically</dt><dd>The list of amplitudes for one complete measurement says everything there is to say about the state.</dd>
+<dt>Experiment</dt><dd>For \(S_x+\) atoms the parts along \(S_z\pm\) are both \(1/\sqrt2\): two equal beams.</dd>
+<dt>Everyday</dt><dd>An arrow in a room, its shadow on the floor and on a wall. From the shadows along three perpendicular edges you can rebuild the arrow. That is the ordinary-space version, \(\vb V=\sum_i\hat{\vb e}_i(\hat{\vb e}_i\cdot\vb V)\), (1.64). In state space the shadows are complex numbers.</dd>
+</dl>
+
+<figure id="shadow">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Blue is a state (with real amplitudes, so that it can be drawn). Gold lines are the axes of some measurement. The red arrows are the two parts \(\ket{a'}\braket{a'}{\alpha}\). Turn the axes: each part changes, but the parts laid end to end always reach the tip of the blue arrow. Now leave one axis out. You get the wrong state, unless that axis had no part in it.</figcaption>
+</figure>
+<script>
+const box = K.find("#shadow");
+const picture = K.svg(box, 700, 330, "A state and its parts along two perpendicular axes");
+const say = box.querySelector(".readout");
+const view = { state: 65, axes: 20, both: true };
+const draw = () => {
+  const x0 = 350, y0 = 175, size = 135;
+  const axis = view.axes * Math.PI / 180, state = view.state * Math.PI / 180;
+  const c1 = Math.cos(state - axis), c2 = Math.sin(state - axis);
+  const e1 = [Math.cos(axis), Math.sin(axis)], e2 = [-Math.sin(axis), Math.cos(axis)];
+  const at = ([x, y], scale = 1) => [x0 + size * scale * x, y0 - size * scale * y];
+  const axisLine = (e, name, faded) => {
+    const [xa, ya] = at(e, -1.12), [xb, yb] = at(e, 1.12), [xt, yt] = at(e, 1.22);
+    return `<path d="M${xa} ${ya}L${xb} ${yb}" stroke="var(--gold)" stroke-width="2" opacity="${faded ? 0.25 : 1}"/><text x="${xt}" y="${yt + 5}" text-anchor="middle" opacity="${faded ? 0.3 : 1}" style="fill:var(--gold)">${name}</text>`;
+  };
+  const tip1 = at([c1 * e1[0], c1 * e1[1]]), tip = at([Math.cos(state), Math.sin(state)]);
+  picture.innerHTML = axisLine(e1, "axis 1", false) + axisLine(e2, "axis 2", !view.both)
+    + `<circle cx="${x0}" cy="${y0}" r="${size}" fill="none" stroke="var(--line)"/>`
+    + K.arrow(x0, y0, tip[0], tip[1], "var(--blue)", 5) + K.arrow(x0, y0, tip1[0], tip1[1], "var(--red)", 4)
+    + (view.both ? K.arrow(tip1[0], tip1[1], tip[0], tip[1], "var(--red)", 4) : "")
+    + `<text x="12" y="30" style="fill:var(--blue)">state</text><text x="12" y="54" style="fill:var(--red)">its parts</text>`;
+  const total = view.both ? c1 ** 2 + c2 ** 2 : c1 ** 2;
+  const sum = `${(c1 ** 2).toFixed(2)}${view.both ? ` + ${(c2 ** 2).toFixed(2)}` : ""} = ${total.toFixed(2)}`;
+  say.textContent = `Parts: ${c1.toFixed(2)}${view.both ? ` and ${c2.toFixed(2)}` : " only"}. Squares: ${sum}${view.both ? ". The chances add to 1." : ". Something is missing."}`;
+};
+K.slider(box, { label: "Turn the state", min: 0, max: 180, value: 65, format: v => v + "°" }, v => { view.state = v; draw(); });
+K.slider(box, { label: "Turn the axes", min: 0, max: 90, value: 20, format: v => v + "°" }, v => { view.axes = v; draw(); });
+K.button(box, "Leave out axis 2", element => {
+  view.both = !view.both;
+  element.textContent = view.both ? "Leave out axis 2" : "Put axis 2 back";
+  draw();
+});
+draw();
+</script>
+
+<h2>The most useful way to write 1</h2>
+<p>In (1.63), move the brackets. Read \(\ket{a'}\braket{a'}{\alpha}\) as the operator \(\ketbra{a'}{a'}\) acting on \(\ket\alpha\). Then the sum of these operators returns every \(\ket\alpha\) unchanged. An operator that changes nothing is the identity.</p>
+<div class="eq"><div>\[ \sum_{a'}\ketbra{a'}{a'}=1 \]</div><small>(1.65), p. 18</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In code</th></tr>
+<tr><td>\(\Lambda_{a'}\equiv\ketbra{a'}{a'}\)</td><td>the <strong>projection operator</strong>, (1.69): keeps the part along \(\ket{a'}\), drops the rest</td><td><code>np.outer(k, k.conj())</code></td></tr>
+<tr><td>\(1\)</td><td>the identity operator, not the number</td><td><code>np.eye(N)</code></td></tr>
+<tr><td>\(\sum_{a'}\)</td><td>over <em>all</em> possible readings of one measurement</td><td></td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Filter for each possible answer, add the results, and nothing has been lost. The name is the <strong>completeness relation</strong> or closure.</dd>
+<dt>Physically</dt><dd>The list of answers has no gap. Every atom is caught by one of the filters.</dd>
+<dt>Experiment</dt><dd>Open both exits of a magnet and join the beams again without recording anything. The state comes back as it was.</dd>
+<dt>Everyday</dt><dd>An audio splitter sends bass, middle and treble to three channels. Add the channels and you have the original sound. Each channel is a projection. Real filters overlap a little, so for them it is only nearly exact.</dd>
+</dl>
+<p>You can insert this 1 anywhere in a chain of bras, operators and kets. Most derivations in the book are this one trick. First use: the squared length of a state.</p>
+<ol class="derive">
+<li>\[ \braket\alpha\alpha=\bra\alpha\cdot\Big(\sum_{a'}\ketbra{a'}{a'}\Big)\cdot\ket\alpha \]<span>Insert the identity between the bra and the ket.</span></li>
+<li>\[ =\sum_{a'}\braket{\alpha}{a'}\braket{a'}{\alpha} \]<span>Move the brackets: each term is a number times a number.</span></li>
+<li>\[ =\sum_{a'}\braket{a'}{\alpha}^*\braket{a'}{\alpha}=\sum_{a'}\left|\braket{a'}{\alpha}\right|^2 \]<span>Swapping the sides of an inner product conjugates it (1.26), and \(z^*z=|z|^2\). This is (1.66).</span></li>
+<li>\[ \braket\alpha\alpha=1\;\Rightarrow\;\sum_{a'}|c_{a'}|^2=1 \]<span>A state of length 1 has squared coefficients that add to 1. (1.67)</span></li>
+</ol>
+<p>That is Pythagoras in many dimensions. It is also what chances must do: one of the answers has to come up.</p>
+
+<h2>An operator becomes a table of numbers</h2>
+<p>Insert the identity twice, once on each side of an operator \(X\):</p>
+<div class="eq"><div>\[ X=\sum_{a''}\sum_{a'}\ket{a''}\underbrace{\mel{a''}{X}{a'}}_{\text{a number}}\bra{a'} \]</div><small>(1.71), p. 18</small></div>
+<p>With \(N\) axes there are \(N^2\) such numbers. They are called <strong>matrix elements</strong>. The book puts the bra label on the row and the ket label on the column:</p>
+<div class="eq"><div>\[ X\doteq\begin{pmatrix}\mel{a^{(1)}}{X}{a^{(1)}}&\mel{a^{(1)}}{X}{a^{(2)}}&\cdots\\[4pt] \mel{a^{(2)}}{X}{a^{(1)}}&\mel{a^{(2)}}{X}{a^{(2)}}&\cdots\\ \vdots&\vdots&\ddots\end{pmatrix} \]</div><small>(1.73), p. 19</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(a^{(1)},a^{(2)},\dots\)</td><td>the first eigenvalue, the second, and so on. Only a numbering.</td></tr>
+<tr><td>\(\mel{a''}{X}{a'}\)</td><td>row \(a''\), column \(a'\). "Feed in \(a'\). How much \(a''\) comes out?"</td></tr>
+<tr><td>\(\doteq\)</td><td>"is represented by". The numbers depend on the axes; the operator does not. The book compares an actress with a poster of the actress.</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Column number \(a'\) of the matrix is the list of parts of \(X\ket{a'}\). To know an operator, you only need to know what it does to each axis.</dd>
+<dt>Physically</dt><dd>Later in the book such a number is the amplitude to go from state \(a'\) to state \(a''\): for example, how strongly light makes an atom jump from one energy to another.</dd>
+<dt>Experiment</dt><dd>The brightness of a line in a spectrum is governed by the squared size of one matrix element (chapter 5).</dd>
+<dt>Everyday</dt><dd>A vector and its coordinates: a town does not move when you change the map grid, but its coordinates do.</dd>
+</dl>
+<figure id="matrix">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Choose an operator and a set of axes. The table shows all four matrix elements, computed from the kets. Pick a row and a column and read below what that entry says. The same \(S_z\) is diagonal along its own axes and has nothing on the diagonal along the \(S_x\) axes. \(S_+\) and \(S_-\) are explained further down.</figcaption>
+</figure>
+<script>
+const box = K.find("#matrix");
+const picture = K.svg(box, 700, 230, "The two by two matrix of the chosen operator");
+const say = box.querySelector(".readout");
+const r = Math.SQRT1_2;
+const bases = { "z": { names: ["z+", "z−"], kets: [[1, 0], [0, 1]] }, "x": { names: ["x+", "x−"], kets: [[r, r], [r, -r]] } };
+const operators = {
+  "Sz": [[0.5, 0], [0, -0.5]], "Sx": [[0, 0.5], [0.5, 0]], "S+": [[0, 1], [0, 0]], "S−": [[0, 0], [1, 0]],
+};
+const pick = { operator: "Sx", basis: "z", row: 0, column: 1 };
+const times = (m, v) => [m[0][0] * v[0] + m[0][1] * v[1], m[1][0] * v[0] + m[1][1] * v[1]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const words = v => Math.abs(v) < 1e-9 ? "0" : `${v < 0 ? "−" : ""}${Math.abs(Math.abs(v) - 0.5) < 1e-9 ? "½" : ""}ħ`;
+const draw = () => {
+  const { names, kets } = bases[pick.basis], operator = operators[pick.operator];
+  const entry = (i, j) => dot(kets[i], times(operator, kets[j]));
+  const x = [330, 450], y = [98, 168];
+  const cells = [0, 1].flatMap(i => [0, 1].map(j => {
+    const chosen = i === pick.row && j === pick.column;
+    return `<rect x="${x[j] - 52}" y="${y[i] - 30}" width="104" height="60" fill="${chosen ? "var(--sky)" : "none"}" stroke="${chosen ? "var(--red)" : "var(--line)"}" stroke-width="${chosen ? 3 : 1}"/><text x="${x[j]}" y="${y[i] + 8}" text-anchor="middle" style="font-size:22px">${words(entry(i, j))}</text>`;
+  })).join("");
+  picture.innerHTML = `<text x="70" y="138" style="font-size:24px">${pick.operator} ≐</text>`
+    + `<text x="390" y="20" text-anchor="middle" style="fill:var(--soft)">feed in (column)</text>` + names.map((n, j) => `<text x="${x[j]}" y="52" text-anchor="middle" style="fill:var(--blue)">|${n}⟩</text>`).join("")
+    + names.map((n, i) => `<text x="262" y="${y[i] + 6}" text-anchor="end" style="fill:var(--red)">⟨${n}|</text>`).join("")
+    + `<text x="262" y="218" text-anchor="end" style="fill:var(--soft)">look for (row)</text>` + cells;
+  const parts = [0, 1].map(i => [entry(i, pick.column), names[i]]).filter(([v]) => Math.abs(v) > 1e-9);
+  const output = parts.length ? parts.map(([v, n]) => `${words(v)} |${n}⟩`).join(" + ").replace("+ −", "− ") : "nothing";
+  say.textContent = `${pick.operator} turns |${names[pick.column]}⟩ into ${output}. The part along ${names[pick.row]} is ${words(entry(pick.row, pick.column))}.`;
+};
+const choose = (label, options, start, onPick) => {
+  const host = box.querySelector(".controls") || K.append(box, '<div class="controls"></div>');
+  const wrap = K.append(host, `<label style="flex:0 1 auto">${label}<br><select>${options.map(o => `<option${o === start ? " selected" : ""}>${o}</option>`).join("")}</select></label>`);
+  wrap.querySelector("select").addEventListener("change", event => { onPick(event.target.selectedIndex, event.target.value); draw(); });
+};
+choose("Operator", Object.keys(operators), "Sx", (_, v) => { pick.operator = v; });
+choose("Axes", ["z", "x"], "z", (_, v) => { pick.basis = v; });
+choose("Row", ["first", "second"], "first", i => { pick.row = i; });
+choose("Column", ["first", "second"], "second", i => { pick.column = i; });
+draw();
+</script>
+<p>Two rules you know from matrices now follow from bra-ket rules.</p>
+<h3>Dagger is "transpose and conjugate"</h3>
+<p>Section 1.2 gave \(\mel{\beta}{X}{\alpha}=\mel{\alpha}{X^\dagger}{\beta}^*\). Use base kets in it:</p>
+<div class="eq"><div>\[ \mel{a''}{X}{a'}=\mel{a'}{X^\dagger}{a''}^* \]</div><small>(1.74), p. 19</small></div>
+<p>Row and column have changed places and there is a star. For a Hermitian \(B\) this reads \(\mel{a''}{B}{a'}=\mel{a'}{B}{a''}^*\), (1.75). So you can recognise an observable by eye: real numbers on the diagonal, and each number above the diagonal is the conjugate of its mirror image below.</p>
+<h3>Operator product is matrix product</h3>
+<ol class="derive">
+<li>\[ \mel{a''}{XY}{a'}=\mel{a''}{X\cdot1\cdot Y}{a'} \]<span>Multiplying by the identity changes nothing.</span></li>
+<li>\[ =\sum_{a'''}\mel{a''}{X}{a'''}\mel{a'''}{Y}{a'} \]<span>Write that 1 as \(\sum\ketbra{a'''}{a'''}\). This is (1.77).</span></li>
+<li>\[ Z_{ij}=\sum_kX_{ik}Y_{kj} \]<span>The same line with indices: row times column. The rule taught in school as a recipe is the completeness relation in disguise.</span></li>
+</ol>
+
+<h2>States are columns, bras are rows</h2>
+<p>Apply the same trick to \(\ket\gamma=X\ket\alpha\):</p>
+<div class="eq"><div>\[ \braket{a'}{\gamma}=\sum_{a''}\mel{a'}{X}{a''}\braket{a''}{\alpha} \]</div><small>(1.79), p. 19</small></div>
+<p>That is a square matrix times a column, if you store a ket as the column of its coefficients. A bra is then a row, with stars:</p>
+<div class="eq"><div>\[ \ket\alpha\doteq\begin{pmatrix}\braket{a^{(1)}}{\alpha}\\ \braket{a^{(2)}}{\alpha}\\ \vdots\end{pmatrix},\qquad \bra\gamma\doteq\left(\braket{a^{(1)}}{\gamma}^*,\braket{a^{(2)}}{\gamma}^*,\dots\right) \]</div><small>(1.80), (1.83), p. 20</small></div>
+<p>The rest is bookkeeping, and it matches what you would write in code. Let \(\alpha_i=\braket{a^{(i)}}{\alpha}\) and \(\beta_i=\braket{a^{(i)}}{\beta}\).</p>
+<table>
+<tr><th>Bra-ket</th><th>Numbers</th><th>Equation</th><th>numpy</th></tr>
+<tr><td>\(\braket\beta\alpha\)</td><td>\(\sum_i\beta_i^*\alpha_i\)</td><td>(1.84)</td><td><code>np.vdot(b, a)</code></td></tr>
+<tr><td>\(X\ket\alpha\)</td><td>\(\sum_jX_{ij}\alpha_j\)</td><td>(1.79)</td><td><code>X @ a</code></td></tr>
+<tr><td>\(\bra\alpha X\)</td><td>\(\sum_i\alpha_i^*X_{ij}\)</td><td>(1.82)</td><td><code>a.conj() @ X</code></td></tr>
+<tr><td>\(\ketbra\beta\alpha\)</td><td>\(\beta_i\alpha_j^*\)</td><td>(1.85)</td><td><code>np.outer(b, a.conj())</code></td></tr>
+</table>
+
+<h2>Along its own axes, an observable is just its list of readings</h2>
+<ol class="derive">
+<li>\[ \mel{a''}{A}{a'}=a'\braket{a''}{a'} \]<span>\(A\) acts on its own eigenket and gives the reading.</span></li>
+<li>\[ =a'\,\delta_{a'a''} \]<span>Orthonormality (1.60). The matrix is <strong>diagonal</strong>: readings on the diagonal, zeros elsewhere. (1.87)</span></li>
+<li>\[ A=\sum_{a''}\sum_{a'}\ket{a''}\,a'\delta_{a'a''}\bra{a'}=\sum_{a'}a'\ketbra{a'}{a'} \]<span>Put this in (1.71). The delta leaves only terms with \(a''=a'\).</span></li>
+</ol>
+<div class="eq"><div>\[ A=\sum_{a'}a'\ketbra{a'}{a'}=\sum_{a'}a'\Lambda_{a'} \]</div><small>(1.88), p. 21</small></div>
+<dl class="read">
+<dt>In words</dt><dd>An observable is a sum over answers: the number on the dial, times the filter for that answer.</dd>
+<dt>Physically</dt><dd>To describe a measuring device completely, list its possible readings and, for each reading, the state that surely gives it. There is nothing more in the operator.</dd>
+<dt>Experiment</dt><dd>A z magnet: readings \(\pm\hbar/2\), states \(\ket\pm\).</dd>
+<dt>Everyday</dt><dd>It is a lookup table, answer to filter. As data structures go, <code>{reading: ket}</code> and the matrix hold the same information, and <code>eigh</code> converts the second into the first.</dd>
+</dl>
+
+<h2>Spin ½, written out in full</h2>
+<p>The book now shortens \(\ket{S_z;\pm}\) to \(\ket\pm\). There are two readings, so each sum has two terms:</p>
+<div class="eq"><div>\[ \begin{aligned}1&=\ketbra++\,+\,\ketbra--\\ S_z&=\tfrac\hbar2\big[\ketbra++\,-\,\ketbra--\big]\end{aligned} \]</div><small>(1.89), (1.90), p. 21</small></div>
+<p>Check on \(\ket-\): \(S_z\ket-=\tfrac\hbar2\big[\ket+\braket+-\;-\;\ket-\braket--\big]=\tfrac\hbar2[0-\ket-]=-\tfrac\hbar2\ket-\), which is (1.91).</p>
+<p>Two more operators are useful, although they are not observables:</p>
+<div class="eq"><div>\[ S_+\equiv\hbar\ketbra+-,\qquad S_-\equiv\hbar\ketbra-+ \]</div><small>(1.92), p. 21</small></div>
+<dl class="read">
+<dt>In words</dt><dd>\(S_+\) looks for "down" and hands back "up", times \(\hbar\). \(S_-\) does the reverse.</dd>
+<dt>Physically</dt><dd>\(S_+\) raises \(S_z\) by one step of \(\hbar\), from \(-\hbar/2\) to \(+\hbar/2\). An atom that is already up cannot go higher, and \(S_+\ket+=0\). That zero is the <strong>null ket</strong>: no state at all. It is not the same as \(\ket-\).</dd>
+<dt>Experiment</dt><dd>In an MRI scanner, radio waves flip hydrogen nuclei between their two spin states. The part of the theory that does the flipping is made of \(S_+\) and \(S_-\).</dd>
+<dt>Everyday</dt><dd>A two-step ladder: up from the lower rung, nowhere to go from the upper one.</dd>
+</dl>
+<p>In numbers, with the highest value of \(S_z\) first by custom:</p>
+<div class="eq"><div>\[ \ket+\doteq\begin{pmatrix}1\\0\end{pmatrix},\qquad\ket-\doteq\begin{pmatrix}0\\1\end{pmatrix} \]\[ S_z\doteq\frac\hbar2\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad S_+\doteq\hbar\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad S_-\doteq\hbar\begin{pmatrix}0&0\\1&0\end{pmatrix} \]</div><small>(1.93a), (1.93b), p. 21</small></div>
+<p>\(S_+\) and \(S_-\) are each other's daggers, and neither equals its own, so neither is Hermitian. Section 1.4 shows that \(S_\pm=S_x\pm iS_y\).</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+rng = np.random.default_rng(3)
+M = rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4))
+A = M + M.conj().T                       # Hermitian by construction
+
+readings, kets = np.linalg.eigh(A)       # kets[:, i] is the i-th eigenket
+print("orthonormal:", np.allclose(kets.conj().T @ kets, np.eye(4)))
+
+filters = [np.outer(k, k.conj()) for k in kets.T]
+print("filters add to 1:", np.allclose(sum(filters), np.eye(4)))
+rebuilt = sum(a * f for a, f in zip(readings, filters))
+print("readings x filters = A:", np.allclose(rebuilt, A))
+
+state = rng.normal(size=4) + 1j * rng.normal(size=4)
+state = state / np.linalg.norm(state)
+c = np.array([np.vdot(k, state) for k in kets.T])
+print("chances:", np.round(abs(c)**2, 3), " total:", round(float(sum(abs(c)**2)), 6))
+
+print("eigenvalues of M, not Hermitian:", np.round(np.linalg.eigvals(M)[0], 2))</pre>
+<pre class="out">orthonormal: True
+filters add to 1: True
+readings x filters = A: True
+chances: [0.256 0.211 0.008 0.525]  total: 1.0
+eigenvalues of M, not Hermitian: (0.51+4.21j)</pre>
+<p>The last line shows what goes wrong without Hermitian: a "reading" with an imaginary part, which no dial can show.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>1. A state is \(\ket\alpha=\tfrac35\ket++\tfrac45\ket-\). Find its two coefficients along the axes \(\ket{S_x;\pm}=\tfrac1{\sqrt2}(\ket+\pm\ket-)\), and check that the squares add to 1.</summary>
+<p>\(\braket{S_x;+}\alpha=\tfrac1{\sqrt2}\left(\tfrac35+\tfrac45\right)=\tfrac{7}{5\sqrt2}\approx0.990\) and \(\braket{S_x;-}\alpha=\tfrac1{\sqrt2}\left(\tfrac35-\tfrac45\right)=-\tfrac1{5\sqrt2}\approx-0.141\). Squares: \(\tfrac{49}{50}+\tfrac1{50}=1\). The state is almost \(S_x+\).</p></details>
+<details class="ex"><summary>2. Show that a projection operator satisfies \(\Lambda_{a'}\Lambda_{a'}=\Lambda_{a'}\), and that \(\Lambda_{a'}\Lambda_{a''}=0\) for different readings. What do the two results mean for filters?</summary>
+<p>\(\ket{a'}\braket{a'}{a'}\bra{a'}=\ketbra{a'}{a'}\) because \(\braket{a'}{a'}=1\). Passing the same filter twice is the same as once. \(\ket{a'}\braket{a'}{a''}\bra{a''}=0\) because \(\braket{a'}{a''}=0\). A filter for "up" followed by a filter for "down" lets nothing through. These are Figures 1.3a and 1.4a.</p></details>
+<details class="ex"><summary>3. Use bra-ket rules to compute \(S_+S_-\) and \(S_-S_+\). Do they commute?</summary>
+<p>\(S_+S_-=\hbar^2\ket+\braket--\bra+=\hbar^2\ketbra++\). \(S_-S_+=\hbar^2\ket-\braket++\bra-=\hbar^2\ketbra--\). They differ, so no. The difference is \(\hbar^2(\ketbra++-\ketbra--)=2\hbar S_z\), using (1.90). You will meet this relation again in chapter 3.</p></details>
+<details class="ex"><summary>4. The matrix of \(S_x\) is \(\tfrac\hbar2\begin{pmatrix}0&1\\1&0\end{pmatrix}\). Compute \(S_x^2\). Which kets are its eigenkets? What does this say about "different eigenvalues" in the theorem?</summary>
+<p>\(S_x^2=\tfrac{\hbar^2}4\begin{pmatrix}1&0\\0&1\end{pmatrix}\). Every ket is an eigenket, all with the reading \(\hbar^2/4\). So \(\ket+\) and \(\ket{S_x;+}\) are two eigenkets that are not orthogonal. The theorem is not broken, because it only speaks about different eigenvalues. This is degeneracy.</p></details>
+<details class="ex"><summary>5. The trace of a matrix is the sum of its diagonal. Show with the completeness relation that \(\sum_{a'}\mel{a'}{\left(\ketbra\beta\alpha\right)}{a'}=\braket\alpha\beta\).</summary>
+<p>Each term is \(\braket{a'}\beta\braket\alpha{a'}\). These are numbers, so swap them: \(\braket\alpha{a'}\braket{a'}\beta\). Sum over \(a'\) and take out the identity: \(\bra\alpha\left(\sum\ketbra{a'}{a'}\right)\ket\beta=\braket\alpha\beta\). In code: <code>np.trace(np.outer(b, a.conj())) == np.vdot(a, b)</code>. Section 1.5 uses this.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a fellow programmer, without symbols: what is the difference between a state and the column of numbers that stores it? What do you have to choose before you can write down the numbers?</p>
+<p class="where">Book problems to try next: 1.7 and 1.9, pages 55 and 56.</p>
