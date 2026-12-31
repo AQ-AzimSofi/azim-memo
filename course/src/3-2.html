@@ -1,0 +1,281 @@
+<p class="lead">Turn a spin ½ particle through 360° and every average comes back, but its state vector comes back with a minus sign. It takes 720° to get the same vector again. Neutron experiments in 1975 saw that sign. The tool for all of it is a set of three 2 × 2 matrices, the Pauli matrices.</p>
+
+<aside><p>You need: the rotation operator from <a href="#3-1">section 3.1</a>, the spin states and operators of <a href="#1-1">sections 1.1</a> to <a href="#1-4">1.4</a>, spin precession from <a href="#2-1">section 2.1</a>, and <a href="#0-2">complex numbers as arrows</a>.</p></aside>
+
+<h2>Spin ½ is the smallest system that can be turned</h2>
+<p>Section 3.1 found the rule that any angular momentum must obey, \([J_i,J_j]=i\hbar\varepsilon_{ijk}J_k\). A 1 × 1 matrix is a plain number, and numbers commute, so the only 1 × 1 solution is \(J=0\). The smallest matrices that do the job are 2 × 2, and nature uses them: electrons, protons, neutrons and muons all have <strong>spin ½</strong>. The operators, (3.25), written with \(\ket+\equiv\ket{S_z;+}\) and \(\ket-\equiv\ket{S_z;-}\), are</p>
+\[ \begin{aligned}S_x&=\frac\hbar2\big\{\ketbra+-+\ketbra-+\big\}\\ S_y&=\frac{i\hbar}2\big\{-\ketbra+-+\ketbra-+\big\}\\ S_z&=\frac\hbar2\big\{\ketbra++-\ketbra--\big\}\end{aligned} \]
+<p>From section 3.1, a turn by \(\phi\) about z is done by \(\mathscr D_z(\phi)=\exp(-iS_z\phi/\hbar)\), and the averages turn like the parts of an ordinary arrow, (3.26) to (3.28):</p>
+\[ \begin{aligned}\avg{S_x}&\to\avg{S_x}\cos\phi-\avg{S_y}\sin\phi\\ \avg{S_y}&\to\avg{S_y}\cos\phi+\avg{S_x}\sin\phi\\ \avg{S_z}&\to\avg{S_z}\end{aligned} \]
+<p>For any axis, with \(R\) the 3 × 3 matrix of the turn: \(\avg{S_k}\to\sum_lR_{kl}\avg{S_l}\), (3.29). So far there is no surprise. After 360° the arrow of averages is back.</p>
+
+<h2>The state vector needs 720°</h2>
+<ol class="derive">
+<li>\[ \ket\alpha=\ket+\braket+\alpha+\ket-\braket-\alpha \]<span>Any spin state as a sum of up and down, (3.31).</span></li>
+<li>\[ S_z\ket\pm=\pm\frac\hbar2\ket\pm\;\Rightarrow\;e^{-iS_z\phi/\hbar}\ket\pm=e^{\mp i\phi/2}\ket\pm \]<span>On an eigenvector, an operator in a power series can be replaced by its eigenvalue in every term. The \(\hbar\) cancels and the ½ of spin ½ stays.</span></li>
+<li>\[ e^{-iS_z\phi/\hbar}\ket\alpha=e^{-i\phi/2}\ket+\braket+\alpha+e^{i\phi/2}\ket-\braket-\alpha \]<span>Apply line 2 to each part of line 1. This is (3.32).</span></li>
+<li>\[ \phi=2\pi:\quad e^{-i\pi}=e^{i\pi}=-1 \]<span>Half of 360° is 180°, and an arrow turned by 180° points backwards. Both parts get the same factor.</span></li>
+</ol>
+<div class="eq"><div>\[ \ket\alpha_{R_z(2\pi)}\to-\ket\alpha \]</div><small>(3.33), p. 156</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In a concrete case</th></tr>
+<tr><td>\(\ket\alpha\)</td><td>any spin ½ state</td><td>a neutron with spin along x</td></tr>
+<tr><td>\(R_z(2\pi)\)</td><td>one full turn about z</td><td>the neutron's spin carried once round by a magnetic field</td></tr>
+<tr><td>\(-\)</td><td>both complex amplitudes flipped</td><td>\((c_+,c_-)\to(-c_+,-c_-)\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>One full turn multiplies the state by minus one. Two full turns give it back.</dd>
+<dt>Physically</dt><dd>On its own the sign shows nowhere. An average has the ket once and the bra once, and \((-1)(-1)=1\). It can show only if part of the state is turned and part is not, and the two are then added.</dd>
+<dt>Experiment</dt><dd>Neutron interferometry, below.</dd>
+<dt>Everyday</dt><dd>Hold a full cup flat on your palm and turn it once under your arm: the cup is back but your arm is twisted. Turn once more the same way, over your shoulder, and the arm is straight. The cup is like \(\avg{\vb S}\), and cup plus arm is like the ket. This rests on a true fact about turns in space: a 720° twist can be undone while the ends stay fixed, a 360° twist cannot. The link breaks because a neutron has no arm; its state carries the sign with no string attached.</dd>
+</dl>
+
+<figure id="sphere">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Left: the direction of the average spin (red), on a sphere of radius \(\hbar/2\) called the <strong>Bloch sphere</strong>. The gold line is the axis of the turn, the dashed arrow is the start. Right: the two complex amplitudes of the ket, \(c_+\) and \(c_-\), as arrows; faint arrows are the start. Go to 360°: the left picture is back and both arrows on the right point backwards. Go to 720°: everything is back. The 2 × 2 matrix used is (3.62), derived below.</figcaption>
+</figure>
+<script>
+const azimuth = 0.6, elevation = 0.36;
+K.onSphere = (v, cx, cy, size) => [cx + size * (-Math.sin(azimuth) * v[0] + Math.cos(azimuth) * v[1]), cy - size * (-Math.sin(elevation) * (Math.cos(azimuth) * v[0] + Math.sin(azimuth) * v[1]) + Math.cos(elevation) * v[2])];
+K.sphereBase = (cx, cy, size) => {
+  const ring = Array.from({ length: 73 }, (_, i) => K.onSphere([Math.cos(i * Math.PI / 36), Math.sin(i * Math.PI / 36), 0], cx, cy, size));
+  const axes = [["x", [1.3, 0, 0]], ["y", [0, 1.2, 0]], ["z", [0, 0, 1.2]]].map(([name, end]) => {
+    const [ax, ay] = K.onSphere(end, cx, cy, size), [tx, ty] = K.onSphere(end.map(v => v * 1.08), cx, cy, size);
+    return `<path d="M${cx} ${cy}L${ax} ${ay}" stroke="var(--soft)" stroke-width="1.5"/><text x="${tx - 4}" y="${ty + 5}">${name}</text>`;
+  }).join("");
+  return `<circle cx="${cx}" cy="${cy}" r="${size}" fill="none" stroke="var(--line)" stroke-width="2"/><path d="${ring.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("")}" fill="none" stroke="var(--line)" stroke-width="2"/>${axes}`;
+};
+K.spinTurn = ([nx, ny, nz], angle, [up, down]) => {
+  const c = Math.cos(angle / 2), s = Math.sin(angle / 2);
+  return [K.c.add(K.c.mul([c, -nz * s], up), K.c.mul([-ny * s, -nx * s], down)), K.c.add(K.c.mul([ny * s, -nx * s], up), K.c.mul([c, nz * s], down))];
+};
+K.spinArrow = ([up, down]) => {
+  const cross = K.c.mul(K.c.conj(up), down);
+  return [2 * cross[0], 2 * cross[1], K.c.abs2(up) - K.c.abs2(down)];
+};
+const box = K.find("#sphere");
+const picture = K.svg(box, 700, 340, "Average spin on a sphere and the two amplitudes of the ket");
+const say = box.querySelector(".readout");
+const axes = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
+const start = [K.c.polar(Math.cos(0.55), -1.15), K.c.polar(Math.sin(0.55), 1.15)];
+const state = { axis: "z", degrees: 0 };
+const dial = (x, name, before, now) => `<circle cx="${x}" cy="180" r="72" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M${x - 78} 180H${x + 78}M${x} 102V258" stroke="var(--line)"/>
+  <g opacity=".4">${K.arrow(x, 180, x + 72 * before[0], 180 - 72 * before[1], "var(--blue)", 4)}</g>${K.arrow(x, 180, x + 72 * now[0], 180 - 72 * now[1], "var(--blue)", 5)}<text x="${x}" y="88" text-anchor="middle" style="font-size:18px">${name}</text>`;
+const draw = () => {
+  const angle = state.degrees * Math.PI / 180, axis = axes[state.axis];
+  const now = K.spinTurn(axis, angle, start), arrow = K.spinArrow(now), first = K.spinArrow(start);
+  const at = v => K.onSphere(v, 170, 185, 125);
+  const steps = Math.max(1, Math.ceil(Math.min(state.degrees, 360) / 5));
+  const trail = Array.from({ length: steps + 1 }, (_, i) => at(K.spinArrow(K.spinTurn(axis, Math.min(angle, 2 * Math.PI) * i / steps, start))));
+  const [ax, ay] = at(axis.map(v => 1.15 * v)), [bx, by] = at(axis.map(v => -1.15 * v)), [sx, sy] = at(first), [ex, ey] = at(arrow);
+  picture.innerHTML = K.sphereBase(170, 185, 125)
+    + `<path d="M${bx} ${by}L${ax} ${ay}" stroke="var(--gold)" stroke-width="4"/><path d="${trail.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("")}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="3 4"/><path d="M170 185L${sx} ${sy}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 5"/>`
+    + K.arrow(170, 185, ex, ey, "var(--red)", 5)
+    + `<text x="170" y="18" text-anchor="middle">average spin</text><text x="530" y="40" text-anchor="middle">the ket: two complex numbers</text>`
+    + dial(440, "c₊", start[0], now[0]) + dial(620, "c₋", start[1], now[1]);
+  const special = { 0: "Start.", 360: "360°: the spin arrow is back, the ket is −1 times the start.", 720: "720°: the spin arrow and the ket are both back." };
+  say.textContent = special[state.degrees] ?? `Turned by ${state.degrees}° about ${state.axis}.`;
+};
+K.slider(box, { label: "Angle of the turn", min: 0, max: 720, step: 5, value: 0, format: v => v + "°" }, v => { state.degrees = v; draw(); });
+const pick = Object.keys(axes).map(name => K.button(box, `about ${name}`, () => choose(name)));
+const choose = name => {
+  state.axis = name;
+  pick.forEach((b, i) => b.setAttribute("aria-pressed", Object.keys(axes)[i] === name));
+  draw();
+};
+choose("z");
+</script>
+
+<h2>A magnetic field does the turning</h2>
+<p>An electron is a tiny magnet, so a magnetic field \(\vb B\) acts on its spin. With the field along z the energy operator (Hamiltonian) is, (3.34) and (3.35),</p>
+\[ H=-\Big(\frac{e}{m_ec}\Big)\vb S\cdot\vb B=\omega S_z,\qquad\omega\equiv\frac{|e|B}{m_ec} \]
+<p>Here \(e\) is the electron's charge, which is negative, \(m_e\) its mass and \(c\) the speed of light. \(\omega\) is an angle per second. The operator that moves the state forward in time is then</p>
+<div class="eq"><div>\[ \mathscr U(t,0)=\exp\left(\frac{-iHt}{\hbar}\right)=\exp\left(\frac{-iS_z\omega t}{\hbar}\right) \]</div><small>(3.36), p. 157</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\mathscr U(t,0)\)</td><td>takes the state at time 0 to the state at time \(t\), section 2.1</td></tr>
+<tr><td>\(\omega t\)</td><td>the angle turned so far; it sits exactly where \(\phi\) sits in \(\mathscr D_z(\phi)\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>For a spin in a magnetic field, waiting is turning. The field turns the spin about its own direction at a steady rate.</dd>
+<dt>Physically</dt><dd>This is <strong>spin precession</strong>. The averages follow (3.37): \(\avg{S_x}\) and \(\avg{S_y}\) trade places like the shadow of a clock hand, and \(\avg{S_z}\) stays.</dd>
+<dt>Experiment</dt><dd>Muons, which are like electrons but about 210 times as heavy. They decay, and the electron from a (negative) muon tends to fly off opposite to the muon's spin. In a magnetic field the count in a fixed detector rises and falls as the spins sweep round: Figure 2.1 of the book.</dd>
+<dt>Everyday</dt><dd>An MRI scanner tips the spins of hydrogen nuclei in your body and listens to them precess. The signal is the sum of a huge number of tiny magnets going round in step.</dd>
+</dl>
+<p>Put \(\phi=\omega t\) into (3.32) and two different periods appear, (3.39):</p>
+\[ \tau_{\text{precession}}=\frac{2\pi}\omega,\qquad\tau_{\text{state ket}}=\frac{4\pi}\omega \]
+<p>The ket takes twice as long as the averages. The magnetic field is the handle that lets an experimenter turn a spin by exactly 360°.</p>
+
+<h2>Neutrons show the minus sign</h2>
+<p>To see a sign you need something to compare with. A beam of slow neutrons is split in two inside a silicon crystal. Each neutron's state goes both ways. Path A meets no field. Path B crosses a magnetic field that turns the spin. Then the paths join and the neutrons are counted. If the turn is 360°, the B part arrives with a minus sign and the two parts work against each other.</p>
+<ol class="derive">
+<li>\[ c_1\ \text{(path A)},\qquad c_2=c_2(B{=}0)\,e^{\mp i\omega T/2} \]<span>\(c_1\) and \(c_2\) are the amplitudes arriving by each path. \(T\) is the time spent in the field. By (3.32) with \(\phi=\omega T\), the phase is \(-\) for spin up along the field and \(+\) for spin down. This is (3.41).</span></li>
+<li>\[ |c_1+c_2|^2=|c_1|^2+|c_2|^2+2|c_1||c_2|\cos\Big(\frac{\mp\omega T}2+\delta\Big) \]<span>Squared length of a sum of two arrows (the cosine rule), where \(\delta\) is the angle between them when the field is off. The cosine is (3.42).</span></li>
+<li>\[ \frac{\Delta\omega\,T}2=2\pi\;\Rightarrow\;\Delta\omega=\frac{4\pi}T \]<span>From one maximum of the count to the next, the cosine must go through a full cycle. Because of the ½ this is a turn of \(4\pi\), 720°.</span></li>
+<li>\[ \omega=\frac{g_neB}{m_pc},\qquad T=\frac lv=\frac{l\,m\,ƛ}{\hbar} \]<span>(3.40): the neutron's version of (3.35), with \(g_n\simeq-1.91\) its magnetic strength and \(m_p\) the proton mass. \(l\) is the length of the field region. The speed is \(v=p/m\), and de Broglie's relation gives \(p=\hbar/ƛ\), with \(ƛ=\lambda/2\pi\). The neutron mass \(m\) is almost exactly \(m_p\).</span></li>
+<li>\[ \Delta B=\frac{m_pc}{eg_n}\cdot\frac{4\pi}T=\frac{4\pi\hbar c}{eg_n\,ƛ\,l} \]<span>Solve (3.40) for \(B\), put in lines 3 and 4; the masses cancel. This is (3.43), p. 159. Take the size of \(g_n\); its sign only says which way the spin turns.</span></li>
+</ol>
+<div class="eq"><div>\[ \text{count}\;\sim\;\cos\Big(\frac{\mp\omega T}{2}+\delta\Big) \]</div><small>(3.42), p. 158</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\omega T\)</td><td>the angle through which the field turned the spin on path B</td></tr>
+<tr><td>\(\omega T/2\)</td><td>the phase its amplitude picked up: half the angle</td></tr>
+<tr><td>\(\delta\)</td><td>a fixed offset from the lengths of the two paths</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Turn up the field and the number of neutrons rises and falls, with one full cycle for every 720° of spin turn.</dd>
+<dt>Physically</dt><dd>If a 360° turn were the same as no turn, the cycle would be 360° and \(\Delta B\) would be half as large. So the spacing of the maxima decides the question.</dd>
+<dt>Experiment</dt><dd>Two groups did it: Rauch and others, and Werner and others, both published in 1975 (p. 159, footnote 3). The book reports agreement with (3.43) to a fraction of a percent.</dd>
+<dt>Everyday</dt><dd>Noise-cancelling headphones add a sound to its own negative and get silence. The neutron part that was turned once is the negative of the part that was not. With sound, two real pressures cancel in your ear. Here one neutron cancels with itself.</dd>
+</dl>
+
+<figure id="neutron">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: one neutron goes both ways. The blue arrow is the amplitude on each path, and the red arrow in path B is the spin direction. Bottom: the share of neutrons in this exit. Solid: spin ½ as in (3.42). Dashed: what you would see if a 360° turn gave back the same ket. Here \(\delta=0\) and the two paths are equally strong.</figcaption>
+</figure>
+<script>
+const box = K.find("#neutron");
+const picture = K.svg(box, 700, 230, "A neutron beam split into two paths, one through a magnetic field");
+const say = box.querySelector(".readout");
+const chart = K.plot(box, { x: [0, 1440], y: [0, 1.15], xlabel: "turn of the spin on path B (degrees)", ylabel: "share of neutrons counted", height: 260 });
+const share = degrees => Math.cos(degrees * Math.PI / 720) ** 2;
+const dial = (x, y, angle, name) => `<circle cx="${x}" cy="${y}" r="27" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>${K.arrow(x - 22 * Math.cos(angle), y - 22 * Math.sin(angle), x + 22 * Math.cos(angle), y + 22 * Math.sin(angle), "var(--blue)", 4)}<text x="${x}" y="${y - 36}" text-anchor="middle">${name}</text>`;
+const draw = degrees => {
+  const turn = degrees * Math.PI / 180;
+  picture.innerHTML = `<path d="M20 125H120L320 55L520 125H610M120 125L320 195L520 125" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+    <circle cx="225" cy="162" r="34" fill="var(--rose)" stroke="var(--red)" stroke-width="2"/>${K.arrow(225 - 20 * Math.sin(turn), 162 + 20 * Math.cos(turn), 225 + 20 * Math.sin(turn), 162 - 20 * Math.cos(turn), "var(--red)", 5)}
+    <text x="225" y="218" text-anchor="middle">magnetic field</text><text x="20" y="112">neutrons in</text><text x="200" y="78" text-anchor="end">path A</text><text x="160" y="172" text-anchor="end">path B</text>`
+    + dial(420, 90, 0, "from A") + dial(420, 160, turn / 2, "") + `<text x="420" y="207" text-anchor="middle">from B</text><circle cx="640" cy="125" r="${4 + 24 * share(degrees)}" fill="var(--blue)"/><text x="640" y="172" text-anchor="middle">counter</text>`;
+  chart.clear().line(d => share(2 * d), "var(--soft)", 2, "6 6").line(share, "var(--red)", 3).vline(degrees).dots([[degrees, share(degrees)]], "var(--red)", 6);
+  const note = degrees % 720 === 0 ? "The parts agree." : degrees % 360 === 0 ? "The spin is back where it started, yet the parts cancel." : "";
+  say.textContent = `Spin turned ${degrees}°, amplitude turned ${degrees / 2}°, count ${Math.round(100 * share(degrees))}%. ${note}`;
+};
+K.slider(box, { label: "Turn of the spin (field strength)", min: 0, max: 1440, step: 10, value: 360, format: v => v + "°" }, draw);
+draw(360);
+</script>
+<p>The missing neutrons are not lost. They leave by a second exit, where the count is \(1\) minus this one. The book leaves this out.</p>
+
+<h2>The Pauli matrices: spin in pure numbers</h2>
+<p>Write the ket as a column of its two amplitudes. The book calls this column a <strong>two-component spinor</strong>, \(\chi\). The sign \(\doteq\) means "is represented by", in the basis \(\ket+,\ket-\).</p>
+\[ \ket\alpha\doteq\begin{pmatrix}\braket+\alpha\\ \braket-\alpha\end{pmatrix}=\begin{pmatrix}c_+\\c_-\end{pmatrix}=\chi,\qquad \chi^\dagger=(c_+^*,\,c_-^*)\qquad(3.46),(3.47) \]
+<p>Pull the \(\hbar/2\) out of the spin matrices. What is left are the <strong>Pauli matrices</strong>:</p>
+<div class="eq"><div>\[ \sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad\sigma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix} \]</div><small>(3.50), p. 160</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In a concrete case</th></tr>
+<tr><td>\(\sigma_1,\sigma_2,\sigma_3\)</td><td>belong to x, y, z; \(S_k=\frac\hbar2\sigma_k\)</td><td>readings \(+1\) and \(-1\) in place of \(\pm\hbar/2\)</td></tr>
+<tr><td>\(\chi^\dagger\sigma_k\chi\)</td><td>average of \(\sigma_k\); \(\avg{S_k}=\frac\hbar2\chi^\dagger\sigma_k\chi\), (3.49)</td><td>for \(\chi=(1,0)\), \(\avg{\sigma_3}=1\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>\(\sigma_1\) swaps up and down. \(\sigma_2\) swaps them with phases \(\pm i\). \(\sigma_3\) leaves up alone and flips the sign of down.</dd>
+<dt>Physically</dt><dd>Each asks a yes-or-no question about one direction: is the spin along this axis or against it?</dd>
+<dt>Experiment</dt><dd>One Stern–Gerlach magnet per matrix, turned to the x, y or z direction.</dd>
+<dt>Everyday</dt><dd>None at human scale. In a quantum computer these three are the basic gates X, Y and Z; X is the quantum version of a NOT gate.</dd>
+</dl>
+
+<h3>Their algebra</h3>
+<ol class="derive">
+<li>\[ \sigma_1^2=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix} \]<span>Swap twice and nothing has changed. \(\sigma_2^2\) and \(\sigma_3^2\) are also 1, (3.51a): for \(\sigma_2\) use \((-i)(i)=1\).</span></li>
+<li>\[ \sigma_1\sigma_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}=\begin{pmatrix}i&0\\0&-i\end{pmatrix}=i\sigma_3 \]<span>Rows times columns.</span></li>
+<li>\[ \sigma_2\sigma_1=\begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}-i&0\\0&i\end{pmatrix}=-i\sigma_3 \]<span>The other order gives the opposite sign. This is (3.54).</span></li>
+<li>\[ \{\sigma_i,\sigma_j\}=2\delta_{ij},\qquad\comm{\sigma_i}{\sigma_j}=2i\varepsilon_{ijk}\sigma_k \]<span>The sum of lines 2 and 3 is 0 and the difference is \(2i\sigma_3\); the other pairs work the same way. The curly bracket \(\{A,B\}=AB+BA\) is the <strong>anticommutator</strong>. \(\delta_{ij}\) is 1 if \(i=j\) and 0 if not. These are (3.52) and (3.53).</span></li>
+</ol>
+<p>Multiply (3.53) by \(\hbar^2/4\) and it becomes \([S_i,S_j]=i\hbar\varepsilon_{ijk}S_k\): the rule of section 3.1. The matrices are also Hermitian, with determinant \(-1\) and <strong>trace</strong> (sum of the diagonal) 0, (3.55). That fits eigenvalues \(+1\) and \(-1\): their product is \(-1\) and their sum is 0.</p>
+
+<h3>An arrow in space becomes a matrix</h3>
+<p>For an ordinary vector \(\vb a=(a_1,a_2,a_3)\), the book writes</p>
+\[ \boldsymbol\sigma\cdot\vb a\equiv\sum_ka_k\sigma_k=\begin{pmatrix}a_3&a_1-ia_2\\a_1+ia_2&-a_3\end{pmatrix}\qquad(3.56) \]
+<div class="eq"><div>\[ (\boldsymbol\sigma\cdot\vb a)(\boldsymbol\sigma\cdot\vb b)=\vb a\cdot\vb b+i\boldsymbol\sigma\cdot(\vb a\times\vb b) \]</div><small>(3.57), p. 161</small></div>
+<ol class="derive">
+<li>\[ \sigma_j\sigma_k=\tfrac12\{\sigma_j,\sigma_k\}+\tfrac12\comm{\sigma_j}{\sigma_k} \]<span>True for any two matrices: in the sum, \(\sigma_k\sigma_j\) appears once with plus and once with minus.</span></li>
+<li>\[ \sigma_j\sigma_k=\delta_{jk}+i\varepsilon_{jkl}\sigma_l \]<span>Put in (3.52) and (3.53). A repeated \(l\) is summed.</span></li>
+<li>\[ \sum_{j,k}a_jb_k\,\sigma_j\sigma_k=\sum_ja_jb_j+i\sum_{j,k,l}\varepsilon_{jkl}\,a_jb_k\,\sigma_l \]<span>Multiply by \(a_jb_k\) and add over all \(j\) and \(k\). The \(\delta_{jk}\) keeps only \(j=k\).</span></li>
+<li>\[ =\vb a\cdot\vb b+i\boldsymbol\sigma\cdot(\vb a\times\vb b) \]<span>The first sum is the dot product. In the second, the part with \(\sigma_3\) is \(a_1b_2-a_2b_1\), which is the z component of the cross product; the others match in the same way.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Multiply two arrows written as matrices, and you get their dot product and their cross product in one go.</dd>
+<dt>Physically</dt><dd>The cross product part flips sign when you swap the arrows. It is the "turns do not commute" part.</dd>
+<dt>Experiment</dt><dd>No single experiment. It is a tool, used for the magnetic energy of the electron in chapter 8.</dd>
+<dt>Everyday</dt><dd>3D graphics uses quaternions to turn objects. The units \(-i\sigma_1,-i\sigma_2,-i\sigma_3\) follow exactly the quaternion rules, so this is the same algebra that runs in a game engine.</dd>
+</dl>
+<p>Take \(\vb b=\vb a\), real. An arrow has no cross product with itself, so \((\boldsymbol\sigma\cdot\vb a)^2=|\vb a|^2\), (3.59). For an arrow of length 1 the square is 1.</p>
+
+<h2>The rotation matrix in closed form</h2>
+<ol class="derive">
+<li>\[ \exp\Big(\frac{-i\vb S\cdot\hat{\vb n}\phi}\hbar\Big)\doteq\exp\Big(\frac{-i\boldsymbol\sigma\cdot\hat{\vb n}\phi}2\Big) \]<span>\(\vb S=\frac\hbar2\boldsymbol\sigma\). This is (3.60).</span></li>
+<li>\[ (\boldsymbol\sigma\cdot\hat{\vb n})^n=\begin{cases}1&n\text{ even}\\ \boldsymbol\sigma\cdot\hat{\vb n}&n\text{ odd}\end{cases} \]<span>The square is 1, so pairs drop out, (3.61). The power \(n\) here is a counting number, unrelated to the axis \(\hat{\vb n}\).</span></li>
+<li>\[ \begin{aligned}e^{-i\boldsymbol\sigma\cdot\hat{\vb n}\phi/2}=&\Big[1-\frac1{2!}\Big(\frac\phi2\Big)^2+\frac1{4!}\Big(\frac\phi2\Big)^4-\cdots\Big]\\&-i\,\boldsymbol\sigma\cdot\hat{\vb n}\Big[\frac\phi2-\frac1{3!}\Big(\frac\phi2\Big)^3+\cdots\Big]\end{aligned} \]<span>Expand \(e^x\). Even powers have \((-i)^2=-1\), \((-i)^4=1\) and no matrix left. Odd powers keep one \(-i\,\boldsymbol\sigma\cdot\hat{\vb n}\).</span></li>
+<li>\[ =\cos\Big(\frac\phi2\Big)-i\,\boldsymbol\sigma\cdot\hat{\vb n}\sin\Big(\frac\phi2\Big) \]<span>The brackets are the series of cosine and sine. It is Euler's formula with a matrix in the place of \(i\).</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}&\exp\left(\frac{-i\boldsymbol\sigma\cdot\hat{\vb n}\phi}{2}\right)=\mathbf 1\cos\Big(\frac\phi2\Big)-i\,\boldsymbol\sigma\cdot\hat{\vb n}\sin\Big(\frac\phi2\Big)\\&=\begin{pmatrix}\cos\frac\phi2-in_z\sin\frac\phi2&(-in_x-n_y)\sin\frac\phi2\\(-in_x+n_y)\sin\frac\phi2&\cos\frac\phi2+in_z\sin\frac\phi2\end{pmatrix}\end{aligned} \]</div><small>(3.62), (3.63)<br>pp. 161, 162</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In a concrete case</th></tr>
+<tr><td>\(\hat{\vb n}\)</td><td>the axis, length 1</td><td>y-axis: \((0,1,0)\)</td></tr>
+<tr><td>\(\phi\)</td><td>the angle turned in space</td><td>180°</td></tr>
+<tr><td>the matrix</td><td>what to multiply the spinor by</td><td>\(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\): up becomes down</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>To turn a spin about any axis, keep cosine-of-half-the-angle of the old state and mix in sine-of-half-the-angle of the state acted on by \(\boldsymbol\sigma\cdot\hat{\vb n}\).</dd>
+<dt>Physically</dt><dd>At \(\phi=2\pi\) the sine is 0 and the cosine is \(-1\), so the matrix is \(-1\) for every axis, (3.67).</dd>
+<dt>Experiment</dt><dd>In magnetic resonance a radio pulse of the right length turns spins by a chosen angle. The names "90° pulse" and "180° pulse" are this \(\phi\).</dd>
+<dt>Everyday</dt><dd>A game engine that turns a model with a quaternion also uses half the angle, for the same reason. There the double sign is a nuisance with no effect on screen. In the neutron it can be measured.</dd>
+</dl>
+<aside><p>\(\boldsymbol\sigma\) looks like a vector, but nothing happens to the matrices \(\sigma_k\) when you turn the system. The spinor changes, \(\chi\to e^{-i\boldsymbol\sigma\cdot\hat{\vb n}\phi/2}\chi\), and the three averages \(\chi^\dagger\sigma_k\chi\) then turn like an arrow, (3.65). The proof is (3.66), which is (3.24) of the last lesson written with \(\sigma\). The book calls it the analogue of (3.16); (3.24) seems to be meant.</p></aside>
+
+<h2>The state for a spin pointing any way you like</h2>
+<p>You want a spin that is certainly "up" along a direction \(\hat{\vb n}\). Describe \(\hat{\vb n}\) by its angle \(\beta\) down from the z-axis and its angle \(\alpha\) round from the x-axis. You could solve the eigenvalue problem. Turning is quicker: start with up along z, tip it by \(\beta\) about y, then swing it by \(\alpha\) about z.</p>
+<ol class="derive">
+<li>\[ \chi=\Big[\cos\frac\alpha2-i\sigma_3\sin\frac\alpha2\Big]\Big[\cos\frac\beta2-i\sigma_2\sin\frac\beta2\Big]\begin{pmatrix}1\\0\end{pmatrix} \]<span>(3.62) twice. The tip about y stands on the right because it acts first.</span></li>
+<li>\[ \Big[\cos\frac\beta2-i\sigma_2\sin\frac\beta2\Big]\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}\cos\frac\beta2&-\sin\frac\beta2\\ \sin\frac\beta2&\cos\frac\beta2\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}\cos\frac\beta2\\ \sin\frac\beta2\end{pmatrix} \]<span>\(-i\sigma_2=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) is real. That is why the book always tips about y.</span></li>
+<li>\[ \chi=\begin{pmatrix}e^{-i\alpha/2}&0\\0&e^{i\alpha/2}\end{pmatrix}\begin{pmatrix}\cos\frac\beta2\\ \sin\frac\beta2\end{pmatrix} \]<span>\(\sigma_3\) is diagonal, and \(\cos\frac\alpha2\mp i\sin\frac\alpha2=e^{\mp i\alpha/2}\).</span></li>
+</ol>
+<div class="eq"><div>\[ \chi=\begin{pmatrix}\cos\big(\frac\beta2\big)e^{-i\alpha/2}\\ \sin\big(\frac\beta2\big)e^{i\alpha/2}\end{pmatrix} \]</div><small>(3.70), p. 163</small></div>
+<dl class="read">
+<dt>In words</dt><dd>The tilt \(\beta\) sets how the chance is shared between up and down. The swing \(\alpha\) is the phase between them.</dd>
+<dt>Physically</dt><dd>The chance to find "up along z" is \(\cos^2(\beta/2)\): certain at 0°, half at 90°, none at 180°. Opposite directions in space, 180° apart, are orthogonal states.</dd>
+<dt>Experiment</dt><dd>Two Stern–Gerlach magnets in a row, the second tilted by \(\beta\): the upper beam gets \(\cos^2(\beta/2)\) of the atoms.</dd>
+<dt>Everyday</dt><dd>Compare polarised sunglasses: the light through a second lens goes as \(\cos^2\) of the full angle, and 90° gives dark. For spin ½ it is half the angle, and dark needs 180°.</dd>
+</dl>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+s = np.array([[[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]])   # Pauli
+dot = lambda a: np.einsum("k,kij", a, s)           # sigma . a
+
+def D(n, phi):                                     # (3.62)
+    return np.cos(phi / 2) * np.eye(2) - 1j * np.sin(phi / 2) * dot(n)
+
+n = np.array([1, 2, 2]) / 3
+print("360 degrees gives -1:", np.allclose(D(n, 2 * np.pi), -np.eye(2)))
+print("720 degrees gives +1:", np.allclose(D(n, 4 * np.pi), np.eye(2)))
+
+a, b = np.array([1., 2, 3]), np.array([-1., 0, 2])
+right = a @ b * np.eye(2) + 1j * dot(np.cross(a, b))
+print("(3.57) holds:", np.allclose(dot(a) @ dot(b), right))
+
+alpha, beta = 0.7, 1.1
+chi = D([0, 0, 1], alpha) @ D([0, 1, 0], beta) @ [1, 0]
+print("average spin:", np.round([np.vdot(chi, m @ chi).real for m in s], 4))
+direction = [np.sin(beta) * np.cos(alpha), np.sin(beta) * np.sin(alpha), np.cos(beta)]
+print("direction n: ", np.round(direction, 4))
+
+hbar, e, lam, l = 1.0546e-34, 1.602e-19, 1.5e-10, 0.01      # SI: no factor c in (3.43)
+step = 4 * np.pi * hbar / (e * 1.91 * lam / (2 * np.pi) * l)
+print(f"field step for 1 cm, 1.5 angstrom: {step:.4f} tesla")</pre>
+<pre class="out">360 degrees gives -1: True
+720 degrees gives +1: True
+(3.57) holds: True
+average spin: [0.6816 0.5741 0.4536]
+direction n:  [0.6816 0.5741 0.4536]
+field step for 1 cm, 1.5 angstrom: 0.0181 tesla</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Turn \(\ket+\) by 180° about y, then by 180° about y again. What do you get, and what does each step mean?</summary><p>The matrix is \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\). First turn: \((1,0)\to(0,1)\), spin down. Second turn: \((0,1)\to(-1,0)\), which is \(-\ket+\). The spin points up again and the ket has the minus sign of a 360° turn.</p></details>
+<details class="ex"><summary>Use (3.70) to write the state "up along x" and "up along y". Compare with the states of chapter 1.</summary>
+<p>x: \(\beta=90°,\alpha=0\) gives \(\frac1{\sqrt2}(1,1)\), the book's \(\ket{S_x;+}\). y: \(\beta=90°,\alpha=90°\) gives \(\frac1{\sqrt2}(e^{-i\pi/4},e^{i\pi/4})=\frac{e^{-i\pi/4}}{\sqrt2}(1,i)\). That is \(\ket{S_y;+}\) times a common phase, which has no physical effect.</p></details>
+<details class="ex"><summary>Atoms leave a magnet as \(\ket{S_z;+}\). A second magnet is tilted by 60°. What share comes out in its upper beam?</summary><p>\(\cos^2(60°/2)=\cos^2 30°=\tfrac34\). So 75%.</p></details>
+<details class="ex"><summary>Show that \(\boldsymbol\sigma\cdot\hat{\vb n}\) has only the eigenvalues \(+1\) and \(-1\), without solving a determinant.</summary><p>Let \(\boldsymbol\sigma\cdot\hat{\vb n}\chi=\lambda\chi\). Act again: \((\boldsymbol\sigma\cdot\hat{\vb n})^2\chi=\lambda^2\chi\). By (3.59) the left side is \(\chi\), so \(\lambda^2=1\). The trace is 0, so the two eigenvalues are \(+1\) and \(-1\), one of each. A spin measured along any direction gives \(\pm\hbar/2\) and nothing else.</p></details>
+<details class="ex"><summary>In the neutron experiment, why is it not enough to turn the whole beam by 360° and look at it?</summary><p>Then both paths get the factor \(-1\). The count is \(|-c_1-c_2|^2=|c_1+c_2|^2\), the same as before. A sign common to the whole state cannot be seen. A sign on one part can.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: something is turned all the way round, looks exactly as before in every direct test, and yet is different. How can an experiment tell?</p>
+<p class="where">Book problems to try next: 3.1, 3.2, 3.3 and 3.4, page 240.</p>
