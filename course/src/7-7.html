@@ -1,0 +1,282 @@
+<p class="lead">Stop asking which particle is where. Ask only how many particles are in each state. A state is then a list of counts, and the basic operators add one particle or take one away. The swap rule turns into two lines of algebra, and the exclusion principle becomes "creating twice gives zero".</p>
+
+<aside><p>You need: the ladder operators of the <a href="#2-3">harmonic oscillator</a>, <a href="#7-2">bosons and fermions</a>, and <a href="#1-5">change of basis</a>. The electron gas at the end uses <a href="#5-1">first-order perturbation theory</a>.</p></aside>
+
+<h2>A state is a list of counts</h2>
+<p>Section 7.5 built states of identical particles as sums over all orderings. All that survived was how many particles are in each single-particle state. So write down only that:</p>
+<div class="eq"><div>\[ \ket{n_1,n_2,\dots,n_i,\dots} \]</div><small>(7.110), p. 454</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Concrete case</th></tr>
+<tr><td>\(k_i\)</td><td>a single-particle state, numbered \(i\)</td><td>one momentum and spin, or one orbital</td></tr>
+<tr><td>\(n_i\)</td><td>how many particles are in it (the <strong>occupation number</strong>)</td><td>bosons 0, 1, 2, …; fermions only 0 or 1</td></tr>
+<tr><td>\(\ket{\vb 0}=\ket{0,0,\dots}\)</td><td>the <strong>vacuum</strong>: no particle in any state, (7.111). It is a proper state of length 1</td><td>an empty box</td></tr>
+<tr><td>\(\ket{k_i}\)</td><td>one particle, in state \(i\), (7.112)</td><td>all of chapters 1 to 6</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>So many here, so many there, and nobody has a name.</dd>
+<dt>Physically</dt><dd>The number of particles is now part of the state, so it can change. That is needed for light, where lamps create photons and walls absorb them. The space of all such lists is called <strong>Fock space</strong>.</dd>
+<dt>Experiment</dt><dd>A detector that clicks counts particles. It never reports which one it was.</dd>
+<dt>Everyday</dt><dd>A bank balance, or an inventory: 3 bolts, 0 nuts. In code this is a dictionary from state to count in place of a list of objects.</dd>
+</dl>
+<aside><p><strong>\(\ket{\vb 0}\) is not zero.</strong> The vacuum is a vector of length 1 that describes "nothing there". The number 0 is no vector at all: it means "this cannot happen". Mixing them up spoils every calculation below.</p></aside>
+
+<h2>A creation operator adds one particle</h2>
+<p>An operator turns a state into another state. The <strong>creation operator</strong> \(a_i^\dagger\) turns "\(n_i\) particles in state \(i\)" into "\(n_i+1\) particles in state \(i\)", and leaves all other counts alone. It is a step in the list of counts. Its partner \(a_i\), the <strong>annihilation operator</strong>, takes one away.</p>
+<div class="eq"><div>\[ a_i^\dagger\ket{\vb0}=\ket{k_i},\qquad a_i\ket{k_j}=\delta_{ij}\ket{\vb0},\qquad a_i\ket{\vb0}=0 \]</div><small>(7.114), (7.118), (7.120), p. 455</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In code</th></tr>
+<tr><td>\(a_i^\dagger\)</td><td>put one particle into state \(i\)</td><td><code>count[i] += 1</code>, times a number</td></tr>
+<tr><td>\(a_i\)</td><td>remove one from state \(i\)</td><td><code>count[i] -= 1</code>, times a number</td></tr>
+<tr><td>\(\delta_{ij}\)</td><td>1 if \(i=j\), otherwise 0</td><td>you cannot remove from an empty state</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Create in state \(i\) from nothing: one particle there. Remove it: nothing again. Remove from nothing: impossible, zero.</dd>
+<dt>Physically</dt><dd>These are building blocks for describing processes. "An electron goes from state \(j\) to state \(i\)" is \(a_i^\dagger a_j\): gone from there, present here. For electrons in an atom, nothing is really made out of nothing.</dd>
+<dt>Experiment</dt><dd>For photons the words are literal. A hot filament adds photons to the field, and your eye removes them.</dd>
+<dt>Everyday</dt><dd>Moving 5 euros between two accounts: minus here, plus there. No coin travels.</dd>
+</dl>
+<p>Where does the name with the dagger come from? If \(a_i^\dagger\) goes from the vacuum to \(\ket{k_i}\), its adjoint must go back. The book shows it in (7.115):</p>
+<ol class="derive">
+<li>\[ 1=\braket{k_i}{k_i}=\big[\bra{\vb0}a_i\big]\big[a_i^\dagger\ket{\vb0}\big] \]<span>The one-particle state has length 1. The bra of \(a_i^\dagger\ket{\vb0}\) is \(\bra{\vb0}a_i\).</span></li>
+<li>\[ 1=\bra{\vb0}\big[a_ia_i^\dagger\ket{\vb0}\big]=\bra{\vb0}\big[a_i\ket{k_i}\big] \]<span>Move the bracket.</span></li>
+<li>\[ a_i\ket{k_i}=\ket{\vb0} \]<span>\(a_i\ket{k_i}\) overlaps fully with the vacuum. That it is exactly the vacuum is then taken as the rule, (7.116).</span></li>
+</ol>
+
+<h2>The swap rule becomes algebra</h2>
+<p>Put one particle in state \(i\) and one in \(j\). Doing it in the other order means the two have changed roles. So the two results must be equal for bosons and opposite for fermions:</p>
+<div class="eq"><div>\[ a_i^\dagger a_j^\dagger\ket{\vb0}=\pm a_j^\dagger a_i^\dagger\ket{\vb0} \]</div><small>(7.121), p. 455</small></div>
+<p>Demand this on every state. Write \(\{A,B\}=AB+BA\), the <strong>anticommutator</strong>. The full set of rules is Table 7.2, p. 456:</p>
+<div class="eq"><div>\[ \begin{array}{ll}\textbf{Bosons}&amp;\textbf{Fermions}\\ \comm{a_i^\dagger}{a_j^\dagger}=0&amp;\{a_i^\dagger,a_j^\dagger\}=0\\ \comm{a_i}{a_j}=0&amp;\{a_i,a_j\}=0\\ \comm{a_i}{a_j^\dagger}=\delta_{ij}&amp;\{a_i,a_j^\dagger\}=\delta_{ij}\end{array} \]</div><small>Table 7.2, p. 456</small></div>
+<dl class="read">
+<dt>In words</dt><dd>For bosons the order of creating does not matter. For fermions each exchange costs a minus sign. "Create then remove" differs from "remove then create" by exactly one.</dd>
+<dt>Physically</dt><dd>All of sections 7.1 to 7.5 is in here. For fermions set \(i=j\) in the first line: \(2a_i^\dagger a_i^\dagger=0\). You cannot create two in the same state. That is the exclusion principle.</dd>
+<dt>Experiment</dt><dd>The last line is chosen so that counting works, as the next derivation shows. The book is frank that this is a sensible guess and not a proof (p. 456).</dd>
+<dt>Everyday</dt><dd>The minus sign has no everyday match. The "differs by one" does: with \(n\) coins in a jar, "add one, then count" gives \(n+1\), "count, then add one" gives \(n\).</dd>
+</dl>
+
+<h3>\(a^\dagger a\) counts, and the numbers in front follow</h3>
+<p>Take one state and drop the index. Define \(N=a^\dagger a\). Both kinds can be treated together: \(aa^\dagger=1\pm a^\dagger a\), upper sign for bosons.</p>
+<ol class="derive">
+<li>\[ N\ket{\vb0}=a^\dagger(a\ket{\vb0})=0 \]<span>The empty state has count 0.</span></li>
+<li>\[ Na^\dagger=a^\dagger(aa^\dagger)=a^\dagger(1\pm a^\dagger a)=a^\dagger\pm a^\dagger a^\dagger a \]<span>Use the last line of the table.</span></li>
+<li>\[ Na^\dagger=a^\dagger+a^\dagger N \]<span>Bosons: \(a^\dagger a^\dagger a=a^\dagger N\) with a plus. Fermions: \(a^\dagger a^\dagger=0\), so both \(\pm a^\dagger a^\dagger a\) and \(a^\dagger N\) are zero, and the line is true as well.</span></li>
+<li>\[ N\ket n=n\ket n\;\Rightarrow\;N\big(a^\dagger\ket n\big)=(n+1)\big(a^\dagger\ket n\big) \]<span>Apply step 3 to \(\ket n\). So \(a^\dagger\) raises the count by one, and \(N\) reads it.</span></li>
+<li>\[ \big|a^\dagger\ket n\big|^2=\mel n{aa^\dagger}n=1\pm n \]<span>Squared length of the new vector, with \(aa^\dagger=1\pm N\).</span></li>
+<li>\[ \big|a\ket n\big|^2=\mel n{a^\dagger a}n=n \]<span>And of the lowered one.</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}\text{bosons:}\quad&amp;a^\dagger\ket n=\sqrt{n+1}\,\ket{n+1},\quad a\ket n=\sqrt n\,\ket{n-1}\\ \text{fermions:}\quad&amp;a^\dagger\ket0=\ket1,\quad a^\dagger\ket1=0,\\&amp;a\ket1=\ket0,\quad a\ket0=0\end{aligned} \]</div><small>(7.113), (7.117), p. 455</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Adding a boson to a state that already holds \(n\) comes with the factor \(\sqrt{n+1}\). Adding a fermion works once.</dd>
+<dt>Physically</dt><dd>Chances are squared amplitudes. So the rate for a boson to join a state with \(n\) others is \(n+1\) times the rate for an empty one. For fermions the factor is \(1-n\): full means closed.</dd>
+<dt>Experiment</dt><dd>The factor \(n+1\) for photons is stimulated emission, the "SE" in "laser". An atom gives its photon preferably to the beam that is already there.</dd>
+<dt>Everyday</dt><dd>Every laser pointer and barcode scanner.</dd>
+</dl>
+<p>With many states, \(N=\sum_ia_i^\dagger a_i\), (7.124), counts all particles.</p>
+
+<figure id="fock">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Four single-particle states, all empty at first. Press \(a_i^\dagger\) to create and \(a_i\) to remove. The number in front is the product of all factors so far. For fermions, try 1 then 2, start again, then 2 then 1: the sign differs. Create twice in one state and you get zero. For bosons, fill one state and watch the factor grow. (The sign uses the usual convention that \(\ket{1,1,0,0}\) means \(a_1^\dagger a_2^\dagger\ket{\vb0}\).)</figcaption>
+</figure>
+<script>
+const box = K.find("#fock"), say = box.querySelector(".readout");
+const picture = K.svg(box, 700, 230, "Four boxes holding particles");
+const state = { sign: -1, counts: [0, 0, 0, 0], squared: 1, minus: 1, history: [] };
+const sub = i => "₁₂₃₄"[i];
+const draw = () => {
+  const cells = state.counts.map((count, i) => {
+    const x = 30 + i * 165;
+    const dots = Array.from({ length: count }, (_, j) => `<circle cx="${x + 22 + (j % 4) * 29}" cy="${165 - Math.floor(j / 4) * 28}" r="11" fill="${state.sign < 0 ? "var(--blue)" : "var(--red)"}"/>`).join("");
+    return `<rect x="${x}" y="50" width="132" height="135" fill="none" stroke="var(--ink)" stroke-width="2"/>${dots}<text x="${x + 66}" y="212" text-anchor="middle">state ${i + 1}</text><text x="${x + 66}" y="38" text-anchor="middle">n${sub(i)} = ${count}</text>`;
+  }).join("");
+  picture.innerHTML = state.squared === 0 ? `<text x="350" y="120" text-anchor="middle" style="font-size:44px">0</text><text x="350" y="155" text-anchor="middle">no state is left: this cannot happen</text>` : cells;
+  const done = state.history.length ? state.history.join(" ") + " |0⟩" : "|0⟩";
+  const root = Number.isInteger(Math.sqrt(state.squared)) ? `${Math.sqrt(state.squared)}` : `√${state.squared}`;
+  const front = (state.minus < 0 ? "−" : "") + (state.squared === 1 ? "" : root + " ");
+  say.textContent = state.squared === 0 ? `${done} = 0` : `${done} = ${front}|${state.counts.join(",")}⟩`;
+};
+const act = (i, change) => {
+  if (state.squared === 0 || state.history.length > 11) return;
+  const n = state.counts[i], before = state.counts.slice(0, i).reduce((a, b) => a + b, 0);
+  const factor = change > 0 ? 1 + state.sign * n : n;
+  const possible = state.sign > 0 ? factor > 0 : factor === 1;
+  state.history.unshift(change > 0 ? `a†${sub(i)}` : `a${sub(i)}`);
+  state.squared *= possible ? factor : 0;
+  if (possible) state.counts[i] += change;
+  if (state.sign < 0 && before % 2) state.minus *= -1;
+  draw();
+};
+const reset = sign => {
+  Object.assign(state, { sign, counts: [0, 0, 0, 0], squared: 1, minus: 1, history: [] });
+  fermion.setAttribute("aria-pressed", sign < 0);
+  boson.setAttribute("aria-pressed", sign > 0);
+  draw();
+};
+const fermion = K.button(box, "Fermions", () => reset(-1));
+const boson = K.button(box, "Bosons", () => reset(1));
+K.button(box, "Start again", () => reset(state.sign));
+[0, 1, 2, 3].forEach(i => { K.button(box, `a†${sub(i)}`, () => act(i, 1)); K.button(box, `a${sub(i)}`, () => act(i, -1)); });
+reset(1);
+act(0, 1); act(0, 1); act(2, 1);
+</script>
+
+<h2>Energies and momenta: count, then weigh</h2>
+<p>Take a quantity \(K\) that each particle has on its own, such as momentum or motion energy, with value \(k_i\) in state \(i\). The total for the crowd is "how many, times how much each":</p>
+<div class="eq"><div>\[ \mathcal K=\sum_ik_iN_i=\sum_ik_i\,a_i^\dagger a_i \]</div><small>(7.126), p. 456</small></div>
+<p>What if you prefer other single-particle states \(\ket{l_j}\), with their own operators \(b_j^\dagger\)? A new state is a mixture of old ones, so its creation operator is the same mixture:</p>
+<div class="eq"><div>\[ a_i^\dagger=\sum_jb_j^\dagger\braket{l_j}{k_i},\qquad a_i=\sum_j\braket{k_i}{l_j}\,b_j \]</div><small>(7.128), p. 457</small></div>
+<ol class="derive">
+<li>\[ \mathcal K=\sum_ik_i\sum_{mn}b_m^\dagger\braket{l_m}{k_i}\braket{k_i}{l_n}b_n \]<span>Put (7.128) into (7.126).</span></li>
+<li>\[ =\sum_{mn}b_m^\dagger b_n\,\bra{l_m}\Big[\sum_i\ket{k_i}k_i\bra{k_i}\Big]\ket{l_n} \]<span>The inner products are plain numbers and can move. Collect the sum over \(i\).</span></li>
+<li>\[ =\sum_{mn}b_m^\dagger b_n\,\mel{l_m}K{l_n} \]<span>The bracket is \(K\) itself, written with its eigenstates (section 1.3). This is (7.129).</span></li>
+</ol>
+<div class="eq"><div>\[ \mathcal K=\sum_{mn}b_m^\dagger b_n\,\mel{l_m}K{l_n} \]</div><small>(7.129), p. 457</small></div>
+<dl class="read">
+<dt>In words</dt><dd>For every pair of states: take a particle out of \(n\), put it into \(m\), with the amplitude that \(K\) gives for that jump.</dd>
+<dt>Physically</dt><dd>The one-particle matrix is reused unchanged for any number of particles. Motion, or an outside field, becomes hopping between states.</dd>
+<dt>Experiment</dt><dd>In crystals, "take from site \(n\), put on the neighbour \(m\)" is the standard model of electrons moving through a metal.</dd>
+<dt>Everyday</dt><dd>A table of train fares times a table of how many people travel. The fare table does not depend on the crowd. It breaks because amplitudes can cancel and fares cannot.</dd>
+</dl>
+<p>If the states \(\ket{l_j}\) are positions, \(b^\dagger\) becomes an operator \(\psi^\dagger(\vb x)\) that creates a particle at the point \(\vb x\). It has one value for each point in space, and that is what the word <strong>field</strong> means. (The book does not write \(\psi^\dagger(\vb x)\) here, but calls \(a_i^\dagger\) a "field operator" already.)</p>
+
+<h2>Forces between particles: count pairs</h2>
+<p>Let \(V_{ij}\) be the energy of a pair with one particle in state \(i\) and one in \(j\). Between different states there are \(N_iN_j\) pairs. Within one state there are \(N_i(N_i-1)/2\):</p>
+<div class="eq"><div>\[ \begin{aligned}\mathcal V&amp;=\frac12\sum_{i\ne j}V_{ij}N_iN_j+\frac12\sum_iV_{ii}N_i(N_i-1)\\&amp;=\frac12\sum_{ij}V_{ij}\,a_i^\dagger a_j^\dagger a_ja_i\end{aligned} \]</div><small>(7.130), (7.133), p. 458</small></div>
+<ol class="derive">
+<li>\[ \mathcal V=\frac12\sum_{ij}V_{ij}\big(N_iN_j-N_i\delta_{ij}\big) \]<span>Join the two sums. For \(i=j\) the bracket is \(N_i^2-N_i\). This is (7.131).</span></li>
+<li>\[ N_iN_j-N_i\delta_{ij}=a_i^\dagger\,(a_ia_j^\dagger)\,a_j-a_i^\dagger a_i\delta_{ij} \]<span>Write out the number operators.</span></li>
+<li>\[ =a_i^\dagger\big(\delta_{ij}\pm a_j^\dagger a_i\big)a_j-a_i^\dagger a_i\delta_{ij}=\pm a_i^\dagger a_j^\dagger a_ia_j \]<span>Use Table 7.2. The \(\delta_{ij}\) terms cancel.</span></li>
+<li>\[ =(\pm)(\pm)\,a_i^\dagger a_j^\dagger a_ja_i=a_i^\dagger a_j^\dagger a_ja_i \]<span>Exchange the last two: another \(\pm\). Two equal signs give plus, for both kinds. This is (7.132).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Take out two particles, look up their pair energy, put them back.</dd>
+<dt>Physically</dt><dd>If only one particle is present, taking out two gives zero. So a particle never interacts with itself, without any extra rule. All creation operators stand to the left: this is called <strong>normal ordering</strong>.</dd>
+<dt>Experiment</dt><dd>With fermions the \(i=j\) term is zero by itself. A cold gas in which all atoms are fermions in the same spin state hardly has any collisions at very short range.</dd>
+<dt>Everyday</dt><dd>Handshakes at a party: \(n\) people make \(n(n-1)/2\) handshakes. Nobody shakes their own hand.</dd>
+</dl>
+<p>In another basis the same steps as before give \(\mathcal V=\tfrac12\sum_{mnpq}\mel{mn}V{pq}\,b_m^\dagger b_n^\dagger b_qb_p\), (7.134). In momentum states it reads: particles come in with momenta \(p\) and \(q\), exchange some momentum, and leave with \(m\) and \(n\). For a force that depends only on distance, the total momentum stays the same. Figure 7.8 (p. 459) draws this as two lines joined by a dashed one. (The arrows in that figure run from \(m,n\) to \(p,q\). With the operators as in (7.134), \(p\) and \(q\) are the ones removed, so it is safer to read them as incoming.)</p>
+
+<h2>A real use: why a metal holds together</h2>
+<p>Now a complete example, 7.7.3. Take \(N\) electrons in a box of volume \(V\), and spread the positive charge of the nuclei evenly like jam. This is the <strong>degenerate electron gas</strong>, a rough model of a metal such as sodium. "Degenerate" here means that the electrons fill states from the bottom because of exclusion. Is the energy per electron negative, so that the metal holds together?</p>
+
+<h3>Step A: the electric energies of the smeared charges cancel</h3>
+<ol class="derive">
+<li>\[ \int\dd^3x\,\frac{e^{-\mu|\vb x|}}{|\vb x|}=4\pi\int_0^\infty r\,e^{-\mu r}\,\dd r=\frac{4\pi}{\mu^2} \]<span>To keep integrals finite, weaken the force at long range by \(e^{-\mu r}\). At the end \(\mu\to0\).</span></li>
+<li>\[ H_{\text b}=+\frac12e^2\frac{N^2}V\frac{4\pi}{\mu^2},\qquad H_{\text{el-b}}=-e^2\frac{N^2}V\frac{4\pi}{\mu^2} \]<span>Jam with itself, (7.141), and electrons with jam, (7.142). The density of the jam is \(N/V\).</span></li>
+<li>\[ \text{electrons with electrons, average part}=+\frac12e^2\frac{N^2-N}V\frac{4\pi}{\mu^2} \]<span>These are the terms of \(\mathcal V\) in which no momentum is exchanged, \(\vb q=0\), (7.150).</span></li>
+<li>\[ \frac12-1+\frac12=0 \]<span>The large \(N^2\) terms cancel: the whole is neutral. The leftover \(-N\) term vanishes for a large box.</span></li>
+</ol>
+<div class="eq"><div>\[ H=\sum_{\vb k\lambda}\frac{\hbar^2\vb k^2}{2m}\,a_{\vb k\lambda}^\dagger a_{\vb k\lambda}+\frac{e^2}{2V}{\sum_{\vb k\vb p\vb q}}'\sum_{\lambda_1\lambda_2}\frac{4\pi}{q^2}\,a_{\vb k+\vb q,\lambda_1}^\dagger a_{\vb p-\vb q,\lambda_2}^\dagger a_{\vb p\lambda_2}a_{\vb k\lambda_1} \]</div><small>(7.151), p. 462</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\vb k,\ \lambda\)</td><td>wave number (momentum \(\hbar\vb k\)) and spin, up or down</td></tr>
+<tr><td>\(\vb q\)</td><td>the wave number handed from one electron to the other</td></tr>
+<tr><td>\(4\pi/q^2\)</td><td>the Coulomb force in momentum language (compare the Born approximation, <a href="#6-3">section 6.3</a>)</td></tr>
+<tr><td>\(\Sigma'\)</td><td>leave out \(\vb q=0\), which has been cancelled</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Count the electrons in each momentum state and weigh with the motion energy. Then add all processes in which two electrons hand each other some momentum.</dd>
+<dt>Physically</dt><dd>One line holds the whole problem for \(10^{23}\) electrons, antisymmetry included.</dd>
+<dt>Experiment</dt><dd>Checked through its results: see sodium below.</dd>
+<dt>Everyday</dt><dd>None for the formula. Its consequence is that a piece of metal does not fall apart.</dd>
+</dl>
+
+<h3>Step B: motion energy of a filled ball of states</h3>
+<p>The states allowed in a box lie on a grid in \(\vb k\)-space, with \(V/(2\pi)^3\) states per unit volume (one wave length more in the box per step). The electrons fill all states up to a radius \(k_F\), the <strong>Fermi wave number</strong>. Call this state \(\ket F\).</p>
+<ol class="derive">
+<li>\[ N=2\cdot\frac V{(2\pi)^3}\cdot\frac{4\pi}3k_F^3=\frac V{3\pi^2}k_F^3 \]<span>Two spins, density of states, volume of the ball. This is (7.153).</span></li>
+<li>\[ \frac NV=\Big[\frac{4\pi}3r_0^3\Big]^{-1}\;\Rightarrow\;k_F=\Big(\frac{3\pi^2N}V\Big)^{1/3}=\Big(\frac{9\pi}4\Big)^{1/3}\frac1{r_0} \]<span>\(r_0\) is the radius of a ball holding one electron. \(3\pi^2\cdot\tfrac3{4\pi}=\tfrac{9\pi}4\). This is (7.154).</span></li>
+<li>\[ \frac{E^{(0)}}N=\frac{\hbar^2}{2m}\frac{\int_0^{k_F}k^2\cdot k^2\,\dd k}{\int_0^{k_F}k^2\,\dd k}=\frac35\,\frac{\hbar^2k_F^2}{2m} \]<span>Average of \(k^2\) over a ball: shells have area \(\propto k^2\), and \(\tfrac{k_F^5/5}{k_F^3/3}=\tfrac35k_F^2\).</span></li>
+<li>\[ \frac{E^{(0)}}N=\frac{e^2}{2a_0}\cdot\frac35\Big(\frac{9\pi}4\Big)^{2/3}\frac1{r_s^2}\approx\frac{2.21}{r_s^2}\,\frac{e^2}{2a_0} \]<span>Use \(\hbar^2/m=e^2a_0\) and the <strong>Wigner–Seitz radius</strong> \(r_s=r_0/a_0\). This is (7.155).</span></li>
+</ol>
+
+<h3>Step C: the exchange energy</h3>
+<p>First-order perturbation theory asks for the average of the second term of (7.151) in \(\ket F\).</p>
+<ol class="derive">
+<li>\[ \mel F{a_{\vb k+\vb q,\lambda_1}^\dagger a_{\vb p-\vb q,\lambda_2}^\dagger a_{\vb p\lambda_2}a_{\vb k\lambda_1}}F\ne0\ \text{ only if }\ \vb p=\vb k+\vb q,\ \lambda_1=\lambda_2 \]<span>Two electrons are taken out. To return to \(\ket F\), the same two states must be filled again. Since \(\vb q\ne0\), each electron has to land in the hole of the other.</span></li>
+<li>\[ a_{\vb p}^\dagger a_{\vb k}^\dagger a_{\vb p}a_{\vb k}=-a_{\vb p}^\dagger a_{\vb p}\,a_{\vb k}^\dagger a_{\vb k}=-N_{\vb p}N_{\vb k} \]<span>Exchange the two operators in the middle (\(\vb p\ne\vb k\)): one minus sign. Only this sign makes the energy negative.</span></li>
+<li>\[ E^{(1)}=-\frac{e^2}{2V}\cdot2\cdot\frac{V^2}{(2\pi)^6}\int\dd^3q\,\frac{4\pi}{q^2}\int\dd^3k\ [\,|\vb k|,|\vb k+\vb q|&lt;k_F\,] \]<span>Two spins, and sums become integrals. The inner integral is the overlap of two balls of radius \(k_F\) with centres a distance \(q\) apart. This is (7.157).</span></li>
+<li>\[ \text{overlap}=\frac{4\pi}3k_F^3\Big(1-\frac32x+\frac12x^3\Big),\qquad x=\frac q{2k_F}\le1 \]<span>Two equal caps of a ball. Check: \(x=0\) gives the full ball, \(x=1\) gives zero.</span></li>
+<li>\[ \int\frac{\dd^3q}{q^2}(\cdots)=4\pi\cdot2k_F\int_0^1\Big(1-\frac32x+\frac12x^3\Big)\dd x=8\pi k_F\Big(1-\frac34+\frac18\Big)=3\pi k_F \]<span>\(\dd^3q=4\pi q^2\dd q\), so \(q^2\) cancels, and \(\dd q=2k_F\dd x\).</span></li>
+<li>\[ E^{(1)}=-\frac{4\pi e^2V}{(2\pi)^6}\cdot\frac{4\pi}3k_F^3\cdot3\pi k_F=-\frac{e^2V}{4\pi^3}k_F^4 \]<span>Collect: \(16\pi^3/64\pi^6=1/4\pi^3\).</span></li>
+<li>\[ \frac{E^{(1)}}N=-\frac{3e^2}{4\pi}k_F=-\frac{e^2}{2a_0}\cdot\frac3{2\pi}\Big(\frac{9\pi}4\Big)^{1/3}\frac1{r_s}\approx-\frac{0.916}{r_s}\,\frac{e^2}{2a_0} \]<span>Divide by \(N=Vk_F^3/3\pi^2\) and insert \(k_F\). This is (7.158).</span></li>
+</ol>
+<div class="eq"><div>\[ \frac EN=\frac{e^2}{2a_0}\Big[\frac35\Big(\frac{9\pi}4\Big)^{2/3}\frac1{r_s^2}-\frac3{2\pi}\Big(\frac{9\pi}4\Big)^{1/3}\frac1{r_s}\Big] \]</div><small>(7.159), p. 464, exponent corrected</small></div>
+<aside><p><strong>Two slips on p. 464.</strong> The book prints (7.159) with \((9\pi/4)^{2/3}\) in front of both terms. The second needs the power \(1/3\), as in (7.158). Only then do you get the book's own minimum at \(r_s=4.83\). The text also says that the unperturbed energy decreases as \(r_s\to0\). It increases: \(1/r_s^2\) grows when the electrons are squeezed.</p></aside>
+<dl class="read">
+<dt>In words</dt><dd>Energy per electron is a squeezing cost that falls as one over distance squared, minus an exchange gain that falls as one over distance.</dd>
+<dt>Physically</dt><dd>Electrons of equal spin keep apart, so each one sits in a small region with less negative charge and more of the positive background. That lowers its energy. Close in, exclusion makes squeezing expensive. Between the two lies a best density.</dd>
+<dt>Experiment</dt><dd>The minimum is −0.095 × 13.6 = −1.29 eV per electron at \(r_s=4.83\). The book gives −1.13 eV at \(r_s=3.96\) for sodium. For a model with jam in place of atoms, that is close.</dd>
+<dt>Everyday</dt><dd>A metal spoon keeps its size and does not fly apart, although its free electrons repel each other. This balance is part of the reason.</dd>
+</dl>
+
+<figure id="gas">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Energy per electron in units of 13.6 eV against the room each electron has. Blue: motion energy, forced up by exclusion. Gold: exchange. Red: the sum. Move to the lowest point of the red curve. That is where this model metal would settle.</figcaption>
+</figure>
+<script>
+const box = K.find("#gas"), say = box.querySelector(".readout");
+const motion = r => 0.6 * (9 * Math.PI / 4) ** (2 / 3) / r ** 2, exchange = r => -1.5 / Math.PI * (9 * Math.PI / 4) ** (1 / 3) / r;
+const graph = K.plot(box, { x: [1, 10], y: [-0.4, 0.4], xlabel: "radius per electron r_s (Bohr radii)", ylabel: "energy per electron (13.6 eV)", height: 320 });
+const draw = r => {
+  graph.clear().line(motion, "var(--blue)", 2.5).line(exchange, "var(--gold)", 2.5).line(s => motion(s) + exchange(s))
+    .text(3.3, 0.24, "motion", "var(--blue)").text(3.3, -0.31, "exchange", "var(--gold)").text(8.3, -0.03, "sum", "var(--red)")
+    .vline(3.96, "var(--soft)").text(4.05, 0.36, "sodium", "var(--soft)").dots([[r, motion(r) + exchange(r)]], "var(--red)", 7);
+  const total = motion(r) + exchange(r);
+  say.textContent = `${motion(r).toFixed(3)} − ${(-exchange(r)).toFixed(3)} = ${total.toFixed(3)}, or ${(total * 13.606).toFixed(2)} eV per electron`;
+};
+K.slider(box, { label: "r_s", min: 1.6, max: 10, step: 0.01, value: 2.4, format: v => v.toFixed(2) }, draw);
+draw(2.4);
+</script>
+<p>The filled ball also explains a remark on p. 457. The energy of the highest filled state is the <strong>Fermi energy</strong>. For sodium's density it is \(\tfrac53\cdot2.21/3.96^2\times13.6\approx3.2\) eV. Heat at room temperature offers only 0.025 eV. So nearly all electrons in a metal are locked in, with no free state within reach. In a white dwarf star the Fermi energy is far above the thermal energy even at tens of millions of degrees.</p>
+
+<h2>Check it in numpy</h2>
+<p>Fermion operators need the minus signs between different states. The standard trick is a string of <code>Z</code> matrices, one for each state before this one.</p>
+<pre class="py">import numpy as np
+from functools import reduce
+kron = lambda *m: reduce(np.kron, m)
+
+size = 6                                              # bosons: counts 0..5
+a = np.diag(np.sqrt(np.arange(1, size)), 1)
+print("a+ on |3&gt;:", np.round(a.T @ np.eye(size)[3], 3), " sqrt(4) =", np.sqrt(4))
+print("[a,a+] diagonal:", np.round(np.diag(a @ a.T - a.T @ a), 6))
+
+remove = np.array([[0, 1], [0, 0]]); Z = np.diag([1, -1]); I = np.eye(2)
+f = [kron(remove, I, I), kron(Z, remove, I), kron(Z, Z, remove)]
+anti = lambda A, B: A @ B + B @ A
+good = all(np.allclose(anti(f[i], f[j].T), np.eye(8) * (i == j)) and np.allclose(anti(f[i], f[j]), 0)
+           for i in range(3) for j in range(3))
+print("fermion table holds:", good, "  create twice:", np.abs(f[1].T @ f[1].T).max())
+vacuum = np.eye(8)[0]
+print("order matters:", np.allclose(f[0].T @ f[1].T @ vacuum, -f[1].T @ f[0].T @ vacuum))
+
+K1 = np.array([[0, -1, 0], [-1, 0, -1], [0, -1, 0.5]])   # one particle, any Hermitian matrix
+Kall = sum(K1[m, n] * f[m].T @ f[n] for m in range(3) for n in range(3))
+number = sum(op.T @ op for op in f)
+two = np.isclose(np.diag(number), 2)
+levels = np.linalg.eigvalsh(K1)
+print("two fermions:", np.round(np.linalg.eigvalsh(Kall[np.ix_(two, two)]), 4))
+print("pair sums   :", np.round(sorted([levels[0]+levels[1], levels[0]+levels[2], levels[1]+levels[2]]), 4))
+
+rs = np.linspace(1, 12, 1100001)
+E = 0.6 * (9*np.pi/4)**(2/3) / rs**2 - 1.5/np.pi * (9*np.pi/4)**(1/3) / rs
+i = E.argmin()
+print(f"metal: r_s = {rs[i]:.2f}, E/N = {E[i]:.4f} = {E[i]*13.606:.2f} eV")</pre>
+<pre class="out">a+ on |3&gt;: [0. 0. 0. 0. 2. 0.]  sqrt(4) = 2.0
+[a,a+] diagonal: [ 1.  1.  1.  1.  1. -5.]
+fermion table holds: True   create twice: 0.0
+order matters: True
+two fermions: [-1.0707  0.2576  1.8131]
+pair sums   : [-1.0707  0.2576  1.8131]
+metal: r_s = 4.82, E/N = -0.0950 = -1.29 eV</pre>
+<p>The last entry of the boson diagonal is wrong because the matrix is cut off at five particles. The real one never ends. The two-fermion energies are exactly the sums of two <em>different</em> one-particle levels, as exclusion says.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>For bosons, write the normalised state with \(n\) particles in one state, starting from the vacuum.</summary><p>\(a^\dagger\ket0=\sqrt1\ket1\), \((a^\dagger)^2\ket0=\sqrt{1\cdot2}\,\ket2\), and so on: \((a^\dagger)^n\ket0=\sqrt{n!}\,\ket n\). So \(\ket n=\frac{(a^\dagger)^n}{\sqrt{n!}}\ket0\), the same as the oscillator in section 2.3.</p></details>
+<details class="ex"><summary>For fermions show \(N^2=N\) with \(N=a^\dagger a\). What are the possible counts?</summary><p>\(N^2=a^\dagger(aa^\dagger)a=a^\dagger(1-a^\dagger a)a=a^\dagger a-a^\dagger a^\dagger aa=N\), since \(aa=0\). An eigenvalue must satisfy \(n^2=n\), so \(n=0\) or \(1\). This is book problem 7.9.</p></details>
+<details class="ex"><summary>What does \(a_2^\dagger a_1\) do to \(\ket{3,1}\) for bosons? How does the chance compare with a move into an empty state?</summary><p>\(a_1\ket{3,1}=\sqrt3\ket{2,1}\), then \(a_2^\dagger\) gives \(\sqrt3\sqrt2\,\ket{2,2}\). The amplitude is \(\sqrt6\). Into an empty state 2 it would be \(\sqrt3\). The chance is twice as large because one boson is already there.</p></details>
+<details class="ex"><summary>Find \(r_s\) and \(E/N\) at the minimum by hand from \(A/r_s^2-B/r_s\).</summary><p>The slope \(-2A/r_s^3+B/r_s^2=0\) gives \(r_s=2A/B\). The value is \(A/(4A^2/B^2)-B\cdot B/2A=-B^2/4A\). With \(A=2.21\) and \(B=0.916\): \(r_s\approx4.82\) (the book prints 4.83) and \(E/N=-0.095\) in units of 13.6 eV.</p></details>
+<details class="ex"><summary>Why does the exchange term need \(\lambda_1=\lambda_2\)? Say it in words.</summary><p>Each electron has to land in the state the other one left. The Coulomb force does not flip spins. So the states can only be exchanged if both have the same spin. Electrons with opposite spin feel no exchange effect, in agreement with <a href="#7-3">section 7.3</a>.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: what does a creation operator do, and why is it a better language for identical particles than "particle 1 is here, particle 2 is there"?</p>
+<p class="where">The book also has a small slip in (7.147) and (7.148), p. 461: the spin deltas should read \(\delta_{\lambda_1\lambda_3}\delta_{\lambda_2\lambda_4}\), as (7.149) then uses. Book problems to try next: 7.9 and 7.16, pages 476 and 477.</p>
