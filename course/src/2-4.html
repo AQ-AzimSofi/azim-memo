@@ -1,0 +1,318 @@
+<p class="lead">Ask "what is the amplitude to find the particle here?" at every point of space, and the Schrödinger equation becomes a wave equation. The squared length of the wave is the chance of being there. The way its arrow turns from place to place says where that chance is flowing. When the wave is short compared with everything around it, the flow lines are Newton's paths.</p>
+
+<aside><p>You need: <a href="#2-1">the Schrödinger equation for kets</a>, <a href="#1-7">wave functions</a>, <a href="#0-7">waves and differential equations</a> and <a href="#0-6">partial derivatives</a>. In this section \(\nabla\) is the <strong>gradient</strong> (slopes along x, y, z), \(\nabla\cdot\) the <strong>divergence</strong> (how much more flows out of a point than in), and \(\nabla^2\) the <strong>Laplacian</strong>, \(\partial^2/\partial x^2+\partial^2/\partial y^2+\partial^2/\partial z^2\) (how curved a function is).</p></aside>
+
+<h2>From kets to a wave</h2>
+<p>The <strong>wave function</strong> is the list of amplitudes for each place, \(\psi(\vb x',t)=\braket{\vb x'}{\alpha,t_0;t}\), (2.176). The prime marks a plain position, to tell it from the operator \(\vb x\). In code: \(\ket\alpha\) is the column, and \(\psi\) is that column with position as its index.</p>
+<div class="eq"><div>\[ \begin{aligned}i\hbar\pd{}{t}\psi(\vb x',t)=&amp;-\frac{\hbar^2}{2m}\nabla'^2\psi(\vb x',t)\\&amp;+V(\vb x')\,\psi(\vb x',t)\end{aligned} \]</div><small>(2.183), p. 92</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For an electron in an atom</th></tr>
+<tr><td>\(\psi(\vb x',t)\)</td><td>an arrow (complex number) at every place and time</td><td>the cloud around the nucleus</td></tr>
+<tr><td>\(-\frac{\hbar^2}{2m}\nabla'^2\psi\)</td><td>kinetic energy: how sharply the wave bends</td><td>large when the cloud is squeezed</td></tr>
+<tr><td>\(V(\vb x')\)</td><td>potential energy at that place, a real number</td><td>the pull of the nucleus</td></tr>
+<tr><td>\(i\hbar\,\partial/\partial t\)</td><td>how fast the arrow turns, as an energy</td><td>about \(10^{15}\) turns per second or more</td></tr>
+</table>
+<ol class="derive">
+<li>\[ i\hbar\pd{}{t}\braket{\vb x'}{\alpha,t_0;t}=\mel{\vb x'}{H}{\alpha,t_0;t} \]<span>Multiply the ket equation (2.27) from the left by \(\bra{\vb x'}\). In the Schrödinger picture this base bra does not move, so it can go inside the derivative, (2.179).</span></li>
+<li>\[ H=\frac{\vb p^2}{2m}+V(\vb x) \]<span>Kinetic plus potential energy, (2.177). Treat the two parts one at a time.</span></li>
+<li>\[ \mel{\vb x'}{\vb p}{\alpha}=-i\hbar\nabla'\braket{\vb x'}{\alpha} \]<span>From section 1.7: in the position picture, momentum is a slope.</span></li>
+<li>\[ \mel{\vb x'}{\frac{\vb p^2}{2m}}{\alpha,t_0;t}=-\frac{\hbar^2}{2m}\nabla'^2\braket{\vb x'}{\alpha,t_0;t} \]<span>Use it twice: \((-i\hbar)^2=-\hbar^2\), and slope of slope is curvature. This is (2.180).</span></li>
+<li>\[ \bra{\vb x'}V(\vb x)=\bra{\vb x'}V(\vb x') \]<span>\(\bra{\vb x'}\) is an eigenbra of position, so any function of the operator \(\vb x\) becomes the number at that place, (2.181).</span></li>
+<li>\[ i\hbar\pd{\psi}{t}=-\frac{\hbar^2}{2m}\nabla'^2\psi+V\psi \]<span>Add the parts. This is (2.183).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>The arrow at each place turns at a rate set by two things: how much the wave bends there, and the potential energy there.</dd>
+<dt>Physically</dt><dd>\(\nabla^2\psi\) compares the arrow with the average of its neighbours. Each point is pulled by its neighbours, and that is how the wave travels.</dd>
+<dt>Experiment</dt><dd>Schrödinger applied it to hydrogen at once, in 1926, and got the known energy levels.</dd>
+<dt>Everyday</dt><dd>Take away the \(i\) and you have the equation for heat spreading through a metal rod. The \(i\) turns "levelling out" into "going round", so the quantum wave travels and does not fade. The likeness stops there: you can feel heat, but not \(\psi\).</dd>
+</dl>
+<p>In step 5 the potential was <strong>local</strong>: its value at \(\vb x'\) acts only on the wave at \(\vb x'\), (2.178). Later sections meet potentials that change with time or contain momentum.</p>
+
+<h2>Standing waves have one energy</h2>
+<p>For a state with one energy only the phase turns, (2.184): \(\psi(\vb x',t)=u_E(\vb x')\,e^{-iEt/\hbar}\).</p>
+<div class="eq"><div>\[ -\frac{\hbar^2}{2m}\nabla'^2u_E(\vb x')+V(\vb x')u_E(\vb x')=E\,u_E(\vb x') \]</div><small>(2.186), p. 92</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(u_E(\vb x')\)</td><td>the <strong>energy eigenfunction</strong>, the shape of the standing wave</td></tr>
+<tr><td>\(E\)</td><td>its energy, one number for the whole wave</td></tr>
+</table>
+<ol class="derive">
+<li>\[ i\hbar\pd{}{t}\left(u_Ee^{-iEt/\hbar}\right)=E\,u_Ee^{-iEt/\hbar} \]<span>The derivative brings down \(-iE/\hbar\), and \(i\hbar\cdot(-iE/\hbar)=E\).</span></li>
+<li>\[ E\,u_Ee^{-iEt/\hbar}=\left(-\frac{\hbar^2}{2m}\nabla'^2u_E+Vu_E\right)e^{-iEt/\hbar} \]<span>Put it into (2.183). Space derivatives do not touch the time factor.</span></li>
+<li>\[ E\,u_E=-\frac{\hbar^2}{2m}\nabla'^2u_E+Vu_E \]<span>Divide by \(e^{-iEt/\hbar}\), which is never zero. This is \(H\ket{E}=E\ket{E}\) written out in positions.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>At every place, bending energy plus potential energy must add up to the same total \(E\).</dd>
+<dt>Physically</dt><dd>In one dimension: \(u''=\frac{2m}{\hbar^2}(V-E)\,u\). Where \(E>V\), \(u\) bends back towards zero and makes waves. Where \(E&lt;V\), it bends away from zero and must die out, or blow up.</dd>
+<dt>Experiment</dt><dd>The sharp lines in the light of every gas come from these fixed energies.</dd>
+<dt>Everyday</dt><dd>Quantum dots in some television screens. They are crystals a few nanometres wide, and the size of the crystal sets the energies and so the colour. A smaller dot gives bluer light. A guitar string obeys the same kind of maths, with its fixed set of notes.</dd>
+</dl>
+
+<h3>Why only some energies work</h3>
+<p>If the particle does not have enough energy to escape, \(E&lt;V\) far away in every direction, (2.187), then the wave must go to zero there, (2.188). That sounds harmless, but it is a very hard demand. Start the wave correctly on the left and let the equation carry it to the right. For nearly every \(E\) it misses zero and runs away.</p>
+
+<figure id="shoot">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The potential is the spring of section 2.3. The wave starts out dying away on the left, and the equation decides the rest. Change the energy slowly: the tail on the right flips from up to down as you pass an allowed value, and only exactly there does it settle to zero. Allowed values are 0.5, 1.5, 2.5 and so on, the ladder you found with operators.</figcaption>
+</figure>
+<script>
+const box = K.find("#shoot");
+const curve = K.plot(box, { x: [-4.5, 4.5], y: [-1.5, 1.5], xlabel: "position in units of x₀", ylabel: "wave u(x)", height: 320 });
+const say = box.querySelector(".readout");
+const h = 0.01, first = -6, count = 1051;
+const solve = energy => {
+  const factor = i => 1 + h * h * (2 * energy - (first + i * h) ** 2) / 12;
+  const u = [1e-9, 1e-9 * Math.exp(h * Math.sqrt(36 - 2 * energy))];
+  Array.from({ length: count - 2 }).forEach((_, k) => u.push(((12 - 10 * factor(k + 1)) * u[k + 1] - factor(k) * u[k]) / factor(k + 2)));
+  return u.map((value, i) => [first + i * h, value]);
+};
+const draw = energy => {
+  const points = solve(energy), edge = Math.sqrt(2 * energy);
+  const top = Math.max(...points.filter(([x]) => x < edge * 0.9).map(([, v]) => Math.abs(v)));
+  const scaled = points.map(([x, v]) => [x, v / top]), last = scaled.at(-1)[1];
+  curve.clear().vline(-edge, "var(--soft)").vline(edge, "var(--soft)").line(scaled.filter((_, i) => i % 4 === 0 && i > 140), "var(--red)")
+    .text(0, 1.33, "enough energy: waves", "var(--soft)", "middle").text(4.4, 1.33, "not enough energy", "var(--soft)", "end");
+  const nearest = Math.max(0.5, Math.round(energy - 0.5) + 0.5);
+  say.textContent = Math.abs(energy - nearest) < 0.004 ? `E = ${energy.toFixed(2)} ħω: the tail dies out. This energy is allowed.`
+    : `E = ${energy.toFixed(2)} ħω: the tail runs away ${last > 0 ? "upwards" : "downwards"}. Not allowed.`;
+};
+const energySlider = K.slider(box, { label: "Energy E", min: 0.1, max: 5, step: 0.01, value: 1.4, format: v => v.toFixed(2) + " ħω" }, draw);
+K.button(box, "Next allowed energy", () => {
+  const next = Math.floor(energySlider.value + 0.505) + 0.5;
+  energySlider.set(next > 4.6 ? 0.5 : next);
+});
+draw(1.4);
+</script>
+<p>So energy steps are not a separate law. They come from a wave equation plus "the particle stays here". If the particle can escape, no such demand exists, and every energy above the edge is allowed. The energies are then <strong>continuous</strong>.</p>
+
+<h2>What the wave means: chance per volume</h2>
+<div class="eq"><div>\[ \rho(\vb x',t)=|\psi(\vb x',t)|^2=|\braket{\vb x'}{\alpha,t_0;t}|^2 \]</div><small>(2.189), p. 94</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Square the length of the arrow at a place, multiply by a small volume \(\dd^3x'\), and you have the chance that a detector there clicks. \(\rho\) is the <strong>probability density</strong>.</dd>
+<dt>Physically</dt><dd>\(\psi\) is not a smeared-out electron. A detector always finds a whole electron, in one place. Schrödinger first thought of real, spread-out matter; Born gave the reading as a chance, and it is Born's that agrees with experiment.</dd>
+<dt>Experiment</dt><dd>Send electrons through a two-path interferometer one at a time. Each makes one dot. After many thousand dots, the stripes of \(|\psi|^2\) appear (Tonomura's group, 1989).</dd>
+<dt>Everyday</dt><dd>A map of rain probability: it tells you where drops are likely, not where water is hanging in the air. It breaks because rain chances never cancel each other, and amplitudes do.</dd>
+</dl>
+
+<h2>Probability flows like water</h2>
+<p>The total chance is always 1. So if it gets smaller here, it must have moved, and it cannot have jumped. From here on the book writes \(\vb x\) for \(\vb x'\).</p>
+<div class="eq"><div>\[ \pd{\rho}{t}+\nabla\cdot\vb j=0 \]</div><small>(2.190), p. 94</small></div>
+<div class="eq"><div>\[ \begin{aligned}\vb j&amp;=-\frac{i\hbar}{2m}\big[\psi^*\nabla\psi-(\nabla\psi^*)\psi\big]\\&amp;=\frac\hbar m\,\text{Im}(\psi^*\nabla\psi)\end{aligned} \]</div><small>(2.191), p. 94</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For a river</th></tr>
+<tr><td>\(\rho\)</td><td>chance per volume</td><td>water per volume</td></tr>
+<tr><td>\(\vb j\)</td><td>the <strong>probability flux</strong>, or current: chance crossing a unit area per second, with a direction</td><td>litres per second per square metre</td></tr>
+<tr><td>\(\nabla\cdot\vb j\)</td><td>outflow minus inflow at a point</td><td>zero, unless the level changes</td></tr>
+<tr><td>\(\text{Im}\)</td><td>the imaginary part of a complex number</td><td></td></tr>
+</table>
+<ol class="derive">
+<li>\[ \pd\psi t=\frac{i\hbar}{2m}\nabla^2\psi-\frac i\hbar V\psi \]<span>The wave equation (2.183) divided by \(i\hbar\). Use \(1/i=-i\).</span></li>
+<li>\[ \pd{\psi^*}t=-\frac{i\hbar}{2m}\nabla^2\psi^*+\frac i\hbar V\psi^* \]<span>Its complex conjugate. Here \(V\) stays \(V\), because it is real.</span></li>
+<li>\[ \pd{\rho}{t}=\pd{}{t}(\psi^*\psi)=\psi^*\pd\psi t+\pd{\psi^*}t\psi \]<span>Product rule.</span></li>
+<li>\[ =\frac{i\hbar}{2m}\left[\psi^*\nabla^2\psi-(\nabla^2\psi^*)\psi\right] \]<span>Put in steps 1 and 2. The two \(V\) terms are equal and opposite, so they cancel: a potential moves probability but never makes or destroys it.</span></li>
+<li>\[ \nabla\cdot\big[\psi^*\nabla\psi-(\nabla\psi^*)\psi\big]=\psi^*\nabla^2\psi-(\nabla^2\psi^*)\psi \]<span>Product rule for the divergence. The mixed terms \(\nabla\psi^*\cdot\nabla\psi\) appear twice with opposite signs and cancel.</span></li>
+<li>\[ \pd\rho t=-\nabla\cdot\left\{-\frac{i\hbar}{2m}\big[\psi^*\nabla\psi-(\nabla\psi^*)\psi\big]\right\}=-\nabla\cdot\vb j \]<span>So the thing in braces is the current. This is (2.190).</span></li>
+<li>\[ \psi^*\nabla\psi-(\psi^*\nabla\psi)^*=2i\,\text{Im}(\psi^*\nabla\psi) \]<span>A number minus its conjugate is \(2i\) times its imaginary part. Then \(-\frac{i\hbar}{2m}\cdot2i=\frac\hbar m\), the second form of (2.191).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Chance disappears from a region only by flowing out through its walls.</dd>
+<dt>Physically</dt><dd>This is stronger than "the total is 1". It is a local statement, true for every small box in space.</dd>
+<dt>Experiment</dt><dd>Particle beams. The count rate of a detector is \(\vb j\) times its area, and all of scattering theory in chapter 6 is built on it.</dd>
+<dt>Everyday</dt><dd>People in a building: the number inside changes only through the doors. The link is exact in structure. What flows here is chance, not a crowd.</dd>
+</dl>
+
+<figure id="gates">
+<p class="readout" aria-live="polite"></p>
+<figcaption>A free packet passes through a region with two gates. The arrows show the current \(j\) at each gate. The number inside changes at exactly the rate "in at the left minus out at the right". Stop the time when the two arrows are equal: the amount inside is then at its largest.</figcaption>
+</figure>
+<script>
+const box = K.find("#gates");
+const curve = K.plot(box, { x: [-4, 14], y: [0, 0.44], xlabel: "position", ylabel: "chance per length", height: 290 });
+const say = box.querySelector(".readout");
+const spread = t => Math.sqrt(1 + t * t / 4);
+const density = t => x => Math.exp(-((x - t) ** 2) / (2 * spread(t) ** 2)) / (spread(t) * Math.sqrt(2 * Math.PI));
+const current = (t, x) => density(t)(x) * (1 + (x - t) * (t / 4) / (1 + t * t / 4));
+const inside = (t, left, right) => Array.from({ length: 200 }, (_, i) => density(t)(left + (right - left) * (i + 0.5) / 200)).reduce((a, b) => a + b, 0) * (right - left) / 200;
+const draw = () => {
+  const t = clock.value, left = 2, right = left + width.value, f = density(t);
+  const strip = Array.from({ length: 81 }, (_, i) => left + (right - left) * i / 80).map(x => [x, f(x)]);
+  curve.clear().area(strip, "var(--gold)").line(f, "var(--red)").vline(left).vline(right).text(left + 0.15, 0.42, "left gate").text(right + 0.15, 0.42, "right gate");
+  const marks = [[left, "var(--blue)"], [right, "var(--blue)"]].map(([x, colour]) => K.arrow(curve.px(x), curve.py(0.36), curve.px(x + 9 * current(t, x)), curve.py(0.36), colour, 6)).join("");
+  curve.element.lastElementChild.insertAdjacentHTML("beforeend", marks);
+  const [inflow, outflow] = [current(t, left), current(t, right)];
+  say.textContent = `Inside: ${(100 * inside(t, left, right)).toFixed(1)}%. In ${inflow.toFixed(3)} − out ${outflow.toFixed(3)} = ${(inflow - outflow).toFixed(3).replace("-", "−")} per unit time`;
+};
+const clock = K.slider(box, { label: "Time", min: 0, max: 12, step: 0.05, value: 3, format: v => v.toFixed(2) }, () => draw());
+const width = K.slider(box, { label: "Distance between the gates", min: 1, max: 7, step: 0.5, value: 4 }, () => draw());
+draw();
+</script>
+
+<h3>Added up over all space, the current is the average velocity</h3>
+<ol class="derive">
+<li>\[ \int\dd^3x\,\vb j=-\frac{i\hbar}{2m}\int\dd^3x\,\big[\psi^*\nabla\psi-(\nabla\psi^*)\psi\big] \]<span>Integrate (2.191).</span></li>
+<li>\[ \int\dd^3x\,(\nabla\psi^*)\psi=-\int\dd^3x\,\psi^*\nabla\psi \]<span>Integration by parts. The edge term is zero because \(\psi\) goes to zero far away.</span></li>
+<li>\[ \int\dd^3x\,\vb j=\frac1m\int\dd^3x\,\psi^*(-i\hbar\nabla)\psi=\frac{\avg{\vb p}_t}{m} \]<span>The two terms are equal and add. \(-i\hbar\nabla\) is momentum. This is (2.192).</span></li>
+</ol>
+
+<h2>The phase is what carries the motion</h2>
+<p>Every complex number has a length and an angle, so write</p>
+<div class="eq"><div>\[ \psi(\vb x,t)=\sqrt{\rho(\vb x,t)}\,\exp\left[\frac{iS(\vb x,t)}{\hbar}\right] \]</div><small>(2.193), p. 95</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\sqrt\rho\)</td><td>the length of the arrow: how likely the place is</td></tr>
+<tr><td>\(S/\hbar\)</td><td>the angle of the arrow in radians. \(S\) is that angle in units of \(\hbar\), joule seconds</td></tr>
+</table>
+<ol class="derive">
+<li>\[ \nabla\psi=\left(\nabla\sqrt\rho+\frac i\hbar\sqrt\rho\,\nabla S\right)e^{iS/\hbar} \]<span>Product rule and chain rule.</span></li>
+<li>\[ \psi^*\nabla\psi=\sqrt\rho\,\nabla\sqrt\rho+\frac i\hbar\rho\,\nabla S \]<span>Multiply by \(\psi^*=\sqrt\rho\,e^{-iS/\hbar}\). The phases cancel, (2.194).</span></li>
+<li>\[ \vb j=\frac\hbar m\,\text{Im}(\psi^*\nabla\psi)=\frac{\rho\,\nabla S}{m} \]<span>Only the second term is imaginary. This is (2.195).</span></li>
+</ol>
+<div class="eq"><div>\[ \vb j=\frac{\rho\,\nabla S}{m} \]</div><small>(2.195), p. 95</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Current is density times the slope of the phase, over the mass.</dd>
+<dt>Physically</dt><dd>Walk along \(x\) and watch the arrows. If each is turned a little further than the last, something is moving. If all point along one line, nothing flows, however large \(\psi\) is. For a plane wave \(e^{i(\vb p\cdot\vb x-Et)/\hbar}\), \(\nabla S=\vb p\), (2.197), and \(\vb j\) is density times \(\vb p/m\).</dd>
+<dt>Experiment</dt><dd>In a superconductor many electrons share one phase, and its slope is an electric current that you can measure with an ammeter.</dd>
+<dt>Everyday</dt><dd>A stadium wave: each person stands up a little later than their neighbour, and the delay from seat to seat is what makes it travel. If everyone stands up at once, nothing travels.</dd>
+</dl>
+
+<figure id="phase">
+<p class="readout" aria-live="off"></p>
+<figcaption>A wave going right plus a weaker one going left. Top: the arrow \(\psi\) at each place. Bottom: \(|\psi|^2\). With no wave coming back, each arrow is ahead of its left neighbour by the same angle, the density is flat, and the current is largest. With equal waves all arrows lie on one line at any moment: a standing wave, large in places, with no current at all.</figcaption>
+</figure>
+<script>
+const box = K.find("#phase");
+const picture = K.svg(box, 700, 300, "Arrows of a wave function along a line, with its density below");
+const say = box.querySelector(".readout");
+const back = K.slider(box, { label: "Strength of the wave coming back", min: 0, max: 1, step: 0.05, value: 0, format: v => v.toFixed(2) }, () => draw(state.seconds));
+const state = { seconds: 0 };
+const k = 2 * Math.PI / 260;
+const draw = seconds => {
+  state.seconds = seconds;
+  const b = back.value, turn = seconds * 1.5;
+  const wave = x => K.c.mul(K.c.polar(1, -turn), K.c.add(K.c.polar(1, k * x), K.c.polar(b, -k * x)));
+  const places = Array.from({ length: 22 }, (_, i) => 30 + i * 30.5);
+  const arrows = places.map(x => {
+    const [re, im] = wave(x);
+    return K.arrow(x, 85, x + 30 * re, 85 - 30 * im, "var(--red)", 3) + `<circle cx="${x}" cy="85" r="2.5" fill="var(--ink)"/>`;
+  }).join("");
+  const line = Array.from({ length: 141 }, (_, i) => 14 + i * 4.8).map((x, i) => `${i ? "L" : "M"}${x} ${(275 - 27 * K.c.abs2(wave(x))).toFixed(1)}`).join("");
+  const flow = 1 - b * b;
+  picture.innerHTML = `<path d="M14 275H686" stroke="var(--line)"/>${arrows}<path d="${line}" fill="none" stroke="var(--blue)" stroke-width="3"/>`
+    + `<text x="14" y="160" style="fill:var(--blue)">density</text><text x="14" y="18" style="fill:var(--red)">arrow ψ at each place</text>`
+    + (flow > 0.01 ? K.arrow(560, 155, 560 + 110 * flow, 155, "var(--gold)", 7) : "") + `<text x="545" y="160" text-anchor="end" style="fill:var(--gold)">current</text>`;
+  say.textContent = `Current: ${(100 * flow).toFixed(0)}% of the one-way wave. Density between ${((1 - b) ** 2).toFixed(2)} and ${((1 + b) ** 2).toFixed(2)}`;
+};
+K.animate(box, draw);
+</script>
+<aside><p>It is tempting to call \(\nabla S/m\) the velocity of the particle at that point, (2.198), and \(\partial\rho/\partial t+\nabla\cdot(\rho\,\text{“}\vb v\text{”})=0\), (2.199), then looks exactly like a fluid. The book keeps the quotation marks on purpose. A particle with an exact place and an exact velocity at the same time would break the uncertainty relation. In the standing wave above, "\(\vb v\)" is zero, yet measuring momentum gives \(+p\) or \(-p\), never zero.</p></aside>
+
+<h2>The classical limit: when the wave is short, you see paths</h2>
+<p>Put \(\psi=\sqrt\rho\,e^{iS/\hbar}\) into the wave equation. No approximation yet.</p>
+<ol class="derive">
+<li>\[ \begin{aligned}\nabla^2\psi=\Big[&amp;\nabla^2\sqrt\rho+\frac{2i}\hbar\nabla\sqrt\rho\cdot\nabla S\\&amp;-\frac1{\hbar^2}\sqrt\rho\,|\nabla S|^2+\frac i\hbar\sqrt\rho\,\nabla^2S\Big]e^{iS/\hbar}\end{aligned} \]<span>Differentiate \(\nabla\psi\) above once more. The mixed term comes twice, and \((i/\hbar)^2=-1/\hbar^2\).</span></li>
+<li>\[ i\hbar\pd\psi t=\left[i\hbar\pd{\sqrt\rho}t-\sqrt\rho\pd St\right]e^{iS/\hbar} \]<span>The time side. With step 1 in (2.183) this is the book's (2.200).</span></li>
+<li>\[ \frac{|\nabla S|^2}{2m}+V+\pd St=\frac{\hbar^2}{2m}\frac{\nabla^2\sqrt\rho}{\sqrt\rho} \]<span>Collect the terms without \(i\) and divide by \(\sqrt\rho\). Still exact.</span></li>
+<li>\[ \pd\rho t+\nabla\cdot\left(\frac{\rho\nabla S}m\right)=0 \]<span>Collect the terms with \(i\) and multiply by \(2\sqrt\rho/\hbar\), using \(2\sqrt\rho\,\nabla\sqrt\rho=\nabla\rho\). It is the flow equation (2.190) again.</span></li>
+<li>\[ \frac1{2m}|\nabla S|^2+V+\pd St=0 \]<span>Now treat \(\hbar\) as small and drop the right side of step 3. This is (2.202).</span></li>
+</ol>
+<div class="eq"><div>\[ \frac1{2m}|\nabla S(\vb x,t)|^2+V(\vb x)+\pd{S(\vb x,t)}{t}=0 \]</div><small>(2.202), p. 96</small></div>
+<p>This is the <strong>Hamilton–Jacobi equation</strong>, which the book dates to 1836, ninety years before quantum mechanics. It is Newton's mechanics in another form. Check that, in one dimension (the book does not show this step):</p>
+<ol class="derive">
+<li>\[ mv\equiv\pd Sx \]<span>Momentum is the slope of \(S\), as in (2.204).</span></li>
+<li>\[ \frac1m\pd Sx\frac{\partial^2S}{\partial x^2}+\dv Vx+\frac{\partial^2S}{\partial x\,\partial t}=0 \]<span>Differentiate (2.202) by \(x\).</span></li>
+<li>\[ m\left(v\pd vx+\pd vt\right)=-\dv Vx \]<span>Write everything with \(v\).</span></li>
+<li>\[ m\dv vt=-\dv Vx \]<span>The bracket is the change of \(v\) seen by someone moving along at speed \(v\) (chain rule for \(v(x(t),t)\)). Mass times acceleration equals force.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>\(\hbar\) times the angle of the wave plays the role of Hamilton's old function \(S\), and the paths of classical particles are the lines at right angles to its wave fronts.</dd>
+<dt>Physically</dt><dd>A <strong>wave front</strong> is a surface of equal phase. Particles move straight through these fronts, as light rays do. For a fixed energy \(S=W(\vb x)-Et\), (2.203): the shape \(W\) stays, and the fronts march on.</dd>
+<dt>Experiment</dt><dd>In an electron microscope, engineers trace rays through the magnetic lenses like light through glass. Only for the finest details must they calculate with waves.</dd>
+<dt>Everyday</dt><dd>Your shadow has a fairly sharp edge although light is a wave, because its wavelength is under a thousandth of a millimetre. Sound waves are about a metre long, so you hear people round a corner but do not see them.</dd>
+</dl>
+
+<h3>What "ħ is small" really means</h3>
+<p>\(\hbar\) is a fixed number, so it cannot shrink. The book's condition is \(\hbar|\nabla^2S|\ll|\nabla S|^2\), (2.201). Turn it into something you can picture, in one dimension. (Section 2.5 comes back to this. The book does not explain it here.)</p>
+<ol class="derive">
+<li>\[ p=\dv Sx,\qquad\lambda=\frac{2\pi\hbar}p \]<span>The local momentum, and de Broglie's wavelength that goes with it.</span></li>
+<li>\[ \left|\dv\lambda x\right|=\frac{2\pi\hbar}{p^2}\left|\dv px\right|=2\pi\,\frac{\hbar|S''|}{|S'|^2} \]<span>Differentiate \(1/p\): it gives \(-p'/p^2\). The last form is the ratio in (2.201), times \(2\pi\).</span></li>
+<li>\[ \frac{1}{2\pi}\left|\dv\lambda x\right|\ll1 \]<span>So: from one wave to the next, the wavelength hardly changes.</span></li>
+</ol>
+<p>The full demand is that nothing, neither the potential nor the packet nor a slit, changes much within one wavelength. For a thrown ball of 0.15 kg at 40 m/s, \(\lambda=6.6\times10^{-34}/6=1.1\times10^{-34}\) m. Nothing in the world has structure on that scale. For an electron in an atom, the wavelength is as large as the atom, and there are no paths.</p>
+
+<figure id="shadow">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Particles fly at 1000 km/s through a slit 10 micrometres wide, and hit a screen 1 metre behind it. The gold box is the shadow that straight classical paths would give. A light particle has a long wave, and it spreads far outside. Make it heavier and the pattern closes in on the classical answer, except for fine ripples at the edges. The height is relative to the beam in front of the slit.</figcaption>
+</figure>
+<script>
+const box = K.find("#shadow");
+const curve = K.plot(box, { x: [-25, 25], y: [0, 2], xlabel: "place on the screen in micrometres", ylabel: "arrivals", height: 300 });
+const say = box.querySelector(".readout");
+const fresnel = v => {
+  const u = Math.abs(v), sign = Math.sign(v), angle = Math.PI * u * u / 2;
+  const f = (1 + 0.926 * u) / (2 + 1.792 * u + 3.104 * u * u), g = 1 / (2 + 4.142 * u + 3.492 * u * u + 6.67 * u ** 3);
+  return [sign * (0.5 + f * Math.sin(angle) - g * Math.cos(angle)), sign * (0.5 - f * Math.cos(angle) - g * Math.sin(angle))];
+};
+const arrivals = wavelengthNm => y => {
+  const scale = Math.sqrt(2 / (wavelengthNm * 1e-3 * 1e6));
+  return K.c.abs2(K.c.sub(fresnel((y + 5) * scale), fresnel((y - 5) * scale))) / 2;
+};
+const draw = power => {
+  const mass = 10 ** power, wavelength = 0.7273895 / mass;
+  curve.clear().line([[-25, 0], [-5, 0], [-5, 1], [5, 1], [5, 0], [25, 0]], "var(--gold)", 3).line(arrivals(wavelength), "var(--red)", 2.5).text(-24, 1.85, "straight paths", "var(--gold)").text(-24, 1.67, "quantum wave", "var(--red)");
+  const name = mass < 1.02 ? " (an electron)" : Math.abs(mass / 1836 - 1) < 0.03 ? " (a proton)" : "";
+  say.textContent = `Mass: ${mass < 10 ? mass.toFixed(1) : mass.toFixed(0)} electron masses${name}. Wavelength ${(wavelength * 1000).toPrecision(3)} picometres`;
+};
+K.slider(box, { label: "Mass of the particle", min: 0, max: 3.264, step: 0.034, value: 0.68, format: v => (10 ** v).toFixed(v < 1 ? 1 : 0) + " × electron" }, draw);
+draw(0.68);
+</script>
+<p>Hamilton knew this likeness between light rays and paths of particles in the 1830s. He had no reason to think that there was a wave behind the particles too, and no \(\hbar\) to divide \(S\) by. Schrödinger found his equation by taking the likeness seriously.</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+
+points = 801                                          # units: hbar = m = 1
+x = np.linspace(-20, 20, points)
+dx = x[1] - x[0]
+side = np.ones(points - 1)
+kinetic = (2 * np.eye(points) - np.diag(side, 1) - np.diag(side, -1)) / (2 * dx**2)
+
+# 1. Energies come from the edges alone: the spring
+E = np.linalg.eigvalsh(kinetic + np.diag(x**2 / 2))
+print("spring levels:", E[:4].round(3))
+
+# 2. Probability inside a region changes only through its two walls
+levels, waves = np.linalg.eigh(kinetic + np.diag(0.6 * np.exp(-x**2)))      # a small hill
+start = np.exp(-(x + 6)**2 / 4 + 1.2j * x)
+start = start / np.sqrt(np.sum(abs(start)**2) * dx)
+c = waves.T @ start
+psi = lambda t: waves @ (np.exp(-1j * levels * t) * c)
+def j(wave, k):                                       # current between points k-1 and k
+    return np.imag(np.conj(wave[k - 1]) * wave[k]) / dx
+left, right, t, h = 380, 460, 5.0, 1e-4
+inside = lambda t: np.sum(abs(psi(t)[left:right])**2) * dx
+print("change inside per time:", round((inside(t + h) - inside(t - h)) / (2 * h), 6))
+print("in minus out:          ", round(j(psi(t), left) - j(psi(t), right), 6))
+
+# 3. The current adds up to the average momentum
+wave = psi(0)
+print("sum of j: ", round(sum(j(wave, k) for k in range(1, points)) * dx, 3))
+print("average p:", round(np.sum(np.conj(wave) * -1j * np.gradient(wave, dx)).real * dx, 3))
+print("current of a real wave:", abs(j(waves[:, 3], 400)))</pre>
+<pre class="out">spring levels: [0.5   1.5   2.499 3.498]
+change inside per time: 0.005811
+in minus out:           0.005811
+sum of j:  1.199
+average p: 1.199
+current of a real wave: 0.0</pre>
+<p>The last digits of the levels are a little low (2.499 for 2.5) because the grid has steps. The balance of flow holds to all digits, since it is built into the equation.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>A particle in a box: \(V=0\) for \(0&lt;x&lt;L\) and the wave is zero at both walls. Find the energies. How large is the lowest for an electron in a box of 1 nm?</summary><p>Inside, \(u''=-k^2u\) with \(k^2=2mE/\hbar^2\), so \(u=A\sin kx+B\cos kx\). \(u(0)=0\) gives \(B=0\). \(u(L)=0\) needs \(kL=n\pi\), so \(E_n=\frac{\hbar^2\pi^2n^2}{2mL^2}\) with \(n=1,2,\dots\). For the electron: \(\frac{(1.055\times10^{-34})^2\times9.87}{2\times9.11\times10^{-31}\times10^{-18}}=6.0\times10^{-20}\) J, or 0.38 eV. Halve the box and the energy is four times as large. That is why small quantum dots are bluer.</p></details>
+<details class="ex"><summary>Show that a real wave function has zero current. What does that say about the ground state of an oscillator?</summary><p>If \(\psi^*=\psi\), then \(\psi^*\nabla\psi\) is real and its imaginary part is zero, so \(\vb j=0\) everywhere. The ground state is real times \(e^{-iEt/\hbar}\), and that common phase cancels in \(\psi^*\nabla\psi\). So nothing flows, although \(\avg{p^2}\) is not zero. Zero flow is not the same as no kinetic energy.</p></details>
+<details class="ex"><summary>For \(\psi=Ae^{ikx}+Be^{-ikx}\) with real \(A\) and \(B\), compute \(j\).</summary><p>\(\psi'=ik(Ae^{ikx}-Be^{-ikx})\) and \(\psi^*=Ae^{-ikx}+Be^{ikx}\). The product is \(ik\big(A^2-B^2+AB(e^{2ikx}-e^{-2ikx})\big)\). The last bracket is \(2i\sin2kx\), so its term is real after multiplying by \(ik\). The imaginary part is \(k(A^2-B^2)\), and \(j=\frac{\hbar k}m(A^2-B^2)\): flow to the right minus flow to the left, with no trace of the ripples in \(\rho\).</p></details>
+<details class="ex"><summary>Let the potential have an imaginary part, \(V=V_0-iW\) with real \(W>0\). What happens to the flow equation?</summary><p>Step 1 of the derivation has the extra term \(-\frac i\hbar(-iW)\psi=-\frac W\hbar\psi\), and its conjugate gives \(-\frac W\hbar\psi^*\). They no longer cancel but add: \(\frac{\partial\rho}{\partial t}+\nabla\cdot\vb j=-\frac{2W}\hbar\rho\). Probability drains away at the rate \(2W/\hbar\). \(H\) is no longer Hermitian. The book mentions that such a potential is used on purpose, to describe particles that a nucleus swallows.</p></details>
+<details class="ex"><summary>Is an electron in an old television tube a wave or a classical particle? It has 20 keV, so its wavelength is about 9 picometres, and the beam is about half a millimetre wide.</summary><p>The beam is about \(5\times10^{-4}/9\times10^{-12}\approx6\times10^7\) wavelengths wide, and the fields that steer it change over centimetres. So the wavelength hardly changes from one wave to the next, and (2.202) holds very well: classical paths. The same electron passing through a crystal, where atoms are about 0.2 nm apart, gives a diffraction pattern. "Wave or particle" depends on what the wavelength is compared with.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: the wave gives the chance of finding the particle. What else is hidden in it that tells you where the particle is going? And why does a ball follow one path when an electron in an atom does not?</p>
+<p class="where">Book problems to try next: 2.9 and 2.24, pages 139 and 143. Appendix B has a summary of the standard solutions of (2.186).</p>
