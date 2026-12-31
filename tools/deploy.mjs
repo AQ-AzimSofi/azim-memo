@@ -11,7 +11,7 @@ const REGION = "ap-northeast-1";
 const PROFILE = process.env.AWS_PROFILE ?? "personal";
 // Only these files are public. The books and private notes sit in the same folders, so never replace this list with a folder upload.
 const PUBLIC_FILES = [
-  /^index\.html$/,
+  /^(index|404)\.html$/,
   /^engine\//,
   /^subjects\/(?!_)[^/]+\/(index\.html|(subject|macros|outline|sections)\.js|lessons\/[^/]+\.js|extra\/[^/]+\.html)$/,
 ];
