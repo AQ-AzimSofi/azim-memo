@@ -1,0 +1,293 @@
+<p class="lead">A round target cannot change a particle's angular momentum. So sort the beam by angular momentum and treat each part on its own. All that can happen to a part is that its outgoing wave is shifted a little inwards or outwards. That one angle, the <strong>phase shift</strong> \(\delta_l\), holds everything the target can do.</p>
+
+<aside><p>You need: the <a href="#6-2">scattering amplitude and the optical theorem</a>, <a href="#3-6">orbital angular momentum and spherical harmonics</a>, and the <a href="#3-7">radial equation for a central potential</a>. Exponentials as turning arrows: <a href="#0-2">section 0.2</a>.</p></aside>
+
+<h2>Sort the beam by how far off-centre it passes</h2>
+<p>A classical particle with momentum \(p\) that would pass the centre at distance \(b\) has angular momentum \(L=pb\). The distance \(b\) is called the <strong>impact parameter</strong>. In quantum mechanics \(L\) comes in steps, \(L\approx l\hbar\) with \(l=0,1,2,\dots\), and \(p=\hbar k\), so</p>
+\[ b\approx\frac{l}{k} \]
+<p>Small \(l\) means nearly head-on, large \(l\) means passing far out. A target of radius \(R\) can only touch the parts with \(l\lesssim kR\). For slow particles that is one part, \(l=0\), called the <strong>S wave</strong>. This is why the method is so useful: a few numbers replace a whole function of angle.</p>
+<p>If the potential is round, it cannot twist the particle: \(L^2\) and \(L_z\) commute with the energy, so \(l\) and \(m\) stay what they were. Each \(l\) is a separate problem.</p>
+
+<h3>The pieces: standing waves in a sphere</h3>
+<p>A free particle can be described by \(\ket{\vb k}\), with sharp momentum, or by \(\ket{E,l,m}\), a <strong>spherical wave state</strong> with sharp energy and angular momentum. Two new functions appear.</p>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>First cases</th></tr>
+<tr><td>\(P_l(\cos\theta)\)</td><td>Legendre polynomial: the shape in angle, with no dependence around the axis. \(P_l(1)=1\)</td><td>\(1,\ \cos\theta,\ \tfrac12(3\cos^2\theta-1)\)</td></tr>
+<tr><td>\(j_l(kr)\)</td><td>spherical Bessel function: the shape in distance of a free wave. Finite at the centre, about \((kr)^l\) there</td><td>\(j_0=\frac{\sin kr}{kr}\)</td></tr>
+<tr><td>\(n_l(kr)\)</td><td>the second solution. It blows up at the centre, so a free particle cannot use it</td><td>\(n_0=-\frac{\cos kr}{kr}\)</td></tr>
+</table>
+<p>Far away both are plain waves that thin out as \(1/r\): \(j_l\to\frac{\sin(kr-l\pi/2)}{kr}\) and \(n_l\to-\frac{\cos(kr-l\pi/2)}{kr}\).</p>
+<p>The book finds how the two descriptions are linked. With states normalised as \(\braket{E',l',m'}{E,l,m}=\delta_{ll'}\delta_{mm'}\delta(E-E')\), (6.87):</p>
+<div class="eq"><div>\[ \begin{aligned}\braket{\vb k}{E,l,m}&=\frac{\hbar}{\sqrt{mk}}\,\delta\Big(E-\frac{\hbar^2k^2}{2m}\Big)Y_l^m(\hat{\vb k})\\\braket{\vb x}{E,l,m}&=\frac{i^l}\hbar\sqrt{\frac{2mk}\pi}\,j_l(kr)\,Y_l^m(\hat{\vb r})\end{aligned} \]</div><small>(6.107a, b), p. 392</small></div>
+<p>The structure is easy to read. The delta function says a state of energy \(E\) contains only momenta of the matching length. \(Y_l^m\) is the direction pattern for angular momentum \(l,m\). The numbers in front come from normalisation:</p>
+<ol class="derive">
+<li>\[ \int\dd^3k\,\braket{E',l',m'}{\vb k}\braket{\vb k}{E,l,m}=|N|^2\int k^2\dd k\,\delta(E_k-E')\delta(E_k-E)\int\dd\Omega\,Y_{l'}^{m'*}Y_l^m \]<span>(6.98). Try \(N\,\delta(E_k-E)Y_l^m\) and require (6.87). \(E_k=\hbar^2k^2/2m\).</span></li>
+<li>\[ k^2\dd k=\frac{k^2}{\hbar^2k/m}\dd E_k=\frac{mk}{\hbar^2}\dd E_k \]<span>\(\dd E_k/\dd k=\hbar^2k/m\). The two deltas then give \(\delta(E-E')\), and the \(Y\)s give \(\delta_{ll'}\delta_{mm'}\).</span></li>
+<li>\[ |N|^2\frac{mk}{\hbar^2}=1\;\Rightarrow\;N=\frac\hbar{\sqrt{mk}} \]<span>(6.99).</span></li>
+</ol>
+<p>The factor in (6.107b) follows in the same spirit, by comparing with the expansion below, (6.103) to (6.106).</p>
+
+<h3>A plane wave is a sum of round ones</h3>
+<div class="eq"><div>\[ e^{i\vb k\cdot\vb x}=\sum_{l=0}^\infty(2l+1)\,i^l\,j_l(kr)\,P_l(\hat{\vb k}\cdot\hat{\vb r}) \]</div><small>(6.104), p. 391</small></div>
+<ol class="derive">
+<li>\[ e^{ikr\cos\theta}=\sum_lc_l\,j_l(kr)P_l(\cos\theta) \]<span>The plane wave is a free wave, finite at the centre, and the same all the way round the axis. So only \(j_l\) and \(P_l\) are allowed.</span></li>
+<li>\[ \text{left:}\quad\frac{i^l}{l!}(kr)^l\cos^l\theta \]<span>Look at the one term with \((kr)^l\cos^l\theta\). On the left it comes from the power series \(e^u=\sum u^l/l!\).</span></li>
+<li>\[ \text{right:}\quad c_l\,\frac{(kr)^l}{(2l+1)!!}\cdot\frac{(2l)!}{2^l\,l!^2}\cos^l\theta \]<span>On the right only number \(l\) can give it: higher ones start with a higher power of \(kr\), and lower ones have no \(\cos^l\theta\). The first factor is \(j_l\) near zero, (6.151). The second is the leading coefficient of \(P_l\). Here \((2l+1)!!=(2l+1)(2l-1)\cdots3\cdot1\).</span></li>
+<li>\[ c_l=i^l\,\frac{2^l\,l!\,(2l+1)!!}{(2l)!}=i^l(2l+1) \]<span>Because \((2l)!=2^l\,l!\,(2l-1)!!\): the even factors are \(2^ll!\), the odd ones \((2l-1)!!\).</span></li>
+</ol>
+<p>Even a perfectly straight beam contains every angular momentum, because it is infinitely wide and so includes every impact parameter.</p>
+
+<h3>A use straight away: reading the spin of a nucleus</h3>
+<p>Let a nucleus at rest fall apart into two pieces with no spin, such as \(\mathrm{Ne}^{20*}\to\mathrm O^{16}+\mathrm{He}^4\), (6.108). Angular momentum is conserved, so all of the parent's spin ends up as orbital \(l\) of the pieces. By (6.107a) their directions follow \(|Y_l^m|^2\). A spin 1 parent with \(m=0\) sends them out as \(\cos^2\theta\), with \(m=\pm1\) as \(\sin^2\theta\). Count directions and you know the spin. If the parents point every way equally, the sum over \(m\) is the same in all directions and the information is lost.</p>
+
+<h2>The target can only change the outgoing part</h2>
+<p>\(T\) is built from \(H_0\) and the round \(V\), so it is a scalar operator, and by the Wigner–Eckart theorem its matrix is diagonal: \(\mel{E',l',m'}T{E,l,m}=T_l(E)\,\delta_{ll'}\delta_{mm'}\), (6.110). Insert spherical states on both sides of \(T\) in (6.58):</p>
+<ol class="derive">
+<li>\[ f=-\frac{1}{4\pi}\frac{2m}{\hbar^2}(2\pi)^3\,\frac{\hbar^2}{mk}\sum_{l,m}T_l\,Y_l^m(\hat{\vb k}')Y_l^{m*}(\hat{\vb k}) \]<span>(6.111). \(L^3\to(2\pi)^3\) for delta-normalised waves. The two factors \(\frac\hbar{\sqrt{mk}}\) come from (6.107a), and the delta functions do the energy integrals.</span></li>
+<li>\[ Y_l^m(\hat{\vb z})=\sqrt{\tfrac{2l+1}{4\pi}}\,\delta_{m0},\qquad Y_l^0(\hat{\vb k}')=\sqrt{\tfrac{2l+1}{4\pi}}\,P_l(\cos\theta) \]<span>(6.112), (6.113). Put the beam along \(z\). A beam along \(z\) has no angular momentum about \(z\), so \(m=0\).</span></li>
+<li>\[ f=-\frac{4\pi^2}k\sum_lT_l\,\frac{2l+1}{4\pi}P_l=\sum_l(2l+1)\Big(-\frac{\pi T_l}{k}\Big)P_l(\cos\theta) \]<span>\(\frac{2\cdot8\pi^3}{4\pi k}=\frac{4\pi^2}k\). The bracket is named \(f_l(k)\), (6.114).</span></li>
+</ol>
+<div class="eq"><div>\[ f(\theta)=\sum_{l=0}^\infty(2l+1)\,f_l(k)\,P_l(\cos\theta) \]</div><small>(6.115), p. 393</small></div>
+<p>\(f_l\) is the <strong>partial-wave amplitude</strong>. Now look far away, where the wave is beam plus round wave, (6.57):</p>
+<ol class="derive">
+<li>\[ i^lj_l(kr)\to i^l\,\frac{e^{i(kr-l\pi/2)}-e^{-i(kr-l\pi/2)}}{2ikr}=\frac{e^{ikr}-e^{-i(kr-l\pi)}}{2ikr} \]<span>(6.116). A sine is a difference of two arrows. \(i^l=e^{il\pi/2}\) cancels the \(l\pi/2\) in the first and doubles it in the second.</span></li>
+<li>\[ e^{ikz}+f\frac{e^{ikr}}r\to\sum_l(2l+1)\frac{P_l}{2ik}\Big[\big(1+2ikf_l\big)\frac{e^{ikr}}r-\frac{e^{-i(kr-l\pi)}}r\Big] \]<span>(6.117). Use (6.104) for the beam and (6.115) for \(f\), then collect \(e^{ikr}/r\). Check: \(\frac{2ikf_l}{2ik}=f_l\).</span></li>
+</ol>
+<p>Read the bracket. For each \(l\) there is a wave coming in, \(e^{-ikr}\), and a wave going out, \(e^{ikr}\). Without a target the outgoing one has the factor 1. With a target it has \(1+2ikf_l\). The incoming wave is not touched: it has not met the target yet.</p>
+
+<h2>What comes in must go out</h2>
+<p>No particle is created or lost. So for each \(l\) the outgoing wave must be as strong as the incoming one. The factor can only be an arrow of length 1:</p>
+<div class="eq"><div>\[ S_l(k)\equiv1+2ikf_l(k),\qquad|S_l|=1,\qquad S_l=e^{2i\delta_l} \]</div><small>(6.121) to (6.123), pp. 394 and 395</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>When the target pulls</th></tr>
+<tr><td>\(S_l\)</td><td>the factor by which the target changes the outgoing wave; one diagonal entry of the S matrix</td><td>an arrow turned anticlockwise</td></tr>
+<tr><td>\(\delta_l\)</td><td>phase shift, a real angle that depends on energy. The 2 is a convention: \(\delta_l\) on the way in and \(\delta_l\) on the way out</td><td>positive</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>For each angular momentum, the target can do one thing only: turn the outgoing arrow by an angle.</dd>
+<dt>Physically</dt><dd>Inside an attractive region the particle has more kinetic energy, so a shorter wavelength. It fits more turns into the same distance, so its arrow comes out turned further, \(\delta_l\gt0\). A repulsive region turns it less, \(\delta_l\lt0\). The rule \(|S_l|=1\) is called <strong>unitarity</strong>.</dd>
+<dt>Experiment</dt><dd>What is known about the force between two nucleons at moderate energy is stored as tables of phase shifts against energy, one per angular momentum and spin, extracted from many counting experiments.</dd>
+<dt>Everyday</dt><dd>A pair of glasses. Clear glass removes almost no light. It shortens the wavelength, so light that crosses more glass comes out with its arrow turned further. That extra turn is all a lens does, and it is enough to make a sharp image out of a blurred one.</dd>
+</dl>
+<p>Solve for \(f_l\):</p>
+<ol class="derive">
+<li>\[ f_l=\frac{S_l-1}{2ik}=\frac{e^{2i\delta_l}-1}{2ik} \]<span>(6.124).</span></li>
+<li>\[ =\frac{e^{i\delta_l}\big(e^{i\delta_l}-e^{-i\delta_l}\big)}{2ik}=\frac{e^{i\delta_l}\sin\delta_l}k \]<span>Take out half of the turn. The bracket is \(2i\sin\delta_l\).</span></li>
+<li>\[ =\frac{\sin\delta_l}{k\,e^{-i\delta_l}}=\frac{\sin\delta_l}{k(\cos\delta_l-i\sin\delta_l)}=\frac{1}{k\cot\delta_l-ik} \]<span>Divide top and bottom by \(\sin\delta_l\). This form is used in sections 6.6 and 6.7.</span></li>
+</ol>
+<div class="eq"><div>\[ f(\theta)=\frac1k\sum_{l=0}^\infty(2l+1)\,e^{i\delta_l}\sin\delta_l\,P_l(\cos\theta) \]</div><small>(6.126), p. 395</small></div>
+
+<h3>The total cross section</h3>
+<ol class="derive">
+<li>\[ \sigma_{\text{tot}}=\frac{2\pi}{k^2}\sum_{l,l'}(2l+1)(2l'+1)e^{i(\delta_l-\delta_{l'})}\sin\delta_l\sin\delta_{l'}\int_{-1}^1P_lP_{l'}\,\dd(\cos\theta) \]<span>\(\int|f|^2\dd\Omega\), with \(2\pi\) from going round the axis.</span></li>
+<li>\[ \int_{-1}^1P_lP_{l'}\,\dd(\cos\theta)=\frac{2}{2l+1}\delta_{ll'} \]<span>Legendre polynomials are orthogonal. Different \(l\) interfere at each angle, but not in the total.</span></li>
+</ol>
+<div class="eq"><div>\[ \sigma_{\text{tot}}=\frac{4\pi}{k^2}\sum_l(2l+1)\sin^2\delta_l \]</div><small>(6.127), p. 395</small></div>
+<dl class="read">
+<dt>In words</dt><dd>The total area is a sum over angular momenta, each giving at most \(4\pi(2l+1)/k^2\), reached when its phase shift is a quarter turn, (6.131).</dd>
+<dt>Physically</dt><dd>The ring of beam with angular momentum between \(l\) and \(l+1\) has area \(\pi\frac{(l+1)^2-l^2}{k^2}=\frac{\pi(2l+1)}{k^2}\). So the wave can scatter up to four times the area of its own ring. The rings are the classical picture; the factor four comes from interference with the beam.</dd>
+<dt>Experiment</dt><dd>At certain sharp energies, the resonances of section 6.7, slow neutrons see some nuclei as thousands of times larger than they are.</dd>
+<dt>Everyday</dt><dd>No honest link. It is a property of waves with a wavelength larger than the target.</dd>
+</dl>
+<p>The optical theorem comes out at once. At \(\theta=0\) all \(P_l=1\), and \(\mathrm{Im}(e^{i\delta}\sin\delta)=\sin^2\delta\), so \(\mathrm{Im}f(0)=\frac1k\sum(2l+1)\sin^2\delta_l=\frac{k\sigma_{\text{tot}}}{4\pi}\), (6.128).</p>
+
+<h3>A picture of all that is allowed: the unitary circle</h3>
+<p>From \(kf_l=\frac{e^{2i\delta_l}-1}{2i}\) and \(\frac1{2i}=-\frac i2\):</p>
+<div class="eq"><div>\[ kf_l=\frac i2+\frac12e^{-i\pi/2+2i\delta_l} \]</div><small>(6.129), p. 396</small></div>
+<p>That is a circle of radius ½ around the point \(i/2\). Whatever the target, \(kf_l\) sits on it.</p>
+<figure id="circle">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The complex number \(kf_l\), the red arrow, for each phase shift. Small shifts: the arrow is short and nearly real, \(f_l\approx\delta_l/k\), as in the Born approximation. At 90° it is purely imaginary and as long as it can be: this happens in a resonance (section 6.7). At 180° the target is invisible to this \(l\).</figcaption>
+</figure>
+<script>
+const box = K.find("#circle");
+const picture = K.svg(box, 700, 320, "Unitary circle with the amplitude arrow");
+const say = box.querySelector(".readout");
+const draw = degrees => {
+  const d = degrees * Math.PI / 180, x0 = 260, y0 = 280, size = 240;
+  const x = Math.cos(d) * Math.sin(d), y = Math.sin(d) ** 2;
+  const share = y;
+  picture.innerHTML = `<path d="M90 ${y0}H430M${x0} 20V305" stroke="var(--line)" stroke-width="2"/><text x="436" y="${y0 + 5}">real part</text><text x="${x0 + 8}" y="28">imaginary part</text>`
+    + `<circle cx="${x0}" cy="${y0 - size / 2}" r="${size / 2}" fill="none" stroke="var(--blue)" stroke-width="3"/>`
+    + `<path d="M${x0} ${y0}V${y0 - size / 2}L${x0 + x * size} ${y0 - y * size}" stroke="var(--soft)" stroke-dasharray="5 5" fill="none" stroke-width="2"/><circle cx="${x0}" cy="${y0 - size / 2}" r="4" fill="var(--soft)"/>`
+    + K.arrow(x0, y0, x0 + x * size, y0 - y * size, "var(--red)", 5)
+    + `<text x="600" y="24" text-anchor="middle">share of the maximum</text><rect x="575" y="40" width="50" height="240" fill="none" stroke="var(--ink)"/><rect x="575" y="${280 - 240 * share}" width="50" height="${240 * share}" fill="var(--red)" opacity=".7"/><text x="600" y="302" text-anchor="middle">sin²δ</text>`;
+  say.textContent = `δ = ${degrees}°. k·f = ${x.toFixed(2)} ${y < 0 ? "−" : "+"} ${Math.abs(y).toFixed(2)} i. This angular momentum scatters ${(100 * share).toFixed(0)}% of its maximum.`;
+};
+K.slider(box, { label: "Phase shift δ", min: -90, max: 180, step: 1, value: 35, format: v => v + "°" }, draw);
+draw(35);
+</script>
+
+<h2>Finding the phase shift from the potential</h2>
+<p>Suppose \(V=0\) outside a radius \(R\). There the particle is free, but the origin is not in this region, so \(n_l\) is allowed too. The two natural combinations are the outgoing and the incoming wave, the <strong>spherical Hankel functions</strong> \(h_l^{(1)}=j_l+in_l\) and \(h_l^{(2)}=j_l-in_l\), (6.132). Write the wave as \(\sum_li^l(2l+1)A_l(r)P_l\) times a constant, (6.134).</p>
+<ol class="derive">
+<li>\[ A_l=\tfrac12e^{2i\delta_l}h_l^{(1)}(kr)+\tfrac12h_l^{(2)}(kr) \]<span>(6.135), (6.137). For \(V=0\) this is \(\frac12(h^{(1)}+h^{(2)})=j_l\), as it must be. With \(V\), the outgoing part gets the factor \(S_l\).</span></li>
+<li>\[ =\tfrac12e^{i\delta_l}\big[(e^{i\delta_l}+e^{-i\delta_l})j_l+i(e^{i\delta_l}-e^{-i\delta_l})n_l\big] \]<span>Put in the definitions and take out \(e^{i\delta_l}\).</span></li>
+<li>\[ A_l(r)=e^{i\delta_l}\big[\cos\delta_l\,j_l(kr)-\sin\delta_l\,n_l(kr)\big] \]<span>(6.138). Far away this is \(e^{i\delta_l}\frac{\sin(kr-l\pi/2+\delta_l)}{kr}\): the free wave, shifted by \(\delta_l\).</span></li>
+</ol>
+<p>Inside, solve the Schrödinger equation for \(u_l=rA_l\). It looks one-dimensional:</p>
+<div class="eq"><div>\[ \dv{^2u_l}{r^2}+\left(k^2-\frac{2m}{\hbar^2}V-\frac{l(l+1)}{r^2}\right)u_l=0,\qquad u_l(0)=0 \]</div><small>(6.141), (6.143), p. 398</small></div>
+<p>The bracket is the local \(k^2\): kinetic energy that is left after paying for \(V\) and for going round (the <strong>centrifugal</strong> term). Start at \(r=0\) and step outwards, which any computer can do. At \(R\) the inside and the outside must join with equal value and equal slope. Dividing slope by value removes the unknown overall size:</p>
+<ol class="derive">
+<li>\[ \beta_l\equiv\Big(\frac r{A_l}\dv{A_l}r\Big)_{r=R}=kR\,\frac{j_l'\cos\delta_l-n_l'\sin\delta_l}{j_l\cos\delta_l-n_l\sin\delta_l} \]<span>(6.139). All functions at \(kR\). The prime means slope with respect to \(kr\), so the chain rule gives a factor \(k\).</span></li>
+<li>\[ \beta_l\,(j_l-n_l\tan\delta_l)=kR\,(j_l'-n_l'\tan\delta_l) \]<span>Divide top and bottom by \(\cos\delta_l\) and multiply out.</span></li>
+<li>\[ \tan\delta_l=\frac{kR\,j_l'(kR)-\beta_l\,j_l(kR)}{kR\,n_l'(kR)-\beta_l\,n_l(kR)} \]<span>(6.140). Collect \(\tan\delta_l\).</span></li>
+</ol>
+
+<figure id="radial">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The radial wave \(u_l(r)\), computed by stepping (6.141) outwards from \(r=0\) through a square well or barrier of radius \(R\) and joining it to the free solution. Dashed: no target. The gold line marks how far the wave has moved far away, \(\delta_l/k\). Pull and the wave is drawn in. Push and it is held out. Make \(l\) larger and the slow particle no longer reaches the target: the shift goes away.</figcaption>
+</figure>
+<script>
+const box = K.find("#radial");
+const graph = K.plot(box, { x: [0, 10], y: [-1.6, 1.6], xlabel: "distance r, in units of R", ylabel: "radial wave u", height: 320 });
+const say = box.querySelector(".readout");
+const free = [
+  { j: x => Math.sin(x), n: x => -Math.cos(x) },
+  { j: x => Math.sin(x) / x - Math.cos(x), n: x => -Math.cos(x) / x - Math.sin(x) },
+  { j: x => (3 / x ** 2 - 1) * Math.sin(x) - 3 * Math.cos(x) / x, n: x => -(3 / x ** 2 - 1) * Math.cos(x) - 3 * Math.sin(x) / x },
+];
+const slope = (f, x) => (f(x + 1e-5) - f(x - 1e-5)) / 2e-5;
+const state = { U: -6, k: 1.2, l: 0 };
+const inside = (U, k, l) => {
+  const steps = 400, h = 1 / steps, start = 0.01;
+  const points = [[start, start ** (l + 1), (l + 1) * start ** l]];
+  const size = (1 - start) / steps;
+  const force = (r, u) => (U - k * k + l * (l + 1) / (r * r)) * u;
+  for (const i of Array(steps).keys()) {
+    const [r, u, v] = points[i];
+    const a1 = v, b1 = force(r, u);
+    const a2 = v + size * b1 / 2, b2 = force(r + size / 2, u + size * a1 / 2);
+    const a3 = v + size * b2 / 2, b3 = force(r + size / 2, u + size * a2 / 2);
+    const a4 = v + size * b3, b4 = force(r + size, u + size * a3);
+    points.push([r + size, u + size * (a1 + 2 * a2 + 2 * a3 + a4) / 6, v + size * (b1 + 2 * b2 + 2 * b3 + b4) / 6]);
+  }
+  return points;
+};
+// The variable-phase equation grows the shift from zero as the well is filled in, which settles the multiple of 180 degrees.
+const grown = (U, k, { j, n }) => {
+  const steps = 4000, h = 1 / steps;
+  const rate = (r, d) => -(U / k) * (Math.cos(d) * j(k * r) - Math.sin(d) * n(k * r)) ** 2;
+  return Array.from({ length: steps }, (_, i) => (i + 0.5) * h).reduce((d, r) => d + h * rate(r, d + h / 2 * rate(r, d)), 0);
+};
+const draw = () => {
+  const { U, k, l } = state, { j, n } = free[l];
+  const points = inside(U, k, l), [, u, v] = points.at(-1);
+  const b = v / u;
+  const raw = Math.atan((k * slope(j, k) - b * j(k)) / (k * slope(n, k) - b * n(k)));
+  const target = grown(U, k, free[l]);
+  const delta = raw + Math.PI * Math.round((target - raw) / Math.PI);
+  const outer = r => Math.cos(delta) * j(k * r) - Math.sin(delta) * n(k * r);
+  const scale = Math.abs(u) > 1e-3 * Math.abs(v) ? outer(1) / u : k * (Math.cos(delta) * slope(j, k) - Math.sin(delta) * slope(n, k)) / v;
+  const wave = [...points.map(([r, value]) => [r, value * scale]), ...Array.from({ length: 300 }, (_, i) => 1 + 9 * i / 299).map(r => [r, outer(r)])];
+  const last = Math.floor((9.6 * k - l * Math.PI / 2) / Math.PI);
+  const zero = (last * Math.PI + l * Math.PI / 2) / k;
+  graph.clear().vline(1, "var(--soft)").line(r => r < 0.001 ? 0 : j(k * r), "var(--soft)", 2, "6 6").line(wave, "var(--red)")
+    .line([[zero, 0], [zero - delta / k, 0]], "var(--gold)", 6)
+    .text(1.1, 1.45, U < 0 ? "the target pulls, r &lt; R" : U > 0 ? "the target pushes, r &lt; R" : "no target", "var(--soft)").text(10, 1.45, "red: with target, dashed: without", "var(--ink)", "end");
+  say.textContent = `δ = ${(delta * 180 / Math.PI).toFixed(1)}°, wave moved ${delta >= 0 ? "in" : "out"} by ${Math.abs(delta / k).toFixed(2)} R. This part scatters ${(100 * Math.sin(delta) ** 2).toFixed(0)}% of its maximum.`;
+};
+K.slider(box, { label: "Potential inside, 2mVR²/ħ²", min: -12, max: 30, step: 0.5, value: -6 }, value => { state.U = value; draw(); });
+K.slider(box, { label: "Speed of the particle, kR", min: 0.3, max: 5, step: 0.1, value: 1.2 }, value => { state.k = value; draw(); });
+K.slider(box, { label: "Angular momentum l", min: 0, max: 2, step: 1, value: 0 }, value => { state.l = value; draw(); });
+draw();
+</script>
+
+<h2>A worked case: the hard sphere</h2>
+<p>Take \(V=\infty\) inside \(R\), a perfect billiard ball. The wave must be zero at the surface, so no stepping is needed. From (6.138), \(j_l\cos\delta_l-n_l\sin\delta_l=0\):</p>
+<div class="eq"><div>\[ \tan\delta_l=\frac{j_l(kR)}{n_l(kR)} \]</div><small>(6.148), p. 399</small></div>
+<ol class="derive">
+<li>\[ l=0:\quad\tan\delta_0=\frac{\sin kR/kR}{-\cos kR/kR}=-\tan kR\;\Rightarrow\;\delta_0=-kR \]<span>(6.149).</span></li>
+<li>\[ rA_0\propto\sin(kr+\delta_0)=\sin k(r-R) \]<span>(6.150). The same sine as without the ball, starting at the surface instead of the centre: pushed out by exactly \(R\). Try the largest repulsion in the figure above.</span></li>
+<li>\[ kR\ll1:\quad\tan\delta_l\approx-\frac{(kR)^{2l+1}}{(2l+1)[(2l-1)!!]^2} \]<span>(6.152), from \(j_l\approx\frac{(kr)^l}{(2l+1)!!}\) and \(n_l\approx-\frac{(2l-1)!!}{(kr)^{l+1}}\), (6.151). Each step in \(l\) costs a factor \((kR)^2\), so slow particles scatter in the S wave only.</span></li>
+<li>\[ \dv\sigma\Omega=\frac{\sin^2\delta_0}{k^2}\approx R^2,\qquad\sigma_{\text{tot}}=4\pi R^2 \]<span>(6.153), (6.154). \(\sin kR\approx kR\), and the pattern is the same in all directions.</span></li>
+</ol>
+<p>The area is four times the disc \(\pi R^2\) that a thrown marble would see. A wave much longer than the ball flows around it and touches it on all sides: \(4\pi R^2\) happens to be the full surface of the sphere.</p>
+<figure id="sphere">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Hard ball, pattern built from partial waves, on a scale where each unit is a factor of ten. The dashed line is the marble result, \(R^2/4\) everywhere. Slow beam: one wave is enough and the pattern is flat. Fast beam: you need about \(kR\) waves, and a sharp forward peak grows. That peak makes the shadow (section 6.5).</figcaption>
+</figure>
+<script>
+const box = K.find("#sphere");
+const graph = K.plot(box, { x: [0, 180], y: [-2.5, 2.5], xlabel: "angle θ, degrees", ylabel: "log₁₀ of the cross section per solid angle, in R²", height: 310 });
+const say = box.querySelector(".readout");
+const state = { x: 3, keep: 20 };
+const ladder = (first, second, x, top) => Array.from({ length: top - 1 }, (_, i) => i + 1).reduce((list, l) => [...list, (2 * l + 1) / x * list[l] - list[l - 1]], [first, second]);
+const shifts = x => {
+  const top = 24, s = Math.sin(x), c = Math.cos(x);
+  const j = ladder(s / x, s / x ** 2 - c / x, x, top), n = ladder(-c / x, -c / x ** 2 - s / x, x, top);
+  return j.map((value, l) => Math.atan(value / n[l]));
+};
+const draw = () => {
+  const { x, keep } = state, all = shifts(x), used = all.slice(0, keep + 1);
+  const terms = used.map((d, l) => K.c.polar((2 * l + 1) * Math.sin(d) / x, d));
+  const count = deg => {
+    const c = Math.cos(deg * Math.PI / 180);
+    const P = Array.from({ length: keep }, (_, i) => i + 1).reduce((list, l) => [...list, l === 1 ? c : ((2 * l - 1) * c * list[l - 1] - (l - 1) * list[l - 2]) / l], [1]);
+    return Math.log10(K.c.abs2(terms.reduce((sum, term, l) => K.c.add(sum, K.c.scale(term, P[l])), [0, 0])) + 1e-9);
+  };
+  graph.clear().line(() => Math.log10(0.25), "var(--soft)", 2, "6 6").line(count, "var(--red)");
+  const total = list => 4 / x ** 2 * list.reduce((sum, d, l) => sum + (2 * l + 1) * Math.sin(d) ** 2, 0);
+  say.textContent = `Waves l = 0 to ${keep}. Total area: ${total(used).toFixed(2)} πR², with all waves ${total(all).toFixed(2)} πR².`;
+};
+K.slider(box, { label: "kR, ball size against wavelength", min: 0.1, max: 12, step: 0.1, value: 3 }, v => { state.x = v; draw(); });
+K.slider(box, { label: "Largest l kept", min: 0, max: 20, step: 1, value: 20 }, v => { state.keep = v; draw(); });
+draw();
+</script>
+
+<h2>Check it in numpy</h2>
+<p>Step the radial equation through a square well, join it outside with (6.140), and compare with the exact S-wave answer, \(\delta_0=-kR+\arctan(\frac kK\tan KR)\) with \(K=\sqrt{k^2-2mV/\hbar^2}\). Then sum the hard sphere.</p>
+<pre class="py">import numpy as np
+
+def bessel(l, x):                       # j_l and n_l by the ladder in l
+    j = [np.sin(x) / x, np.sin(x) / x**2 - np.cos(x) / x]
+    n = [-np.cos(x) / x, -np.cos(x) / x**2 - np.sin(x) / x]
+    for i in range(1, l + 1):
+        j.append((2 * i + 1) / x * j[i] - j[i - 1])
+        n.append((2 * i + 1) / x * n[i] - n[i - 1])
+    return j[l], n[l]
+
+def phase_shift(U, k, l, steps=20000):  # U = 2mV/hbar^2 for r &lt; 1, zero outside
+    h = 1 / steps
+    r, u, v = h, h**(l + 1), (l + 1) * h**l
+    for _ in range(steps - 1):          # midpoint steps out to r = 1
+        bend = lambda r, u: (U - k**2 + l * (l + 1) / r**2) * u
+        um, vm = u + h / 2 * v, v + h / 2 * bend(r, u)
+        u, v, r = u + h * vm, v + h * bend(r + h / 2, um), r + h
+    beta = v / u - 1                    # A = u/r, so r A'/A = r u'/u - 1
+    e = 1e-6
+    (j, n), (ja, na), (jb, nb) = bessel(l, k), bessel(l, k - e), bessel(l, k + e)
+    dj, dn = (jb - ja) / (2 * e), (nb - na) / (2 * e)
+    return np.arctan((k * dj - beta * j) / (k * dn - beta * n))
+
+U, k = -2.0, 1.0
+K = np.sqrt(k**2 - U)
+print("l=0 exact:", round((-k + np.arctan(k / K * np.tan(K))) % np.pi, 4))
+print("stepped, l=0,1,2:", [round(float(phase_shift(U, k, l)), 4) for l in range(3)])
+
+for x in (0.01, 1, 10, 100):            # hard sphere, kR = x
+    s = 0
+    for l in range(int(x) + 12):
+        j, n = bessel(l, x)
+        s += (2 * l + 1) * j**2 / (j**2 + n**2)
+    print(f"kR={x}: total area = {4 / x**2 * s:.3f} x pi R^2")</pre>
+<pre class="out">l=0 exact: 0.8454
+stepped, l=0,1,2: [0.8454, 0.0507, 0.0013]
+kR=0.01: total area = 4.000 x pi R^2
+kR=1: total area = 3.382 x pi R^2
+kR=10: total area = 2.397 x pi R^2
+kR=100: total area = 2.091 x pi R^2</pre>
+<p>A tangent does not notice a shift by \(\pi\), so the exact value is brought into the same range with <code>% np.pi</code>. For the well at \(kR=1\) the P wave (\(l=1\)) is already a small correction and the D wave (\(l=2\)) tiny. The hard sphere goes from 4 discs at low energy towards 2 discs at high energy. Section 6.5 explains the 2.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Neutrons of 1 MeV hit a nucleus of radius 4 fm. Their \(k\) is about 0.22 fm⁻¹. Which partial waves matter?</summary><p>\(kR\approx0.9\), so \(l=0\) and some \(l=1\). Two numbers, \(\delta_0\) and \(\delta_1\), describe the whole pattern. (\(k=\sqrt{2mE}/\hbar=\sqrt{2\times940\times1}/197\approx0.22\) fm⁻¹.)</p></details>
+<details class="ex"><summary>Only \(\delta_0\) and \(\delta_1\) are not zero. Show that forward and backward counts differ, and what the difference measures.</summary><p>\(k^2\dv\sigma\Omega=|e^{i\delta_0}\sin\delta_0+3e^{i\delta_1}\sin\delta_1\cos\theta|^2=\sin^2\delta_0+9\sin^2\delta_1\cos^2\theta+6\sin\delta_0\sin\delta_1\cos(\delta_0-\delta_1)\cos\theta\). The last term changes sign between front and back. It is the interference of the two waves, and it reveals even a small \(\delta_1\), because \(\delta_1\) enters it once, not squared.</p></details>
+<details class="ex"><summary>A target has \(\delta_0=180°\) at some energy and all other shifts are zero. What does the detector count?</summary><p>\(\sin\delta_0=0\), so nothing. The wave has gained exactly half a wavelength inside, \(S_0=e^{2\pi i}=1\), and joins the free wave perfectly. The particle feels a strong force and yet passes as if nothing were there. Section 6.6 shows real atoms doing this.</p></details>
+<details class="ex"><summary>Show that for weak potentials \(\delta_l\) has the sign opposite to \(V\).</summary><p>For small \(\delta_l\), \(f_l\approx\delta_l/k\). The Born amplitude is proportional to \(-V\). So \(\delta_l\gt0\) for \(V\lt0\) (attraction) and \(\delta_l\lt0\) for \(V\gt0\). This matches the picture: attraction pulls the wave in.</p></details>
+<details class="ex"><summary>Check (6.126) against the largest possible S-wave cross section found in section 6.2.</summary><p>With \(l=0\) only, \(\sigma=\frac{4\pi}{k^2}\sin^2\delta_0\le\frac{4\pi}{k^2}\). That is the limit found from the optical theorem in the exercises of section 6.2.</p></details>
+
+<aside><p>Two small misprints in this section of the book: the sum over \(m\) in (6.101) should start at \(m=-l\) (printed \(-1\)), and in (6.109) it should start at \(m=-1\) (printed \(-l\)), since \(l=1\) there.</p></aside>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: you see a wave go towards a hidden object and come back out. Why is "how far has it been shifted?" the only thing you can learn from each part of the wave, and how does it tell you whether the object pulls or pushes?</p>
+<p class="where">Book problems to try next: 6.7 (hard sphere), then 6.4 and 6.6, pages 425 and 426. Problem 6.10 leads towards section 6.7.</p>
