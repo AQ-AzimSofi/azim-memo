@@ -1,0 +1,192 @@
+<p class="lead">With three or more particles there are many possible swaps. Demand the same answer from all of them and only two kinds of state survive: the sum of all orderings, and the sum with alternating signs. The second is a determinant, which gives the exclusion principle for free. The price of either is a number of terms that grows so fast that no computer can write them down.</p>
+
+<aside><p>You need: <a href="#7-1">the swap operator</a>, <a href="#7-2">bosons and fermions</a>, and determinants from <a href="#0-4">matrices</a>. This lesson recalls what a determinant is.</p></aside>
+
+<h2>With three particles, swaps stop getting along</h2>
+<div class="eq"><div>\[ P_{ij}\ket{k'}\ket{k''}\cdots\ket{k^i}\cdots\ket{k^j}\cdots=\ket{k'}\ket{k''}\cdots\ket{k^j}\cdots\ket{k^i}\cdots \]</div><small>(7.56), p. 441</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>With three particles in states a, b, c</th></tr>
+<tr><td>\(P_{ij}\)</td><td>exchange the contents of place \(i\) and place \(j\)</td><td>\(P_{13}\ket a\ket b\ket c=\ket c\ket b\ket a\)</td></tr>
+<tr><td>\(k^i\)</td><td>the state held by particle \(i\) (a label, not a power)</td><td>\(k^2=b\)</td></tr>
+</table>
+<p>Each swap done twice is no swap, \(P_{ij}^2=1\), (7.57). So each has answers \(\pm1\) as before. What is new:</p>
+<div class="eq"><div>\[ \comm{P_{ij}}{P_{kl}}\ne0\quad\text{in general} \]</div><small>(7.58), p. 441</small></div>
+<ol class="derive">
+<li>\[ P_{12}P_{13}\,\ket a\ket b\ket c=P_{12}\,\ket c\ket b\ket a=\ket b\ket c\ket a \]<span>The right operator acts first: exchange places 1 and 3, then places 1 and 2.</span></li>
+<li>\[ P_{13}P_{12}\,\ket a\ket b\ket c=P_{13}\,\ket b\ket a\ket c=\ket c\ket a\ket b \]<span>The other order gives a different arrangement. So the two do not commute.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Which swap you do first matters, as soon as two swaps share a particle.</dd>
+<dt>Physically</dt><dd>Operators that do not commute have, in general, no common eigenstates. So it is not obvious that a state can answer "\(-1\)" to every swap at once. It turns out that exactly two families can.</dd>
+<dt>Experiment</dt><dd>All known particles belong to those two families (section 7.2). States with a mixed answer are allowed by the mathematics and are not seen.</dd>
+<dt>Everyday</dt><dd>Three cups on a table: swap left and right, then left and middle. Now do it in the other order. You end with different arrangements.</dd>
+</dl>
+<p>Step 1 above is what the book calls \(P_{123}\), (7.61) and (7.62): a <strong>cyclic</strong> move in which every particle hands on its state. It is two swaps in a row: \(P_{123}=P_{12}P_{13}\). So on an antisymmetric state it gives \((-1)(-1)=+1\).</p>
+
+<h2>Six orderings, two good combinations</h2>
+<p>Three different states can be handed to three particles in \(3!=3\cdot2\cdot1=6\) ways. The first particle has 3 choices, the next 2, the last 1. The two combinations with a definite answer to every swap are:</p>
+<div class="eq"><div>\[ \begin{aligned}\ket{k'k''k'''}_\pm\equiv\frac1{\sqrt6}\big\{&amp;\ket{k'}\ket{k''}\ket{k'''}\pm\ket{k''}\ket{k'}\ket{k'''}\\+&amp;\ket{k''}\ket{k'''}\ket{k'}\pm\ket{k'''}\ket{k''}\ket{k'}\\+&amp;\ket{k'''}\ket{k'}\ket{k''}\pm\ket{k'}\ket{k'''}\ket{k''}\big\}\end{aligned} \]</div><small>(7.60), p. 442</small></div>
+<table>
+<tr><th>Piece</th><th>What it is</th></tr>
+<tr><td>\(+\) terms</td><td>the three orderings reached from \(k'k''k'''\) by an even number of swaps (0 or 2)</td></tr>
+<tr><td>\(\pm\) terms</td><td>the three orderings reached by an odd number of swaps (1)</td></tr>
+<tr><td>\(1/\sqrt6\)</td><td>six orthogonal terms of length 1, so the squared length of the sum is 6</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>List every way to hand out the states. For bosons add them all. For fermions add the ones an even number of swaps away and subtract the ones an odd number away.</dd>
+<dt>Physically</dt><dd>Every particle takes part equally in every occupied state. "Particle 2 is in state b" is no longer true of anything. "State b is occupied" still is.</dd>
+<dt>Experiment</dt><dd>Lithium has three electrons. Its lowest state has the form (7.60) with minus signs, built from \(1s\) up, \(1s\) down and \(2s\).</dd>
+<dt>Everyday</dt><dd>None for the state. The even-odd rule is the one from the 15-puzzle: a swap always changes even to odd, so half of all arrangements can never be reached from the solved one by legal moves.</dd>
+</dl>
+
+<h3>Why every swap gives the same sign</h3>
+<ol class="derive">
+<li>\[ \ket{k'k''k'''}_-=\frac1{\sqrt6}\sum_{\text{orderings}}(-1)^{\text{number of swaps}}\ \ket{\text{ordering}} \]<span>This is (7.60) with minus, written as one sum.</span></li>
+<li>\[ P_{ij}:\ \text{each ordering}\to\text{another ordering, one swap further} \]<span>\(P_{ij}\) pairs up the six orderings. Nothing is lost and nothing appears twice.</span></li>
+<li>\[ (-1)^{\text{number}+1}=-(-1)^{\text{number}} \]<span>One more swap turns even into odd, so every term now carries the opposite of the sign it should have.</span></li>
+<li>\[ P_{ij}\ket{k'k''k'''}_-=-\ket{k'k''k'''}_- \]<span>Take the common \(-1\) out. The sum that remains is the original. This works for every pair \(ij\). With all plus signs the same argument gives \(+1\).</span></li>
+</ol>
+<p>The six orderings span six dimensions, and these two states use up only two. The other four are the mixed ones. In <a href="#7-2">section 7.2</a>'s words, it is an empirical fact that nature leaves them empty.</p>
+
+<h2>The fermion combination is a determinant</h2>
+<p>A <strong>determinant</strong> turns a square table into one number. For each way of picking one entry from every row, with no column used twice, multiply the picks, give the product a sign by the even-odd rule, and add up. That is exactly the recipe above. So the book writes:</p>
+<div class="eq"><div>\[ \ket{k'k''k'''}_-=\frac1{\sqrt{3!}}\begin{vmatrix}\ket{k'}&amp;\ket{k''}&amp;\ket{k'''}\\\ket{k'}&amp;\ket{k''}&amp;\ket{k'''}\\\ket{k'}&amp;\ket{k''}&amp;\ket{k'''}\end{vmatrix} \]</div><small>(7.65), p. 442</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>row</td><td>the particle: row 1 is particle 1. Kets are written in row order</td></tr>
+<tr><td>column</td><td>the state</td></tr>
+<tr><td>\(1/\sqrt{3!}\)</td><td>the normalisation, \(1/\sqrt{N!}\) for \(N\) particles</td></tr>
+</table>
+<p>In position language, where \(\phi_a(\vb x_i)\) is the amplitude for particle \(i\) in state \(a\) to be at \(\vb x_i\), the table holds ordinary numbers:</p>
+\[ \Psi(\vb x_1,\vb x_2,\vb x_3)=\frac1{\sqrt{3!}}\begin{vmatrix}\phi_a(\vb x_1)&amp;\phi_b(\vb x_1)&amp;\phi_c(\vb x_1)\\\phi_a(\vb x_2)&amp;\phi_b(\vb x_2)&amp;\phi_c(\vb x_2)\\\phi_a(\vb x_3)&amp;\phi_b(\vb x_3)&amp;\phi_c(\vb x_3)\end{vmatrix} \]
+<p>This is a <strong>Slater determinant</strong>. Two facts about determinants now become physics.</p>
+<dl class="read">
+<dt>In words</dt><dd>One row per particle, one column per occupied state, then take the determinant.</dd>
+<dt>Physically</dt><dd>Exchange two rows and a determinant changes sign: that is the fermion rule. Make two columns equal and it is zero: two electrons in one state is no state. Make two rows equal and it is zero as well: two electrons with the same spin are never at the same point.</dd>
+<dt>Experiment</dt><dd>A Slater determinant built from the best possible orbitals is the starting point of atomic and molecular calculations. For helium it recovers 98.6% of the total energy.</dd>
+<dt>Everyday</dt><dd>A determinant is the volume of the box spanned by the columns. If two columns point the same way, the box is flat and has no volume. The exclusion principle is that flat box.</dd>
+</dl>
+
+<figure id="slater">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Three particles of the same spin in a harmonic bowl, in its three lowest states. Particles 1 and 2 are pinned at the gold and blue lines. The curve is the chance density for particle 3. Fermions: it is zero at both pins, always. Bosons: no such gaps. Drag one pin across the other and watch the fermion amplitude at the red dot change sign.</figcaption>
+</figure>
+<script>
+const box = K.find("#slater"), say = box.querySelector(".readout");
+const graph = K.plot(box, { x: [-3.6, 3.6], y: [0, 1.5], xlabel: "position of particle 3", ylabel: "chance density for particle 3", height: 300 });
+const orbitals = x => {
+  const g = Math.PI ** -0.25 * Math.exp(-x * x / 2);
+  return [g, Math.SQRT2 * x * g, (2 * x * x - 1) / Math.SQRT2 * g];
+};
+const kind = { sign: -1 };
+const amplitude = (x1, x2, x3) => {
+  const [a, b, c] = [x1, x2, x3].map(orbitals), s = kind.sign;
+  return (a[0] * b[1] * c[2] + a[1] * b[2] * c[0] + a[2] * b[0] * c[1] + s * (a[1] * b[0] * c[2] + a[2] * b[1] * c[0] + a[0] * b[2] * c[1])) / Math.sqrt(6);
+};
+const draw = () => {
+  const x1 = first.value, x2 = second.value;
+  const norm = Array.from({ length: 601 }, (_, i) => amplitude(x1, x2, -6 + i / 50) ** 2).reduce((a, b) => a + b, 0) / 50;
+  graph.clear();
+  if (norm < 1e-9) {
+    say.textContent = "Both pins at the same point: the amplitude is zero for every place of particle 3. This cannot happen.";
+    return;
+  }
+  const density = x => amplitude(x1, x2, x) ** 2 / norm;
+  graph.area(density).line(density).vline(x1, "var(--gold)").vline(x2, "var(--blue)")
+    .text(x1 + 0.06, 1.4, "1", "var(--gold)").text(x2 + 0.06, 1.4, "2", "var(--blue)").dots([[2.2, density(2.2)]], "var(--red)", 7);
+  say.textContent = `Amplitude with particle 3 at 2.2: ${amplitude(x1, x2, 2.2).toFixed(4)}`;
+};
+const fermions = K.button(box, "Fermions (−)", () => choose(-1));
+const bosons = K.button(box, "Bosons (+)", () => choose(1));
+const choose = sign => {
+  kind.sign = sign;
+  fermions.setAttribute("aria-pressed", sign < 0);
+  bosons.setAttribute("aria-pressed", sign > 0);
+  draw();
+};
+const first = K.slider(box, { label: "Particle 1", min: -2, max: 2, step: 0.1, value: -1, format: v => v.toFixed(1) }, () => draw());
+const second = K.slider(box, { label: "Particle 2", min: -2, max: 2, step: 0.1, value: 0.5, format: v => v.toFixed(1) }, () => draw());
+choose(-1);
+</script>
+
+<h2>When bosons share a state, count the repeats</h2>
+<p>If two of the three states are the same, the antisymmetric state is zero. The symmetric one has fewer different terms:</p>
+<div class="eq"><div>\[ \ket{k'k'k''}_+=\frac1{\sqrt3}\big(\ket{k'}\ket{k'}\ket{k''}+\ket{k'}\ket{k''}\ket{k'}+\ket{k''}\ket{k'}\ket{k'}\big) \]</div><small>(7.63), p. 442</small></div>
+<div class="eq"><div>\[ \text{normalisation factor}=\sqrt{\frac{N_1!\,N_2!\cdots N_n!}{N!}} \]</div><small>(7.64), p. 442</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For (7.63)</th></tr>
+<tr><td>\(N\)</td><td>number of particles</td><td>3</td></tr>
+<tr><td>\(N_i\)</td><td>how many of them are in state \(i\)</td><td>\(N_1=2,\ N_2=1\)</td></tr>
+<tr><td>\(N!\)</td><td>\(1\cdot2\cdot3\cdots N\), the number of orderings</td><td>6</td></tr>
+</table>
+<ol class="derive">
+<li>\[ \text{all orderings of the }N\text{ places}=N! \]<span>Shuffle the particles in every way.</span></li>
+<li>\[ \text{shuffles that change nothing}=N_1!\,N_2!\cdots N_n! \]<span>Exchanging particles that hold the same state gives the same ket.</span></li>
+<li>\[ \text{different kets}=D=\frac{N!}{N_1!\,N_2!\cdots N_n!} \]<span>Each different ket was counted that many times.</span></li>
+<li>\[ \text{factor}=\frac1{\sqrt D} \]<span>\(D\) orthogonal kets of length 1 add up to a squared length \(D\). For (7.63): \(D=6/2=3\).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>One over the square root of the number of different ways to hand out the states.</dd>
+<dt>Physically</dt><dd>All that is left to say about identical particles is how many are in each state: the numbers \(N_1,N_2,\dots\). Section 7.7 takes this seriously and uses only those numbers.</dd>
+<dt>Experiment</dt><dd>The factors \(\sqrt{N!}\) are behind the lamp-to-laser difference: light is added more readily to a state that already holds light. See <a href="#7-7">section 7.7</a>.</dd>
+<dt>Everyday</dt><dd>The same count tells you how many different words you can make from the letters of LETTER: \(6!/(2!\,2!)=180\), since E and T appear twice.</dd>
+</dl>
+
+<h2>Why this road ends quickly</h2>
+<p>A Slater determinant for \(N\) electrons has \(N!\) terms. That alone is manageable, because determinants can be computed without listing the terms. The real trouble is that electrons repel each other. The true state is then a mixture of many determinants. Store \(\Psi(\vb x_1,\dots,\vb x_N)\) on a coarse grid with 10 points along each axis and you need \(10^{3N}\) numbers.</p>
+<table>
+<tr><th>System</th><th>Electrons \(N\)</th><th>Orderings \(N!\)</th><th>Grid numbers \(10^{3N}\)</th></tr>
+<tr><td>helium</td><td>2</td><td>2</td><td>\(10^6\)</td></tr>
+<tr><td>carbon</td><td>6</td><td>720</td><td>\(10^{18}\)</td></tr>
+<tr><td>water molecule</td><td>10</td><td>\(3.6\times10^6\)</td><td>\(10^{30}\)</td></tr>
+<tr><td>iron atom</td><td>26</td><td>\(4.0\times10^{26}\)</td><td>\(10^{78}\)</td></tr>
+</table>
+<p>For a piece of metal \(N\) is around \(10^{23}\). The wave function exists as an idea but nobody can store it. The rest of the chapter shows two ways out. <a href="#7-6">Density functional theory</a> works with the density in place of \(\Psi\). <a href="#7-7">Second quantisation</a> works with the occupation numbers.</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+from itertools import permutations
+from math import factorial, sqrt
+
+def parity(order):                                   # +1 even, -1 odd
+    return round(np.linalg.det(np.eye(len(order))[list(order)]))
+
+def combine(states, sign):                           # sum over all orderings
+    total = 0
+    for order in permutations(range(len(states))):
+        term = np.array([1.0])
+        for place in order:
+            term = np.kron(term, states[place])
+        total = total + (parity(order) if sign &lt; 0 else 1) * term
+    return total
+
+def swap(vector, i, j, n):                           # exchange particles i and j
+    return np.swapaxes(vector.reshape([3] * n), i, j).ravel()
+
+a, b, c = np.eye(3)
+minus = combine([a, b, c], -1) / sqrt(6)
+plus = combine([a, b, c], +1) / sqrt(6)
+print("lengths:", np.round([minus @ minus, plus @ plus], 6))
+for pair in [(0, 1), (1, 2), (0, 2)]:
+    print("swap", pair, " minus:", round(minus @ swap(minus, *pair, 3)), " plus:", round(plus @ swap(plus, *pair, 3)))
+print("two alike, fermions:", np.abs(combine([a, a, b], -1)).max())
+
+shared = combine([a, a, b], +1)
+shared = shared / np.linalg.norm(shared)
+print("two alike, bosons: each entry", round(shared.max(), 6), " formula", round(sqrt(factorial(2) / factorial(3)), 6))</pre>
+<pre class="out">lengths: [1. 1.]
+swap (0, 1)  minus: -1  plus: 1
+swap (1, 2)  minus: -1  plus: 1
+swap (0, 2)  minus: -1  plus: 1
+two alike, fermions: 0.0
+two alike, bosons: each entry 0.57735  formula 0.57735</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Expand (7.65) for two particles and compare with section 7.1.</summary><p>\(\tfrac1{\sqrt{2!}}\begin{vmatrix}\ket{k'}&amp;\ket{k''}\\\ket{k'}&amp;\ket{k''}\end{vmatrix}=\tfrac1{\sqrt2}\big(\ket{k'}\ket{k''}-\ket{k''}\ket{k'}\big)\). The first ket in each product comes from row 1, so it belongs to particle 1. This is (7.11b).</p></details>
+<details class="ex"><summary>Five bosons: three in state a, two in state b. How many different kets are in the symmetric state, and what is the factor in front?</summary><p>\(D=5!/(3!\,2!)=120/12=10\). The factor is \(1/\sqrt{10}\), which is \(\sqrt{3!\,2!/5!}\) as in (7.64).</p></details>
+<details class="ex"><summary>Show that a state with \(P_{12}=-1\) and \(P_{23}=-1\) must have \(P_{13}=-1\). (Hint: \(P_{13}=P_{12}P_{23}P_{12}\).)</summary><p>Check the hint on \(\ket a\ket b\ket c\): \(P_{12}\) gives \(\ket b\ket a\ket c\), \(P_{23}\) gives \(\ket b\ket c\ket a\), \(P_{12}\) gives \(\ket c\ket b\ket a\), which is \(P_{13}\) of the start. So on the state, \(P_{13}=(-1)(-1)(-1)=-1\). In the same way \(P_{12}=+1\), \(P_{23}=-1\) would give \(P_{13}=-1\), but \(P_{12}=P_{13}P_{23}P_{13}\) would then give \(-1\), a contradiction. A state with definite answers must give the same answer to every swap.</p></details>
+<details class="ex"><summary>Three spin ½ electrons, all with spin up, in three orbitals. Can the space part be symmetric?</summary><p>No. All spins up is a symmetric spin part, so the space part must be totally antisymmetric: a determinant of three different orbitals. That is why the picture above is about "particles of the same spin".</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: how do you write a state for three identical particles without ever saying which particle is where? And why can you not do the same, in practice, for a hundred?</p>
+<p class="where">Book problems to try next: 7.2 (three particles in an oscillator) and 7.7 (three spin 1 particles), pages 475 and 476.</p>
