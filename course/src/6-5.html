@@ -1,0 +1,211 @@
+<p class="lead">A fast particle flies almost straight through the target. All that happens is that its wave picks up some extra turning on the way, more in the thick middle than at the rim. Add up the light that comes out with these different turns and you have the scattering pattern. The same picture explains why a big ball removes twice its own area from the beam.</p>
+
+<aside><p>You need: <a href="#6-4">phase shifts and partial waves</a>, the <a href="#6-3">Born approximation</a>, and the <a href="#2-4">semiclassical wave \(e^{iS/\hbar}\)</a> of section 2.4.</p></aside>
+
+<h2>Follow straight lines through the target</h2>
+<p>The Born approximation needs a weak potential. Here is another way that allows strong ones, as long as the particle is fast: \(E\gg|V|\), and \(V\) changes little within one wavelength. Then the wave behaves like rays of light in slightly uneven glass. "Eikonal" comes from the Greek word for image and is taken from optics.</p>
+<p>In section 2.4 such a wave was written \(\psi\sim e^{iS(\vb x)/\hbar}\), (6.155). \(S/\hbar\) is the angle of the arrow at each point. It obeys the Hamilton–Jacobi equation \(\frac{(\nabla S)^2}{2m}+V=E\), (6.156), which says: \(\nabla S\) is the local momentum. Now assume the path is a straight line along \(z\), at distance \(b\) from the centre (the impact parameter).</p>
+<ol class="derive">
+<li>\[ \frac1\hbar\dv Sz=\sqrt{k^2-\frac{2m}{\hbar^2}V} \]<span>Solve (6.156) for the slope along the line, using \(E=\hbar^2k^2/2m\). This is the local wave number: turns per length.</span></li>
+<li>\[ \sqrt{k^2-\frac{2m}{\hbar^2}V}=k\sqrt{1-\frac VE}\approx k-\frac{mV}{\hbar^2k} \]<span>\(\sqrt{1-u}\approx1-u/2\) for \(|V|\ll E\), and \(\frac{k}{2E}=\frac{m}{\hbar^2k}\).</span></li>
+<li>\[ \frac S\hbar=kz-\frac m{\hbar^2k}\int_{-\infty}^zV\big(\sqrt{b^2+z'^2}\big)\dd z' \]<span>(6.159). Add up the slope along the line. The constant is chosen so that without \(V\) the plain beam \(e^{ikz}\) is left, (6.158).</span></li>
+</ol>
+<div class="eq"><div>\[ \psi^{(+)}(\vb b+z\hat{\vb z})\simeq\frac{e^{ikz}}{(2\pi)^{3/2}}\exp\left[\frac{-im}{\hbar^2k}\int_{-\infty}^zV\,\dd z'\right] \]</div><small>(6.160), p. 401</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>As light through a glass bead</th></tr>
+<tr><td>\(b\)</td><td>how far off-centre the straight line passes</td><td>where the ray enters the bead</td></tr>
+<tr><td>\(\int V\dd z'\)</td><td>potential added up along the line so far</td><td>thickness of glass crossed</td></tr>
+<tr><td>\(\exp[\dots]\)</td><td>extra turning of the arrow. Length 1, so nothing is absorbed</td><td>extra turns in the glass</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The beam goes straight on, and its arrow is turned by an amount set by the potential it has crossed.</dd>
+<dt>Physically</dt><dd>\(\frac{m}{\hbar^2k}=\frac1{\hbar v}\), so the extra angle is \(-\frac1\hbar\int V\dd t\), with \(\dd t=\dd z/v\). Energy times time over \(\hbar\) is the usual rate of turning. Fast particles spend less time inside and are turned less.</dd>
+<dt>Experiment</dt><dd>Electron microscopes at a few hundred keV work in this regime. A thin sample takes almost no electrons away; it only changes their phase, and the image has to be made from that.</dd>
+<dt>Everyday</dt><dd>A lens. It is clear, and yet it bends light, only because the middle turns the arrows more than the rim.</dd>
+</dl>
+
+<h3>From the exit wave to the pattern</h3>
+<p>This wave has no visible round part, so it is wrong far away. But the formula for \(f\) in section 6.2 needs the wave only inside the target, where (6.160) is good.</p>
+<ol class="derive">
+<li>\[ f=-\frac1{4\pi}\frac{2m}{\hbar^2}\int\dd^3x'\,e^{i(\vb k-\vb k')\cdot\vb x'}\,V\,\exp\Big[\frac{-im}{\hbar^2k}\int_{-\infty}^{z'}V\dd z''\Big] \]<span>(6.161). Put (6.160) into (6.58). Without the last factor this is the Born approximation.</span></li>
+<li>\[ (\vb k-\vb k')\cdot\vb x'\approx-\vb k'\cdot\vb b\approx-kb\theta\cos\phi_b \]<span>(6.162), (6.163). For a small angle \(\theta\), \(\vb k-\vb k'\) points sideways with length \(k\theta\). Its part along \(z\) is \(k(1-\cos\theta)\approx k\theta^2/2\), which is dropped. \(\phi_b\) is the angle around the axis.</span></li>
+<li>\[ \int_0^{2\pi}\dd\phi_b\,e^{-ikb\theta\cos\phi_b}=2\pi J_0(kb\theta) \]<span>(6.165). This defines the <strong>Bessel function</strong> \(J_0\): the average of an arrow over a ring. It starts at 1 and wiggles down, like a fading cosine.</span></li>
+<li>\[ \int_{-\infty}^\infty\dd z\,V\,e^{-iag(z)}=\frac ia\Big[e^{-iag(z)}\Big]_{-\infty}^{\infty}\quad\text{with}\quad g(z)=\int_{-\infty}^zV\dd z',\ a=\frac{m}{\hbar^2k} \]<span>(6.166). \(g'=V\), so the slope of \(e^{-iag}\) is \(-iaVe^{-iag}\), and \(\frac{1}{-ia}=\frac ia\). At \(z=-\infty\), \(g=0\).</span></li>
+<li>\[ f=-\frac{m}{2\pi\hbar^2}\cdot2\pi\cdot\frac{i\hbar^2k}{m}\int_0^\infty b\,\dd b\,J_0(kb\theta)\,[\dots] \]<span>With \(\dd^3x'=b\,\dd b\,\dd\phi_b\,\dd z\). The constants combine to \(-ik\).</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}f(\vb k',\vb k)&=-ik\int_0^\infty\dd b\,b\,J_0(kb\theta)\left[e^{2i\Delta(b)}-1\right]\\\Delta(b)&=\frac{-m}{2k\hbar^2}\int_{-\infty}^{\infty}V\big(\sqrt{b^2+z^2}\big)\,\dd z\end{aligned} \]</div><small>(6.167), (6.168), p. 402</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(2\Delta(b)\)</td><td>total extra turning along the line at distance \(b\). Positive if the target pulls</td></tr>
+<tr><td>\(e^{2i\Delta}-1\)</td><td>the change: wave with target minus wave without. Zero for lines that miss</td></tr>
+<tr><td>\(b\,\dd b\)</td><td>area of the thin ring at distance \(b\), up to \(2\pi\)</td></tr>
+<tr><td>\(J_0(kb\theta)\)</td><td>how well that ring's ripples agree in the direction \(\theta\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Take the plane just behind the target. Subtract the undisturbed beam. Every ring of what remains sends out ripples; add them up for the direction \(\theta\).</dd>
+<dt>Physically</dt><dd>It is the theory of diffraction by a clear but uneven screen. The target is a phase plate.</dd>
+<dt>Experiment</dt><dd>High-energy protons and electrons on nuclei: narrow forward peaks with rings, width about \(1/kR\).</dd>
+<dt>Everyday</dt><dd>The coloured rings around the moon seen through thin cloud. Droplets of similar size diffract the light by an angle of about wavelength over droplet size. Smaller droplets give wider rings.</dd>
+</dl>
+
+<figure id="lens">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: wave crests passing a ball that pulls. Inside, the wavelength is shorter, so the crests that crossed more of the ball are further back. The wave comes out dented. (The dent is drawn to scale for \(kR=20\).) Bottom: the pattern computed with (6.167) in red, and the Born approximation dashed. They agree for a weak ball and separate when the turn through the centre passes about one radian.</figcaption>
+</figure>
+<script>
+const box = K.find("#lens");
+const picture = K.svg(box, 700, 252, "Wave crests bending as they pass through a ball");
+const graph = K.plot(box, { x: [0, 30], y: [-2, 3], xlabel: "angle θ, degrees", ylabel: "log₁₀ of the cross section per solid angle, in R²", height: 280 });
+const say = box.querySelector(".readout");
+const k = 20;
+const J0 = x => Array.from({ length: 24 }, (_, i) => Math.cos(x * Math.cos(Math.PI * (i + 0.5) / 24))).reduce((a, b) => a + b) / 24;
+const rings = Array.from({ length: 120 }, (_, i) => (i + 0.5) / 120);
+const draw = turn => {
+  const cx = 300, cy = 138, R = 85;
+  const crest = z0 => Array.from({ length: 53 }, (_, i) => -1.3 + i * 0.05).map(b => {
+    const half = Math.sqrt(Math.max(0, 1 - b * b));
+    const slow = turn / (2 * k);
+    const z = z0 < -half ? z0 : z0 > half * (1 + 2 * slow) ? z0 - 2 * half * slow : -half + (z0 + half) / (1 + slow);
+    return `${cx + z * R},${cy + b * R}`;
+  }).join(" ");
+  picture.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>`
+    + Array.from({ length: 24 }, (_, i) => -3.3 + i * 2 * Math.PI / k).map(z => `<polyline points="${crest(z)}" fill="none" stroke="var(--red)" stroke-width="2"/>`).join("")
+    + `<text x="20" y="16">beam, moving right</text><text x="560" y="16">behind the ball</text>`;
+  const weights = rings.map(b => K.c.scale(K.c.sub(K.c.polar(1, turn * Math.sqrt(1 - b * b)), [1, 0]), b / 120));
+  const count = deg => {
+    const angle = deg * Math.PI / 180;
+    return Math.log10(k * k * K.c.abs2(weights.reduce((sum, w, i) => K.c.add(sum, K.c.scale(w, J0(k * rings[i] * angle))), [0, 0])) + 1e-9);
+  };
+  const born = deg => { const q = Math.max(1e-3, 2 * k * Math.sin(deg * Math.PI / 360)); return 2 * Math.log10(Math.abs(turn * k * (Math.sin(q) - q * Math.cos(q)) / q ** 3) + 1e-9); };
+  graph.clear().line(born, "var(--soft)", 2, "6 6").line(count, "var(--red)").text(29.5, 2.6, "red: eikonal, dashed: Born", "var(--ink)", "end");
+  const area = 2 - 4 / turn * Math.sin(turn) + 4 / turn ** 2 * (1 - Math.cos(turn));
+  say.textContent = `Extra turn through the centre: ${turn.toFixed(1)} rad. Total cross section: ${area.toFixed(2)} πR². Born says ${(turn ** 2 / 2).toFixed(2)} πR².`;
+};
+K.slider(box, { label: "Extra turn through the centre, 2Δ(0)", min: 0.2, max: 12, step: 0.1, value: 2, format: v => v + " rad" }, draw);
+draw(2);
+</script>
+
+<h3>It obeys the optical theorem</h3>
+<p>The book says this can be shown and points to the literature. Here it is. Write \(F(b)=e^{2i\Delta(b)}-1\).</p>
+<ol class="derive">
+<li>\[ \sigma_{\text{tot}}=\int|f|^2\dd\Omega\approx\frac{2\pi}{k^2}\int_0^\infty|f|^2\kappa\,\dd\kappa,\qquad\kappa=k\theta \]<span>For small angles \(\dd\Omega\approx2\pi\theta\,\dd\theta\).</span></li>
+<li>\[ \int_0^\infty\kappa\,\dd\kappa\,J_0(\kappa b)J_0(\kappa b')=\frac{\delta(b-b')}{b} \]<span>This is the completeness of waves for round patterns in a plane, the partner of \(\int e^{ikx}\dd k=2\pi\delta(x)\). It says that no brightness is lost between the screen and the pattern (Parseval's rule, section 0.8).</span></li>
+<li>\[ \sigma_{\text{tot}}=2\pi\int_0^\infty b\,\dd b\,|F(b)|^2=2\pi\int_0^\infty b\,\dd b\;2(1-\cos2\Delta) \]<span>\(|e^{iu}-1|^2=2-2\cos u\).</span></li>
+<li>\[ \frac{4\pi}k\mathrm{Im}f(0)=4\pi\int_0^\infty b\,\dd b\,(1-\cos2\Delta) \]<span>\(J_0(0)=1\), and \(\mathrm{Im}\{-i(e^{iu}-1)\}=1-\cos u\). The same as step 3. Done.</span></li>
+</ol>
+<p>The Born approximation could not do this. Because the whole factor \(e^{2i\Delta}\) is kept, with length exactly 1, no particle is lost.</p>
+
+<h2>It is the partial-wave sum in disguise</h2>
+<p>At high energy many \(l\) take part, and \(l\) can be read as a continuous distance: \(l=kb\).</p>
+<ol class="derive">
+<li>\[ \sum_l\to k\int\dd b,\qquad2l+1\to2kb,\qquad\delta_l\to\Delta(b)\big|_{b=l/k} \]<span>(6.170). One step in \(l\) is a step \(1/k\) in \(b\). For large \(l\) the \(+1\) does not matter.</span></li>
+<li>\[ P_l(\cos\theta)\simeq J_0(l\theta)\qquad(l\text{ large},\ \theta\text{ small}) \]<span>Why: near the axis the sphere looks flat, and a round standing wave on a flat surface is \(J_0\).</span></li>
+<li>\[ f=\sum_l(2l+1)\frac{e^{2i\delta_l}-1}{2ik}P_l\to k\int\dd b\,\frac{2kb}{2ik}\big(e^{2i\Delta}-1\big)J_0(kb\theta) \]<span>(6.172). \(\frac{k\cdot2k}{2ik}=-ik\). This is (6.167) again.</span></li>
+</ol>
+<p>So \(\Delta(b)\) is the phase shift of the ring at distance \(b\). It also gives a quick way to estimate \(\delta_l\): integrate \(V\) along a straight line.</p>
+
+<h2>Why a ball blocks twice its area</h2>
+<p>In section 6.4 the slow hard sphere had \(\sigma=4\pi R^2\). For a fast beam you would expect the plain disc, \(\pi R^2\). It is not so.</p>
+<ol class="derive">
+<li>\[ \sigma_{\text{tot}}=\frac{4\pi}{k^2}\sum_{l=0}^{kR}(2l+1)\sin^2\delta_l \]<span>(6.173). Rings with \(l\gt kR\) miss the ball.</span></li>
+<li>\[ \sin^2\delta_l=\frac{\tan^2\delta_l}{1+\tan^2\delta_l}=\frac{j_l^2}{j_l^2+n_l^2}\simeq\sin^2\Big(kR-\frac{\pi l}2\Big) \]<span>(6.174), with \(\tan\delta_l=j_l/n_l\) and the far-away forms (6.175). They hold for \(l\) well below \(kR\).</span></li>
+<li>\[ \sin^2\delta_l+\sin^2\delta_{l+1}=\sin^2\delta_l+\cos^2\delta_l=1 \]<span>A step in \(l\) moves the angle by a quarter turn. So the average of \(\sin^2\delta_l\) is ½. Closer to \(l=kR\) the step is smaller than a quarter turn, but the angles still run through all values and the average stays ½.</span></li>
+<li>\[ \sigma_{\text{tot}}=\frac{4\pi}{k^2}\,(kR)^2\,\frac12=2\pi R^2 \]<span>(6.176). \(\sum_{l=0}^{kR}(2l+1)\approx(kR)^2\), because the sum of the first \(n\) odd numbers is \(n^2\).</span></li>
+</ol>
+<div class="eq"><div>\[ f(\theta)=\underbrace{\frac{1}{2ik}\sum_{l=0}^{kR}(2l+1)e^{2i\delta_l}P_l}_{f_{\text{reflection}}}+\underbrace{\frac{i}{2k}\sum_{l=0}^{kR}(2l+1)P_l}_{f_{\text{shadow}}} \]</div><small>(6.177), p. 404</small></div>
+<table>
+<tr><th>Part</th><th>What it is</th><th>Area</th></tr>
+<tr><td>\(f_{\text{reflection}}\)</td><td>the wave thrown off the surface, in all directions. Its phases jump from \(l\) to \(l+1\)</td><td>\(\pi R^2\), (6.178)</td></tr>
+<tr><td>\(f_{\text{shadow}}\)</td><td>the "\(-1\)" in \(e^{2i\delta_l}-1\): minus the piece of beam that hit the ball. All terms in step, so it is a narrow forward peak</td><td>\(\pi R^2\), (6.180)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The ball throws away what hits it, and it also sends a wave straight ahead that erases the beam behind it.</dd>
+<dt>Physically</dt><dd>Darkness behind the ball is beam plus a wave equal to minus the beam. That second wave is as strong as the first. Far away it no longer overlaps with the beam: it spreads out by a small angle of about \(1/kR\), so those particles count as scattered too. Hence two discs.</dd>
+<dt>Experiment</dt><dd>Fast neutrons on heavy nuclei: total cross sections well above \(\pi R^2\), roughly twice it. The same is standard in optics, where it is called the extinction paradox: a droplet much larger than the wavelength takes twice its area out of the beam.</dd>
+<dt>Everyday</dt><dd>You see one disc, not two. For a marble in sunlight \(1/kR\) is about \(10^{-5}\), a thousandth of a degree. Your eye is far too close to tell the light bent by that angle from light that was not bent.</dd>
+</dl>
+
+<h3>The shadow wave is a diffraction pattern</h3>
+<ol class="derive">
+<li>\[ f_{\text{shad}}\simeq ik\int_0^Rb\,\dd b\,J_0(kb\theta)=\frac{iRJ_1(kR\theta)}\theta \]<span>(6.179). Replace the sum as above. \(J_1\) is the next Bessel function, defined by \((xJ_1)'=xJ_0\). With \(x=kb\theta\) the integral is \(\frac{1}{(k\theta)^2}\,kR\theta\,J_1(kR\theta)\).</span></li>
+<li>\[ \int|f_{\text{shad}}|^2\dd\Omega\simeq2\pi R^2\int_0^\infty\frac{J_1(\xi)^2}{\xi}\dd\xi=\pi R^2 \]<span>(6.180), with \(\xi=kR\theta\) and \(\dd\Omega\approx2\pi\theta\,\dd\theta\). The last integral is ½. You can also see it without Bessel functions from step 3 of the optical theorem proof: \(F=-1\) inside the disc gives \(2\pi\int_0^Rb\,\dd b=\pi R^2\).</span></li>
+<li>\[ \frac{4\pi}k\mathrm{Im}f_{\text{shad}}(0)=\frac{4\pi}{k}\cdot\frac{(kR)^2}{2k}=2\pi R^2 \]<span>(6.184). The forward amplitude is pure imaginary and equals the full total, both discs, as the optical theorem demands. The reflection part averages to zero there.</span></li>
+</ol>
+<p>\(iRJ_1(kR\theta)/\theta\) is the pattern of light behind a round hole of radius \(R\) (Fraunhofer diffraction). A disc and a hole of the same size give the same pattern outside the beam, because together they are the undisturbed beam.</p>
+
+<figure id="split">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Hard ball. Red: the exact sum over partial waves. Blue dashed: the shadow wave (6.179) alone. The horizontal line is the marble value \(R^2/4\). Near \(\theta=0\) the shadow is everything, and at larger angles the reflection takes over. Raise \(kR\): the peak grows taller and narrower, but its area stays one disc.</figcaption>
+</figure>
+<script>
+const box = K.find("#split");
+const graph = K.plot(box, { x: [0, 60], y: [-3, 3], xlabel: "angle θ, degrees", ylabel: "log₁₀ of the cross section per solid angle, in R²", height: 320 });
+const say = box.querySelector(".readout");
+const ladder = (first, second, x, top) => Array.from({ length: top - 1 }, (_, i) => i + 1).reduce((list, l) => { list.push((2 * l + 1) / x * list[l] - list[l - 1]); return list; }, [first, second]);
+const J1 = x => Array.from({ length: 60 }, (_, i) => Math.PI * (i + 0.5) / 60).reduce((sum, p) => sum + Math.cos(p - x * Math.sin(p)), 0) / 60;
+const draw = x => {
+  const top = Math.ceil(x + 12), s = Math.sin(x), c = Math.cos(x);
+  const j = ladder(s / x, s / x ** 2 - c / x, x, top), n = ladder(-c / x, -c / x ** 2 - s / x, x, top);
+  const shift = j.map((value, l) => Math.atan(value / n[l]));
+  const terms = shift.map((d, l) => K.c.polar((2 * l + 1) * Math.sin(d) / x, d));
+  const exact = deg => {
+    const mu = Math.cos(deg * Math.PI / 180);
+    const P = terms.reduce((list, _, l) => { list.push(l === 0 ? 1 : l === 1 ? mu : ((2 * l - 1) * mu * list[l - 1] - (l - 1) * list[l - 2]) / l); return list; }, []);
+    return Math.log10(K.c.abs2(terms.reduce((sum, term, l) => [sum[0] + term[0] * P[l], sum[1] + term[1] * P[l]], [0, 0])) + 1e-9);
+  };
+  const shadow = deg => { const angle = Math.max(1e-4, deg * Math.PI / 180); return 2 * Math.log10(Math.abs(J1(x * angle) / angle) + 1e-6); };
+  graph.clear().line(() => Math.log10(0.25), "var(--soft)", 2).line(shadow, "var(--blue)", 2, "6 5").line(exact, "var(--red)")
+    .text(59.5, 2.6, "red: exact, blue: shadow wave", "var(--ink)", "end").text(59.5, -0.3, "marble", "var(--soft)", "end");
+  const total = 4 / x ** 2 * shift.reduce((sum, d, l) => sum + (2 * l + 1) * Math.sin(d) ** 2, 0);
+  say.textContent = `kR = ${x}. Exact total: ${total.toFixed(2)} πR². First dark ring of the shadow wave at ${(3.832 / x * 180 / Math.PI).toFixed(1)}°.`;
+};
+K.slider(box, { label: "kR", min: 2, max: 40, step: 1, value: 15 }, draw);
+draw(15);
+</script>
+<p>The approach to 2 is slow: at \(kR=100\) the exact total is still 2.09 (section 6.4). The rim of the ball, where \(l\approx kR\), is neither hit nor missed.</p>
+
+<h2>Check it in numpy</h2>
+<p>A ball that pulls, with \(kR=20\). The total cross section three ways: the eikonal integral, the exact partial-wave sum, and Born. For this shape the eikonal integral has a closed form, \(2-\frac4\rho\sin\rho+\frac4{\rho^2}(1-\cos\rho)\) discs, with \(\rho=2\Delta(0)\). In optics it is known as van de Hulst's formula for small clear particles.</p>
+<pre class="py">import numpy as np
+
+def ladder(l_max, x):                         # j_l and n_l for l = 0 .. l_max
+    j = [np.sin(x) / x, np.sin(x) / x**2 - np.cos(x) / x]
+    n = [-np.cos(x) / x, -np.cos(x) / x**2 - np.sin(x) / x]
+    for l in range(1, l_max):
+        j.append((2 * l + 1) / x * j[l] - j[l - 1])
+        n.append((2 * l + 1) / x * n[l] - n[l - 1])
+    return np.array(j), np.array(n)
+
+k, R, l = 20.0, 1.0, np.arange(31)
+slope = lambda f, x: l * f[:31] / x - f[1:32]  # f_l' = l f_l / x - f_(l+1)
+b = (np.arange(20000) + 0.5) / 20000
+print("rho   eikonal  formula  exact   Born    (all in pi R^2)")
+for rho in (0.5, 2.0, 4.0, 8.0):
+    F = np.exp(1j * rho * np.sqrt(1 - b**2)) - 1
+    eikonal = 2 * np.sum(b * abs(F)**2) / b.size
+    formula = 2 - 4 / rho * np.sin(rho) + 4 / rho**2 * (1 - np.cos(rho))
+    U = rho * k                                # 2m|V0|/hbar^2
+    K = np.sqrt(k**2 + U)
+    (ji, _), (jo, no) = ladder(32, K), ladder(32, k)
+    beta = K * slope(ji, K) / ji[:31]
+    tan = (k * slope(jo, k) - beta * jo[:31]) / (k * slope(no, k) - beta * no[:31])
+    exact = 4 / k**2 * np.sum((2 * l + 1) * tan**2 / (1 + tan**2))
+    q = (np.arange(40000) + 0.5) * 2 * k / 40000
+    born = 2 / k**2 * np.sum((U * (np.sin(q) - q * np.cos(q)) / q**3)**2 * q) * 2 * k / 40000
+    print(f"{rho:3}   {eikonal:.3f}    {formula:.3f}    {exact:.3f}   {born:.3f}")</pre>
+<pre class="out">rho   eikonal  formula  exact   Born    (all in pi R^2)
+0.5   0.123    0.123    0.123   0.125
+2.0   1.598    1.598    1.616   1.999
+4.0   3.170    3.170    3.432   7.995
+8.0   1.577    1.577    1.767   31.979</pre>
+<p>Born is fine only for the weakest ball and then runs away. The eikonal result stays within about ten percent of the exact one, even for a ball that turns the wave by more than a full turn.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Find \(\Delta(b)\) for a ball: \(V=V_0\) for \(r\lt R\).</summary><p>The line at distance \(b\) is inside for a length \(2\sqrt{R^2-b^2}\). So \(\Delta(b)=-\frac{mV_0}{k\hbar^2}\sqrt{R^2-b^2}\) for \(b\lt R\) and 0 outside. If \(V_0\lt0\), \(\Delta\gt0\): the arrow gains turns.</p></details>
+<details class="ex"><summary>Show that for a small phase, (6.167) becomes the Born approximation at small angles.</summary><p>\(e^{2i\Delta}-1\approx2i\Delta\), so \(f\approx2k\int b\,\dd b\,J_0(kb\theta)\Delta(b)=-\frac{m}{\hbar^2}\int b\,\dd b\,J_0(kb\theta)\int V\dd z\). Write \(2\pi J_0\) as the ring integral (6.165): \(f=-\frac{m}{2\pi\hbar^2}\int\dd^3x\,e^{-i\vb k'\cdot\vb b}V\). That is (6.72) with \(\vb q\) sideways and \(q\approx k\theta\).</p></details>
+<details class="ex"><summary>A drop of fog has radius 5 µm. How wide is its forward diffraction peak for green light, \(\lambda=0.55\) µm?</summary><p>\(kR=2\pi\cdot5/0.55\approx57\). The first dark ring is at \(\theta=3.83/57\approx0.067\) rad, about 3.8°. The moon is 0.5° wide, so you see a coloured disc of several degrees around it, the lunar corona.</p></details>
+<details class="ex"><summary>A black disc absorbs everything that hits it. What are its absorbed area and its scattered area?</summary><p>Behind it the wave is zero for \(b\lt R\), so replace \(e^{2i\delta_l}\) by 0: \(F=-1\). There is no reflection part. Absorbed: \(\pi R^2\). Scattered: \(2\pi\int_0^Rb\,\dd b\,|F|^2=\pi R^2\), the shadow wave. Total \(2\pi R^2\) again. Something that only absorbs still has to scatter, because it throws a shadow.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: a large ball stands in a beam. Why does it remove two times its own area, and where can you find the second half of the missing particles?</p>
+<p class="where">Book problem to try next: 6.8 (phase shifts by straight lines for a Gaussian and a Yukawa potential), page 426.</p>
