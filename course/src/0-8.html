@@ -1,0 +1,194 @@
+<p class="lead">Any curve is a sum of pure waves. The Fourier transform is the list of how much of each wave you need, and it is the same information as the curve. A narrow curve needs many different waves, and a pure wave is spread out everywhere. In quantum mechanics that trade-off is the uncertainty principle.</p>
+
+<aside><p>You need: a function as a vector with inner products from <a href="#0-3">lesson 0.3</a>, the Gaussian integral from <a href="#0-6">lesson 0.6</a>, and \(e^{ikx}\) from <a href="#0-2">lesson 0.2</a>.</p></aside>
+
+<h2>Fourier series: a basis made of waves</h2>
+<p>Take curves that repeat after a length \(L\). The waves that fit are \(e^{ik_nx}\) with \(k_n=2\pi n/L\) and \(n\) any whole number. The number \(k\) is the <strong>wave number</strong>: radians of turn per metre.</p>
+<div class="eq"><div>\[ f(x)=\sum_{n=-\infty}^{\infty}c_n\,e^{ik_nx},\qquad c_n=\frac1L\int_0^L e^{-ik_nx}f(x)\,\dd x \]</div><small>used in 2.5,<br>(2.210)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For a sound</th></tr>
+<tr><td>\(f(x)\)</td><td>the curve</td><td>air pressure over one period</td></tr>
+<tr><td>\(e^{ik_nx}\)</td><td>a pure wave with \(n\) turns per period</td><td>overtone number \(n\)</td></tr>
+<tr><td>\(c_n\)</td><td>how much of it, with its phase; a complex number</td><td>the loudness of that overtone</td></tr>
+</table>
+<ol class="derive">
+<li>\[ \frac1L\int_0^Le^{-ik_mx}\,e^{ik_nx}\,\dd x=\frac1L\int_0^Le^{2\pi i(n-m)x/L}\,\dd x \]<span>The inner product of two waves, with the star on the first.</span></li>
+<li>\[ =\delta_{nm} \]<span>If \(n=m\) the integrand is 1. If not, the arrow makes \(n-m\) complete turns, and over complete turns it averages to zero. So the waves are orthogonal.</span></li>
+<li>\[ \frac1L\int_0^Le^{-ik_mx}f(x)\,\dd x=\sum_nc_n\delta_{nm}=c_m \]<span>Take the inner product of the sum with wave number \(m\). Only one term is left. This is \(c_i=\braket{e_i}\alpha\) again.</span></li>
+</ol>
+<p>That every reasonable curve can be built this way (completeness) is a theorem. It is proved in books on Fourier analysis and we take it as given.</p>
+<dl class="read">
+<dt>In words</dt><dd>To find how much of a wave is in the curve, multiply by the wave turned backwards and average. The matching part stops turning and adds up. Everything else cancels.</dd>
+<dt>Physically</dt><dd>For a wave function, \(k\) means momentum \(p=\hbar k\). The \(c_n\) are the amplitudes for the different momenta.</dd>
+<dt>Experiment</dt><dd>A prism or a grating sorts light by wave number. The brightness at each place is \(|c|^2\).</dd>
+<dt>Everyday</dt><dd>The bars of a music equaliser, and MP3 and JPEG files, which store close relatives of the \(c_n\) and drop those you would not notice.</dd>
+</dl>
+
+<h3>Worked case: a square wave</h3>
+<ol class="derive">
+<li>\[ f(x)=+1\ \text{for}\ 0&lt;x&lt;\tfrac L2,\qquad f(x)=-1\ \text{for}\ \tfrac L2&lt;x&lt;L \]<span>The hardest shape for smooth waves: it has jumps.</span></li>
+<li>\[ c_n=\frac1L\left[\int_0^{L/2}e^{-ik_nx}\dd x-\int_{L/2}^Le^{-ik_nx}\dd x\right] \]<span>The formula, split where \(f\) changes sign.</span></li>
+<li>\[ =\frac{1}{-ik_nL}\Big[\big(e^{-i\pi n}-1\big)-\big(1-e^{-i\pi n}\big)\Big]=\frac{2(1-e^{-i\pi n})}{ik_nL} \]<span>Integrate each exponential. \(k_nL/2=\pi n\) and \(e^{-2\pi in}=1\).</span></li>
+<li>\[ c_n=\frac{2}{i\pi n}\ (n\ \text{odd}),\qquad c_n=0\ (n\ \text{even}) \]<span>\(e^{-i\pi n}\) is \(-1\) for odd and \(+1\) for even \(n\), and \(k_nL=2\pi n\). For \(n=0\) the formula for \(c_n\) is the plain average, which is 0.</span></li>
+<li>\[ f(x)=\frac4\pi\Big[\sin k_1x+\tfrac13\sin3k_1x+\tfrac15\sin5k_1x+\cdots\Big] \]<span>Pair \(n\) with \(-n\): \(\tfrac{2}{i\pi n}(e^{ik_nx}-e^{-ik_nx})=\tfrac4{\pi n}\sin k_nx\).</span></li>
+</ol>
+
+<figure id="square">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Add waves one at a time. The sum hugs the square wave more and more closely. The small overshoot next to each jump gets narrower but never lower; it is called the Gibbs phenomenon. Sharp features need high wave numbers.</figcaption>
+</figure>
+<script>
+const box = K.find("#square");
+const picture = K.plot(box, { x: [0, 2], y: [-1.5, 1.7], xlabel: "x / L", ylabel: "f(x)", height: 300 });
+const say = box.querySelector(".readout");
+const draw = count => {
+  const odd = Array.from({ length: count }, (_, i) => 2 * i + 1);
+  const sum = x => 4 / Math.PI * odd.reduce((total, n) => total + Math.sin(2 * Math.PI * n * x) / n, 0);
+  const fine = Array.from({ length: 1601 }, (_, i) => [i / 800, sum(i / 800)]);
+  picture.clear().line([[0, 1], [0.5, 1], [0.5, -1], [1, -1], [1, 1], [1.5, 1], [1.5, -1], [2, -1]], "var(--soft)", 2)
+    .line(x => 4 / Math.PI * Math.sin(2 * Math.PI * odd.at(-1) * x) / odd.at(-1), "var(--gold)", 2).line(fine, "var(--red)", 3)
+    .text(0.02, 1.45, "sum", "var(--red)").text(0.2, 1.45, "newest wave", "var(--gold)");
+  say.textContent = `${count} wave${count > 1 ? "s" : ""}, the newest with ${odd.at(-1)} turn${odd.at(-1) > 1 ? "s" : ""} per period`;
+};
+K.slider(box, { label: "Waves added", min: 1, max: 40, step: 1, value: 3 }, draw);
+draw(3);
+</script>
+
+<h2>Fourier transform: let the period grow without limit</h2>
+<p>A single bump never repeats. Treat it as a curve with a huge period \(L\). The allowed \(k_n\) then lie closer and closer together, and the sum becomes an integral.</p>
+<div class="eq"><div>\[ \begin{aligned} f(x)&=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty\phi(k)\,e^{ikx}\,\dd k\\ \phi(k)&=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty f(x)\,e^{-ikx}\,\dd x \end{aligned} \]</div><small>used in 1.7,<br>(1.266a), (1.266b)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(f(x)\)</td><td>the curve as a function of place</td></tr>
+<tr><td>\(\phi(k)\)</td><td>the same curve described by its waves: the amount per unit of wave number</td></tr>
+<tr><td>\(1/\sqrt{2\pi}\)</td><td>a bookkeeping factor, shared equally so that both lines look alike</td></tr>
+</table>
+<ol class="derive">
+<li>\[ \Delta k=k_{n+1}-k_n=\frac{2\pi}L \]<span>The spacing of the allowed wave numbers.</span></li>
+<li>\[ \phi(k_n)=\frac{L}{\sqrt{2\pi}}\,c_n \]<span>Define \(\phi\) by rescaling \(c_n\), because each single \(c_n\) shrinks like \(1/L\) as the waves get more numerous. With the formula for \(c_n\) this is the second line of the pair.</span></li>
+<li>\[ f(x)=\sum_nc_ne^{ik_nx}=\sum_n\frac{\sqrt{2\pi}}L\,\phi(k_n)\,e^{ik_nx} \]<span>Put it into the series.</span></li>
+<li>\[ =\frac1{\sqrt{2\pi}}\sum_n\phi(k_n)\,e^{ik_nx}\,\Delta k\ \to\ \frac1{\sqrt{2\pi}}\int\phi(k)\,e^{ikx}\,\dd k \]<span>Use \(\tfrac{\sqrt{2\pi}}L=\tfrac{\Delta k}{\sqrt{2\pi}}\). A sum of value × small width is an integral.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Forward: ask for the amount of every wave. Backward: add the waves up again. Nothing is lost either way.</dd>
+<dt>Physically</dt><dd>\(|f(x)|^2\) gives the chances for position and \(|\phi|^2\) those for momentum. They are two views of one state, like components in two bases. The book puts \(p=\hbar k\), and then the factor is \(1/\sqrt{2\pi\hbar}\).</dd>
+<dt>Experiment</dt><dd>The light pattern far behind a slit is the squared Fourier transform of the slit's shape. Narrow the slit and the pattern becomes wider.</dd>
+<dt>Everyday</dt><dd>A song as a waveform or as a list of notes: two descriptions of the same thing. Your inner ear does roughly this analysis, with different places responding to different pitches.</dd>
+</dl>
+
+<h2>A derivative becomes a multiplication</h2>
+<div class="eq"><div>\[ \dv fx\ \longleftrightarrow\ ik\,\phi(k) \]</div><small>used in 1.7, (1.249)</small></div>
+<p>Differentiate the first line of the pair under the integral. Each \(e^{ikx}\) gives \(ik\,e^{ikx}\), so the derivative of \(f\) has the transform \(ik\,\phi(k)\). Multiply by \(-i\hbar\): the operation \(-i\hbar\,\dv{}x\) corresponds to multiplying by \(\hbar k=p\). So the strange-looking rule "momentum is \(-i\hbar\) times a derivative" says: split the state into waves and multiply each by its own momentum. The waves are the eigenvectors of the derivative: \(-i\hbar\dv{}xe^{ikx}=\hbar k\,e^{ikx}\).</p>
+
+<h2>The delta function: an infinitely sharp spike with area 1</h2>
+<div class="eq"><div>\[ \int_{-\infty}^\infty f(x)\,\delta(x-x_0)\,\dd x=f(x_0) \]</div><small>used in 1.6,<br>(1.184), (1.234)</small></div>
+<table>
+<tr><th></th><th>Discrete</th><th>Continuous</th></tr>
+<tr><td>symbol</td><td>\(\delta_{ij}\)</td><td>\(\delta(x-x_0)\)</td></tr>
+<tr><td>what it does</td><td>\(\sum_jf_j\delta_{ij}=f_i\)</td><td>picks the value at \(x_0\) out of an integral</td></tr>
+<tr><td>its value where the two agree</td><td>1</td><td>not a number: "infinite"</td></tr>
+<tr><td>unit</td><td>none</td><td>1/unit of \(x\), because \(\delta(x)\,\dd x\) is a pure number</td></tr>
+</table>
+<p>No ordinary function does this. Think of a bell curve of area 1 and width \(\sigma\), and make \(\sigma\) far smaller than any detail of \(f\). Under the integral \(f\) is then constant across the bell, so it comes out as \(f(x_0)\) times the area, 1. That is all the delta function means. It makes sense only inside an integral.</p>
+<dl class="read">
+<dt>In words</dt><dd>Multiply by the spike and integrate: you read off the function at the spike.</dd>
+<dt>Physically</dt><dd>It is the density of something located at one exact point. No real state is that sharp. It is a limit that makes formulas short.</dd>
+<dt>Experiment</dt><dd>No detector has zero width. Results are always averages over a small region, and that is why the limit does no harm.</dd>
+<dt>Everyday</dt><dd>A hammer blow: very large force, very short time, and only force × time matters.</dd>
+</dl>
+<p>Two rules. Stretching: \(\delta(ax)=\tfrac1{|a|}\delta(x)\), since squeezing the spike by \(a\) divides its area by \(|a|\). Derivative: \(\int f(x)\,\delta'(x)\,\dd x=-f'(0)\), from integration by parts with no edge term. The book needs the second in (1.250).</p>
+
+<h3>All waves with equal weight make a spike</h3>
+<div class="eq"><div>\[ \int_{-\infty}^\infty e^{ikx}\,\dd k=2\pi\,\delta(x) \]</div><small>used in 1.7, (1.263)</small></div>
+<ol class="derive">
+<li>\[ \int_{-\infty}^\infty e^{ikx-\epsilon k^2}\,\dd k \]<span>The bare integral does not settle down, because the arrows never shrink. So fade out very large \(k\) gently, with a tiny \(\epsilon>0\), and remove it at the end.</span></li>
+<li>\[ =\sqrt{\frac\pi\epsilon}\;e^{-x^2/4\epsilon} \]<span>The Gaussian integral of lesson 0.6 with \(a=\epsilon\) and \(b=ix\), so \(b^2=-x^2\).</span></li>
+<li>\[ =2\pi\cdot\frac1{\sqrt{2\pi}\,\sigma}\,e^{-x^2/2\sigma^2},\qquad\sigma=\sqrt{2\epsilon} \]<span>Compare exponents: \(4\epsilon=2\sigma^2\). And \(2\pi/(\sqrt{2\pi}\sqrt{2\epsilon})=\sqrt{\pi/\epsilon}\). So it is \(2\pi\) times a bell of area 1.</span></li>
+<li>\[ \to\ 2\pi\,\delta(x)\quad\text{as }\epsilon\to0 \]<span>The bell gets infinitely narrow and keeps its area.</span></li>
+</ol>
+<p>Picture it: at \(x=0\) all arrows \(e^{ikx}\) point the same way and add up. At any other \(x\) they point in all directions and cancel.</p>
+
+<h2>Narrow here means wide there</h2>
+<p>Take a bell-shaped wave packet with a carrier wave \(k_0\), the book's favourite example: \(f(x)=\dfrac{1}{\pi^{1/4}\sqrt d}\,e^{ik_0x-x^2/2d^2}\), equation (1.267).</p>
+<ol class="derive">
+<li>\[ \phi(k)=\frac1{\sqrt{2\pi}}\frac1{\pi^{1/4}\sqrt d}\int e^{-x^2/2d^2-i(k-k_0)x}\,\dd x \]<span>The definition of the transform. Combine the exponents.</span></li>
+<li>\[ =\frac1{\sqrt{2\pi}}\frac1{\pi^{1/4}\sqrt d}\cdot\sqrt{2\pi}\,d\;e^{-(k-k_0)^2d^2/2} \]<span>The Gaussian integral with \(a=1/2d^2\) and \(b=-i(k-k_0)\): \(\sqrt{\pi/a}=\sqrt{2\pi}\,d\) and \(b^2/4a=-(k-k_0)^2d^2/2\).</span></li>
+<li>\[ =\frac{\sqrt d}{\pi^{1/4}}\,e^{-(k-k_0)^2d^2/2} \]<span>Again a bell, centred on the carrier \(k_0\), and with width \(1/d\) where \(f\) had \(d\).</span></li>
+<li>\[ |f|^2\propto e^{-x^2/d^2}\Rightarrow\sigma_x=\frac d{\sqrt2},\qquad|\phi|^2\propto e^{-(k-k_0)^2d^2}\Rightarrow\sigma_k=\frac1{\sqrt2\,d} \]<span>Compare the squares with \(e^{-x^2/2\sigma^2}\).</span></li>
+</ol>
+<div class="eq"><div>\[ \sigma_x\,\sigma_k=\tfrac12\ \text{for a bell},\qquad\sigma_x\,\sigma_k\ge\tfrac12\ \text{for any shape} \]</div><small>used in 1.7, (1.273),<br>and 1.4, (1.146)</small></div>
+<dl class="read">
+<dt>In words</dt><dd>The spread in place times the spread in wave number is never below one half.</dd>
+<dt>Physically</dt><dd>Multiply by \(\hbar\) and use \(p=\hbar k\): \(\sigma_x\sigma_p\ge\hbar/2\), Heisenberg's uncertainty relation. It is a fact about waves. It becomes physics because momentum is the wave number. The proof for all shapes is in section 1.4, built on the Schwarz inequality from <a href="#0-3">lesson 0.3</a>.</dd>
+<dt>Experiment</dt><dd>Molecules and electrons sent through a narrow slit spread out sideways, more so for a narrower slit.</dd>
+<dt>Everyday</dt><dd>A long note has a clear pitch. A click has none. You cannot have a very short sound with an exact pitch, because pitch means counting swings and a click has no time for them.</dd>
+</dl>
+
+<figure id="tradeoff">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: the real part of the packet (blue) and \(|f|^2\) (red). Bottom: \(|\phi|^2\), the chance per unit of wave number. Make the packet narrower and the lower curve spreads. The carrier moves the lower bell sideways without changing its width.</figcaption>
+</figure>
+<script>
+const box = K.find("#tradeoff");
+const upper = K.plot(box, { x: [-8, 8], y: [-1.1, 1.3], xlabel: "x", ylabel: "place", height: 220 });
+const lower = K.plot(box, { x: [-8, 8], y: [0, 1.3], xlabel: "k", ylabel: "wave number", height: 200 });
+const say = box.querySelector(".readout");
+const draw = () => {
+  const d = width.value, k0 = carrier.value, height = 1 / (Math.PI ** 0.25 * Math.sqrt(d));
+  const f = x => height * Math.exp(-x * x / (2 * d * d));
+  const phi2 = k => d / Math.sqrt(Math.PI) * Math.exp(-((k - k0) ** 2) * d * d);
+  upper.clear().line(x => f(x) * Math.cos(k0 * x), "var(--blue)", 2).area(x => f(x) ** 2).line(x => f(x) ** 2, "var(--red)", 3);
+  lower.clear().area(phi2, "var(--gold)").line(phi2, "var(--gold)", 3);
+  say.textContent = `spread in x: ${(d / Math.SQRT2).toFixed(2)}, spread in k: ${(1 / (Math.SQRT2 * d)).toFixed(2)}, product: 0.50`;
+};
+const width = K.slider(box, { label: "Width d", min: 0.45, max: 2.2, step: 0.05, value: 1.5, format: v => v.toFixed(2) }, () => draw());
+const carrier = K.slider(box, { label: "Carrier k₀", min: 0, max: 5, step: 0.1, value: 3, format: v => v.toFixed(1) }, () => draw());
+draw();
+</script>
+<p>The same holds for time and frequency, \(e^{-i\omega t}\) in place of \(e^{ikx}\). A pulse lasting \(\Delta t\) contains a range of frequencies of about \(1/\Delta t\). That is the content of (2.74), \(\Delta t\,\Delta E\simeq\hbar\).</p>
+
+<h2>Total chance is the same in both views</h2>
+\[ \int|f(x)|^2\,\dd x=\int|\phi(k)|^2\,\dd k \]
+<p>Write \(f\) and \(f^*\) as integrals over \(k\) and \(k'\). The \(x\) integral of \(e^{i(k-k')x}/2\pi\) is \(\delta(k-k')\), which removes one of the two \(k\) integrals and leaves \(|\phi|^2\). A Fourier transform is a change of orthonormal basis, so it keeps the length of the vector. In the language of <a href="#0-4">lesson 0.4</a>, it is unitary.</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+x = np.linspace(-20, 20, 4001); dx = x[1] - x[0]
+k = np.linspace(-12, 12, 1201); dk = k[1] - k[0]
+
+d, k0 = 0.8, 3.0
+f = np.exp(1j * k0 * x - x**2 / (2 * d**2)) / (np.pi**0.25 * np.sqrt(d))
+waves = np.exp(-1j * np.outer(k, x)) / np.sqrt(2 * np.pi)   # change of basis
+phi = waves @ f * dx
+
+def spread(axis, density, step):
+    mean = (axis * density).sum() * step
+    return np.sqrt(((axis - mean)**2 * density).sum() * step)
+print("total:", round((abs(f)**2).sum() * dx, 6), round((abs(phi)**2).sum() * dk, 6))
+sx, sk = spread(x, abs(f)**2, dx), spread(k, abs(phi)**2, dk)
+print("spreads:", round(sx, 4), round(sk, 4), " product:", round(sx * sk, 4))
+print("rebuilt:", np.allclose(waves.conj().T @ phi * dk, f, atol=1e-6))
+
+# a narrow bell acts like a delta function: it reads off cos(1)
+s = 0.03
+bell = np.exp(-(x - 1)**2 / (2 * s**2)) / (np.sqrt(2 * np.pi) * s)
+print("sifted:", round((np.cos(x) * bell).sum() * dx, 4))
+print("cos(1):", round(np.cos(1), 4))</pre>
+<pre class="out">total: 1.0 1.0
+spreads: 0.5657 0.8839  product: 0.5
+rebuilt: True
+sifted: 0.5401
+cos(1): 0.5403</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Evaluate \(\int_{-\infty}^\infty x^2\,\delta(x-3)\,\dd x\) and \(\int_{-\infty}^\infty\cos x\;\delta(2x)\,\dd x\).</summary><p>The first reads off \(x^2\) at 3: 9. In the second \(\delta(2x)=\tfrac12\delta(x)\), so the result is \(\tfrac12\cos0=\tfrac12\).</p></details>
+<details class="ex"><summary>Find the transform of a box: \(f=1/\sqrt a\) for \(|x|&lt;a/2\), zero outside. Where is its first zero, and what does that mean for a slit?</summary>
+<p>\(\phi=\tfrac1{\sqrt{2\pi a}}\int_{-a/2}^{a/2}e^{-ikx}\dd x=\tfrac1{\sqrt{2\pi a}}\cdot\tfrac{2\sin(ka/2)}k\). It is zero first at \(ka/2=\pi\), so \(k=2\pi/a\). A particle passing a slit of width \(a\) gets sideways wave numbers of that size. With forward wave number \(2\pi/\lambda\) the dark edge lies at an angle whose sine is \(\lambda/a\), the standard single-slit formula.</p></details>
+<details class="ex"><summary>What is the transform of a shifted curve \(f(x-s)\)?</summary><p>\(\tfrac1{\sqrt{2\pi}}\int f(x-s)e^{-ikx}\dd x\). Put \(u=x-s\): \(e^{-iks}\) comes out and leaves \(\phi(k)\). So the result is \(e^{-iks}\phi(k)\): each wave is turned by an angle proportional to its \(k\), and no \(|\phi|^2\) changes. With \(k=p/\hbar\) the factor is \(e^{-ips/\hbar}\), the translation operator of section 1.6.</p></details>
+<details class="ex"><summary>In three dimensions, find \(\int\dd^3x\,e^{-i\vb q\cdot\vb x}\,\dfrac{e^{-\mu r}}r\). Section 6.3 needs this for scattering.</summary>
+<p>Measure \(\theta\) from the direction of \(\vb q\), so \(\vb q\cdot\vb x=qr\cos\theta\), and put \(w=\cos\theta\), \(\dd w=-\sin\theta\,\dd\theta\). The angles give \(2\pi\int_{-1}^1e^{-iqrw}\dd w=2\pi\cdot\tfrac{2\sin qr}{qr}\). With \(r^2\dd r\) and \(\tfrac{e^{-\mu r}}r\) this leaves \(\tfrac{4\pi}q\int_0^\infty e^{-\mu r}\sin qr\,\dd r\).</p>
+<p>The last integral is the imaginary part of \(\int_0^\infty e^{-(\mu-iq)r}\dd r=\tfrac1{\mu-iq}=\tfrac{\mu+iq}{\mu^2+q^2}\), that is \(\tfrac q{\mu^2+q^2}\). The result is \(\dfrac{4\pi}{q^2+\mu^2}\).</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: why can a sound not be both very short and exactly in tune? Then say what plays the part of "short" and "in tune" for an electron.</p>
+<p class="where">You are ready for section 1.7. Book problem 1.20c, page 58, uses the Gaussian packet above.</p>
