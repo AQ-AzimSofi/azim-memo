@@ -42,22 +42,22 @@
 「状態は、上がこれくらい、下がこれくらいの足し算」
 = "Take the shadow on the answer's axis, and square it."
 「知りたい答えの軸に落ちた影の長さを2乗すると、その答えが出る確率になる」
-= "Equal parts up and down, with the down part a quarter turn ahead."
-「上と下は同じ大きさ。ただし、下のほうは4分の1回転進んでいる」
+= "Equal parts up and down, with the down part a quarter turn ahead." The 1/√2 is the 0.71 of scene 4.
+「上と下は同じ大きさ。ただし、下のほうは4分の1回転進んでいる」　1/√2は、シーン4で測った0.71のことです。
 = "Ask a state that is already sure, and you get its reading, with the state unharmed."
 「もともと答えが決まっている状態を測ると、その値が出て、状態は変わらない」
 = "How much it matters which question comes first."
 「AとBの順番を入れ替えると、どれくらい差が出るか」
-= "Place and momentum never share their axes. The mismatch is always this same tiny amount."
-「位置と運動量は、順番を入れ替えると必ず差が出る。その差はいつも同じで、とても小さい」
-= "The two spreads, squared and multiplied, never go below this floor."
-「2つのばらつきをそれぞれ2乗して掛けた値は、右側の値より小さくならない」
+= "Place and momentum never share their axes. The mismatch is always this same tiny amount." ħ is a constant of nature found by experiment, about 1.05 × 10⁻³⁴ J·s: 33 zeros after the decimal point.
+「位置と運動量は、順番を入れ替えると必ず差が出る。その差はいつも同じで、とても小さい」　ħは実験で分かった定数で、約1.05 × 10⁻³⁴ J·sです。小数で書くと、小数点のあとに0が33個も並びます。
+= "The two spreads, squared and multiplied, never go below this floor." The ¼ comes out of the proof, step by step in lesson 1.4.
+「2つのばらつきをそれぞれ2乗して掛けた値は、右側の値より小さくならない」　¼がどこから出てくるかは、レッスン1.4の証明で1行ずつ確かめられます。
 = Turn the state and watch both shadows. Find the arrow that is surely up. Then the one that is surely right. Then try to make <em>both</em> questions certain at once.
 スライダーで矢印を回すと、2つの影の長さが変わります。まずは上が100%になる向き、次に右が100%になる向きを探してみてください。では、<strong>両方とも100%</strong>にできるでしょうか。
 = Both parts of the state have the same length. Turn the "down" part. Your task: make left/right a coin toss too, and see what has become certain.
 上と下の成分は、どちらも同じ長さです。「下」のほうだけを回して、左右も50%ずつにしてみてください。そのとき、何が100%になっていますか。
-= Squeeze the particle into a small region and watch its momentum. Units with \(\hbar=1\). This bell shape is the best nature allows: it sits exactly on the floor.
-粒子がいる範囲を狭くすると、運動量のグラフはどうなるでしょうか。単位は \(\hbar=1\) にしてあります。この山の形のときに、2つのばらつきの積がいちばん小さくなります。
+= Squeeze the particle into a small region and watch its momentum. We count in units where \(\hbar=1\), so the floor is \(\sqrt{1/4}=0.5\). This bell shape is the best nature allows: it sits exactly on the floor.
+粒子がいる範囲を狭くすると、運動量のグラフはどうなるでしょうか。\(\hbar=1\) になる単位で数えるので、2つのばらつきの積は \(\sqrt{1/4}=0.5\) が下限です。この山の形のときに、ちょうど0.5になります。
 = See the maths behind it, four lines
 計算が気になる人はこちら（4行）
 = \[ \text{steady turning:}\quad\psi=e^{ipx/\hbar} \]<span>"Turn by an angle that grows evenly with \(x\)." The constant \(\hbar\) converts momentum into turning per metre.</span>
@@ -100,8 +100,44 @@
 「右」の矢印を、「上」と「下」のちょうど真ん中に置いてみます。すると、「右」の原子の上下を測ると半々になることも説明できます。
 = Now replay the mystery. The atom starts as “up”. We find it “right”: <strong>the arrow is now that arrow</strong>, and it has a down part again.
 さっきの実験をこの図で見直してみましょう。最初は「上」です。測って「右」と出ると、<strong>矢印そのものが「右」に変わります。</strong>だから、なかったはずの「下」の成分がまた出てくるんです。
-= “Right” must give 50% up and 50% down. Its shadows are 0.71 and 0.71.
-次は確率です。「右」の原子なら、上も下も50%になるはずです。でも、影の長さはどちらも0.71です。
+= What do we mean by a shadow? Shine a light straight onto each axis. The arrow leaves a <strong>shadow</strong> on it.
+矢印に光を当ててみましょう。光が軸にまっすぐ当たると、軸の上に矢印の<strong>影</strong>ができます。
+= To measure a shadow we need a ruler. We use the arrow itself: <strong>its length is 1</strong>. Surely up means the whole arrow falls on “up”: shadow 1.
+影の長さを測りたいので、<strong>矢印の長さを1</strong>と決めて、ものさしにします。「確実に上」の矢印なら上の軸にぴったり重なるので、影も1です。
+= Quiz: now the “right” arrow. How long is its shadow on “up”? Half?
+ここでクイズです。「右」の矢印だと、上の軸にできる影の長さはいくつでしょうか。半分の0.5でしょうか。
+= Lay the shadow on the arrow and read the marks: <strong>0.71</strong>. The other shadow is just as long.
+影を起こして矢印に重ね、目盛りを読むと<strong>0.71</strong>でした。もう1つの影も同じ長さです。
+= But in the experiment, “right” atoms were <strong>50%</strong> up and 50% down. A shadow is 0.71, not 0.5.
+ところが実験では、「右」の原子は上も下も<strong>50%</strong>でした。影の0.71とは合いません。
+= shadow 1 = 100% up
+影が1 = 上が100%
+= length 1
+長さ1
+= shadow
+影
+= 4 triangles = 1 × 1 = 1
+三角形4つ = 1 × 1 = 1
+= 2 triangles = 0.5
+三角形2つ = 0.5
+= What do we know?
+分かっていることは？
+= The arrow has length 1, and the two shadows are equally long, because “right” is exactly halfway.
+矢印の長さは1です。「右」は上と下のちょうど真ん中なので、2つの影は同じ長さになります。
+= How big is the square on the arrow?
+矢印を1辺にした正方形の面積は？
+= 1 × 1 = 1. It is made of 4 equal triangles.
+1 × 1 = 1です。この正方形は、同じ三角形4つでできています。
+= How big is the square on a shadow?
+影を1辺にした正方形の面積は？
+= It is made of 2 of the same triangles, so it is half: 0.5.
+同じ三角形2つでできています。だから半分の0.5です。
+= Which number times itself is 0.5?
+2回かけて0.5になる数は？
+= 0.7 × 0.7 = 0.49 is slightly too small. 0.71 × 0.71 = 0.50. Exactly, it is √0.5, also written 1/√2 = 0.7071…
+0.7 × 0.7 = 0.49だと少し足りません。0.71 × 0.71なら約0.50です。正確には√0.5で、1/√2 = 0.7071…とも書きます。
+= The shadow is 0.71 long. It is not something to know by heart: it follows from the arrow being 1.
+影の長さは0.71になります。覚えておく数字ではなく、矢印の長さを1と決めたことから出てくる数字です。
 = Use the shadows as chances? They add up to 141%. Nonsense.
 影の長さをそのまま確率にすると、足して141%になってしまいます。100%を超えるのはおかしいですよね。
 = Draw a square on each shadow. Each area is 0.5. That is the 50% we needed!
@@ -116,8 +152,8 @@
 「前」も、上と下の真ん中に置きたいところです。でも、真ん中の線は2本とも<strong>右と左で埋まっています。</strong>もう置く場所がありません。
 = The way out: keep both parts the same length, but let one of them <strong>turn</strong>. A quarter turn is called <em>i</em>.
 そこで、長さはそのままで、片方の成分を<strong>回転させる</strong>ことにします。この4分の1回転が、虚数の <em>i</em> です。
-= What did each magnet need? <strong>Axes</strong>, and a <strong>reading</strong> on each axis. That is all a question is.
-ここまでの測定に必要だったのは、<strong>どの軸で測るか</strong>と、<strong>その軸でどんな値が出るか</strong>だけでした。
+= What did each magnet need? <strong>Axes</strong>, and a <strong>reading</strong> on each. Let us simply agree: up reads +1, down reads −1.
+ここまでの測定に必要だったのは、<strong>どの軸で測るか</strong>と、<strong>その軸でどんな値が出るか</strong>だけでした。値は、上なら+1、下なら−1と決めておきます。
 = A matrix stores exactly that. Feed it an arrow and another arrow comes out, usually pointing elsewhere.
 この2つをまとめて書いたものが行列です。矢印に行列を掛けると別の矢印になり、たいていは向きも変わります。
 = Feed it “up”: it stays put. Reading +1. An arrow that keeps its line is an <strong>eigenvector</strong>.

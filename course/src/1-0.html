@@ -58,7 +58,7 @@ const draw = degrees => {
 K.slider(box, { label: "Turn the down part by", min: 0, max: 360, step: 5, value: 0, format: v => v + "°" }, draw);
 draw(0);
 </script><div class="eq"><div>\[ \ket{\text{front}}=\tfrac1{\sqrt2}\ket{\text{up}}+\tfrac{i}{\sqrt2}\ket{\text{down}} \]</div><small>(1.14), p. 9</small></div>
-<p class="aloud">"Equal parts up and down, with the down part a quarter turn ahead."</p>
+<p class="aloud">"Equal parts up and down, with the down part a quarter turn ahead." The 1/√2 is the 0.71 of scene 4.</p>
 
 <h2>6. A question is a matrix</h2>
 <figure id="s6"></figure>
@@ -73,7 +73,7 @@ draw(0);
 <h2>8. The same story, for place and momentum</h2>
 <figure id="s8"></figure>
 <div class="eq"><div>\[ \comm{x}{p}=i\hbar \]</div><small>(1.215), p. 43<br>one direction</small></div>
-<p class="aloud">"Place and momentum never share their axes. The mismatch is always this same tiny amount."</p>
+<p class="aloud">"Place and momentum never share their axes. The mismatch is always this same tiny amount." ħ is a constant of nature found by experiment, about 1.05 × 10⁻³⁴ J·s: 33 zeros after the decimal point.</p>
 
 <details class="ex"><summary>See the maths behind it, four lines</summary><ol class="derive">
 <li>\[ \text{steady turning:}\quad\psi=e^{ipx/\hbar} \]<span>"Turn by an angle that grows evenly with \(x\)." The constant \(\hbar\) converts momentum into turning per metre.</span></li>
@@ -85,9 +85,9 @@ draw(0);
 <h2>9. The price</h2>
 <figure id="s9"></figure>
 <div class="eq"><div>\[ \avg{(\Delta A)^2}\avg{(\Delta B)^2}\ge\tfrac14\left|\avg{\comm AB}\right|^2 \]</div><small>(1.146), p. 32</small></div>
-<p class="aloud">"The two spreads, squared and multiplied, never go below this floor."</p>
+<p class="aloud">"The two spreads, squared and multiplied, never go below this floor." The ¼ comes out of the proof, step by step in lesson 1.4.</p>
 <h3>Your turn: squeeze it</h3>
-<figure id="price"><p class="readout" aria-live="polite"></p><figcaption>Squeeze the particle into a small region and watch its momentum. Units with \(\hbar=1\). This bell shape is the best nature allows: it sits exactly on the floor.</figcaption></figure>
+<figure id="price"><p class="readout" aria-live="polite"></p><figcaption>Squeeze the particle into a small region and watch its momentum. We count in units where \(\hbar=1\), so the floor is \(\sqrt{1/4}=0.5\). This bell shape is the best nature allows: it sits exactly on the floor.</figcaption></figure>
 <script>
 const box = K.find("#price"), say = box.querySelector(".readout");
 const place = K.plot(box, { x: [-6, 6], y: [-1, 1.1], xlabel: "place", ylabel: "amplitude and chance (scaled)", height: 210 });
@@ -249,6 +249,30 @@ const squares = (degrees, grow) => {
     + `<rect x="${x}" y="${y}" width="${w}" height="${w * grow}" fill="${RED}" opacity=".45"/><rect x="${x + w}" y="${y - h}" width="${h * grow}" height="${h}" fill="${GOLD}" opacity=".45"/>`;
 };
 const tally = (red, gold, title, note) => { const x = 370, w = 170; return words(x, 78, title, INK, 17, "start") + `<rect x="${x}" y="95" width="${w * red}" height="34" fill="${RED}"/><rect x="${x + w * red}" y="95" width="${w * gold}" height="34" fill="${GOLD}"/>` + stroke(`M${x + w} 84V142`, INK, 3) + words(x + w, 162, "100%", INK, 15) + words(x, 200, note, INK, 20, "start"); };
+// The arrow is the unit of length: marks run from 0 at its tail to 1 at its tip.
+const ruler = degrees => { const [c, d] = [Math.cos(rad(degrees)), Math.sin(rad(degrees))]; return many(11, i => { const x = 200 + SIZE * c * i / 10, y = 245 - SIZE * d * i / 10, half = i % 5 ? 4 : 8; return stroke(`M${x + half * d} ${y + half * c}L${x - half * d} ${y - half * c}`, INK, 1.5); }); };
+const upMarks = words(200, 271, "0", INK, 15) + words(295, 271, "0.5", INK, 15) + words(390, 271, "1", INK, 15);
+const lamp = (x, y, along) => `<circle cx="${x}" cy="${y}" r="9" fill="${GOLD}"/>` + many(5, i => along ? stroke(`M${x + 14} ${y - 16 + 8 * i}H${x + 26}`, GOLD, 2) : stroke(`M${x - 16 + 8 * i} ${y + 14}V${y + 26}`, GOLD, 2));
+const rays = (p, down) => many(8, i => { const s = (i + 0.5) / 8, [x, y] = [200 + (tip(45)[0] - 200) * s, 245 - (245 - tip(45)[1]) * s]; return down ? stroke(`M${x} ${blend(60, y, Math.min(1, 2 * p))}V60`, GOLD, 1.5) + (p > 0.5 ? stroke(`M${x} ${y}V${blend(y, 245, 2 * p - 1)}`, SOFT, 1.5, "3 4") : "") : stroke(`M420 ${y}H${blend(420, x, Math.min(1, 2 * p))}`, GOLD, 1.5) + (p > 0.5 ? stroke(`M${x} ${y}H${blend(x, 200, 2 * p - 1)}`, SOFT, 1.5, "3 4") : ""); });
+const castShadow = t => { const down = part(t, 0, 0.45), across = part(t, 0.5, 0.95); return sheet("up", "down")
+  + (t < 0.5 ? lamp(267, 26, false) + rays(down, true) : t < 1 ? rays(across, false) : "")
+  + stroke(`M200 245H${blend(200, tip(45)[0], part(down, 0.5, 1))}`, RED, 8) + stroke(`M200 245V${blend(245, tip(45)[1], part(across, 0.5, 1))}`, GOLD, 8) + needle(45, BLUE); };
+const setUnit = t => sheet("up", "down") + stroke(`M200 245H${blend(200, 390, part(t, 0.55, 0.85))}`, RED, 12) + needle(45 * (1 - ease(part(t, 0, 0.35)))) + (t > 0.35 ? fade(part(t, 0.35, 0.5), ruler(0) + upMarks) : "")
+  + fade(part(t, 0.85, 1), words(295, 205, "shadow 1 = 100% up", RED, 19));
+const measureShadow = t => { const a = 45 * ease(part(t, 0.15, 0.6)), end = 200 + SIZE * 0.7071, [x, y] = [200 + SIZE * 0.7071 * Math.cos(rad(a)), 245 - SIZE * 0.7071 * Math.sin(rad(a))]; return sheet("up", "down") + needle(45, BLUE, 3) + ruler(45)
+  + words(320, 100, "1", INK, 16, "end") + words(252, 170, "0.5", INK, 15, "end") + stroke(`M${tip(45).join(" ")}V245`, SOFT, 1.5, "3 4") + stroke(`M200 245H${end}`, RED, 3) + stroke(`M200 245L${x} ${y}`, RED, 8)
+  + fade(part(t, 0.65, 0.8), ring(x, y, 11) + words(276, 142, "0.71", RED, 22, "end")) + fade(part(t, 0.85, 1), words(267, 270, "0.71", RED, 19) + words(188, 184, "0.71", GOLD, 19, "end") + stroke(`M200 245V${tip(45)[1]}`, GOLD, 8)); };
+// The square on the arrow holds 4 equal triangles, the square on a shadow holds 2 of them.
+const whySeventyOne = t => {
+  const s = 100, x = 130, y = 150, corner = [[x + s, y], [x, y - s], [x - s, y], [x, y + s]];
+  const triangle = (i, p, colour) => fade(p, `<path d="M${x} ${y}L${corner[i].join(" ")}L${corner[(i + 1) % 4].join(" ")}Z" fill="${colour}" opacity=".45" stroke="${INK}"/>`);
+  const u = 410, v = 200;
+  return triangle(0, 1, SOFT) + stroke(`M${x} ${y}H${x + s}`, RED, 6) + stroke(`M${x} ${y}V${y - s}`, GOLD, 6) + stroke(`M${x} ${y - s}L${x + s} ${y}`, BLUE, 5) + words(x + 62, y - 58, "1", BLUE, 22, "start")
+    + many(3, i => triangle(i + 1, part(t, 0.12 + i * 0.06, 0.18 + i * 0.06), SOFT)) + fade(part(t, 0.32, 0.38), words(x, 280, "4 triangles = 1 × 1 = 1", INK, 17))
+    + fade(part(t, 0.45, 0.5), `<path d="M${u} ${v}H${u + s}L${u} ${v - s}Z" fill="${RED}" opacity=".45" stroke="${INK}"/>`) + fade(part(t, 0.52, 0.57), `<path d="M${u + s} ${v}V${v - s}H${u}Z" fill="${RED}" opacity=".45" stroke="${INK}"/>`)
+    + fade(part(t, 0.45, 0.5), stroke(`M${u} ${v}H${u + s}`, RED, 6) + words(u + s / 2, v + 26, "shadow", RED, 17)) + fade(part(t, 0.6, 0.66), words(u + s / 2, 280, "2 triangles = 0.5", RED, 17))
+    + fade(part(t, 0.75, 0.82), words(u + s / 2, 40, "? × ? = 0.5", INK, 20)) + fade(part(t, 0.88, 0.94), words(u + s / 2, 72, "0.71 × 0.71 ≈ 0.5", RED, 20)) + fade(part(t, 0.95, 1), ring(u + s / 2, v + 20, 25));
+};
 const whyFull = t => {
   const a = 78, b = 45, x = 330, y = 160, grow = ease(part(t, 0.35, 0.55)), whole = ease(part(t, 0.55, 0.7));
   return meter(60, 135, false, INK) + many(8, i => { const p = ease(part(t, i * 0.02, 0.15 + i * 0.02)), up = i % 2 === 0, slot = Math.floor(i / 2); return p === 0 ? "" : pointer(blend(60, 118 + slot * 22, p), blend(135, up ? 85 : 185, p), up ? 90 : -90); })
@@ -259,9 +283,15 @@ const whyFull = t => {
     + fade(part(t, 0.8, 0.88), words(555, 60, "up² + down² = 1²", INK, 18)) + fade(part(t, 0.9, 0.97), words(555, 94, "= 100%", RED, 24));
 };
 K.story("#s4", { label: "Squares on the two shadows always add to one", steps: [
-  { say: "“Right” must give 50% up and 50% down. Its shadows are 0.71 and 0.71.", secs: 2, draw: t => fade(ease(t), squares(45, 0)) + words(135, 178, "0.71", RED, 17) + words(205, 112, "0.71", GOLD, 17, "start") },
-  { say: "Use the shadows as chances? They add up to 141%. Nonsense.", secs: 2, draw: t => squares(45, 0) + tally(0.707 * ease(t), 0.707 * ease(t), "shadows added", `${Math.round(141 * ease(t))}%`) },
-  { say: "Draw a square on each shadow. Each area is 0.5. That is the 50% we needed!", secs: 2.5, draw: t => squares(45, ease(t)) + tally(0.5 * ease(t), 0.5 * ease(t), "squares added", `${Math.round(100 * ease(t))}%`) },
+  { say: "What do we mean by a shadow? Shine a light straight onto each axis. The arrow leaves a <strong>shadow</strong> on it.", secs: 6, draw: castShadow },
+  { say: "To measure a shadow we need a ruler. We use the arrow itself: <strong>its length is 1</strong>. Surely up means the whole arrow falls on “up”: shadow 1.", secs: 5, draw: setUnit },
+  { say: "Quiz: now the “right” arrow. How long is its shadow on “up”? Half?", secs: 1.5, draw: t => sheet("up", "down") + stroke(`M200 245H${tip(45)[0]}`, RED, 8) + stroke(`M${tip(45).join(" ")}V245`, SOFT, 1.5, "3 4") + needle(45, BLUE) + words(267, 271, "?", RED, 24) + words(345, 95, "length 1", BLUE, 18, "start") },
+  { why: [["What do we know?", "The arrow has length 1, and the two shadows are equally long, because “right” is exactly halfway."], ["How big is the square on the arrow?", "1 × 1 = 1. It is made of 4 equal triangles."], ["How big is the square on a shadow?", "It is made of 2 of the same triangles, so it is half: 0.5."], ["Which number times itself is 0.5?", "0.7 × 0.7 = 0.49 is slightly too small. 0.71 × 0.71 = 0.50. Exactly, it is √0.5, also written 1/√2 = 0.7071…"], ["So", "The shadow is 0.71 long. It is not something to know by heart: it follows from the arrow being 1."]],
+    whyPicture: { height: 300, secs: 11, draw: whySeventyOne },
+    say: "Lay the shadow on the arrow and read the marks: <strong>0.71</strong>. The other shadow is just as long.", secs: 5, draw: measureShadow },
+  { say: "But in the experiment, “right” atoms were <strong>50%</strong> up and 50% down. A shadow is 0.71, not 0.5.", secs: 2.5, draw: t => squares(45, 0) + words(135, 178, "0.71", RED, 17) + words(205, 112, "0.71", GOLD, 17, "start") + fade(part(t, 0.3, 0.6), words(370, 78, "the experiment", INK, 17, "start") + gauge(382, 115, false, 0.5, RED) + words(405, 160, "50% = 0.5 ≠ 0.71", INK, 20, "start")) },
+  { say: "Use the shadows as chances? They add up to 141%. Nonsense.", secs: 2, draw: t => squares(45, 0) + tally(0.707 * ease(t), 0.707 * ease(t), "shadows added", t < 1 ? `${Math.round(141 * ease(t))}%` : "0.71 + 0.71 ≈ 1.41 = 141%") },
+  { say: "Draw a square on each shadow. Each area is 0.5. That is the 50% we needed!", secs: 2.5, draw: t => squares(45, ease(t)) + tally(0.5 * ease(t), 0.5 * ease(t), "squares added", `${Math.round(100 * ease(t))}%`) + fade(part(t, 0.6, 1), words(136, 202, "0.5", INK, 18) + words(228, 109, "0.5", INK, 18) + words(370, 240, "0.71 × 0.71 ≈ 0.5", SOFT, 17, "start")) },
   { why: [["Why must the total be 100%?", "Every atom ends up as either up or down. There is no third case."], ["Why does squaring always give 100%?", "The two shadows and the arrow form a right triangle. The arrow has length 1, so (up)² + (down)² = 1² = 1."], ["Is a total of 100% enough to prove it is right?", "Not by itself. It must also match experiments. For “right” it gives 50% and 50%, which is what we measure."], ["So", "Chance = shadow squared. It always adds up, and it matches what we see."]],
     whyPicture: { height: 280, secs: 10, draw: whyFull },
     say: "Turn the arrow any way you like. By Pythagoras the squares <strong>always</strong> fill exactly 100%.", secs: 6, draw: t => { const a = 45 + 35 * Math.sin(2 * Math.PI * t), c = Math.cos(rad(a)) ** 2; return squares(a, 1) + tally(c, 1 - c, "squares added", `${Math.round(100 * c)}% up, ${100 - Math.round(100 * c)}% down`); } },
@@ -301,7 +331,7 @@ const whyTwoSpots = t => {
     + fade(part(t, 0.82, 0.86), words(530, 134, "?", SOFT, 28)) + fade(part(t, 0.88, 0.94), cross(512, 106, 36, 36));
 };
 K.story("#s6", { label: "A matrix turns most arrows but keeps its own axes", steps: [
-  { say: "What did each magnet need? <strong>Axes</strong>, and a <strong>reading</strong> on each axis. That is all a question is.", secs: 2.5, draw: t => plane + fade(ease(t), stroke("M240 140H335", RED, 7) + stroke("M240 140V45", GOLD, 7) + words(420, 120, "up reads +1", RED, 20, "start") + words(420, 160, "down reads −1", GOLD, 20, "start")) },
+  { say: "What did each magnet need? <strong>Axes</strong>, and a <strong>reading</strong> on each. Let us simply agree: up reads +1, down reads −1.", secs: 2.5, draw: t => plane + fade(ease(t), stroke("M240 140H335", RED, 7) + stroke("M240 140V45", GOLD, 7) + words(420, 120, "up reads +1", RED, 20, "start") + words(420, 160, "down reads −1", GOLD, 20, "start")) },
   { say: "A matrix stores exactly that. Feed it an arrow and another arrow comes out, usually pointing elsewhere.", secs: 5, draw: t => { const a = blend(20, 70, ease(t)); return plane + legend + inside(-a, INK, 7) + inside(a, BLUE, 4); } },
   { say: "Feed it “up”: it stays put. Reading +1. An arrow that keeps its line is an <strong>eigenvector</strong>.", secs: 3, draw: t => { const a = 40 * (1 - ease(part(t, 0, 0.6))); return plane + legend + inside(-a, INK, 9) + inside(a, BLUE, 4) + fade(part(t, 0.65, 1), words(420, 170, "× (+1)", RED, 28, "start")); } },
   { say: "Feed it “down”: flipped, but on the same line. Reading −1. That number is the <strong>eigenvalue</strong>.", secs: 3, draw: t => { const a = blend(50, 90, ease(part(t, 0, 0.6))); return plane + legend + inside(-a, INK, 9) + inside(a, BLUE, 4) + fade(part(t, 0.65, 1), words(420, 170, "× (−1)", GOLD, 28, "start")); } },
