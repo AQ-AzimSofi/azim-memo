@@ -1,0 +1,217 @@
+<p class="lead">When several states share one energy, the formulas of section 5.1 divide by zero. The cure is to choose the right combinations first: diagonalise the perturbation inside the group of equal states. Its eigenvalues are the first shifts, and its eigenvectors are the states the system really settles into, however weak the perturbation is.</p>
+
+<aside><p>You need: <a href="#5-1">section 5.1</a>, <a href="#0-4">diagonalising a matrix</a>, <a href="#4-1">degeneracy</a>, <a href="#4-2">parity selection</a> and, for the example, the <a href="#3-7">hydrogen states 2s and 2p</a>.</p></aside>
+
+<h2>Why the old method fails, and what goes wrong physically</h2>
+<p>Section 5.1 mixed in state \(k\) with the weight</p>
+\[ \frac{V_{nk}}{E_n^{(0)}-E_k^{(0)}}\qquad(5.74) \]
+<p>If \(E_n^{(0)}=E_k^{(0)}\) and \(V_{nk}\ne0\), this is a division by zero. It warns you of something real. With equal energies, the smallest link mixes the two states <em>completely</em>. There is no such thing as a slightly changed old state.</p>
+<p>Put another way: if \(\ket1\) and \(\ket2\) have the same energy, so has every combination \(c_1\ket1+c_2\ket2\). \(H_0\) has no preference among them. Turn on \(V\) and it does. The states you find for a tiny \(V\) are particular combinations, and they need not be the ones you happened to start with.</p>
+<p>A round bell shows it. It has pairs of vibrations with exactly the same pitch, the same pattern turned by an angle. Any orientation will do. File off a little metal at one place, and the choice is made: one vibration has a still line at that place and keeps its pitch, the other has its largest motion there and changes. You hear two close notes beating, the slow warble of many church bells. This is honest physics, with the same eigenvalue problem in classical form.</p>
+
+<h2>Diagonalise \(V\) inside the group of equal states</h2>
+<p>Let \(g\) states \(\ket{m^{(0)}}\) share the energy \(E_D^{(0)}\). All their combinations form the <strong>degenerate subspace</strong> \(D\). Let \(P_0\) be the filter that keeps the part of a state inside \(D\), and \(P_1=1-P_0\) the filter for the rest.</p>
+<ol class="derive">
+<li>\[ 0=(E-H_0-\lambda V)\ket l=(E-E_D^{(0)}-\lambda V)P_0\ket l+(E-H_0-\lambda V)P_1\ket l \]<span>The full equation for a true state \(\ket l\), split into inside and outside. Inside \(D\), \(H_0\) is the number \(E_D^{(0)}\). (5.75).</span></li>
+<li>\[ (E-E_D^{(0)}-\lambda P_0V)P_0\ket l-\lambda P_0VP_1\ket l=0 \]<span>Apply \(P_0\) from the left. It commutes with \(H_0\), and \(P_0P_1=0\). This is the inside part. (5.76).</span></li>
+<li>\[ -\lambda P_1VP_0\ket l+(E-H_0-\lambda P_1V)P_1\ket l=0 \]<span>Apply \(P_1\): the outside part. (5.77).</span></li>
+<li>\[ P_1\ket l=P_1\frac\lambda{E-H_0-\lambda P_1VP_1}P_1VP_0\ket l \]<span>Solve step 3 for the outside part. No danger here: outside \(D\) no energy equals \(E_D^{(0)}\), so nothing is divided by zero. The outside part has a factor \(\lambda\), so it is small. (5.78).</span></li>
+<li>\[ \Big(E-E_D^{(0)}-\lambda P_0VP_0-\lambda^2P_0VP_1\frac1{E-H_0-\lambda P_1VP_1}P_1VP_0\Big)P_0\ket l=0 \]<span>Put it into step 2. Now everything acts inside \(D\). (5.80); the book shortens the denominator to \(E-H_0-\lambda V\).</span></li>
+<li>\[ \big(E-E_D^{(0)}-\lambda P_0VP_0\big)P_0\ket{l^{(0)}}=0 \]<span>Drop the \(\lambda^2\) term. (5.81).</span></li>
+</ol>
+<p>The last line is an eigenvalue problem for a \(g\times g\) matrix:</p>
+<div class="eq"><div>\[ \begin{pmatrix}V_{11}&V_{12}&\cdots\\V_{21}&V_{22}&\cdots\\ \vdots&\vdots&\ddots\end{pmatrix}\begin{pmatrix}\braket{1^{(0)}}{l^{(0)}}\\ \braket{2^{(0)}}{l^{(0)}}\\ \vdots\end{pmatrix}=\Delta_l^{(1)}\begin{pmatrix}\braket{1^{(0)}}{l^{(0)}}\\ \braket{2^{(0)}}{l^{(0)}}\\ \vdots\end{pmatrix} \]</div><small>(5.83), p. 302</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(V_{mm'}\)</td><td>\(\mel{m^{(0)}}V{m'^{(0)}}\), only among the \(g\) equal states</td></tr>
+<tr><td>\(\Delta_l^{(1)}\)</td><td>first-order shift number \(l\), one of \(g\) eigenvalues</td></tr>
+<tr><td>\(\ket{l^{(0)}}\)</td><td>the right <strong>zeroth-order state</strong>: the combination that \(\ket l\) becomes when \(\lambda\to0\)</td></tr>
+<tr><td>the column</td><td>how that combination is made from the states you started with</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Forget all other levels. Write \(V\) as a small matrix among the equal states and find its eigenvectors and eigenvalues.</dd>
+<dt>Physically</dt><dd>The perturbation picks its own favourite states. In those, it links none of the group with another, so the zero in the denominator is multiplied by a zero above and drops out.</dd>
+<dt>Experiment</dt><dd>One spectral line splits into several when a field is applied. The number of lines and their distances are the eigenvalues.</dd>
+<dt>Everyday</dt><dd>The bell above. The place you file decides where the still lines of the two vibrations lie, even if you file off very little.</dd>
+</dl>
+<p>The equation to solve is the <strong>secular equation</strong> \(\det[V-(E-E_D^{(0)})]=0\), (5.82), an old name for the eigenvalue condition.</p>
+
+<h3>See it: two equal modes in a square box</h3>
+<p>A particle in a square box with side 1 has the states \(\ket{n_xn_y}\) with wave function \(2\sin(n_x\pi x)\sin(n_y\pi y)\). The states \(\ket{12}\) and \(\ket{21}\) have equal energy. Add \(V=\lambda xy\), a floor that rises towards one corner (book problem 5.6). Which combination is right?</p>
+<figure id="square">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Left: where the particle is, for the combination \(\cos\beta\ket{12}+\sin\beta\ket{21}\). Right: the same for its partner at right angles. The floor is high at the top right corner. All these pictures have exactly the same energy without the tilt. Turn \(\beta\) until the link between the two reads zero. That happens at 45° and 135°. There one state stretches along the diagonal to the high corner and the other avoids it, so their shifts are as different as possible.</figcaption>
+</figure>
+<script>
+const box = K.find("#square");
+const say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 300, "Probability maps of a combination of two equal states and of its partner");
+const CELLS = 26, SIDE = 240;
+const mode = (nx, ny) => (x, y) => 2 * Math.sin(nx * Math.PI * x) * Math.sin(ny * Math.PI * y);
+const [first, second] = [mode(1, 2), mode(2, 1)];
+const map = (left, c, s) => Array.from({ length: CELLS * CELLS }, (_, i) => {
+  const cx = i % CELLS, cy = Math.floor(i / CELLS), x = (cx + 0.5) / CELLS, y = (cy + 0.5) / CELLS, size = SIDE / CELLS;
+  const chance = (c * first(x, y) + s * second(x, y)) ** 2;
+  return `<rect x="${(left + cx * size).toFixed(1)}" y="${(34 + SIDE - (cy + 1) * size).toFixed(1)}" width="${size + 0.4}" height="${size + 0.4}" fill="var(--red)" opacity="${Math.min(1, chance / 5).toFixed(3)}"/>`;
+}).join("") + `<rect x="${left}" y="34" width="${SIDE}" height="${SIDE}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+const LINK = (16 / (9 * Math.PI ** 2)) ** 2;
+const draw = degrees => {
+  const b = degrees * Math.PI / 180, c = Math.cos(b), s = Math.sin(b);
+  picture.innerHTML = `<text x="50" y="22">the combination</text><text x="350" y="22">its partner</text>` + map(50, c, s) + map(350, -s, c) + `<text x="290" y="30" text-anchor="end" style="fill:var(--gold)">high</text><text x="590" y="30" text-anchor="end" style="fill:var(--gold)">high</text>`;
+  const link = LINK * Math.cos(2 * b), one = 0.25 + LINK * Math.sin(2 * b), two = 0.25 - LINK * Math.sin(2 * b);
+  say.textContent = `Link ${Math.abs(link) < 5e-5 ? "0" : link.toFixed(4)} λ. Averages of V: ${one.toFixed(4)} λ and ${two.toFixed(4)} λ.` + (Math.abs(link) < 5e-5 ? " Right states: these are the shifts." : " Still linked: not the answer yet.");
+};
+K.slider(box, { label: "Mixing angle β", min: 0, max: 180, step: 5, value: 0, format: v => v + "°" }, draw);
+draw(0);
+</script>
+<p>The matrix here is short to compute. \(xy\) splits into an x part and a y part, with \(\mel1x1=\mel2x2=\tfrac12\) and \(\mel1x2=-\tfrac{16}{9\pi^2}\) (exercise 1). So</p>
+\[ V=\lambda\begin{pmatrix}\tfrac14&\big(\tfrac{16}{9\pi^2}\big)^2\\ \big(\tfrac{16}{9\pi^2}\big)^2&\tfrac14\end{pmatrix}\ \Rightarrow\ \Delta^{(1)}=\lambda\big(0.2500\pm0.0324\big),\quad\ket{l^{(0)}}=\tfrac1{\sqrt2}\big(\ket{12}\pm\ket{21}\big) \]
+<p><strong>Symmetry often finds the right states for you.</strong> \(V=\lambda xy\) does not change when x and y are swapped. The combinations with plus and minus are the even and the odd state under that swap. By the argument of section 4.2 a symmetric \(V\) cannot link an even state with an odd one. So the matrix must be diagonal in them, before any integral is done. The general rule: look for an operator that commutes with both \(H_0\) and \(V\), and use its eigenstates.</p>
+
+<h2>Going one order further</h2>
+<p>Assume the \(g\) eigenvalues of the small matrix, call them \(v_i\), are all different. Take the right states \(\ket{l_i^{(0)}}\) as basis.</p>
+<ol class="derive">
+<li>\[ P_1\ket{l^{(1)}}=\sum_{k\notin D}\ket{k^{(0)}}\frac{V_{kl}}{E_D^{(0)}-E_k^{(0)}} \]<span>The part mixed in from outside. This is (5.78) to first order: \(E\to E_D^{(0)}\), and the \(\lambda\) in the denominator dropped. (5.79). As in section 5.1, with only outside states in the sum.</span></li>
+<li>\[ H_\text{eff}=E_D^{(0)}+\lambda P_0VP_0+\lambda^2W,\qquad W=P_0VP_1\frac1{E_D^{(0)}-H_0}P_1VP_0 \]<span>Step 5 above, keeping \(\lambda^2\): an effective Hamiltonian inside \(D\). (5.85). \(W\) means: hop out of the group and back in.</span></li>
+<li>\[ P_0\ket{l_i^{(1)}}=\sum_{j\ne i}\ket{l_j^{(0)}}\frac{\mel{l_j^{(0)}}W{l_i^{(0)}}}{v_i-v_j} \]<span>Inside \(D\) the levels now lie at \(\lambda v_i\), all different, so section 5.1 applies with \(\lambda^2W\) as perturbation. Link over gap is \(\lambda^2W_{ji}/\lambda(v_i-v_j)\): one \(\lambda\) cancels, so this is a first-order change. (5.86).</span></li>
+<li>\[ \Delta_l=\lambda\mel{l^{(0)}}Vl\qquad\text{with }\braket{l^{(0)}}l=1 \]<span>Multiply (5.76) by \(\bra{l^{(0)}}\).</span></li>
+<li>\[ \Delta_l^{(2)}=\mel{l^{(0)}}V{P_1l^{(1)}}+\mel{l^{(0)}}V{P_0l^{(1)}} \]<span>The \(\lambda^2\) part. The second term is zero: \(P_0\ket{l^{(1)}}\) contains only the other right states, and \(V\) does not link them to \(\ket{l^{(0)}}\).</span></li>
+</ol>
+<div class="eq"><div>\[ \Delta_l^{(2)}=\sum_{k\notin D}\frac{|V_{kl}|^2}{E_D^{(0)}-E_k^{(0)}} \]</div><small>(5.88), p. 303</small></div>
+<dl class="read">
+<dt>In words</dt><dd>The same second-order formula as before, with the equal states left out of the sum.</dd>
+<dt>Physically</dt><dd>The group has settled its internal affairs. After that, each of its states is pushed by the levels outside in the usual way.</dd>
+<dt>Experiment</dt><dd>In strong electric fields the hydrogen lines shift slightly more than in proportion to the field: this is the \(\lambda^2\) term.</dd>
+<dt>Everyday</dt><dd>No separate everyday example. It is the correction to the bell's two notes from its other, far-away tones.</dd>
+</dl>
+
+<h3>The recipe, as the book gives it</h3>
+<table>
+<tr><th>Step</th><th>Do</th></tr>
+<tr><td>1</td><td>Find the \(g\) equal states. Write the \(g\times g\) matrix of \(V\).</td></tr>
+<tr><td>2</td><td>Diagonalise it.</td></tr>
+<tr><td>3</td><td>Eigenvalues: first-order shifts. Eigenvectors: the right zeroth-order states.</td></tr>
+<tr><td>4</td><td>For higher orders use the formulas of section 5.1 with those states, and leave the group out of the sums.</td></tr>
+</table>
+<aside><p>If two eigenvalues of the small matrix are equal, the first order has not decided between those two states. Then diagonalise the next matrix, \(W\), among them. Exercise 4 is such a case.</p></aside>
+
+<h2>The linear Stark effect: hydrogen with a dipole</h2>
+<p>Section 5.1 found that an atom in a field shifts with the square of the field. For the excited states of hydrogen that is wrong. At \(n=2\) there are four states of equal energy \(-e^2/8a_0\): 2s, and 2p with \(m=0,\pm1\). The perturbation is \(V=-ez|\vb E|\), (5.90), with \(e\lt0\) for the electron.</p>
+<ol class="derive">
+<li>\[ \mel{2s}V{2s}=\mel{2p}V{2p}=0 \]<span>Parity: \(z\) is odd, so it only links states of opposite parity. This removes 10 of the 16 entries.</span></li>
+<li>\[ \mel{2s}V{2p,m=\pm1}=0 \]<span>\(z\) does not change \(m\). Only the link between 2s and 2p, \(m=0\), is left.</span></li>
+<li>\[ \psi_{2s}=\frac{(2-r)e^{-r/2}}{\sqrt{32\pi}},\qquad\psi_{2p,0}=\frac{r\cos\theta\,e^{-r/2}}{\sqrt{32\pi}} \]<span>The two wave functions, with lengths in units of \(a_0\) (section 3.7).</span></li>
+<li>\[ \mel{2s}z{2p,0}=\frac1{32\pi}\int(2-r)\,r^2\cos^2\theta\,e^{-r}\,r^2\dd r\,\dd\Omega \]<span>\(z=r\cos\theta\).</span></li>
+<li>\[ =\frac1{32\pi}\cdot\frac{4\pi}3\int_0^\infty(2r^4-r^5)e^{-r}\dd r=\frac1{24}(2\cdot4!-5!)=\frac{48-120}{24}=-3 \]<span>\(\cos^2\theta\) averages to \(\tfrac13\) over a sphere of area \(4\pi\), and \(\int_0^\infty r^ne^{-r}\dd r=n!\).</span></li>
+<li>\[ \mel{2s}V{2p,0}=-e|\vb E|(-3a_0)=3ea_0|\vb E| \]<span>(5.92).</span></li>
+<li>\[ V=3ea_0|\vb E|\begin{pmatrix}0&1\\1&0\end{pmatrix}\ \text{ in the basis }2s,\,2p_0 \]<span>The part of the \(4\times4\) matrix that is not zero. It is \(\sigma_x\), with eigenvalues \(\pm1\) and eigenvectors \((1,\pm1)/\sqrt2\).</span></li>
+</ol>
+<div class="eq"><div>\[ \Delta_\pm^{(1)}=\pm3ea_0|\vb E|,\qquad\ket\pm=\frac1{\sqrt2}\big(\ket{2s,m=0}\pm\ket{2p,m=0}\big) \]</div><small>(5.93), (5.94), p. 304</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\ket+\)</td><td>the lower state, since \(e\lt0\). Its electron cloud is shifted against the field direction, by \(\avg z=-3a_0\), which is where a negative charge wants to go</td></tr>
+<tr><td>\(\ket-\)</td><td>the upper state, shifted the other way</td></tr>
+<tr><td>\(2p,\ m=\pm1\)</td><td>no first-order shift</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The level splits into three: one up, one down, two in the middle, with distances proportional to the field.</dd>
+<dt>Physically</dt><dd>The right states have a <strong>permanent dipole</strong>. No stretching is needed first: a field of any strength finds a ready-made lopsided state. That is allowed because these states have no parity (section 4.2).</dd>
+<dt>Experiment</dt><dd>Stark, 1913: hydrogen lines split in a strong electric field, in proportion to it.</dd>
+<dt>Everyday</dt><dd>Not on Earth, but in the night sky: in the atmospheres of white stars such as Vega, hydrogen atoms feel the fields of passing ions and electrons. The lines are smeared out by this effect, and astronomers read the gas density from their width.</dd>
+</dl>
+
+<h2>Almost equal is a question of scale</h2>
+<p>In a real hydrogen atom, 2s and 2p are not exactly equal. The levels \(2s_{1/2}\) and \(2p_{1/2}\) differ by the <strong>Lamb shift</strong>, about 1057 MHz or \(4\times10^{-6}\) eV, an effect of the quantised electromagnetic field. Which method applies? Compare the link with the gap. Two levels with gap \(\delta\) and link \(w=3|e|a_0|\vb E|\):</p>
+<ol class="derive">
+<li>\[ E_\pm=\pm\sqrt{\frac{\delta^2}4+w^2} \]<span>Exact, measured from the middle, (5.11).</span></li>
+<li>\[ w\ll\delta:\quad E_\pm\approx\pm\Big(\frac\delta2+\frac{w^2}\delta\Big) \]<span>Weak field: the method of 5.1. Quadratic in the field.</span></li>
+<li>\[ w\gg\delta:\quad E_\pm\approx\pm w \]<span>Strong field: the method of this section. Linear.</span></li>
+</ol>
+<figure id="stark">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: the lower state as a slice through the atom, with the field pointing up. Without a field it is the pure 2s state (assumed here to be the lower one), with a ring round a centre. As the link grows, 2p mixes in, and the electron moves down, against the field. Bottom: exact levels (solid), second-order formula (red dashes), degenerate formula (gold dashes). With gap 0 the gold lines are exact from the start and the cloud is fully lopsided at the smallest field. With a gap, the curves start flat and bend over to the gold lines once the link is larger than the gap. The two levels never touch.</figcaption>
+</figure>
+<script>
+const box = K.find("#stark");
+const say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 262, "A slice through the electron cloud of the lower state");
+const plot = K.plot(box, { x: [0, 2], y: [-2.6, 2.6], xlabel: "link w = 3|e|a₀|E|, proportional to the field", ylabel: "energy", height: 300 });
+const CELLS = 44, SIDE = 250, REACH = 11;
+const model = { gap: 1, w: 0.5 };
+const draw = () => {
+  const { gap, w } = model;
+  const half = Math.atan2(2 * w, gap) / 2, c = Math.cos(half), s = Math.sin(half);
+  const size = SIDE / CELLS;
+  picture.innerHTML = Array.from({ length: CELLS * CELLS }, (_, i) => {
+    const x = ((i % CELLS + 0.5) / CELLS * 2 - 1) * REACH, z = ((Math.floor(i / CELLS) + 0.5) / CELLS * 2 - 1) * REACH, r = Math.hypot(x, z);
+    const chance = (c * (2 - r) + s * z) ** 2 * Math.exp(-r);
+    return chance < 0.004 ? "" : `<rect x="${(195 + (i % CELLS) * size).toFixed(1)}" y="${(6 + SIDE - (Math.floor(i / CELLS) + 1) * size).toFixed(1)}" width="${(size + 0.4).toFixed(1)}" height="${(size + 0.4).toFixed(1)}" fill="var(--red)" opacity="${Math.min(1, Math.sqrt(chance) * 0.75).toFixed(3)}"/>`;
+  }).join("") + `<circle cx="320" cy="131" r="3.5" fill="var(--ink)"/>` + K.arrow(540, 190, 540, 70, "var(--gold)", 5) + `<text x="556" y="135" style="fill:var(--gold)">field E</text><text x="60" y="135">nucleus</text><path d="M125 130H312" stroke="var(--line)"/>`;
+  const exact = v => Math.sqrt(gap * gap / 4 + v * v);
+  plot.clear();
+  [1, -1].forEach(sign => {
+    plot.line(v => sign * v, "var(--gold)", 2.5, "9 5");
+    if (gap > 0) plot.line(v => sign * (gap / 2 + v * v / gap), "var(--red)", 2.5, "4 5");
+    plot.line(v => sign * exact(v), "var(--ink)", 3).dots([[w, sign * exact(w)]], "var(--ink)", 6);
+  });
+  plot.vline(w, "var(--soft)");
+  say.textContent = `Lower state: ${(c * c * 100).toFixed(0)}% 2s, ${(s * s * 100).toFixed(0)}% 2p. Average z = ${(-6 * c * s).toFixed(2)} a₀. ` + (gap === 0 ? "Exactly equal levels." : w < gap / 3 ? "Link well below the gap: use 5.1." : w > 1.5 * gap ? "Link well above the gap: use 5.2." : "In between: diagonalise.");
+};
+K.slider(box, { label: "Gap δ without field", min: 0, max: 2, step: 0.1, value: 1, format: v => v.toFixed(1) }, v => { model.gap = v; draw(); });
+K.slider(box, { label: "Link w", min: 0.02, max: 2, step: 0.02, value: 0.5, format: v => v.toFixed(2) }, v => { model.w = v; draw(); });
+draw();
+</script>
+<p>The two become equal at \(w=\delta\), and with the Lamb shift that means a field of about 300 volts per centimetre. In such a field the effect is easy to reach in a laboratory. When in doubt, follow the book's last advice: take all states that lie close together and diagonalise \(H_0+V\) among them exactly. It covers both limits.</p>
+
+<h2>Check it in numpy</h2>
+<p>The square box again, with \(\hbar=m=1\). The exact levels come from a \(100\times100\) matrix. Compare them with first and second order as \(\lambda\) grows. The gap to the next levels is about 15.</p>
+<pre class="py">import numpy as np
+N = 10
+n = np.arange(1, N + 1)
+points = (np.arange(4000) + 0.5) / 4000
+waves = np.sqrt(2) * np.sin(np.pi * np.outer(n, points))
+x = waves @ (points[:, None] * waves.T) / 4000          # x among the box states
+V = np.kron(x, x)                                       # V = x y
+E0 = (np.pi**2 / 2 * (n[:, None]**2 + n[None, :]**2)).ravel()
+name = {(1, 2): 1, (2, 1): N}                           # positions in the list
+group = list(name.values())
+
+small = V[np.ix_(group, group)]
+shifts, right = np.linalg.eigh(small)
+print("small matrix:", np.round(small, 4).tolist())
+print("shifts:", np.round(shifts, 4), " right states:", np.round(np.abs(right[0]), 4))
+
+outside = np.setdiff1d(np.arange(N * N), group)
+links = V[np.ix_(outside, group)] @ right               # links from outside
+gaps = E0[group[0]] - E0[outside]
+second = np.sum(links**2 / gaps[:, None], axis=0)       # equation (5.88)
+
+print("lambda   exact shifts        first order         with second order")
+show = lambda pair: " ".join(f"{value:9.4f}" for value in pair)
+for lam in (0.1, 1, 10, 50, 200):
+    exact = np.linalg.eigvalsh(np.diag(E0) + lam * V)[1:3] - E0[group[0]]
+    first = lam * shifts
+    print(f"{lam:6.1f} {show(exact)} {show(first)} {show(first + lam**2 * second)}")</pre>
+<pre class="out">small matrix: [[0.25, 0.0324], [0.0324, 0.25]]
+shifts: [0.2176 0.2824]  right states: [0.7071 0.7071]
+lambda   exact shifts        first order         with second order
+   0.1    0.0218    0.0282    0.0218    0.0282    0.0218    0.0282
+   1.0    0.2171    0.2820    0.2176    0.2824    0.2171    0.2820
+  10.0    2.1349    2.7791    2.1755    2.8245    2.1339    2.7828
+  50.0    9.9577   12.7498   10.8777   14.1223    9.8367   13.0812
+ 200.0   32.7224   38.1496   43.5109   56.4891   26.8538   39.8320</pre>
+<p>The right states are the 45° combinations even for \(\lambda=0.1\), and they would be for \(\lambda=10^{-9}\). The first order is good while \(\lambda\) times a typical link (about 0.1) is far below the gap to the outside levels. The second order extends the range. At \(\lambda=200\) both are visibly off.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Compute \(\mel1x2\) for a box from 0 to 1, with \(\braket xn=\sqrt2\sin n\pi x\).</summary><p>\(\mel1x2=2\int_0^1x\sin\pi x\sin2\pi x\,\dd x=\int_0^1x(\cos\pi x-\cos3\pi x)\,\dd x\), using \(2\sin A\sin B=\cos(A-B)-\cos(A+B)\). Integrating by parts, \(\int_0^1x\cos q\pi x\,\dd x=\frac{\cos q\pi-1}{q^2\pi^2}=-\frac2{q^2\pi^2}\) for odd \(q\). So the result is \(-\frac2{\pi^2}\big(1-\frac19\big)=-\frac{16}{9\pi^2}\approx-0.180\). Its square is 0.0324.</p></details>
+<details class="ex"><summary>Find \(\avg z\) in \(\ket+\) and \(\ket-\), and check that energy = −dipole × field.</summary><p>\(\mel\pm z\pm=\tfrac12\big(\pm\mel{2s}z{2p}\pm\mel{2p}z{2s}\big)=\pm(-3a_0)=\mp3a_0\). The dipole is charge times position, \(d=e\avg z=\mp3ea_0\), and \(-d|\vb E|=\pm3ea_0|\vb E|\), which is (5.93). For \(\ket+\) with \(e\lt0\): \(d=3|e|a_0\), along the field, energy lowered.</p></details>
+<details class="ex"><summary>Three equal states. \(V\) links each with the other two, all by the same number \(-t\), and \(V_{mm}=0\). Find the shifts and the right states.</summary><p>\(V=-t(J-1)\), where \(J\) is the \(3\times3\) matrix full of ones. \(J\) has the eigenvalue 3 for \((1,1,1)/\sqrt3\) and 0 for every vector whose entries add to zero. So the shifts are \(-2t\) once and \(+t\) twice. A double level is left: turning the triangle by a third is a symmetry, and the two states that run round it clockwise and anticlockwise mirror each other. This is the ring of section 4.3 with three sites: \(-2t\cos\theta\) at \(\theta=0,\pm120°\).</p></details>
+<details class="ex"><summary>Problem 5.15: \(H=\begin{pmatrix}E_1&0&a\\0&E_1&b\\a^*&b^*&E_2\end{pmatrix}\), with \(a,b\) small compared with \(\delta=E_2-E_1\). Compare the careless second-order formula, the correct one, and the exact result.</summary>
+<p><em>Careless:</em> treat states 1 and 2 as separate. They shift by \(-|a|^2/\delta\) and \(-|b|^2/\delta\).</p>
+<p><em>Correct:</em> \(V\) does not link 1 and 2 directly, so the first-order matrix is zero and decides nothing. Use \(W\), (5.85): \(W=-\frac1\delta\begin{pmatrix}|a|^2&ab^*\\a^*b&|b|^2\end{pmatrix}\). Its determinant is 0 and its trace is \(-(|a|^2+|b|^2)/\delta\). So the shifts are \(0\) and \(-(|a|^2+|b|^2)/\delta\).</p>
+<p><em>Exact:</em> the combination \((b^*,-a^*,0)\), or any multiple, gives \(a^*b^*-b^*a^*=0\) in the third row, so it stays at \(E_1\). The combination at right angles links to state 3 with strength \(\sqrt{|a|^2+|b|^2}\), a two-state problem: \(E=\frac{E_1+E_2}2\pm\sqrt{\frac{\delta^2}4+|a|^2+|b|^2}\). For small \(a,b\) the lower one is \(E_1-(|a|^2+|b|^2)/\delta\). The correct method agrees. The careless one is wrong, even though no zero denominator warned you.</p></details>
+<details class="ex"><summary>Why do the 2p states with \(m=+1\) and \(m=-1\) stay equal in an electric field, to every order?</summary><p>A field along z leaves two symmetries: turning about z, and a mirror containing the z axis. The mirror turns \(m\) into \(-m\) and leaves \(H\) alone, so by (4.14) the two have equal energy. (With no spin, time reversal gives the same.) A magnetic field along z breaks both arguments and separates them.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: a perfectly round bell has two vibrations with the same pitch. You file a tiny notch. Why do you hear two notes, and why does it make no sense to ask "how much did vibration A change" for the A you had in mind before? Then say what this has to do with an excited hydrogen atom in an electric field.</p>
+<p class="where">Book problems to try next: 5.6, 5.7, 5.12, 5.13, 5.14 and 5.15, pages 359 to 362, and 5.20 for the \(n=3\) level.</p>
