@@ -1,0 +1,289 @@
+<p class="lead">The wave function is the list of a state's coordinates along the position axes. The same state also has coordinates along the momentum axes, and the two lists are Fourier transforms of each other. In position space, momentum is a derivative. The Gaussian packet shows it all and sits exactly on Heisenberg's floor.</p>
+
+<aside><p>You need: translation and \(\comm xp=i\hbar\) from <a href="#1-6">section 1.6</a>, change of basis from <a href="#1-5">section 1.5</a>, and <a href="#0-8">Fourier transforms and the delta function</a>.</p></aside>
+
+<h2>The wave function is a column of coordinates</h2>
+<div class="eq"><div>\[ \psi_\alpha(x')=\braket{x'}\alpha \]</div><small>(1.237), p. 47</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In code</th></tr>
+<tr><td>\(\ket\alpha\)</td><td>the state itself, with no axes chosen</td><td>the abstract object</td></tr>
+<tr><td>\(x'\)</td><td>a position: which axis you look along</td><td>the array index</td></tr>
+<tr><td>\(\psi_\alpha(x')\)</td><td>the amplitude at that position, a complex number</td><td><code>psi[i]</code></td></tr>
+<tr><td>\(|\psi_\alpha(x')|^2\,\dd x'\)</td><td>the chance to find the particle in a window \(\dd x'\) there, (1.236)</td><td><code>abs(psi[i])**2 * dx</code></td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>For every place, one arrow. Its squared length is the chance per unit length to find the particle there.</dd>
+<dt>Physically</dt><dd>The particle is not smeared out like butter. Every detection finds a whole particle in one place. The wave function says how the places are shared out over many tries.</dd>
+<dt>Experiment</dt><dd>A scanning tunnelling microscope measures a current that follows the density \(|\psi|^2\) of certain electrons just above a metal. Its pictures show ripples of that density around single atoms.</dd>
+<dt>Everyday</dt><dd>A sound file is a list of numbers, one for each moment. It is the coordinates of the sound along the "time" axes. The same sound can be stored as a list of pitches.</dd>
+</dl>
+<p>Everything from section 1.3 can be copied with integrals in place of sums. Insert \(\int\dd x'\ketbra{x'}{x'}=1\) where you need it.</p>
+<table>
+<tr><th>Ket language</th><th>Wave function language</th><th>Equation</th></tr>
+<tr><td>\(\braket\beta\alpha\)</td><td>\(\int\dd x'\,\psi_\beta^*(x')\,\psi_\alpha(x')\), the <strong>overlap</strong></td><td>(1.238)</td></tr>
+<tr><td>\(\ket\alpha=\sum_{a'}\ket{a'}\braket{a'}\alpha\)</td><td>\(\psi_\alpha(x')=\sum_{a'}c_{a'}u_{a'}(x')\)</td><td>after (1.240)</td></tr>
+<tr><td>\(\braket{x'}{a'}\)</td><td>\(u_{a'}(x')\), an <strong>eigenfunction</strong>: the wave function of a certain state of \(A\)</td><td>(1.241)</td></tr>
+<tr><td>\(\mel\beta{f(x)}\alpha\)</td><td>\(\int\dd x'\,\psi_\beta^*(x')\,f(x')\,\psi_\alpha(x')\)</td><td>(1.246)</td></tr>
+</table>
+<p>The last line in steps, for \(f(x)=x^2\):</p>
+<ol class="derive">
+<li>\[ \mel\beta{x^2}\alpha=\int\dd x'\!\int\dd x''\,\braket\beta{x'}\mel{x'}{x^2}{x''}\braket{x''}\alpha \]<span>Insert the identity on both sides. (1.242)</span></li>
+<li>\[ \mel{x'}{x^2}{x''}=x''^2\braket{x'}{x''}=x'^2\,\delta(x'-x'') \]<span>\(\ket{x''}\) is an eigenket, so \(x^2\) becomes a number. The delta lets me write \(x'\) for \(x''\). (1.244)</span></li>
+<li>\[ \mel\beta{x^2}\alpha=\int\dd x'\,\psi_\beta^*(x')\,x'^2\,\psi_\alpha(x') \]<span>The delta does one of the two integrals. (1.245)</span></li>
+</ol>
+<p>In short: in position space, the operator \(x\) means "multiply by \(x'\)". Like any observable it is diagonal along its own axes.</p>
+
+<h2>In position space, momentum is a derivative</h2>
+<p>Section 1.6 defined momentum as the generator of shifts. A small shift changes a function by its slope. Put the two together.</p>
+<ol class="derive">
+<li>\[ \Big(1-\frac{ip\,\Delta x'}\hbar\Big)\ket\alpha=\int\dd x'\,\mathscr J(\Delta x')\ket{x'}\braket{x'}\alpha \]<span>The left side is the operator of a small shift \(\Delta x'\), (1.214). On the right the state is written along the position axes.</span></li>
+<li>\[ =\int\dd x'\,\ket{x'+\Delta x'}\braket{x'}\alpha=\int\dd x'\,\ket{x'}\braket{x'-\Delta x'}\alpha \]<span>Shift each position ket, then rename the variable, as in section 1.6.</span></li>
+<li>\[ \braket{x'-\Delta x'}\alpha=\braket{x'}\alpha-\Delta x'\pd{}{x'}\braket{x'}\alpha \]<span>A small step to the left changes a function by minus (step × slope). This is what a derivative is.</span></li>
+<li>\[ \ket\alpha-\frac{i\Delta x'}\hbar\,p\ket\alpha=\ket\alpha-\Delta x'\int\dd x'\,\ket{x'}\pd{}{x'}\braket{x'}\alpha \]<span>Put step 3 into step 2. The first term is \(\ket\alpha\) again. (1.247)</span></li>
+<li>\[ p\ket\alpha=\frac\hbar i\int\dd x'\,\ket{x'}\pd{}{x'}\braket{x'}\alpha=\int\dd x'\,\ket{x'}\Big(-i\hbar\pd{}{x'}\braket{x'}\alpha\Big) \]<span>Cancel \(\ket\alpha\) and \(-\Delta x'\), divide by \(i/\hbar\), and use \(1/i=-i\). (1.248)</span></li>
+<li>\[ \mel{x'}p\alpha=-i\hbar\pd{}{x'}\braket{x'}\alpha \]<span>Put \(\bra{x'}\) in front. (With the variable in step 5 renamed \(x''\), the delta \(\braket{x'}{x''}\) removes the integral.)</span></li>
+</ol>
+<div class="eq"><div>\[ \mel{x'}p\alpha=-i\hbar\pd{}{x'}\braket{x'}\alpha \]</div><small>(1.249), p. 49</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\mel{x'}p\alpha\)</td><td>the wave function of the new ket \(p\ket\alpha\)</td></tr>
+<tr><td>\(\partial/\partial x'\)</td><td>slope: how fast the amplitude changes from place to place</td></tr>
+<tr><td>\(-i\hbar\)</td><td>\(\hbar\) turns 1/length into momentum. \(-i\) makes the operator Hermitian, so that readings are real.</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>To apply momentum to a wave function, take its derivative and multiply by \(-i\hbar\).</dd>
+<dt>Physically</dt><dd>Momentum is how quickly the arrow turns as you move along. Arrows that turn fast from place to place mean a large momentum. The sense of turning gives the direction of motion.</dd>
+<dt>Experiment</dt><dd>Electrons sent through a crystal make a diffraction pattern. Give them more momentum and the pattern shrinks, because their wavelength is shorter.</dd>
+<dt>Everyday</dt><dd>Pitch is how often a sound wave repeats per second. Momentum is how often a matter wave repeats per metre, times \(2\pi\hbar\).</dd>
+</dl>
+<p>Two consequences. Between two states, \(\mel\beta p\alpha=\int\dd x'\,\psi_\beta^*(-i\hbar\,\partial/\partial x')\psi_\alpha\), (1.251). Applying \(p\) again takes another derivative: \(p^n\) becomes \((-i\hbar)^n\,\partial^n/\partial x'^n\), (1.252). Many books start from this rule as an axiom. Here it is derived from what a shift is.</p>
+<h3>Check: does the derivative obey \(\comm xp=i\hbar\)?</h3>
+<ol class="derive">
+<li>\[ xp\,\psi=-i\hbar\,x\,\psi' \]<span>Derivative first, then multiply by \(x\). The prime on \(\psi\) means derivative here.</span></li>
+<li>\[ px\,\psi=-i\hbar\,(x\psi)'=-i\hbar\,(\psi+x\psi') \]<span>Multiply first. The product rule gives an extra \(\psi\).</span></li>
+<li>\[ (xp-px)\psi=+i\hbar\,\psi \]<span>Subtract. The \(i\hbar\) is the extra term of the product rule.</span></li>
+</ol>
+
+<h2>A state of definite momentum is an endless turning arrow</h2>
+<p>Now use momentum axes. The kets \(\ket{p'}\) satisfy \(p\ket{p'}=p'\ket{p'}\) and \(\braket{p'}{p''}=\delta(p'-p'')\), (1.254), (1.255). The coordinates of a state along them are its <strong>momentum-space wave function</strong>:</p>
+<div class="eq"><div>\[ \phi_\alpha(p')=\braket{p'}\alpha \]</div><small>(1.257), p. 50</small></div>
+<p>and \(|\phi_\alpha(p')|^2\dd p'\) is the chance that a momentum measurement gives a value in a window \(\dd p'\) at \(p'\). To go from one set of axes to the other, section 1.5 says you need the inner products of old and new axes. Here that is \(\braket{x'}{p'}\).</p>
+<ol class="derive">
+<li>\[ \mel{x'}p{p'}=-i\hbar\pd{}{x'}\braket{x'}{p'} \]<span>Rule (1.249) for the state \(\ket{p'}\). (1.259)</span></li>
+<li>\[ p'\braket{x'}{p'}=-i\hbar\pd{}{x'}\braket{x'}{p'} \]<span>On the left, \(p\) acts on its own eigenket. (1.260)</span></li>
+<li>\[ \pd{}{x'}\braket{x'}{p'}=\frac{ip'}\hbar\braket{x'}{p'} \]<span>Divide by \(-i\hbar\), using \(1/(-i)=i\). A function whose slope is a constant times itself is an exponential.</span></li>
+<li>\[ \braket{x'}{p'}=N\exp\!\Big(\frac{ip'x'}\hbar\Big) \]<span>Check by differentiating. \(N\) is a constant still to be found. (1.261)</span></li>
+<li>\[ \delta(x'-x'')=\braket{x'}{x''}=\int\dd p'\,\braket{x'}{p'}\braket{p'}{x''} \]<span>Insert the identity made of momentum states. (1.262)</span></li>
+<li>\[ =|N|^2\int\dd p'\,\exp\!\Big[\frac{ip'(x'-x'')}\hbar\Big] \]<span>Put in step 4. The second factor is conjugated, which gives the minus sign before \(x''\).</span></li>
+<li>\[ =|N|^2\,2\pi\hbar\;\delta(x'-x'') \]<span>The Fourier form of the delta function is \(\int\dd k\,e^{iku}=2\pi\delta(u)\). With \(p'=\hbar k\) we have \(\dd p'=\hbar\,\dd k\). (1.263)</span></li>
+<li>\[ N=\frac1{\sqrt{2\pi\hbar}} \]<span>Compare both sides. Its phase is free, and the convention is to take it real and positive.</span></li>
+</ol>
+<div class="eq"><div>\[ \braket{x'}{p'}=\frac1{\sqrt{2\pi\hbar}}\exp\!\left(\frac{ip'x'}\hbar\right) \]</div><small>(1.264), p. 51</small></div>
+<dl class="read">
+<dt>In words</dt><dd>The wave function of a definite momentum is an arrow of constant length that turns at a steady rate, one full turn every \(\lambda=2\pi\hbar/p'\). It is called a <strong>plane wave</strong>.</dd>
+<dt>Physically</dt><dd>The length is the same everywhere, so every place is equally likely. Perfect knowledge of momentum means no knowledge of position.</dd>
+<dt>Experiment</dt><dd>\(\lambda=2\pi\hbar/p'\) is de Broglie's relation, now as a result. The value of \(\hbar\) was put in by experiment in section 1.6.</dd>
+<dt>Everyday</dt><dd>A pure tone that has always sounded and never stops. No real sound is like that, and no real particle is in the state \(\ket{p'}\) either. Both are ideal limits.</dd>
+</dl>
+
+<h2>Position and momentum are linked by the Fourier transform</h2>
+<ol class="derive">
+<li>\[ \braket{x'}\alpha=\int\dd p'\,\braket{x'}{p'}\braket{p'}\alpha \]<span>Insert the identity made of momentum states. (1.265a)</span></li>
+<li>\[ \braket{p'}\alpha=\int\dd x'\,\braket{p'}{x'}\braket{x'}\alpha \]<span>The same with position states. (1.265b)</span></li>
+<li>\[ \braket{p'}{x'}=\braket{x'}{p'}^*=\frac1{\sqrt{2\pi\hbar}}\,e^{-ip'x'/\hbar} \]<span>Swapping the sides conjugates. That is where the minus sign comes from.</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}\psi_\alpha(x')&=\frac1{\sqrt{2\pi\hbar}}\int\dd p'\,\exp\!\Big(\frac{ip'x'}\hbar\Big)\phi_\alpha(p')\\[4pt] \phi_\alpha(p')&=\frac1{\sqrt{2\pi\hbar}}\int\dd x'\,\exp\!\Big(\frac{-ip'x'}\hbar\Big)\psi_\alpha(x')\end{aligned} \]</div><small>(1.266), p. 51</small></div>
+<dl class="read">
+<dt>In words</dt><dd>First line: build the state from pure waves, each with its own weight. Second line: ask how much of each pure wave is in the state.</dd>
+<dt>Physically</dt><dd>\(\psi\) and \(\phi\) are two descriptions of one state. Neither is more real. Knowing one, you can compute the other, phases included.</dd>
+<dt>Experiment</dt><dd>Light through a slit, seen on a far screen: the pattern is the squared Fourier transform of the opening. The screen reads off the sideways momentum.</dd>
+<dt>Everyday</dt><dd>The moving bars of a music player do this to sound: they show how much of each pitch there is at the moment.</dd>
+</dl>
+<figure id="build">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Eleven pure waves (thin, only five are drawn) with momenta around 4, weighted by a bell curve, and their sum (thick, real part). With no spread of momenta all waves agree everywhere, and the sum is an endless wave. With a spread they agree only near x = 0 and cancel elsewhere. That is how a place comes out of waves that have none. If the picture repeats far from the centre, it is because only eleven waves are used and not a continuous range.</figcaption>
+</figure>
+<script>
+const box = K.find("#build");
+const chart = K.plot(box, { x: [-12, 15.5], y: [-1.3, 6.5], xlabel: "position", ylabel: "amplitude (the thin waves are drawn one above the other)", height: 360 });
+const say = box.querySelector(".readout");
+const draw = spread => {
+  const waves = Array.from({ length: 11 }, (_, i) => {
+    const offset = (i - 5) / 2;
+    return { p: 4 + offset * spread, weight: Math.exp(-offset * offset / 2) };
+  });
+  const total = waves.reduce((sum, wave) => sum + wave.weight, 0);
+  const across = height => Array.from({ length: 481 }, (_, i) => [-12 + i * 0.05, height(-12 + i * 0.05)]);
+  chart.clear();
+  [1, 3, 5, 7, 9].forEach((index, row) => {
+    const { p } = waves[index], level = 2.3 + row * 0.9;
+    chart.line(across(x => level + 0.33 * Math.cos(p * x)), index === 5 ? "var(--blue)" : "var(--soft)", 1.5).text(12.4, level - 0.1, `p = ${p.toFixed(2)}`, "var(--soft)");
+  });
+  chart.line(across(x => waves.reduce((sum, { p, weight }) => sum + weight * Math.cos(p * x), 0) / total), "var(--red)", 3).text(-11.8, 1.2, "sum", "var(--red)").vline(0, "var(--line)");
+  say.textContent = spread === 0 ? "No spread of momentum: the wave is everywhere." : `Spread of momentum ≈ ${spread.toFixed(2)}: the sum is concentrated within about ±${(1 / spread).toFixed(1)} of the centre.`;
+};
+K.slider(box, { label: "Spread of the momenta", min: 0, max: 1, step: 0.05, value: 0.5, format: v => v.toFixed(2) }, draw);
+draw(0.5);
+</script>
+
+<h2>The Gaussian wave packet: a particle that is roughly here and roughly that fast</h2>
+<div class="eq"><div>\[ \braket{x'}\alpha=\frac1{\pi^{1/4}\sqrt d}\exp\!\left[ikx'-\frac{x'^2}{2d^2}\right] \]</div><small>(1.267), p. 51</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(e^{ikx'}\)</td><td>the turning arrow: \(k\) radians per metre, so momentum \(\hbar k\)</td></tr>
+<tr><td>\(e^{-x'^2/2d^2}\)</td><td>the bell curve that keeps it near 0</td></tr>
+<tr><td>\(d\)</td><td>the width of the bell, a length</td></tr>
+<tr><td>\(1/(\pi^{1/4}\sqrt d)\)</td><td>makes the total chance 1</td></tr>
+</table>
+<p>Play first. The calculations come after.</p>
+<figure id="packet">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: position space. The thin line is the real part of ψ, the filled curve is the chance density. Bottom: momentum space, the chance density of φ, computed from ψ with (1.266b). Units with ħ = 1. Make d small: a sharp place, and a wide range of momenta. Change k: the ripples get finer and the lower curve moves, while the top density does not change at all. Then try the other shapes. Only the Gaussian reaches ½.</figcaption>
+</figure>
+<script>
+const box = K.find("#packet");
+const above = K.plot(box, { x: [-8, 8], y: [-1, 1.6], xlabel: "position x′", ylabel: "ψ (real part) and |ψ|²", height: 280 });
+const below = K.plot(box, { x: [-9, 9], y: [0, 1.6], xlabel: "momentum p′", ylabel: "|φ|²", height: 230 });
+const say = box.querySelector(".readout");
+const shapes = {
+  "Gaussian": (x, d) => Math.exp(-x * x / (2 * d * d)),
+  "tent": (x, d) => Math.max(0, 1 - Math.abs(x) / (2 * d)),
+  "sharp peak": (x, d) => Math.exp(-Math.abs(x) / d),
+  "two humps": (x, d) => Math.exp(-((x - 2 * d) ** 2) / (2 * d * d)) + Math.exp(-((x + 2 * d) ** 2) / (2 * d * d)),
+};
+const view = { d: 1, k: 3, shape: "Gaussian" };
+const draw = () => {
+  const { d, k } = view, points = 1200, reach = 14 * d, dx = 2 * reach / points;
+  const grid = Array.from({ length: points + 1 }, (_, i) => -reach + i * dx);
+  const raw = grid.map(x => shapes[view.shape](x, d));
+  const norm = Math.sqrt(raw.reduce((sum, v) => sum + v * v, 0) * dx);
+  const envelope = raw.map(v => v / norm);
+  const profile = x => shapes[view.shape](x, d) / norm;
+  const spreadX = Math.sqrt(grid.reduce((sum, x, i) => sum + x * x * envelope[i] ** 2, 0) * dx);
+  const spreadP = Math.sqrt(envelope.slice(1).reduce((sum, v, i) => sum + (v - envelope[i]) ** 2, 0) / dx);
+  const transform = q => grid.reduce((sum, x, i) => sum + envelope[i] * Math.cos(q * x), 0) * dx / Math.sqrt(2 * Math.PI);
+  const momentum = Array.from({ length: 241 }, (_, i) => -9 + i * 0.075).map(p => [p, transform(p - k) ** 2]);
+  above.clear().area(x => profile(x) ** 2, "var(--blue)").line(x => profile(x) ** 2, "var(--blue)", 2.5).line(x => profile(x) * Math.cos(k * x), "var(--red)", 1.8);
+  above.text(-7.8, 1.35, "chance density", "var(--blue)").text(-7.8, 1.1, "real part of ψ", "var(--red)");
+  below.clear().area(momentum, "var(--gold)").line(momentum, "var(--gold)", 2.5).vline(k, "var(--soft)");
+  say.textContent = `Spread of x: ${spreadX.toFixed(3)}. Spread of p: ${spreadP.toFixed(3)}. Product: ${(spreadX * spreadP).toFixed(3)} ħ, floor 0.500 ħ.`;
+};
+K.slider(box, { label: "Width d", min: 0.4, max: 2.5, step: 0.1, value: 1, format: v => v.toFixed(1) }, v => { view.d = v; draw(); });
+K.slider(box, { label: "Wave number k", min: -6, max: 6, step: 0.5, value: 3 }, v => { view.k = v; draw(); });
+const pick = K.append(box.querySelector(".controls"), `<label style="flex:0 1 auto">Shape<br><select>${Object.keys(shapes).map(name => `<option>${name}</option>`).join("")}</select></label>`);
+pick.querySelector("select").addEventListener("change", event => { view.shape = event.target.value; draw(); });
+draw();
+</script>
+
+<h3>Position: average 0, dispersion \(d^2/2\)</h3>
+<ol class="derive">
+<li>\[ \left|\braket{x'}\alpha\right|^2=\frac1{\sqrt\pi\,d}\,e^{-x'^2/d^2} \]<span>Squared length: \(|e^{ikx'}|=1\) drops out, and the bell curve is squared.</span></li>
+<li>\[ \int_{-\infty}^\infty e^{-au^2}\dd u=\sqrt{\frac\pi a} \]<span>The Gaussian integral, for any \(a>0\). With \(a=1/d^2\) it gives \(\sqrt\pi\,d\), so the total chance is 1.</span></li>
+<li>\[ \avg x=\int\dd x'\,x'\left|\braket{x'}\alpha\right|^2=0 \]<span>For every \(x'\) on the right there is an equal \(-x'\) on the left. (1.268)</span></li>
+<li>\[ \int_{-\infty}^\infty u^2e^{-au^2}\dd u=-\dv{}{a}\sqrt{\frac\pi a}=\frac{\sqrt\pi}{2a^{3/2}} \]<span>A trick: differentiate step 2 with respect to \(a\). On the left this brings down \(-u^2\).</span></li>
+<li>\[ \avg{x^2}=\frac1{\sqrt\pi\,d}\cdot\frac{\sqrt\pi\,d^3}2=\frac{d^2}2 \]<span>Put \(a=1/d^2\). (1.269) As \(\avg x=0\), this is also the dispersion \(\avg{(\Delta x)^2}\), (1.270).</span></li>
+</ol>
+
+<h3>Momentum: average \(\hbar k\), dispersion \(\hbar^2/2d^2\)</h3>
+<p>The book leaves this to you (problem 1.35a). Write \(\psi\) for \(\braket{x'}\alpha\) and \(x\) for \(x'\).</p>
+<ol class="derive">
+<li>\[ \pd\psi x=\Big(ik-\frac x{d^2}\Big)\psi \]<span>The derivative of \(e^{g(x)}\) is \(g'(x)\,e^{g(x)}\).</span></li>
+<li>\[ \avg p=\int\psi^*\Big(-i\hbar\pd\psi x\Big)\dd x=\hbar k+\frac{i\hbar}{d^2}\avg x=\hbar k \]<span>\(-i\cdot ik=k\). The second term vanishes because \(\avg x=0\). (1.271a)</span></li>
+<li>\[ \frac{\partial^2\psi}{\partial x^2}=\Big[\Big(ik-\frac x{d^2}\Big)^2-\frac1{d^2}\Big]\psi \]<span>Differentiate step 1 with the product rule.</span></li>
+<li>\[ \avg{p^2}=-\hbar^2\Big[-k^2-\frac{2ik}{d^2}\avg x+\frac{\avg{x^2}}{d^4}-\frac1{d^2}\Big] \]<span>\(p^2\) is \(-\hbar^2\partial^2/\partial x^2\). I squared the bracket and took averages.</span></li>
+<li>\[ =\hbar^2k^2-\frac{\hbar^2}{2d^2}+\frac{\hbar^2}{d^2}=\hbar^2k^2+\frac{\hbar^2}{2d^2} \]<span>Use \(\avg x=0\) and \(\avg{x^2}=d^2/2\). (1.271b)</span></li>
+<li>\[ \avg{(\Delta p)^2}=\avg{p^2}-\avg p^2=\frac{\hbar^2}{2d^2} \]<span>Average of the square minus square of the average. (1.272)</span></li>
+</ol>
+<div class="eq"><div>\[ \avg{(\Delta x)^2}\avg{(\Delta p)^2}=\frac{d^2}2\cdot\frac{\hbar^2}{2d^2}=\frac{\hbar^2}4 \]</div><small>(1.273), p. 52</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Make the packet twice as narrow and its momenta spread twice as wide. The product stays the same, and it is the smallest that Heisenberg's relation allows.</dd>
+<dt>Physically</dt><dd>This is as close as nature lets you come to a particle with a place and a speed. The name is <strong>minimum uncertainty wave packet</strong>.</dd>
+<dt>Experiment</dt><dd>A laser beam of the best quality has a Gaussian cross-section. The tighter you focus it, the faster it spreads afterwards, with a product of exactly this kind.</dd>
+<dt>Everyday</dt><dd>A short flash of a flute note: the shorter it is, the less sure its pitch.</dd>
+</dl>
+<aside><p><strong>What is the width?</strong> With the book's formula the chance density is \(e^{-x'^2/d^2}\), so the spread (standard deviation) is \(d/\sqrt2\), not \(d\). Problem 1.20 writes the packet with \(4d^2\) in place of \(2d^2\), and there the spread <em>is</em> \(d\). Check the exponent before you use a result.</p></aside>
+
+<h3>The packet seen from the momentum axes</h3>
+<ol class="derive">
+<li>\[ \braket{p'}\alpha=\frac1{\sqrt{2\pi\hbar}}\frac1{\pi^{1/4}\sqrt d}\,F(q),\qquad q=\frac{p'-\hbar k}\hbar \]<span>Use (1.266b), and collect the exponents: \(-ip'x'/\hbar+ikx'=-iqx'\).</span></li>
+<li>\[ F(q)=\int\dd x\,e^{-iqx}\,g(x),\qquad g(x)=e^{-x^2/2d^2} \]<span>The integral that is left. The book does it by completing the square. Here is a way that needs only integration by parts.</span></li>
+<li>\[ F'(q)=\int\dd x\,(-ix)\,e^{-iqx}g(x)=id^2\int\dd x\,e^{-iqx}g'(x) \]<span>Differentiate with respect to \(q\). Then use \(g'(x)=-\tfrac x{d^2}g(x)\), so \(x\,g=-d^2g'\).</span></li>
+<li>\[ F'(q)=-id^2\int\dd x\,(-iq)\,e^{-iqx}g(x)=-qd^2F(q) \]<span>Integration by parts moves the derivative to the other factor with a minus sign. The edge terms vanish because \(g\) is zero far away. And \((-i)(-iq)=-q\).</span></li>
+<li>\[ F(q)=F(0)\,e^{-q^2d^2/2},\qquad F(0)=\sqrt{2\pi}\,d \]<span>This function has the right slope: check by differentiating. \(F(0)\) is the Gaussian integral with \(a=1/2d^2\).</span></li>
+<li>\[ \frac{\sqrt{2\pi}\,d}{\sqrt{2\pi\hbar}\,\pi^{1/4}\sqrt d}=\sqrt{\frac d{\hbar\sqrt\pi}} \]<span>Collect the constants.</span></li>
+</ol>
+<div class="eq"><div>\[ \braket{p'}\alpha=\sqrt{\frac d{\hbar\sqrt\pi}}\exp\!\left[\frac{-(p'-\hbar k)^2d^2}{2\hbar^2}\right] \]</div><small>(1.274), p. 52</small></div>
+<dl class="read">
+<dt>In words</dt><dd>A Gaussian again, centred on \(\hbar k\), with \(\hbar/d\) in the place of \(d\).</dd>
+<dt>Physically</dt><dd>A momentum measurement gives values around \(\hbar k\). The two limits are the ones you know: \(d\to\infty\) is a pure wave with sharp momentum, \(d\to0\) is a sharp place with every momentum equally likely.</dd>
+<dt>Experiment</dt><dd>Free atoms released from a small trap fly apart. The smaller the trap was, the faster the cloud grows.</dd>
+<dt>Everyday</dt><dd>A hand clap is short and contains a wide mix of pitches.</dd>
+</dl>
+<p>The book adds a warning. A particle squeezed very tightly contains momenta of the order of \(mc\), and there this theory stops being valid. Chapter 8 takes over. Also, all of this is one moment in time. How a packet moves and spreads is chapter 2.</p>
+
+<h2>Three dimensions: the same with three labels</h2>
+<table>
+<tr><th>One dimension</th><th>Three dimensions</th><th>Equation</th></tr>
+<tr><td>\(\braket{x'}{x''}=\delta(x'-x'')\)</td><td>\(\braket{\vb x'}{\vb x''}=\delta^3(\vb x'-\vb x'')\), a product of three deltas</td><td>(1.277), (1.278)</td></tr>
+<tr><td>\(\int\dd x'\ketbra{x'}{x'}=1\)</td><td>\(\int\dd^3x'\ketbra{\vb x'}{\vb x'}=1\)</td><td>(1.279)</td></tr>
+<tr><td>\(-i\hbar\,\partial/\partial x'\)</td><td>\(-i\hbar\nabla'\), the three derivatives as a vector</td><td>(1.281)</td></tr>
+<tr><td>\(\dfrac1{\sqrt{2\pi\hbar}}e^{ip'x'/\hbar}\)</td><td>\(\dfrac1{(2\pi\hbar)^{3/2}}e^{i\vb p'\cdot\vb x'/\hbar}\)</td><td>(1.282)</td></tr>
+<tr><td>\(\psi\) in 1/length\(^{1/2}\)</td><td>\(\psi\) in 1/length\(^{3/2}\)</td><td>p. 54</td></tr>
+</table>
+<p>The dot product \(\vb p'\cdot\vb x'\) is constant on flat sheets at right angles to \(\vb p'\). Those sheets are the wave fronts, and they are why it is called a <em>plane</em> wave.</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+n, length = 4096, 80.0                        # hbar = 1
+dx = length / n
+x = (np.arange(n) - n // 2) * dx
+p = np.fft.fftshift(2 * np.pi * np.fft.fftfreq(n, dx))
+dp = p[1] - p[0]
+
+def to_momentum(psi):                         # equation (1.266b)
+    sums = np.fft.fftshift(np.fft.fft(np.fft.ifftshift(psi)))
+    return sums * dx / np.sqrt(2 * np.pi)
+
+def spreads(psi):
+    psi = psi / np.sqrt(np.sum(abs(psi)**2) * dx)
+    phi = to_momentum(psi)
+    def spread(values, chance):
+        return np.sqrt(np.sum(values**2 * chance) - np.sum(values * chance)**2)
+    return spread(x, abs(psi)**2 * dx), spread(p, abs(phi)**2 * dp)
+
+d, k = 1.5, 3.0
+psi = np.exp(1j * k * x - x**2 / (2 * d**2)) / (np.pi**0.25 * np.sqrt(d))
+book = np.sqrt(d / np.sqrt(np.pi)) * np.exp(-(p - k)**2 * d**2 / 2)
+print("matches (1.274):", np.allclose(to_momentum(psi), book))
+
+slope = np.gradient(psi, dx)
+mean_p = np.sum(psi.conj() * -1j * slope).real * dx
+print("mean p from -i d/dx:", round(float(mean_p), 3))
+
+for name, shape in [("Gaussian", psi), ("tent", np.maximum(0, 1 - abs(x) / 3)),
+                    ("two humps", np.exp(-(x-3)**2 / 2) + np.exp(-(x+3)**2 / 2))]:
+    a, b = spreads(shape)
+    print(f"{name:10} dx = {a:.3f}  dp = {b:.3f}  product = {a*b:.3f}")</pre>
+<pre class="out">matches (1.274): True
+mean p from -i d/dx: 2.998
+Gaussian   dx = 1.061  dp = 0.471  product = 0.500
+tent       dx = 0.949  dp = 0.578  product = 0.548
+two humps  dx = 3.082  dp = 0.706  product = 2.177</pre>
+
+<p>The mean comes out as 2.998 and not 3 because the computer's derivative uses small finite steps. The products are 0.500 for the Gaussian and more for every other shape.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>1. Without computing: \(\psi(x)\) is a real function. What is \(\avg p\)?</summary>
+<p>Zero. \(\avg p=-i\hbar\int\psi\,\psi'\,\dd x=-i\hbar\left[\tfrac12\psi^2\right]_{-\infty}^{\infty}=0\), because \(\psi\) vanishes far away. A real wave function has no preferred sense of turning, so it goes equally left and right. To move, a state needs a changing phase.</p></details>
+<details class="ex"><summary>2. Show that \(-i\hbar\,\partial/\partial x\) is Hermitian, and that \(\partial/\partial x\) alone is not.</summary>
+<p>Integrate by parts: \(\int\psi_\beta^*(-i\hbar\psi_\alpha')\dd x=+i\hbar\int(\psi_\beta')^*\psi_\alpha\dd x=\int(-i\hbar\psi_\beta')^*\psi_\alpha\dd x\). So \(p\) may act on either side, which is (1.54). Without the \(i\) the minus sign from the integration by parts stays, and the derivative is anti-Hermitian.</p></details>
+<details class="ex"><summary>3. Multiply a wave function by \(e^{iqx/\hbar}\) with a fixed momentum \(q\). What happens to \(\phi(p')\) and to the chances for position?</summary>
+<p>In (1.266b) the exponent becomes \(-i(p'-q)x'/\hbar\), so the new momentum function is \(\phi(p'-q)\): the same shape, shifted by \(q\). The position density does not change, since \(|e^{iqx/\hbar}|=1\). It is a kick: the thing stays where it is and gets extra momentum. This is part b of problem 1.36. Compare it with the shift operator \(e^{-ipa/\hbar}\), where the roles are swapped.</p></details>
+<details class="ex"><summary>4. Show that in momentum space position is \(\mel{p'}x\alpha=i\hbar\,\partial\phi_\alpha/\partial p'\). (Problem 1.36a.)</summary>
+<p>\(\mel{p'}x\alpha=\int\dd x'\,\braket{p'}{x'}\,x'\,\psi(x')\), with \(\braket{p'}{x'}=\tfrac1{\sqrt{2\pi\hbar}}e^{-ip'x'/\hbar}\). Differentiate this factor: \(\partial/\partial p'\) brings down \(-ix'/\hbar\), so \(x'\,e^{-ip'x'/\hbar}=i\hbar\,\tfrac{\partial}{\partial p'}e^{-ip'x'/\hbar}\). Take the derivative out of the integral, and \(i\hbar\,\partial\phi/\partial p'\) is left. The sign is opposite to that of momentum in position space.</p></details>
+<details class="ex"><summary>5. An electron is in a Gaussian packet with \(d=1\) nanometre. What is the spread of its speed? And with \(d=0.1\) nanometre?</summary>
+<p>\(\sqrt{\avg{(\Delta p)^2}}=\hbar/(\sqrt2\,d)=1.05\times10^{-34}/(1.41\times10^{-9})=7.5\times10^{-26}\) kg m/s. Divide by \(9.11\times10^{-31}\) kg: about \(8.2\times10^4\) m/s, or 82 km/s. With a tenth of the width, ten times as much: \(8.2\times10^5\) m/s.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend who makes music, without symbols: how can a list of positions and a list of momenta both be a complete description of the same particle? Why can they not both be short lists?</p>
+<p class="where">Book problems to try next: 1.23 (p. 59), 1.35 and 1.36 (p. 61), and part c of 1.20 (p. 58).</p>
