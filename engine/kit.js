@@ -110,7 +110,7 @@ window.makeKit = (root, onLeave) => {
     const toggle = button(parent, "Play", () => setPlaying(!clock.playing));
     const setPlaying = playing => {
       clock.playing = playing;
-      toggle.textContent = playing ? "Pause" : "Play";
+      toggle.innerHTML = Lang.both(playing ? "Pause" : "Play");
       cancelAnimationFrame(clock.frame);
       clock.last = performance.now();
       if (playing) clock.frame = requestAnimationFrame(tick);
