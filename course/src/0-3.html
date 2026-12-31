@@ -1,0 +1,211 @@
+<p class="lead">A vector is anything you can add and scale. The inner product measures how much of one vector lies along another. Choose a set of perpendicular length-1 vectors, and every vector becomes a list of inner products. Functions obey the same rules, so a wave is a vector too.</p>
+
+<aside><p>You need: <a href="#0-2">complex numbers</a>, especially \(z^*z=|z|^2\), and the sum sign and \(\delta_{ij}\) from <a href="#0-1">lesson 0.1</a>.</p></aside>
+
+<h2>A vector is a thing; its numbers depend on how you look at it</h2>
+<p>Point an arrow across your desk. It exists before you choose any axes. Once you lay down two axes, it gets two numbers, its <strong>components</strong>. Turn the axes and the numbers change, though the arrow did not move. Keep these two apart: the vector, and its list of numbers in a chosen <strong>basis</strong> (set of axes).</p>
+<p>Two operations make something a vector: you can add two of them, and you can multiply one by a number. In this book that number may be complex. The number of components needed is the <strong>dimension</strong>.</p>
+<table>
+<tr><th>Vector</th><th>Its numbers</th><th>Dimension</th></tr>
+<tr><td>an arrow in the room</td><td>\((V_x,V_y,V_z)\), real</td><td>3</td></tr>
+<tr><td>the spin state of a silver atom</td><td>\((c_+,c_-)\), complex</td><td>2</td></tr>
+<tr><td>a sound clip in a file</td><td>one sample per moment, real</td><td>number of samples</td></tr>
+<tr><td>a wave function \(\psi(x)\)</td><td>one complex number for every point \(x\)</td><td>infinite</td></tr>
+</table>
+<aside><p>The arrow for a state does not point anywhere in the room. "Spin up" and "spin down" are opposite directions in the room, but as state vectors they are at right angles, because they are fully different answers. Section 1.1 has more on this.</p></aside>
+
+<h2>The inner product: how much of one lies along the other</h2>
+<p>Start with real arrows. Multiply matching components and add:</p>
+<div class="eq"><div>\[ \vb a\cdot\vb b=\sum_i a_i b_i=|\vb a|\,|\vb b|\cos\theta \]</div><small>used in 1.4, for (1.148)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>\(\vb a=(3,4),\ \vb b=(1,0)\)</th></tr>
+<tr><td>\(a_i\)</td><td>component number \(i\)</td><td>3 and 4</td></tr>
+<tr><td>\(|\vb a|=\sqrt{\vb a\cdot\vb a}\)</td><td>the length, or <strong>norm</strong></td><td>5</td></tr>
+<tr><td>\(\theta\)</td><td>the angle between them</td><td>\(\cos\theta=3/5\), so 53.1°</td></tr>
+<tr><td>\(\vb a\cdot\vb b\)</td><td>one number, not a vector</td><td>3</td></tr>
+</table>
+<p>The first form is how you compute it. The second says what it means. Here is why they agree, in a plane:</p>
+<ol class="derive">
+<li>\[ \vb a=|\vb a|(\cos A,\ \sin A),\qquad \vb b=|\vb b|(\cos B,\ \sin B) \]<span>Describe each arrow by its length and its angle from the x axis.</span></li>
+<li>\[ \sum_i a_ib_i=|\vb a||\vb b|(\cos A\cos B+\sin A\sin B) \]<span>Multiply matching components and add. The lengths are common factors.</span></li>
+<li>\[ =|\vb a||\vb b|\cos(A-B) \]<span>The school formula for the cosine of a difference. \(A-B\) is the angle \(\theta\) between them. In more dimensions, two arrows always lie in some common plane, so the result is general.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Multiply the length of one arrow by the length of the shadow that the other casts on it.</dd>
+<dt>Physically</dt><dd>Zero means perpendicular: nothing in common. For length-1 vectors, 1 means identical and \(-1\) means opposite.</dd>
+<dt>Experiment</dt><dd>A polarising filter passes only the component of the light's electric field along its axis. Turn it by \(\theta\) and the field that gets through is \(E\cos\theta\).</dd>
+<dt>Everyday</dt><dd>With the sun straight overhead, the shadow of a leaning stick is its component along the ground. In software, cosine similarity in text search is this same formula with thousands of components.</dd>
+</dl>
+
+<h3>With complex numbers, the first one gets a star</h3>
+<div class="eq"><div>\[ \braket{\beta}{\alpha}=\sum_i \beta_i^*\,\alpha_i,\qquad \braket{\beta}{\alpha}=\braket{\alpha}{\beta}^* \]</div><small>used in 1.2, (1.26), and 1.3, (1.84)</small></div>
+<p>The notation \(\braket{\beta}{\alpha}\) is the book's. The left vector is the one that is conjugated. The star is there for one reason: the length must be a positive number.</p>
+<ol class="derive">
+<li>\[ \braket{\alpha}{\alpha}=\sum_i\alpha_i^*\alpha_i=\sum_i|\alpha_i|^2\ \ge0 \]<span>Every term is a squared length, so nothing can cancel. It is zero only for the zero vector.</span></li>
+<li>\[ \braket{\alpha}{\beta}^*=\Big(\sum_i\alpha_i^*\beta_i\Big)^*=\sum_i\alpha_i\,\beta_i^* \]<span>The star goes onto each factor, and two stars undo each other.</span></li>
+<li>\[ =\sum_i\beta_i^*\alpha_i=\braket{\beta}{\alpha} \]<span>Ordinary numbers can be swapped. So exchanging the two sides conjugates the result.</span></li>
+</ol>
+<p>Two vectors are <strong>orthogonal</strong> when their inner product is zero. A vector is <strong>normalised</strong> when its length is 1; to normalise, divide by \(\sqrt{\braket\alpha\alpha}\).</p>
+<aside><p>Many maths books put the star on the second vector. Physicists, this book and <code>np.vdot</code> put it on the first. Check the convention when you read elsewhere.</p></aside>
+
+<h2>A good basis turns every component into an inner product</h2>
+<p>A basis is <strong>orthonormal</strong> when each member has length 1 and different members are orthogonal: \(\braket{e_i}{e_j}=\delta_{ij}\). Then finding components needs no equation solving.</p>
+<div class="eq"><div>\[ \ket\alpha=\sum_i c_i\ket{e_i},\qquad c_i=\braket{e_i}{\alpha} \]</div><small>used in 1.3, (1.61), (1.62)</small></div>
+<ol class="derive">
+<li>\[ \ket\alpha=\sum_i c_i\ket{e_i} \]<span>A basis is by definition enough to build any vector. The numbers \(c_i\) are still unknown.</span></li>
+<li>\[ \braket{e_j}{\alpha}=\sum_i c_i\braket{e_j}{e_i} \]<span>Take the inner product of both sides with one chosen member \(e_j\). It passes through the sum and the numbers.</span></li>
+<li>\[ =\sum_i c_i\,\delta_{ji}=c_j \]<span>Orthonormality. The delta keeps only the term \(i=j\).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>To find how much of \(e_i\) is in the vector, take the inner product with \(e_i\).</dd>
+<dt>Physically</dt><dd>In section 1.4, \(|c_i|^2\) becomes the chance of getting answer number \(i\). A basis is then a question with its list of possible answers.</dd>
+<dt>Experiment</dt><dd>A magnet along z splits a beam in the up/down basis. Turn the magnet and you use another basis for the same state. The two intensities change.</dd>
+<dt>Everyday</dt><dd>"Three streets along, four streets up" and "five hundred metres towards the church" describe one walk with two sets of axes.</dd>
+</dl>
+
+<figure id="axes">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The blue vector stays still. Turn the basis and watch its two shadows, red and gold. Each component changes, and the sum of their squares never does. When a basis vector lies along the blue arrow, one component carries everything.</figcaption>
+</figure>
+<script>
+const box = K.find("#axes");
+const picture = K.svg(box, 660, 340, "One fixed vector and its components along two turnable axes");
+const say = box.querySelector(".readout");
+const X = v => 260 + 125 * v, Y = v => 180 - 125 * v;
+const vector = [0.6 * 1.1, 0.8 * 1.1];
+const draw = degrees => {
+  const t = degrees * Math.PI / 180, e1 = [Math.cos(t), Math.sin(t)], e2 = [-Math.sin(t), Math.cos(t)];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1], c1 = dot(e1, vector), c2 = dot(e2, vector);
+  const axis = (e, name) => `<path d="M${X(-1.25 * e[0])} ${Y(-1.25 * e[1])}L${X(1.25 * e[0])} ${Y(1.25 * e[1])}" stroke="var(--line)" stroke-width="2"/><text x="${X(1.33 * e[0])}" y="${Y(1.33 * e[1]) + 5}" text-anchor="middle">${name}</text>`;
+  const p1 = [c1 * e1[0], c1 * e1[1]], p2 = [c2 * e2[0], c2 * e2[1]];
+  picture.innerHTML = axis(e1, "e₁") + axis(e2, "e₂")
+    + [p1, p2].map(p => `<path d="M${X(vector[0])} ${Y(vector[1])}L${X(p[0])} ${Y(p[1])}" stroke="var(--soft)" stroke-dasharray="4 5"/>`).join("")
+    + K.arrow(X(0), Y(0), X(p1[0]), Y(p1[1]), "var(--red)", 7) + K.arrow(X(0), Y(0), X(p2[0]), Y(p2[1]), "var(--gold)", 7)
+    + K.arrow(X(0), Y(0), X(vector[0]), Y(vector[1]), "var(--blue)", 4)
+    + `<text x="470" y="120" style="fill:var(--red)">c₁ = ${c1.toFixed(2)}</text><text x="470" y="150" style="fill:var(--gold)">c₂ = ${c2.toFixed(2)}</text><text x="470" y="185">c₁² + c₂² = ${(c1 * c1 + c2 * c2).toFixed(2)}</text>`;
+  say.textContent = Math.abs(c2) < 0.02 || Math.abs(c1) < 0.02 ? "The vector lies along an axis: one number is enough." : `Same vector, components (${c1.toFixed(2)}, ${c2.toFixed(2)})`;
+};
+K.slider(box, { label: "Turn the basis", min: 0, max: 180, step: 1, value: 15, format: v => v + "°" }, draw);
+draw(15);
+</script>
+
+<h2>Completeness: the shadows put the vector back together</h2>
+<div class="eq"><div>\[ \vb V=\sum_i \hat{\vb e}_i\,(\hat{\vb e}_i\cdot\vb V)\qquad\Longleftrightarrow\qquad \sum_i\ketbra{e_i}{e_i}=1 \]</div><small>used in 1.3, (1.64), (1.65)</small></div>
+<p>Put \(c_i=\braket{e_i}{\alpha}\) back into the sum: \(\ket\alpha=\sum_i\ket{e_i}\braket{e_i}{\alpha}\). This is true for every \(\ket\alpha\), so the thing standing in front of it, \(\sum_i\ketbra{e_i}{e_i}\), changes nothing. It is the identity, "times one".</p>
+<table>
+<tr><th>Piece</th><th>In numpy</th><th>What it does</th></tr>
+<tr><td>\(\ketbra{e_i}{e_i}\)</td><td><code>np.outer(e, e.conj())</code></td><td>keeps only the part along \(e_i\): one shadow. A <strong>projection</strong></td></tr>
+<tr><td>\(\sum_i\)</td><td>add over all \(i\)</td><td>puts all the shadows together</td></tr>
+<tr><td>\(1\)</td><td><code>np.eye(N)</code></td><td>the same vector again</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Break a vector into its parts along every axis, add the parts, and you have the vector.</dd>
+<dt>Physically</dt><dd>The basis covers every possible outcome. If you forgot one, the sum would lose part of some states.</dd>
+<dt>Experiment</dt><dd>A calcite crystal splits polarised light into two beams with perpendicular polarisations. Bring them together again with equal path lengths and the light has its original polarisation. Section 1.1 describes what happens when one of the two parts is blocked instead.</dd>
+<dt>Everyday</dt><dd>How far east, how far north and how high up: together they fix a place. Leave out the height, and two floors of the same building get the same description.</dd>
+</dl>
+<p>This innocent line is the most used tool in the book. "Insert a 1" means writing \(\sum_i\ketbra{e_i}{e_i}\) in the middle of an expression. Try it on a length:</p>
+\[ \braket{\alpha}{\alpha}=\sum_i\braket{\alpha}{e_i}\braket{e_i}{\alpha}=\sum_i|\braket{e_i}{\alpha}|^2 \]
+<p>This is Pythagoras in any number of dimensions, and with length 1 it says that all chances add to 1.</p>
+
+<h2>The overlap can never exceed the product of the lengths</h2>
+<div class="eq"><div>\[ \braket{\alpha}{\alpha}\braket{\beta}{\beta}\ \ge\ |\braket{\alpha}{\beta}|^2 \]</div><small>used in 1.4, (1.147)</small></div>
+<p>For real arrows this is only \(|\cos\theta|\le1\). It holds for complex vectors too, it is called the Schwarz inequality, and the uncertainty relation is built on it.</p>
+<ol class="derive">
+<li>\[ \ket\gamma=\ket\alpha-\frac{\braket\beta\alpha}{\braket\beta\beta}\ket\beta \]<span>Take \(\alpha\) and remove its shadow on \(\beta\). (If \(\beta\) is zero both sides are 0 and there is nothing to prove.)</span></li>
+<li>\[ \braket\beta\gamma=\braket\beta\alpha-\frac{\braket\beta\alpha}{\braket\beta\beta}\braket\beta\beta=0 \]<span>What is left is orthogonal to \(\beta\), as it should be.</span></li>
+<li>\[ 0\le\braket\gamma\gamma=\braket\alpha\gamma-\frac{\braket\beta\alpha^*}{\braket\beta\beta}\braket\beta\gamma=\braket\alpha\gamma \]<span>A squared length is never negative. Write out the left \(\gamma\), with a star on its number; the second term vanishes by the previous line.</span></li>
+<li>\[ \braket\alpha\gamma=\braket\alpha\alpha-\frac{\braket\beta\alpha\braket\alpha\beta}{\braket\beta\beta}=\braket\alpha\alpha-\frac{|\braket\alpha\beta|^2}{\braket\beta\beta} \]<span>Now write out the right \(\gamma\). The two overlaps are conjugates, so their product is a squared length.</span></li>
+<li>\[ \braket\alpha\alpha\braket\beta\beta\ge|\braket\alpha\beta|^2 \]<span>The last line is at least 0. Multiply by the positive number \(\braket\beta\beta\). They are equal only when \(\gamma=0\), that is, when the two are parallel.</span></li>
+</ol>
+
+<h2>A function is a vector with a component at every point</h2>
+<p>Store a curve in a computer and you get an array. Make the samples denser and the array becomes the function itself: the index \(i\) becomes the position \(x\), and the sum becomes an integral.</p>
+<div class="eq"><div>\[ \braket{\beta}{\alpha}=\sum_i\beta_i^*\alpha_i\quad\longrightarrow\quad\int \dd x\,\psi_\beta^*(x)\,\psi_\alpha(x) \]</div><small>used in 1.7, (1.238)</small></div>
+<table>
+<tr><th>Array</th><th>Function</th></tr>
+<tr><td>index \(i\)</td><td>position \(x\)</td></tr>
+<tr><td>entry \(\alpha_i\)</td><td>value \(\psi_\alpha(x)\)</td></tr>
+<tr><td>sum over \(i\)</td><td>integral over \(x\): add value × width \(\dd x\)</td></tr>
+<tr><td>\(\delta_{ij}\)</td><td>the delta function \(\delta(x-x')\), see <a href="#0-8">lesson 0.8</a></td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Multiply the two curves point by point, with a star on the first, and find the area under the product.</dd>
+<dt>Physically</dt><dd>It measures how alike two waves are. Zero area means the two states can be told apart with certainty.</dd>
+<dt>Experiment</dt><dd>The strength with which an atom goes from one state to another is computed from such overlap areas in chapter 5, and compared with the brightness of spectral lines.</dd>
+<dt>Everyday</dt><dd>A guitar tuner compares the sound with pure tones by multiplying and adding. A large result means that tone is present.</dd>
+</dl>
+
+<h3>Pure tones are perpendicular</h3>
+<p>Take the shapes a string of length 1 can hold, \(u_n(x)=\sqrt2\,\sin(n\pi x)\). They form an orthonormal set.</p>
+<ol class="derive">
+<li>\[ \int_0^1\!\dd x\,u_mu_n=\int_0^1\!\dd x\;2\sin(m\pi x)\sin(n\pi x) \]<span>The definition of the inner product. These functions are real, so the star does nothing.</span></li>
+<li>\[ =\int_0^1\!\dd x\,\big[\cos((m-n)\pi x)-\cos((m+n)\pi x)\big] \]<span>From the cosine formulas: \(\cos(A-B)-\cos(A+B)=2\sin A\sin B\).</span></li>
+<li>\[ m\ne n:\quad \frac{\sin((m-n)\pi)}{(m-n)\pi}-\frac{\sin((m+n)\pi)}{(m+n)\pi}=0 \]<span>The area under \(\cos(qx)\) from 0 to 1 is \(\sin(q)/q\), and the sine of any whole number of half turns is 0.</span></li>
+<li>\[ m=n:\quad \int_0^1\!\dd x\,[1-\cos(2n\pi x)]=1-0=1 \]<span>\(\cos0=1\), with area 1. The other term covers whole waves and has equal area above and below.</span></li>
+</ol>
+
+<figure id="tones">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Blue and gold are two tones. Red is their product, and the shaded area is the inner product. With different numbers the red parts above and below the axis cancel exactly. With equal numbers the product is never negative.</figcaption>
+</figure>
+<script>
+const box = K.find("#tones");
+const picture = K.plot(box, { x: [0, 1], y: [-2.2, 2.2], xlabel: "x", ylabel: "height", height: 320 });
+const say = box.querySelector(".readout");
+const tone = n => x => Math.SQRT2 * Math.sin(n * Math.PI * x);
+const draw = () => {
+  const f = tone(first.value), g = tone(second.value);
+  const steps = 2000, area = Array.from({ length: steps }, (_, i) => f((i + 0.5) / steps) * g((i + 0.5) / steps) / steps).reduce((a, b) => a + b, 0);
+  picture.clear().area(x => f(x) * g(x)).line(f, "var(--blue)", 2).line(g, "var(--gold)", 2, first.value === second.value ? "8 6" : "").line(x => f(x) * g(x), "var(--red)", 3)
+    .text(0.02, -1.95, `blue: n = ${first.value}`, "var(--blue)").text(0.22, -1.95, `gold: n = ${second.value}`, "var(--gold)").text(0.43, -1.95, "red: product", "var(--red)");
+  say.textContent = `Inner product = ${Math.abs(area) < 1e-6 ? "0: perpendicular" : area.toFixed(3)}`;
+};
+const first = K.slider(box, { label: "First tone", min: 1, max: 8, step: 1, value: 2 }, () => draw());
+const second = K.slider(box, { label: "Second tone", min: 1, max: 8, step: 1, value: 3 }, () => draw());
+draw();
+</script>
+<p>Because the tones are also complete, any curve that is zero at both ends can be written as \(\sum_nc_nu_n(x)\) with \(c_n=\int\dd x\,u_n(x)f(x)\). That is \(c_i=\braket{e_i}{\alpha}\) again. It is a Fourier series, the subject of <a href="#0-8">lesson 0.8</a>. The book writes wave functions the same way in (1.240).</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+rng = np.random.default_rng(1)
+a = np.array([1, 1j]); b = np.array([1, -1j])
+print("lengths^2:", np.vdot(a, a).real, np.vdot(b, b).real)
+print("overlap:", abs(np.vdot(b, a)))
+
+# a random orthonormal basis in 4 complex dimensions: the columns of Q
+random = lambda *shape: rng.normal(size=shape) + 1j * rng.normal(size=shape)
+Q, _ = np.linalg.qr(random(4, 4))
+v = random(4)
+c = [np.vdot(Q[:, i], v) for i in range(4)]
+rebuilt = sum(c[i] * Q[:, i] for i in range(4))
+print("rebuilt from shadows:", np.allclose(rebuilt, v))
+one = sum(np.outer(Q[:, i], Q[:, i].conj()) for i in range(4))
+print("sum of projections is 1:", np.allclose(one, np.eye(4)))
+length = sum(abs(x)**2 for x in c)
+print("length kept:", np.isclose(length, np.vdot(v, v).real))
+
+x = (np.arange(1000) + 0.5) / 1000
+u = np.array([np.sqrt(2) * np.sin(n * np.pi * x) for n in range(1, 5)])
+print(np.abs(np.round(u @ u.T / 1000, 6)))</pre>
+<pre class="out">lengths^2: 2.0 2.0
+overlap: 0.0
+rebuilt from shadows: True
+sum of projections is 1: True
+length kept: True
+[[1. 0. 0. 0.]
+ [0. 1. 0. 0.]
+ [0. 0. 1. 0.]
+ [0. 0. 0. 1.]]</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Find \(\braket\beta\alpha\) and \(\braket\alpha\beta\) for \(\alpha=(1,\,2i)\) and \(\beta=(i,\,1)\).</summary><p>\(\braket\beta\alpha=i^*\cdot1+1^*\cdot2i=-i+2i=i\). \(\braket\alpha\beta=1^*\cdot i+(2i)^*\cdot1=i-2i=-i\). They are conjugates, as they must be.</p></details>
+<details class="ex"><summary>Check that \(\ket{s}=\tfrac1{\sqrt2}(1,1)\) and \(\ket{d}=\tfrac1{\sqrt2}(1,-1)\) are orthonormal, and write \((1,0)\) in that basis.</summary><p>\(\braket ss=\tfrac12(1+1)=1\), the same for \(d\), and \(\braket sd=\tfrac12(1-1)=0\). The components are \(\braket s{(1,0)}=\tfrac1{\sqrt2}\) and \(\braket d{(1,0)}=\tfrac1{\sqrt2}\), so \((1,0)=\tfrac1{\sqrt2}(\ket s+\ket d)\). In section 1.4 these are the x-spin states, and this line says a z-up atom has equal chances for both x answers.</p></details>
+<details class="ex"><summary>Show that \(\ketbra ee\) applied twice does the same as once, for \(\ket e\) of length 1. What does that mean for a filter?</summary><p>\((\ketbra ee)(\ketbra ee)=\ket e\braket ee\bra e=\ketbra ee\), because the middle is 1. A second identical filter removes nothing more. Two z-magnets in a row show this.</p></details>
+<details class="ex"><summary>In two dimensions, can three non-zero vectors all be orthogonal to each other?</summary><p>No. Take the first two, normalised, as a basis. The third has components equal to its inner products with them. Both are zero, so the third is the zero vector. The dimension is the largest number of mutually orthogonal directions, or in physics, of fully distinguishable states.</p></details>
+<details class="ex"><summary>Normalise \(f(x)=x(1-x)\) on the interval from 0 to 1.</summary><p>\(\int_0^1x^2(1-x)^2\dd x=\int_0^1(x^2-2x^3+x^4)\dd x=\tfrac13-\tfrac12+\tfrac15=\tfrac1{30}\). So the normalised function is \(\sqrt{30}\,x(1-x)\). Its overlap with the first tone is 0.999, so it is almost the same vector as \(\sqrt2\sin\pi x\).</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: in what sense is a melody the same kind of thing as an arrow? What takes the place of the axes, and how do you find the numbers?</p>
+<p class="where">Read section 1.2 after <a href="#0-4">lesson 0.4</a>. Book problem 1.7, page 55, uses only what is on this page.</p>
