@@ -1,0 +1,98 @@
+# Writing a lesson
+
+One lesson per book section. Source: `course/src/<id>.html` (section 3.10 is `3-10`). Never edit `course/lessons/`, it is generated.
+**Read `course/src/1-2.html` first: it is the standard for depth, tone and markup.** Titles and pages come from `course/outline.js`.
+
+## The reader
+
+A software engineer, not a physicist. Loves maths and equations, so show them in full. Knows complex numbers turn arrows,
+and what derivatives and integrals mean; everything else is new. Codes well, so numpy is a good bridge.
+Goal: read every key equation, follow the derivation, know what it stands for physically and how it touches experience,
+and be able to explain it to someone. No physics or maths word may appear undefined. Chapter 0 lessons are available to link to.
+
+## Accuracy
+
+- `book/` text is only for reading prose. Its equations are broken. Render the pages (`python tools/render_page.py <PDF page> ...`,
+  PDF page = book page + 23) and read the images before you write any equation, number or figure reference.
+- Quote equation numbers and book pages exactly. Use the book's symbols, signs and unit conventions.
+- Cover every subsection of the section and every equation that later sections rely on.
+- Explain in your own words; do not copy the book's paragraphs or redraw its figures one for one.
+- Mark what the book does not say when it matters ("The book does not mention this:").
+- If you find an error in the book, or are unsure of a claim, say so in the lesson and in your report. Never bluff.
+- Experiments, dates and numbers must be real. If you cannot recall one with confidence, leave it out.
+
+## Parts (the build fails if one is missing)
+
+| Part | Markup |
+| --- | --- |
+| Bottom line, two or three sentences | `<p class="lead">` |
+| What it needs, with links | `<aside><p>You need: <a href="#0-4">eigenvectors</a>` |
+| Key equation | `<div class="eq"><div>\[ ... \]</div><small>(1.22), p. 12</small></div>` |
+| Symbols | `<table>`: symbol, what it is, in a concrete case |
+| Reading of the equation | `<dl class="read">` with `<dt>`: In words, Physically, Experiment, Everyday |
+| Derivation | `<ol class="derive"><li>\[ step \]<span>why this step is allowed</span></li>` |
+| Interactive picture, at least one | `<figure id="name">` + `<figcaption>` + `<script>` |
+| numpy check | `<pre class="py">` then `<pre class="out">` with the exact output. numpy and matplotlib only, no scipy |
+| Exercises, three to five, with full solutions | `<details class="ex"><summary>question</summary><p>solution` |
+| Explain it back | last `<h2>`, one question to answer without symbols, then relevant book problem numbers |
+
+- Every equation that carries the section gets the full treatment: symbols, reading, derivation. Minor ones can sit in the text.
+- Derivations: one step per line, each with its reason. Never "it can be shown", "clearly", "it is easy to see". When a step uses
+  algebra or calculus he may not know, spell it out.
+- "Everyday": only links that are physically true. If it is an analogy, say where it breaks. If there is none, say so plainly.
+- The interactive must show the mechanism, let him change something and see the consequence, and be correct (compute it, do not fake it).
+- Use `<aside>` for a warning about a common misunderstanding.
+
+## Style
+
+Plain English, short sentences, "you". Headings state the point. No emojis, no slogans, no "Let's", no hype. Sentence case.
+State things directly; do not write "not X but Y" for effect. HTML-escape `<` and `>` in text, maths and code (`&lt;`).
+
+## Maths
+
+KaTeX: `\( inline \)` and `\[ display \]`. Macros: `\ket{a} \bra{a} \braket{a}{b} \mel{a}{X}{b} \ketbra{a}{b} \avg{A} \comm{A}{B}
+\dd \pd{f}{x} \dv{f}{x} \vb{x} \tr \dc`. The column is about 700px wide: break long equations with `aligned`.
+
+## Lesson scripts
+
+Each `<script>` runs after the lesson is shown, in its own scope, with `root` and `K` (see `course/kit.js`):
+
+- `K.plot("#fig", {x:[0,10], y:[-1,1], xlabel, ylabel, height})` returns a chainable plot: `.clear() .line(fnOrPoints, colour, width, dash)
+  .area() .bars(points) .dots() .vline(x) .text(x, y, words, colour)`
+- `K.slider("#fig", {label, min, max, step, value, format}, v => ...)`, with `.value` and `.set(v)`; `K.button("#fig", label, fn)`
+- `K.svg("#fig", width, height, ariaLabel)` returns an svg element to fill; `K.arrow(x1, y1, x2, y2, colour, width)` returns markup
+- `K.animate("#fig", seconds => ...)` with a Play/Pause button; `K.c` complex numbers as `[re, im]`: `add sub mul scale conj polar abs2`
+- `K.tex(target, source)`
+
+Colours: `var(--red)`, `var(--blue)`, `var(--gold)`, `var(--ink)`, `var(--soft)`, `var(--line)`. Label curves in the picture. Must work in
+light and dark. `const` only, no alert, no network, no ids shared with other figures in the lesson. Put `<p class="readout">` in the figure for live numbers.
+
+## Build and check
+
+    node tools/build_course.mjs 1-2 [1-3 ...] [--shot <folder>]
+    node tools/build_course.mjs all
+
+It checks that all maths renders, runs every Python block and compares its output, and loads the lesson in headless Chrome.
+`--shot` saves a tall screenshot: crop it with PyMuPDF and look at the figures of each lesson.
+
+## Story pages
+
+One per chapter: `course/src/<n>-0.html` and `<n>-0.ja.txt`. Read "The visual goal" and "How to teach" in `CLAUDE.md`, then `1-0.html`.
+
+- `K.story("#fig", { label, height, steps })`, each step `{ say, draw, secs, why, whyPicture }`. `draw(t)` returns svg markup for t from 0 to 1.
+- `why` is a list of `[question, answer]` ending with `["So", conclusion]`. `whyPicture` is `{ height, secs, draw }`: the same reasoning as an
+  animation. When it exists, it is what opens, and the written chain sits under "In words".
+- Order: opening scene with every object, then the scenes, then the chain of problems and repairs, then "explain it back".
+- Add the chapter's digit to `STORY_CHAPTERS` in `tools/make_outline.py` and run it.
+- `K.draw` holds the shared look: colours, `part ease blend` for timing, `words dot stroke box fade many`, `pointer meter gauge ray sweep
+  barMagnet`, and `cross` (an idea that fails) and `ring` (the conclusion). Destructure it at the top of the script. Read it in `kit.js`.
+- Check: `node tools/check_story.mjs <n>-0 --shot <folder>`. It presses every button, switches language at three widths, reports anything
+  that moved, overflowed or has no Japanese, and saves sheets of every step. Look at every sheet.
+
+## Japanese
+
+`course/src/<id>.ja.txt` holds pairs of lines: `= ` plus the exact English HTML of the element, caption or label, then the Japanese line.
+Numbers that change while the page runs are written `#` in both. Once the file exists, the build fails on English it finds with no Japanese.
+Furigana comes from the `RUBY` list in `course/lang.js`. Words for one page only: an entry `= @ruby` followed by `語:よみ 語:よみ`. Run the Japanese through the yomiyasu skill.
+In scripts, wrap changing text: `say.innerHTML = Lang.both(text)` and `picture.innerHTML = Lang.svg(markup)`; `K.story`, `K.slider`,
+`K.button` and `K.plot` axis labels do it themselves. Both languages share one grid cell and only visibility changes, so the page cannot move.
