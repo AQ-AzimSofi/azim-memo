@@ -1,0 +1,283 @@
+<p class="lead">Two particles in the singlet state always give opposite results when measured along the same direction, however far apart they are. The natural explanation is that each carried its answers from the start. Bell showed in 1964 that any such explanation obeys an inequality, quantum mechanics breaks it, and experiments side with quantum mechanics.</p>
+
+<aside><p>You need: the <a href="#3-8">singlet state</a>, <a href="#3-2">spin ½ along a tilted axis</a> and <a href="#1-4">what a measurement does to a state</a>.</p></aside>
+
+<h2>The singlet: opposite in every direction</h2>
+<p>A source sends out pairs of spin ½ particles with total spin zero. Particle 1 flies to observer A, particle 2 to observer B. Each has a magnet that can be turned to any direction and gives + or −.</p>
+<div class="eq"><div>\[ \ket{\text{singlet}}=\frac1{\sqrt2}\big(\ket{\hat{\vb z}+;\hat{\vb z}-}-\ket{\hat{\vb z}-;\hat{\vb z}+}\big) \]</div><small>(3.427), p. 224</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In the experiment</th></tr>
+<tr><td>\(\ket{\hat{\vb z}+;\hat{\vb z}-}\)</td><td>particle 1 is up along z, particle 2 is down</td><td>A reads +, B reads −</td></tr>
+<tr><td>\(1/\sqrt2\)</td><td>amplitude for each of the two cases</td><td>each happens half the time</td></tr>
+<tr><td>the minus sign</td><td>what makes the total spin zero</td><td>makes results opposite along <em>every</em> axis</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The pair is in a superposition of "up-down" and "down-up". Neither particle has a spin direction of its own.</dd>
+<dt>Physically</dt><dd>A's results alone are a fair coin. So are B's. All the information is in the comparison. A state that cannot be written as "particle 1 is this, particle 2 is that" is called <strong>entangled</strong> (the book does not use the word here).</dd>
+<dt>Experiment</dt><dd>Low-energy proton–proton scattering makes such pairs of protons. Most tests use pairs of photons, with polarisation in place of spin.</dd>
+<dt>Everyday</dt><dd>A pair of gloves sent in two boxes: open one, find the left, and you know the other is the right. For one fixed direction this is a perfect match. The rest of this section shows how it fails when you may choose the direction.</dd>
+</dl>
+<h3>The same state along x</h3>
+<ol class="derive">
+<li>\[ \ket{\hat{\vb z}\pm}=\tfrac1{\sqrt2}\big(\ket{\hat{\vb x}+}\pm\ket{\hat{\vb x}-}\big) \]<span>From (3.429), spin ½ states of section 1.4.</span></li>
+<li>\[ \ket{\hat{\vb z}+;\hat{\vb z}-}=\tfrac12\big(\ket{+;+}-\ket{+;-}+\ket{-;+}-\ket{-;-}\big)_x \]<span>Multiply out particle 1's bracket with particle 2's. The subscript says that all signs refer to x.</span></li>
+<li>\[ \ket{\hat{\vb z}-;\hat{\vb z}+}=\tfrac12\big(\ket{+;+}+\ket{+;-}-\ket{-;+}-\ket{-;-}\big)_x \]<span>The same with the brackets exchanged.</span></li>
+<li>\[ \ket{\text{singlet}}=\tfrac1{\sqrt2}\big(\ket{\hat{\vb x}-;\hat{\vb x}+}-\ket{\hat{\vb x}+;\hat{\vb x}-}\big) \]<span>Subtract and divide by \(\sqrt2\). The equal-sign terms cancel. This is (3.430): the same form, up to an overall sign that no measurement can see.</span></li>
+</ol>
+<p>So the observers find:</p>
+<table>
+<tr><th>A measures</th><th>B measures</th><th>Comparison</th></tr>
+<tr><td>z</td><td>z</td><td>always opposite</td></tr>
+<tr><td>x</td><td>x</td><td>always opposite</td></tr>
+<tr><td>z</td><td>x</td><td>no relation at all: B gets + or − at random, whatever A got</td></tr>
+<tr><td>nothing</td><td>x or z</td><td>B gets + or − at random</td></tr>
+</table>
+<p>A can choose the direction after the particles have separated. If A picks x, B's x result is certain. If A picks z, B's x result is a coin toss. It is as if particle 2 knew what A chose.</p>
+
+<h2>The sensible explanation: hidden instructions</h2>
+<p>Einstein's position, which the book calls the <strong>locality principle</strong> (p. 226), was that what is real about one system cannot depend on what is done to another, distant one. Combine this with the perfect opposition. If A can predict B's result with certainty without touching B's particle, then that result must have been there already. The same goes for every direction. So each particle must carry a full list of answers. This is the argument of Einstein, Podolsky and Rosen from 1935, in the spin version of David Bohm. Such extra, unseen data are called <strong>hidden variables</strong>.</p>
+<p>In software terms: each particle is a small record with one Boolean for every direction, filled in at the source. Nobody can read two fields of one record, but they are all there. For z and x alone this works: the four kinds of pair in (3.431), 25% each, reproduce every line of the table above. Up to 1964 it seemed a matter of taste.</p>
+
+<h3>Three directions, eight kinds of pair</h3>
+<p>Take three directions \(\hat{\vb a},\hat{\vb b},\hat{\vb c}\). Particle 1's card has three signs. Particle 2's card must have the opposite signs, or equal directions would not always give opposite results.</p>
+<table>
+<tr><th>How many</th><th>Particle 1 (a, b, c)</th><th>Particle 2 (a, b, c)</th></tr>
+<tr><td>\(N_1\)</td><td>+ + +</td><td>− − −</td></tr>
+<tr><td>\(N_2\)</td><td>+ + −</td><td>− − +</td></tr>
+<tr><td>\(N_3\)</td><td>+ − +</td><td>− + −</td></tr>
+<tr><td>\(N_4\)</td><td>+ − −</td><td>− + +</td></tr>
+<tr><td>\(N_5\)</td><td>− + +</td><td>+ − −</td></tr>
+<tr><td>\(N_6\)</td><td>− + −</td><td>+ − +</td></tr>
+<tr><td>\(N_7\)</td><td>− − +</td><td>+ + −</td></tr>
+<tr><td>\(N_8\)</td><td>− − −</td><td>+ + +</td></tr>
+</table>
+<p class="where">Table 3.2, p. 228. The numbers \(N_i\) may be anything, as long as none is negative.</p>
+
+<h2>Bell's inequality is a fact about counting rows</h2>
+<p>Forget physics for a moment. Take any table with three yes/no columns A, B, C. Then</p>
+\[ \#(\text{A and not B})\le\#(\text{A and not C})+\#(\text{C and not B}). \]
+<p>Take a row with A and not B, and look at its C. If C is no, the row is counted in the first group on the right. If C is yes, it is counted in the second. Every row on the left is somewhere on the right. That is the whole proof. It holds for users, emails or particles.</p>
+<ol class="derive">
+<li>\[ P(\hat{\vb a}+;\hat{\vb b}+)=\frac{N_3+N_4}{\sum_iN_i} \]<span>A reads + along a, and B reads + along b. B's + means that particle 1's card says b−. In the table: a+, b−, which is rows 3 and 4. This is (3.433).</span></li>
+<li>\[ P(\hat{\vb a}+;\hat{\vb c}+)=\frac{N_2+N_4}{\sum_iN_i},\qquad P(\hat{\vb c}+;\hat{\vb b}+)=\frac{N_3+N_7}{\sum_iN_i} \]<span>Rows with a+, c− on card 1, and rows with c+, b−. This is (3.434).</span></li>
+<li>\[ N_3+N_4\le(N_2+N_4)+(N_3+N_7) \]<span>The right side minus the left is \(N_2+N_7\), and counts are never negative. This is (3.432).</span></li>
+<li>\[ P(\hat{\vb a}+;\hat{\vb b}+)\le P(\hat{\vb a}+;\hat{\vb c}+)+P(\hat{\vb c}+;\hat{\vb b}+) \]<span>Divide by the total number.</span></li>
+</ol>
+<div class="eq"><div>\[ P(\hat{\vb a}+;\hat{\vb b}+)\le P(\hat{\vb a}+;\hat{\vb c}+)+P(\hat{\vb c}+;\hat{\vb b}+) \]</div><small>(3.435), p. 229</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(P(\hat{\vb a}+;\hat{\vb b}+)\)</td><td>with A's magnet along a and B's along b: the fraction of pairs where both read +</td></tr>
+<tr><td>the three terms</td><td>three separate runs, or random choices of setting in one run. No pair is ever measured in more than one direction per side.</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>"Both plus for a and b" cannot be more common than "both plus for a and c" and "both plus for c and b" together.</dd>
+<dt>Physically</dt><dd>It assumes: every particle carries an answer for each direction; the answer on one side does not depend on the setting on the other; and the source does not know in advance which settings will be chosen.</dd>
+<dt>Experiment</dt><dd>All three terms can be counted in a laboratory. That turns a question of philosophy into a number.</dd>
+<dt>Everyday</dt><dd>Any customer database satisfies it: "has a cat and no dog" is at most "has a cat and no fish" plus "has fish and no dog".</dd>
+</dl>
+
+<figure id="cards">
+<p class="readout" aria-live="polite"></p>
+<figcaption>You are the source. Add pairs with any instruction cards you like (signs of particle 1 along a, b, c) and try to make the red bar taller than the other two together. You cannot: every card that raises red raises gold or blue as well. The dashed marks show what quantum mechanics predicts for c halfway between a and b, 45° from each.</figcaption>
+</figure>
+<script>
+const box = K.find("#cards");
+const say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 300, "Shares of both-plus results made by chosen instruction cards");
+const cards = [[1, 1, 1], [1, 1, 0], [1, 0, 1], [1, 0, 0], [0, 1, 1], [0, 1, 0], [0, 0, 1], [0, 0, 0]];
+const word = card => card.map(v => (v ? "+" : "−")).join(" ");
+const counts = cards.map(() => 0);
+const quantum = { left: 0.5 * Math.sin(Math.PI / 4) ** 2, right: Math.sin(Math.PI / 8) ** 2 };
+const draw = () => {
+  const total = counts.reduce((a, b) => a + b, 0);
+  const share = test => (total ? cards.reduce((sum, card, i) => sum + (test(card) ? counts[i] : 0), 0) / total : 0);
+  const ab = share(([a, b]) => a && !b), ac = share(([a, , c]) => a && !c), cb = share(([, b, c]) => c && !b);
+  const y = p => 250 - 105 * p;
+  const mark = (x, p, words) => `<path d="M${x} ${y(p)}h110" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${x + 116}" y="${y(p) + 5}" style="font-size:13px">${words}</text>`;
+  picture.innerHTML = `<path d="M20 250H420" stroke="var(--ink)"/>`
+    + `<rect x="50" y="${y(ab)}" width="90" height="${105 * ab}" fill="var(--red)"/><rect x="250" y="${y(ac)}" width="90" height="${105 * ac}" fill="var(--gold)"/><rect x="250" y="${y(ac + cb)}" width="90" height="${105 * cb}" fill="var(--blue)"/>`
+    + mark(40, quantum.left, "QM 0.25") + mark(240, quantum.right, "QM 0.146")
+    + `<text x="95" y="272" text-anchor="middle">P(a+; b+)</text><text x="295" y="272" text-anchor="middle">P(a+; c+) + P(c+; b+)</text>`
+    + `<text x="95" y="${y(ab) - 7}" text-anchor="middle">${ab.toFixed(2)}</text><text x="295" y="${y(ac + cb) - 7}" text-anchor="middle">${(ac + cb).toFixed(2)}</text>`
+    + cards.map((card, i) => `<text x="480" y="${40 + i * 27}">${word(card)}</text><text x="560" y="${40 + i * 27}">× ${counts[i]}</text>`).join("");
+  say.textContent = total ? `${total} pairs. Left ${ab.toFixed(2)}, right ${(ac + cb).toFixed(2)}: the inequality holds.` : "No pairs yet. Choose cards.";
+};
+cards.forEach((card, i) => K.button(box, word(card), () => { counts[i] += 1; draw(); }));
+K.button(box, "Clear", () => { counts.fill(0); draw(); });
+counts[2] = 2; counts[3] = 3; counts[6] = 1;
+draw();
+</script>
+
+<h2>Quantum mechanics breaks the inequality</h2>
+<p>There are no cards now. Every pair is in the same state (3.427). Compute \(P(\hat{\vb a}+;\hat{\vb b}+)\) with \(\theta_{ab}\) the angle between the two directions.</p>
+<ol class="derive">
+<li>\[ \ket{\text{singlet}}=\tfrac1{\sqrt2}\big(\ket{\hat{\vb a}+;\hat{\vb a}-}-\ket{\hat{\vb a}-;\hat{\vb a}+}\big) \]<span>The singlet has the same form along every axis, up to an overall sign. Choose A's axis.</span></li>
+<li>\[ \text{chance that A reads }+\;=\;\tfrac12 \]<span>Square of \(1/\sqrt2\). After that the state is \(\ket{\hat{\vb a}+;\hat{\vb a}-}\): particle 2 is down along a.</span></li>
+<li>\[ \text{"down along a" is "up along }-\hat{\vb a}\text{"},\quad\text{at angle }\pi-\theta_{ab}\text{ to }\hat{\vb b} \]<span>See Figure 3.12 in the book.</span></li>
+<li>\[ \text{chance that B reads }+\;=\;\cos^2\!\left[\frac{\pi-\theta_{ab}}2\right]=\sin^2\!\left(\frac{\theta_{ab}}2\right) \]<span>Section 3.2: a spin up along one axis passes a test along another with chance \(\cos^2\) of half the angle. And \(\cos(\frac\pi2-x)=\sin x\). This is (3.436).</span></li>
+<li>\[ P(\hat{\vb a}+;\hat{\vb b}+)=\frac12\sin^2\!\left(\frac{\theta_{ab}}2\right) \]<span>Multiply the two chances.</span></li>
+</ol>
+<div class="eq"><div>\[ P(\hat{\vb a}+;\hat{\vb b}+)=\frac12\sin^2\!\left(\frac{\theta_{ab}}2\right) \]</div><small>(3.437), p. 229</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Same direction: never both plus. Opposite directions: both plus half the time. In between, a smooth curve that starts very flat.</dd>
+<dt>Physically</dt><dd>The flat start is the key. Turn B's magnet by a small angle and the disagreements with perfect opposition grow like the angle <em>squared</em>. For cards, they must grow at least in proportion to the angle.</dd>
+<dt>Experiment</dt><dd>This curve is what the detectors count, after corrections for imperfect equipment. For photons the angle between the polarisers enters doubled, because "opposite" polarisations are 90° apart and not 180°.</dd>
+<dt>Everyday</dt><dd>None. Every everyday correlation, from gloves to twins, can be explained by a shared past or by ordinary contact. This one cannot.</dd>
+</dl>
+<p>Put it in (3.435) and cancel the factor ½:</p>
+<div class="eq"><div>\[ \sin^2\!\left(\frac{\theta_{ab}}2\right)\le\sin^2\!\left(\frac{\theta_{ac}}2\right)+\sin^2\!\left(\frac{\theta_{cb}}2\right)\quad? \]</div><small>(3.438), p. 230</small></div>
+<ol class="derive">
+<li>\[ \theta_{ab}=2\theta,\qquad\theta_{ac}=\theta_{cb}=\theta \]<span>Choose c halfway between a and b, all in one plane, (3.439).</span></li>
+<li>\[ \sin^2\theta\le2\sin^2\tfrac\theta2\quad? \]<span>Insert.</span></li>
+<li>\[ 4\sin^2\tfrac\theta2\cos^2\tfrac\theta2\le2\sin^2\tfrac\theta2\quad? \]<span>\(\sin\theta=2\sin\frac\theta2\cos\frac\theta2\).</span></li>
+<li>\[ \cos^2\tfrac\theta2\le\tfrac12\quad? \]<span>Divide by \(4\sin^2\frac\theta2\), which is positive for \(\theta\ne0\).</span></li>
+<li>\[ \text{false whenever }0&lt;\theta&lt;\tfrac\pi2 \]<span>Then \(\frac\theta2\) is below 45° and its cosine squared is above ½. This is (3.440).</span></li>
+</ol>
+<p>At \(\theta=45°\) the claim is \(0.500\le0.293\), equation (3.441) (the book prints 0.292). It is badly false. So no list of answers, however cleverly distributed, can produce the quantum numbers.</p>
+
+<h2>Run both worlds side by side</h2>
+<p>On the left, every pair carries instructions. The model: each pair has a hidden arrow \(\boldsymbol\lambda\) in a random direction in space. Particle 1 answers + if \(\boldsymbol\lambda\) is within 90° of the magnet, and particle 2 answers the opposite. It gives perfect opposition for equal directions, just like the singlet. On the right, results are drawn with the quantum chances. In both worlds the setting, (a;b), (a;c) or (c;b), is chosen at random for each pair.</p>
+
+<figure id="worlds">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: red is the measured \(P(\hat{\vb a}+;\hat{\vb b}+)\), to be compared with gold plus blue. Bottom: the same measurements as dots on the curve of "both plus" against angle; the hidden-arrow model follows the straight line, quantum mechanics the curve. This model sits exactly on the edge of what Bell allows, so its two bars agree up to chance. "Sigma" is the size of a typical chance error; particle physicists ask for about 5 before they claim a discovery.</figcaption>
+</figure>
+<script>
+const box = K.find("#worlds");
+const say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 270, "Measured shares in the hidden-instruction world and in the quantum world");
+const curve = K.plot(box, { x: [0, 180], y: [0, 0.55], xlabel: "angle between the magnets (degrees)", ylabel: "P(both plus)", height: 270 });
+const settings = [["a", "b"], ["a", "c"], ["c", "b"]];
+const empty = () => settings.map(() => ({ tried: 0, both: 0 }));
+const view = { theta: 45, cards: empty(), quantum: empty() };
+const rad = degrees => degrees * Math.PI / 180;
+const directions = () => ({ a: 0, c: rad(view.theta), b: rad(2 * view.theta) });
+const hiddenPair = (first, second) => {
+  const height = 2 * Math.random() - 1, turn = 2 * Math.PI * Math.random(), flat = Math.sqrt(1 - height * height);
+  const arrow = [flat * Math.cos(turn), flat * Math.sin(turn)];
+  const answer = angle => arrow[0] * Math.cos(angle) + arrow[1] * Math.sin(angle) > 0;
+  return answer(first) && !answer(second);
+};
+const quantumPair = (first, second) => {
+  const plusA = Math.random() < 0.5;
+  const plusBGivenA = plusA ? Math.sin((first - second) / 2) ** 2 : Math.cos((first - second) / 2) ** 2;
+  return Math.random() < plusBGivenA && plusA;
+};
+const measure = (tally, pair) => {
+  const index = Math.floor(Math.random() * 3), [one, two] = settings[index], at = directions();
+  tally[index].tried += 1;
+  tally[index].both += pair(at[one], at[two]) ? 1 : 0;
+};
+const summary = tally => {
+  const p = tally.map(t => (t.tried ? t.both / t.tried : 0));
+  const error = Math.sqrt(tally.reduce((sum, t, i) => sum + (t.tried ? p[i] * (1 - p[i]) / t.tried : 0), 0));
+  return { p, excess: p[0] - p[1] - p[2], sigma: error ? (p[0] - p[1] - p[2]) / error : 0 };
+};
+const draw = () => {
+  const y = p => 205 - 270 * p;
+  const panel = (x, title, { p, sigma }) => `<text x="${x}" y="22">${title}</text><path d="M${x} 205h270" stroke="var(--ink)"/>`
+    + `<rect x="${x + 25}" y="${y(p[0])}" width="80" height="${270 * p[0]}" fill="var(--red)"/><rect x="${x + 155}" y="${y(p[1])}" width="80" height="${270 * p[1]}" fill="var(--gold)"/><rect x="${x + 155}" y="${y(p[1] + p[2])}" width="80" height="${270 * p[2]}" fill="var(--blue)"/>`
+    + `<text x="${x + 65}" y="${y(p[0]) - 7}" text-anchor="middle">${p[0].toFixed(3)}</text><text x="${x + 195}" y="${y(p[1] + p[2]) - 7}" text-anchor="middle">${(p[1] + p[2]).toFixed(3)}</text>`
+    + `<text x="${x + 65}" y="226" text-anchor="middle">a with b</text><text x="${x + 195}" y="226" text-anchor="middle">a with c, c with b</text>`
+    + `<text x="${x}" y="256" style="fill:${sigma > 3 ? "var(--red)" : "var(--soft)"}">${sigma > 3 ? `Bell broken by ${sigma.toFixed(1)} sigma` : `no violation (${sigma.toFixed(1).replace("-", "−")} sigma)`}</text>`;
+  const cards = summary(view.cards), quantum = summary(view.quantum);
+  picture.innerHTML = panel(20, "Hidden instructions", cards) + panel(350, "Quantum mechanics", quantum);
+  const at = [2 * view.theta, view.theta, view.theta];
+  curve.clear().line(d => d / 360, "var(--soft)", 2.5, "7 5").line(d => 0.5 * Math.sin(rad(d) / 2) ** 2, "var(--ink)", 2.5)
+    .text(100, 0.38, "quantum: ½ sin²(θ/2)", "var(--ink)", "end").text(178, 0.2, "hidden arrow: θ/360°", "var(--soft)", "end")
+    .dots(cards.p.map((p, i) => [at[i], p]), "var(--soft)", 5).dots(quantum.p.map((p, i) => [at[i], p]), "var(--red)", 5);
+  const pairs = view.quantum.reduce((sum, t) => sum + t.tried, 0);
+  say.textContent = `${pairs} pairs in each world. a to c: ${view.theta}°, c to b: ${view.theta}°, a to b: ${2 * view.theta}°.`;
+};
+const run = count => {
+  Array.from({ length: count }).forEach(() => { measure(view.cards, hiddenPair); measure(view.quantum, quantumPair); });
+  draw();
+};
+const restart = () => { view.cards = empty(); view.quantum = empty(); };
+K.slider(box, { label: "Angle θ from a to c, and from c to b", min: 5, max: 90, step: 5, value: 45, format: v => v + "°" }, v => { view.theta = v; restart(); run(6000); });
+K.button(box, "10 more pairs", () => run(10));
+K.button(box, "6000 more pairs", () => run(6000));
+K.button(box, "Start again", () => { restart(); draw(); });
+run(6000);
+</script>
+<p>Look at the curve to see why. Bell's inequality says that the value at \(2\theta\) may be at most twice the value at \(\theta\). A straight line through zero just manages that. The quantum curve starts flat and bends upwards, so doubling the angle more than doubles the value.</p>
+
+<h2>The form that laboratories test</h2>
+<p>The book stops at (3.438). Real experiments mostly use a version by Clauser, Horne, Shimony and Holt (1969), because it does not need perfect opposition, which no real apparatus delivers. A has two settings \(a,a'\); B has two settings \(b,b'\). Write results as \(\pm1\).</p>
+<ol class="derive">
+<li>\[ A(B+B')+A'(B-B')=\pm2 \]<span>\(A,A',B,B'\) are the four answers on the cards of one pair, each \(\pm1\). Either \(B=B'\), and the second term is 0 and the first \(\pm2\), or \(B=-B'\) and it is the other way round.</span></li>
+<li>\[ \mathcal S=E(a,b)+E(a,b')+E(a',b)-E(a',b'),\qquad|\mathcal S|\le2 \]<span>Average over all pairs. \(E(a,b)\) is the average of the product \(AB\). An average of numbers \(\pm2\) lies between \(-2\) and 2.</span></li>
+<li>\[ E(a,b)=\sin^2\tfrac{\theta_{ab}}2-\cos^2\tfrac{\theta_{ab}}2=-\cos\theta_{ab} \]<span>Quantum mechanics for the singlet: equal results have total chance \(\sin^2\), opposite ones \(\cos^2\).</span></li>
+<li>\[ a=0°,\ a'=90°,\ b=45°,\ b'=-45°\;\Rightarrow\;\mathcal S=-2\sqrt2\approx-2.83 \]<span>Three angles are 45°, with \(E=-\frac1{\sqrt2}\). The fourth, between \(a'\) and \(b'\), is 135°, with \(E=+\frac1{\sqrt2}\), and it is subtracted.</span></li>
+</ol>
+
+<h2>What the experiments found</h2>
+<table>
+<tr><th>Year</th><th>Who</th><th>What</th></tr>
+<tr><td>1972</td><td>Freedman and Clauser</td><td>Photon pairs from calcium atoms, the cascade (3.442). First clear violation.</td></tr>
+<tr><td>1982</td><td>Aspect, Grangier and Roger</td><td>Photon pairs from calcium with two-way polarisers: \(|\mathcal S|=2.697\pm0.015\).</td></tr>
+<tr><td>1982</td><td>Aspect, Dalibard and Roger</td><td>Settings switched while the photons were in flight. The switching was periodic, so not truly random.</td></tr>
+<tr><td>1998</td><td>Weihs, Zeilinger and others, Innsbruck</td><td>Photon detectors 400 m apart, settings chosen by fast random number generators.</td></tr>
+<tr><td>2015</td><td>Hensen and others, Delft</td><td>Electron spins in two diamonds 1.3 km apart, 245 trials: \(|\mathcal S|=2.42\pm0.20\).</td></tr>
+<tr><td>2015</td><td>Groups in Vienna and at NIST in Boulder</td><td>Photons with very efficient detectors, distant and randomly set.</td></tr>
+</table>
+<p>The book's account ends in 1999. Two loopholes were open then. <strong>Locality</strong>: a slow signal could tell one side about the other's setting, unless the settings are chosen late and far apart. <strong>Detection</strong>: if most photons are missed, the ones that are counted might be an unfair sample. The three 2015 experiments closed both at once. The 2022 Nobel Prize in physics went to Aspect, Clauser and Zeilinger for this line of work.</p>
+
+<h2>What it means, and what it does not</h2>
+<p>The experiments rule out one combination: answers carried from the source, <em>and</em> no influence between distant sides, <em>and</em> settings that are independent of the source. They do not say which part to drop. Theories with hidden variables that do act across distance exist (Bohm's is one), and they agree with every experiment. The orthodox answer in the book is that the pair is one system, and a measurement on a part is a measurement on the whole.</p>
+<h3>You cannot send a message with it</h3>
+<ol class="derive">
+<li>\[ P(\text{B reads }+)=P(\hat{\vb a}+;\hat{\vb b}+)+P(\hat{\vb a}-;\hat{\vb b}+) \]<span>B does not know A's result, so add both cases.</span></li>
+<li>\[ =\tfrac12\sin^2\tfrac{\theta_{ab}}2+\tfrac12\cos^2\tfrac{\theta_{ab}}2 \]<span>If A reads −, particle 2 is up along a, and passes along b with chance \(\cos^2\).</span></li>
+<li>\[ =\tfrac12 \]<span>The angle has gone. B's statistics do not depend on what A does, or on whether A does anything.</span></li>
+</ol>
+<p>B sees a random string whatever A chooses. The pattern appears only when the two notebooks are compared, and carrying a notebook takes ordinary, slower-than-light travel.</p>
+<aside><p>Two common mistakes. "Measuring one particle sends a signal to the other": no signal can be extracted. "It is just like gloves": gloves are cards, and cards obey Bell's inequality.</p></aside>
+<p>There is a use. If a pair breaks Bell's inequality, no list of its answers existed beforehand, so no eavesdropper can hold a copy. This is the idea behind quantum key distribution with entangled pairs.</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+from itertools import product
+
+up, down = np.array([1, 0]), np.array([0, 1])
+singlet = (np.kron(up, down) - np.kron(down, up)) / np.sqrt(2)
+
+def plus(angle):                                  # spin up along a tilted axis in the x-z plane
+    return np.array([np.cos(angle / 2), np.sin(angle / 2)])
+
+def both_plus(a, b):
+    return (np.kron(plus(a), plus(b)) @ singlet) ** 2
+
+a, c, b = np.radians([0, 45, 90])
+print("quantum: %.3f &lt;= %.3f ?" % (both_plus(a, b), both_plus(a, c) + both_plus(c, b)))
+
+rng = np.random.default_rng(1)
+worst = -1.0
+for trial in range(20000):                        # random populations N1..N8
+    N = dict(zip(product([1, 0], repeat=3), rng.dirichlet(np.full(8, 0.2))))
+    P = lambda i, j: sum(w for card, w in N.items() if card[i] and not card[j])
+    worst = max(worst, P(0, 1) - P(0, 2) - P(2, 1))
+print("cards: left minus right is never above", abs(round(worst, 6)))
+
+best = max(abs(A*(B + B2) + A2*(B - B2)) for A, A2, B, B2 in product([1, -1], repeat=4))
+sz, sx = np.diag([1, -1]), np.array([[0, 1], [1, 0]])
+spin = lambda angle: np.cos(angle) * sz + np.sin(angle) * sx
+E = lambda s, t: singlet @ np.kron(spin(s), spin(t)) @ singlet
+a2, b2 = np.pi / 2, -np.pi / 4
+S = E(0, np.pi/4) + E(0, b2) + E(a2, np.pi/4) - E(a2, b2)
+print("CHSH: cards at most", best, " quantum", round(abs(S), 4))</pre>
+<pre class="out">quantum: 0.250 &lt;= 0.146 ?
+cards: left minus right is never above 0.0
+CHSH: cards at most 2  quantum 2.8284</pre>
+<p>20000 random card populations never get above zero.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>A and B both measure along z. A finds +. What does B find? And if B measures along x instead?</summary><p>Along z: − with certainty. Along x: + or − with chance ½ each. Particle 2 is then in the state "down along z", and that state has no settled x answer.</p></details>
+<details class="ex"><summary>Test (3.438) at \(\theta=60°\) and at \(\theta=90°\).</summary><p>At 60°: \(\sin^260°=0.75\) against \(2\sin^230°=0.5\). Violated. At 90°: \(\sin^290°=1\) against \(2\sin^245°=1\). Equal, so just not violated. The largest gap is at 60°: with \(x=\cos\theta\), \(\sin^2\theta-2\sin^2\frac\theta2=1-x^2-(1-x)=x-x^2\), which is largest at \(x=\frac12\).</p></details>
+<details class="ex"><summary>Show that the hidden-arrow model gives \(P(\hat{\vb a}+;\hat{\vb b}+)=\theta_{ab}/2\pi\).</summary><p>Both plus means: \(\boldsymbol\lambda\) is within 90° of a (particle 1 says +) and more than 90° from b (particle 2 says the opposite of −). Each condition is a half sphere. The two boundary planes are tilted by \(\theta_{ab}\), so the overlap is a wedge of angle \(\theta_{ab}\), like a slice of an orange. The whole sphere is \(2\pi\), so the share is \(\theta_{ab}/2\pi\). With \(\theta_{ab}=\theta_{ac}+\theta_{cb}\) the inequality becomes an equality.</p></details>
+<details class="ex"><summary>Someone says: "The three probabilities are measured on different pairs, so comparing them is unfair." Is that a good objection?</summary><p>If the source does not know which setting will be used, each of the three groups is a fair sample of the same mixture \(N_1\) to \(N_8\), like three random surveys of one population. The objection works only if the source and the settings are linked. That is why experiments choose settings at random and late.</p></details>
+<details class="ex"><summary>Suppose the state were the triplet \(\frac1{\sqrt2}(\ket{+-}+\ket{-+})\). Could you tell it from the singlet by measuring only along z? How else?</summary><p>Not along z: both give opposite results every time. Measure both along x: the singlet still gives opposite results, the triplet \(\ket{1,0}\) always gives equal ones (section 3.8).</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: tell the story of the gloves in two boxes, then say exactly which experiment the gloves cannot copy, and why. Use the table with three yes/no columns.</p>
+<p class="where">Book problem to try next: 3.40, page 247.</p>
