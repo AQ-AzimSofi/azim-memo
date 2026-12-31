@@ -1,6 +1,6 @@
 // Colours, timing and plain shapes. Times run from 0 to 1.
 addVisuals("basics", draw => {
-  const RED = "var(--red)", BLUE = "var(--blue)", GOLD = "var(--gold)", INK = "var(--ink)", SOFT = "var(--soft)", LINE = "var(--line)";
+  const RED = "var(--red)", BLUE = "var(--blue)", GOLD = "var(--gold)", GREEN = "var(--green)", INK = "var(--ink)", SOFT = "var(--soft)", LINE = "var(--line)";
   const part = (t, from, to) => Math.max(0, Math.min(1, (t - from) / (to - from)));
   const ease = t => t * t * (3 - 2 * t);
   const blend = (a, b, t) => a + (b - a) * t;
@@ -13,7 +13,7 @@ addVisuals("basics", draw => {
   const box = (x, y, w, h, colour = INK, fill = "none") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${fill}" stroke="${colour}" stroke-width="2"/>`;
   const fade = (opacity, markup) => `<g opacity="${opacity}">${markup}</g>`;
   const many = (n, make) => Array.from({ length: n }, (_, i) => make(i)).join("");
-  return { RED, BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, noise, jitter, rad, words, dot, stroke, box, fade, many };
+  return { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, part, ease, blend, noise, jitter, rad, words, dot, stroke, box, fade, many };
 }, {
   part: ["Turns a slice of the time into its own 0 to 1: part(t, from, to)", (d, t) => d.stroke("M20 60H180", d.LINE, 3) + d.dot(d.blend(20, 180, d.part(t, 0.3, 0.7)), 60, d.RED, 9)],
   ease: ["Starts and stops gently instead of at full speed", (d, t) => d.dot(d.blend(20, 180, t), 40, d.SOFT, 8) + d.dot(d.blend(20, 180, d.ease(t)), 85, d.RED, 8)],

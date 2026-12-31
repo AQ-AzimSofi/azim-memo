@@ -43,9 +43,9 @@ const FOUND = { 0: "Surely right.", 90: "Surely front! The hands are a quarter t
 const draw = () => {
   const turned = 90 * state.field * state.time, a = turned * Math.PI / 180;
   const ring = (x, r) => `<circle cx="${x}" cy="130" r="${r}" fill="none" stroke="${LINE}" stroke-width="2"/>`;
-  const rows = [["up", .5, "down", RED], ["right", (1 + Math.cos(a)) / 2, "left", BLUE], ["front", (1 + Math.sin(a)) / 2, "back", GOLD]];
+  const rows = [["up", .5, "down", RED], ["right", (1 + Math.cos(a)) / 2, "left", BLUE], ["front", (1 + Math.sin(a)) / 2, "back", "var(--green)"]];
   picture.innerHTML = Lang.svg(words(75, 40, "two hands") + ring(75, 58) + ray(75, 130, 58, -2 * turned, RED, 5) + ray(75, 130, 58, -turned, GOLD, 5)
-    + words(235, 40, "from above") + ring(235, 58) + ray(235, 130, 58, -turned, INK, 6) + words(235, 210, "front", GOLD, 15)
+    + words(235, 40, "from above") + ring(235, 58) + ray(235, 130, 58, -turned, INK, 6) + words(235, 210, "front", "var(--green)", 15)
     + rows.map(([yes, p, no, colour], i) => { const y = 46 + i * 68; return `<text x="360" y="${y - 8}">${yes} ${Math.round(100 * p)}%</text><text x="625" y="${y - 8}" text-anchor="end">${no} ${100 - Math.round(100 * p)}%</text><rect x="360" y="${y}" width="265" height="22" fill="none" stroke="var(--ink)"/><rect x="360" y="${y}" width="${265 * p}" height="22" fill="${colour}"/>`; }).join(""));
   say.innerHTML = Lang.both(FOUND[Math.round(turned) % 360] ?? "On the way round. Up and down stay 50% each.");
 };
@@ -236,7 +236,7 @@ K.story("#s2", { label: "Small sideways pushes turn a hand, and energy sets thei
 
 // Scene 3: one energy, two energies
 const oneEnergy = t => bigMagnet(110, 130) + field(110, 130) + barMagnet(110, 141, 90, 84) + dial(290, 141, 70, -680 * t, RED) + tag(290, 48, "up part", RED);
-const threeBars = shown => share(410, 60, 215, 1, RED, "up", "down", shown) + share(410, 135, 215, 0.5, BLUE, "right", "left", shown) + share(410, 210, 215, 0.5, GOLD, "front", "back", shown);
+const threeBars = shown => share(410, 60, 215, 1, RED, "up", "down", shown) + share(410, 135, 215, 0.5, BLUE, "right", "left", shown) + share(410, 210, 215, 0.5, "var(--green)", "front", "back", shown);
 const whyStill = t => { const a = -640 * t; return words(120, 28, "if the turning showed", INK, 16) + dial(120, 115, 60, a, RED) + share(30, 215, 180, (1 + Math.cos(rad(a))) / 2, BLUE, "right", "left") + fade(part(t, 0.42, 0.5), cross(38, 206, 164, 40))
   + (t > 0.5 ? words(450, 28, "what really happens", INK, 16) + dial(330, 115, 60, a, RED) + K.arrow(405, 115, 450, 115, SOFT, 4) + `<rect x="475" y="60" width="110" height="110" fill="${RED}" opacity=".45"/>` + stroke("M475 170H585", RED, 6) + words(530, 122, "length²", INK, 18) + share(380, 215, 180, 0.5, BLUE, "right", "left") + fade(part(t, 0.88, 0.96), ring(530, 115, 74)) : ""); };
 const pairOfHands = (y, high, low, t, name) => { const a = -140 * high * t, b = -140 * low * t; return dial(170, y, 50, a, RED) + dial(310, y, 50, b, GOLD) + wedge(490, y, 50, b, a, BLUE) + dial(490, y, 50, a, RED) + ray(490, y, 50, b, GOLD, 5) + words(20, y + 6, name, INK, 16, "start"); };
