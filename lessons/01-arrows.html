@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chances as arrows</title>
+<meta name="claude:search" content="Interactive first lesson in quantum mechanics. Turn an arrow by multiplying by i, then send single photons down two paths and see the two arrows add or cancel. White page with red and blue arrows, a slider, and predict-first questions. Also: complex numbers, amplitudes, interference, Mach-Zehnder interferometer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--soft:light-dark(#5a6070,#a3a9b8);--line:light-dark(#d5d8df,#343a47);--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#6db5f5);--band:light-dark(#fbe9e7,#2a1518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+section>*{max-width:1120px;margin-inline:auto}
+.band{background:var(--band)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin-block:0 14px}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin-block:0 12px}
+h1,h2{font-weight:600;text-wrap:balance}
+p{max-width:66ch;margin:0 0 14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;align-items:center}
+svg{display:block;width:100%;height:auto;max-width:520px;margin-inline:auto}
+svg text{fill:var(--ink);font:15px Literata,Georgia,serif}
+button{font:inherit;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-block:14px}
+.big{font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.2}
+label{display:block;margin-top:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin-block:8px}
+.bar i{display:block;height:20px;background:var(--soft)}.bar .q{background:var(--red)}
+.bar span:nth-child(2){border-left:2px solid var(--ink)}
+#hits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#hits div{border-top:2px solid var(--ink);padding-top:6px}
+.r{color:var(--red)}.b{color:var(--blue)}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+pre{overflow-x:auto;border-block:1px solid var(--line);padding:16px 0;font:15px/1.6 ui-monospace,Consolas,monospace}
+</style></head><body>
+
+<section class="two">
+ <div>
+  <h1>Multiplying by i turns the arrow 90°</h1>
+  <p>Think of a complex number as an arrow on a flat sheet: go right by the first part, go up by the second. The number 3 points right. Press the button and watch it.</p>
+  <p class="big" id="val" aria-live="polite"></p>
+  <div class="row"><button class="main" id="mul">Multiply by i</button><button id="reset">Start again at 3</button></div>
+  <p>Two turns make a half circle, so 3 becomes −3. That is all that i² = −1 says. Nothing about it is imaginary: i is an instruction to turn.</p>
+ </div>
+ <svg id="dial" viewBox="-200 -200 400 400" role="img" aria-label="Arrow on the complex plane"></svg>
+</section>
+
+<section class="band">
+ <h2>Quantum mechanics gives each path an arrow, not a chance</h2>
+ <p>A photon is one single grain of light. A half-silvered mirror offers it two paths, and a second one brings the paths together. Each path carries an arrow to detector A. The arrow is called an <em>amplitude</em>. To get the chance of a click: add the arrows tip to tail, then square the length of the result.</p>
+ <div class="two">
+  <div>
+   <svg id="paths" viewBox="0 0 440 215" role="img" aria-label="Photon source, two paths, and two detectors">
+    <g fill="none" stroke-width="4"><path d="M20 160H100" stroke="var(--ink)"/><path id="p1" d="M100 160V50H300" stroke="var(--blue)"/><path id="p2" d="M100 160H300V50" stroke="var(--red)"/><path id="outA" d="M300 50H385" stroke="var(--ink)"/><path id="outB" d="M300 50V22" stroke="var(--ink)"/></g>
+    <g stroke="var(--ink)" stroke-width="5"><path d="M86 174L114 146M286 64L314 36" stroke-dasharray="5 3"/><path d="M86 64L114 36M286 174L314 146"/></g>
+    <circle cx="20" cy="160" r="9" fill="var(--ink)"/><circle cx="395" cy="50" r="13" fill="var(--ink)"/><circle cx="300" cy="14" r="11" fill="var(--soft)"/>
+    <text x="8" y="190">photon</text><text x="418" y="82" text-anchor="end">detector A</text><text x="320" y="20">detector B</text><text x="170" y="40">path 1</text><text x="170" y="182">path 2</text>
+    <g id="block" stroke="var(--ink)" stroke-width="6" visibility="hidden"><path d="M232 145V175"/></g>
+   </svg>
+   <label for="phase">Make path 2 slightly longer. This turns its arrow by <strong id="deg"></strong></label>
+   <input id="phase" type="range" min="0" max="360" step="5" value="60">
+   <div class="row"><button id="blk" aria-pressed="false">Block path 2</button><button data-p="0">0°</button><button data-p="90">90°</button><button data-p="180">180°</button></div>
+  </div>
+  <div>
+   <svg id="sum" viewBox="-130 -125 390 250" role="img" aria-label="The two arrows added tip to tail"></svg>
+   <div class="bar"><span>Adding chances, as with coins</span><span><i id="cb"></i></span><span id="ct"></span></div>
+   <div class="bar"><span>Adding arrows, as nature does</span><span><i class="q" id="qb"></i></span><span id="qt"></span></div>
+   <div class="row"><button class="main" id="fire">Fire 100 photons</button></div>
+   <div id="hits"><div>A clicked <strong id="na">–</strong></div><div>B clicked <strong id="nb">–</strong></div></div>
+   <p id="lost"></p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>Predict first, then check on the picture</h2>
+ <details><summary>Path 2 is blocked. A clicks 25% of the time. You open path 2 and set the turn to 180°. More clicks at A, or fewer?</summary><p>None at all. The arrows are the same length and point opposite ways, so they add to zero. Giving the photon a second way to reach A stopped it from ever arriving. Chances are never negative, so ordinary chances cannot do this. All the photons go to B.</p></details>
+ <details><summary>You fire the photons one at a time, an hour apart. Does the pattern go away?</summary><p>No. So it is not photons bumping into each other. Each photon has an arrow for both paths, and those two arrows add.</p></details>
+ <details><summary>A tiny sensor records which path each photon took. What happens at A?</summary><p>It goes to 50%, whatever the turn. Once the path is recorded, the two cases are different outcomes, so you add chances and not arrows. This is the first hint that measuring changes things, the subject of the book's section 1.4.</p></details>
+ <details><summary>Where can you see this in everyday life?</summary><p>The colours on a soap bubble. Light reflects from the front and the back of the film, and the two arrows cancel for some colours and add for others. The coating on glasses that removes reflections works the same way.</p></details>
+</section>
+
+<section class="band">
+ <h2>The same thing in five lines</h2>
+ <pre>import numpy as np
+turn = np.radians(180)
+path_1 = 0.5
+path_2 = 0.5 * np.exp(1j * turn)      # an arrow of length 0.5, turned
+print(abs(path_1 + path_2) ** 2)      # chance at A: 3.7e-33, zero up to rounding</pre>
+ <p><code>np.exp(1j * turn)</code> means "an arrow of length 1, turned by this angle". When the book writes e<sup>iφ</sup>, read it as "turn by φ".</p>
+ <h2>Now explain it back</h2>
+ <p>In your own words, as if to a friend: why can opening a second path make a photon <em>less</em> likely to arrive? Send me two or three sentences. Rough is fine.</p>
+</section>
+
+<script>{
+const $ = id => document.getElementById(id);
+const arrow = (x1, y1, x2, y2, colour) => {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len < 2) return `<circle cx="${x1}" cy="${y1}" r="6" fill="${colour}"/>`;
+  const head = Math.min(16, len * .6), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+  const bx = x2 - ux * head, by = y2 - uy * head, w = head * .5;
+  return `<path d="M${x1} ${y1}L${bx} ${by}" stroke="${colour}" stroke-width="6"/><path d="M${x2} ${y2}L${bx - uy * w} ${by + ux * w}L${bx + uy * w} ${by - ux * w}Z" fill="${colour}"/>`;
+};
+
+const names = ['3', '3i', '−3', '−3i'];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let turns = 0, shown = 0, frame = 0;
+const drawDial = () => {
+  const a = shown * Math.PI / 2;
+  $('dial').innerHTML = `<path d="M-190 0H190M0 -190V190" stroke="var(--line)" stroke-width="2"/><circle r="135" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>
+  <text x="145" y="-8">3</text><text x="10" y="-145">3i</text><text x="-172" y="-8">−3</text><text x="10" y="158">−3i</text>` + arrow(0, 0, 135 * Math.cos(a), -135 * Math.sin(a), 'var(--red)');
+};
+const step = () => {
+  shown = Math.abs(turns - shown) < .01 || calm ? turns : shown + (turns - shown) * .16;
+  drawDial();
+  if (shown !== turns) frame = requestAnimationFrame(step);
+};
+const spin = to => {
+  cancelAnimationFrame(frame);
+  const before = names[turns % 4];
+  $('val').textContent = to ? `${before} × i = ${names[to % 4]}` : '3';
+  turns = to;
+  step();
+};
+$('mul').onclick = () => spin(turns + 1);
+$('reset').onclick = () => { shown = 0; spin(0); };
+spin(0);
+
+let blocked = false;
+const chances = () => {
+  const a = $('phase').value * Math.PI / 180;
+  if (blocked) return { a, A: .25, B: .25, coin: .25 };
+  const A = Math.cos(a / 2) ** 2;
+  return { a, A, B: 1 - A, coin: .5 };
+};
+const pct = v => Math.round(v * 100) + '%';
+const clearHits = () => { $('na').textContent = $('nb').textContent = '–'; $('lost').textContent = ''; };
+const draw = () => {
+  const { a, A, coin } = chances(), L = 110;
+  const x = L + (blocked ? 0 : L * Math.cos(a)), y = blocked ? 0 : -L * Math.sin(a);
+  $('sum').innerHTML = arrow(0, 0, L, 0, 'var(--blue)') + (blocked ? '' : arrow(L, 0, x, y, 'var(--red)'))
+    + `<g transform="translate(0 ${blocked || Math.abs(y) < 12 ? 16 : 0})">${arrow(0, 0, x, y, 'var(--ink)')}</g><text x="-125" y="-104"><tspan fill="var(--blue)">path 1</tspan> + <tspan fill="var(--red)">path 2</tspan> = total</text>`;
+  $('deg').textContent = $('phase').value + '°';
+  $('cb').style.width = $('ct').textContent = pct(coin);
+  $('qb').style.width = $('qt').textContent = pct(A);
+  $('block').setAttribute('visibility', blocked ? 'visible' : 'hidden');
+  $('blk').textContent = blocked ? 'Open path 2' : 'Block path 2';
+  $('blk').setAttribute('aria-pressed', blocked);
+  clearHits();
+};
+$('phase').oninput = draw;
+$('blk').onclick = () => { blocked = !blocked; draw(); };
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { $('phase').value = b.dataset.p; draw(); });
+$('fire').onclick = () => {
+  const { A, B } = chances();
+  const rolls = Array.from({ length: 100 }, () => Math.random());
+  const na = rolls.filter(r => r < A).length, nb = rolls.filter(r => r >= A && r < A + B).length;
+  $('na').textContent = na; $('nb').textContent = nb;
+  $('lost').textContent = blocked ? `${100 - na - nb} hit the block.` : '';
+};
+draw();
+}</script>
+</body></html>
