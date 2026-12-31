@@ -49,7 +49,7 @@ K.slider(box, { label: "Spread of place", min: .25, max: 2, step: .05, value: 1,
 draw(1);
 }
 {
-const { RED, BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, ray, sweep, twoWay, gauge, poles, barMagnet } = K.draw;
+const { RED, BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, chain, ray, sweep, twoWay, gauge, poles, barMagnet } = K.draw;
 
 const whyOneMagnet = t => many(23, i => { const x = 34 + (i % 8) * 46, y = 50 + Math.floor(i / 8) * 54, gone = part(t, 0.1 + i * 0.018, 0.16 + i * 0.018); return fade(1 - 0.8 * gone, barMagnet(x, y, 90, 30) + barMagnet(x + 15, y, 270, 30)) + fade(gone, words(x + 8, y + 7, "0", INK, 20)); })
   + words(205, 222, "46", BLUE, 24) + fade(part(t, 0.6, 0.66), words(255, 222, "= 0", INK, 24)) + words(425, 118, "+", INK, 34) + barMagnet(500, 106, 90, 84) + words(500, 222, "1", GOLD, 24)
@@ -317,9 +317,8 @@ K.story("#s9", { label: "A short clap has no clear pitch and a long note has no 
 
 // The chain
 const links = [["two spots, and answers that vanish", "the state is an arrow", RED], ["shadows do not add to 100%", "chance = shadow squared", GOLD], ["a third direction, and no room", "numbers that turn: i", BLUE], ["a question is axes with readings", "a matrix and its eigenvectors", RED], ["the order of questions matters", "the commutator AB − BA", GOLD], ["no arrow lies on two sets of axes", "the uncertainty floor", BLUE]];
-const chain = shown => links.map(([problem, repair, colour], i) => fade(i < shown ? 1 : i === Math.floor(shown) ? shown % 1 : 0, box(8, 12 + i * 66, 282, 42, LINE) + words(149, 38 + i * 66, problem, INK, 15) + K.arrow(294, 33 + i * 66, 344, 33 + i * 66, colour, 4) + words(319, 22 + i * 66, "so", colour, 14) + box(350, 12 + i * 66, 282, 42, colour) + words(491, 38 + i * 66, repair, INK, 16) + (i < 5 ? K.arrow(491, 56 + i * 66, 200, 76 + i * 66, SOFT, 2) : ""))).join("");
 K.story("#s10", { height: 410, label: "Six problems and the repair for each", steps: [
-  { say: "Each repair leaves the next problem.", secs: 9, draw: t => chain(6 * t) },
+  { say: "Each repair leaves the next problem.", secs: 9, draw: t => chain(links, 6 * t) },
 ] });
 }
 }});
