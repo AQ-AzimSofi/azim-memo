@@ -46,16 +46,20 @@ The tools need Node, Python and Chrome in its default Windows location.
 
 ## Publish
 
-The site is a private S3 bucket behind CloudFront, described in `infra/site.yml`. The AWS profile is `personal` unless `AWS_PROFILE` is set.
+The site is at https://azim-memo.click. It is a private S3 bucket behind CloudFront, described in `infra/site.yml`. The AWS profile is `personal` unless `AWS_PROFILE` is set.
 
 ```
-aws cloudformation deploy --stack-name azim-memo --template-file infra/site.yml --profile personal --region ap-northeast-1
+aws cloudformation deploy --stack-name azim-memo --template-file infra/site.yml --profile personal --region ap-northeast-1 --parameter-overrides DomainName=<domain> CertificateArn=<arn>
 node tools/deploy.mjs --dry-run
 node tools/deploy.mjs
 ```
 
 The first line is needed once, and again when `infra/site.yml` changes. The second lists the files that would be public. The third publishes them,
 and only from `main` as it is on GitHub. Only the files matched by `PUBLIC_FILES` in `tools/deploy.mjs` are uploaded, so the books and private notes stay local.
+
+The domain needs two more stacks. `infra/certificate.yml` goes in us-east-1 and waits for a DNS record. `infra/dns.yml` adds that record and
+points the domain at the site, in the AWS account that owns the domain, which can be another one. An existing stack keeps its parameters, so later
+updates can leave them out.
 
 ## Add a picture
 
