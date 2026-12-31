@@ -19,7 +19,6 @@
 
 <h2>2. くっつかずに、1つになれる？</h2>
 <figure id="s2"></figure>
-<p class="aloud">愛では、ふたりがひとりになり、しかもふたりのままでいる。</p>
 
 <h2>3. 忙しい人と、すわっている人。動いているのはどっち？</h2>
 <figure id="s3"></figure>
@@ -32,16 +31,17 @@
 
 <h2>6. あげたあと、何が起こる？</h2>
 <figure id="s6"></figure>
-<p class="aloud">愛とは、愛を生む力である。</p>
 <details class="ex"><summary>でも、愛しても返ってこないことはあるのでは？</summary><p>あります。フロムはここでマルクスのことばを引いています。愛しても相手の心に愛が生まれないなら、その愛は力がなく、不幸だという、きびしい内容です。相手が悪いとも、自分が悪いとも、くわしくは書いていません。第四章では、愛するとは「保証がないのに行動すること」だと言います。</p></details>
 
 <h2>このページを1枚で</h2>
 <figure id="all"></figure>
+<p class="aloud">愛では、ふたりがひとりになり、しかもふたりのままでいる。</p>
+<p class="aloud">愛とは、愛を生む力である。</p>
 
 <h2>本に書いてあることと、足したこと</h2>
 <table>
 <tr><th>本にある</th><td>共棲的な結びつきの2つの形、成熟した愛のパラドックス、能動と受動、与えることの誤解と本当の意味、愛は愛を生む力だという結論。</td></tr>
-<tr><th>このページで足した</th><td>寄りかかる人、糸、2つの丸、ろうそくの絵。ろうそくの火のたとえは、本にはありません。</td></tr>
+<tr><th>このページで足した</th><td>寄りかかる人、糸、2つの丸、ろうそくの絵。ろうそくの火のたとえは、本にはありません。「相手がいなくなっても、自分の足で立っていられる」も、本の説明からこのページが考えたことです。</td></tr>
 <tr><th>省いたこと</th><td>フロムは「与える」の例として、男女の体の話もしています。そのころの見方が強いので、ここでは扱いませんでした。</td></tr>
 </table>
 
@@ -62,7 +62,7 @@ const nested = (t, inner, outer) => disc(320, 140, blend(60, 96, t), outer) + di
 const propped = (gone, x = 320) => gone ? leaning(x - 30, FLOOR, 90, INK) : leaning(x - 46, FLOOR, 24, INK) + leaning(x + 46, FLOOR, -24, BLUE);
 K.story("#s1", { label: "くっついて生きる関係", steps: [
   { say: "お腹の中の赤ちゃんとお母さんは、ふたりで、しかもひとりです。これを<strong>共棲</strong>と呼びます。", draw: t => ground + person(320, FLOOR, BLUE, 1.9) + fade(ease(t), `<circle cx="320" cy="152" r="17" fill="var(--bg)" stroke="${INK}" stroke-width="3"/>` + person(320, 163, INK, 0.27)) + under(320, "母と赤ちゃん") },
-  { say: "大人の心にも、似た形があります。1つは<strong>服従</strong>。相手の一部になって、自分で決めるのをやめます。", secs: 3, draw: t => nested(ease(t), INK, BLUE) + words(320, 268, "服従", INK, 19) },
+  { say: "大人の心にも、似た形があります。1つは<strong>服従</strong>で、相手の一部になり、自分で決めるのをやめます。", secs: 3, draw: t => nested(ease(t), INK, BLUE) + words(320, 268, "服従", INK, 19) },
   { say: "もう1つは<strong>支配</strong>。相手を自分の一部にして、自分を大きくします。", secs: 3, draw: t => nested(ease(t), BLUE, INK) + words(320, 268, "支配", INK, 19) },
   { say: "ここでクイズです。相手がいなくなったとき、平気なのは従う人と従わせる人、どちらでしょうか。", draw: () => split + person(110, FLOOR, INK, 0.7) + person(210, FLOOR, BLUE, 1.3) + person(430, FLOOR, INK, 1.3) + person(530, FLOOR, BLUE, 0.7) + under(160, "従う自分") + under(480, "従わせる自分") + ask(320, 60, 44) },
   { say: "<strong>どちらも平気ではありません</strong>。どちらの自分も、相手に寄りかかって立っていました。", secs: 4, draw: t => split + ground + [[160, INK, BLUE], [480, INK, BLUE]].map(([x, stays, leaves]) => leaning(x - 46, FLOOR - 13 * part(t, 0.55, 0.85), blend(24, 88, ease(part(t, 0.55, 0.85))), stays) + fade(1 - part(t, 0.3, 0.5), leaning(x + 46, FLOOR, -24, leaves))).join("") + under(160, "従う自分") + under(480, "従わせる自分"),
@@ -86,7 +86,7 @@ K.story("#s3", { label: "能動と受動", steps: [
   { say: "左の人は、休まずに働いています。右の人は、静かにすわって、自分の心に耳を傾けています。", secs: 4, draw: workAndRest },
   { say: "ここでクイズです。左の人は、ひとりになる<strong>不安</strong>から逃げたくて働いています。自分の力で動いているのは、どちらでしょうか。", secs: 4, draw: t => workAndRest(t) + ask(320, 60, 44) },
   { say: "フロムの答えは<strong>右</strong>です。左の人は、不安という糸に動かされています。", secs: 4, draw: t => split + ground + strings(160, part(t, 0.1, 0.4)) + `<g transform="translate(160 ${FLOOR - Math.abs(Math.sin(t * 22)) * 8})">${person(0, 0)}</g>` + fade(part(t, 0.1, 0.4), words(160, 30, "不安", SOFT, 17)) + sitting(480) + fade(part(t, 0.5, 0.8), `<circle cx="480" cy="165" r="${blend(10, 74, part(t, 0.5, 0.9))}" fill="none" stroke="${RED}" stroke-width="3" stroke-dasharray="6 7"/>`) + under(160, "動かされる") + under(480, "自分で動く"),
-    why: [["何を見れば分かる？", "体が動いているかではなく、力がどこから来ているかを見ます。"], ["左の人の力は？", "不安や野心から来ています。止まりたくても止まれません。"], ["So", "外から見て忙しくても、心は受動かもしれません。この区別は、哲学者スピノザの考えがもとになっています。"]] },
+    why: [["何を見れば分かる？", "体が動いているかではなく、力がどこから来ているかを見ます。"], ["左の人の力は？", "不安や野心から来ています。止まりたくても止まれません。"], ["So", "外から見て忙しくても、心は受動かもしれません。この区別をいちばんはっきり述べたのは哲学者スピノザだ、とフロムは言います。"]] },
   { say: "愛も同じです。急に<strong>「落ちる」</strong>ものではなく、自分から<strong>「踏みこむ」</strong>ものだと言います。", secs: 4, draw: t => { const down = part(t, 0.2, 0.5); return split + stroke("M20 160H130V250H210V160H300", INK, 3) + person(blend(80, 170, part(t, 0, 0.2)), blend(160, 249, down * down), INK, 0.8) + words(160, 50, "落ちる", SOFT, 19) + stroke("M340 235H620", INK, 3) + door2(540) + person(blend(380, 520, ease(part(t, 0.5, 1))), 235, INK, 0.9) + words(480, 50, "踏みこむ", RED, 19); } },
 ] });
 function door2(x) { return box(x - 38, 115, 76, 120, RED, "var(--sky)"); }
