@@ -87,7 +87,7 @@ const show = async () => {
   const beside = [flat[index - 1], flat[index + 1]].map((other, i) => other ? `<a href="#${other.id}">${Lang.pair(`${i ? "Next" : "Previous"}: ${other.number} ${other.title}`, `${i ? "次" : "前"}：${other.number} ${other.title}`)}</a>` : "<span></span>");
   const { html, ja } = lessons[id];
   const whereEnglish = `${lesson.chapter}${lesson.pages ? `, book pages ${lesson.pages}` : ", not in the book"}`;
-  const whereJapanese = lesson.source ?? `${lesson.chapter}、${lesson.pages ? `本の ${lesson.pages.replace("to", "から")} ページ` : "本にはない内容"}${ja ? "" : "（この課の本文はまだ英語だけです）"}`;
+  const whereJapanese = lesson.source ?? `${lesson.chapter}、${lesson.pages ? `本の ${lesson.pages.replace("to", "から")} ページ` : "本にはない内容"}${ja || Lang.japaneseOnly ? "" : "（この課の本文はまだ英語だけです）"}`;
   main.innerHTML = `<div id="text">${html}</div>`;
   Lang.use(ja);
   Lang.translatePage(main);
