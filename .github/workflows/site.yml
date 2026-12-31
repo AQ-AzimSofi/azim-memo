@@ -1,0 +1,80 @@
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  subjects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: list
+        run: ls -d subjects/[!_]*/ | xargs -d '\n' -n 1 basename | jq -Rnc '"names=\([inputs])"' -r | tee -a "$GITHUB_OUTPUT"
+
+  pages:
+    needs: subjects
+    # The build tools look for Chrome in its Windows location.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        subject: ${{ fromJSON(needs.subjects.outputs.names) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      SUBJECT: ${{ matrix.subject }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - name: Build every page
+        # The old output goes first, so a page without a source shows up as deleted below.
+        run: |
+          rm -f "subjects/$SUBJECT/lessons/"*.js
+          ls "subjects/$SUBJECT/src/"*.html | xargs -d '\n' -n 1 basename -s .html | xargs -P 4 -n 19 node tools/build.mjs "$SUBJECT"
+      - name: Compare with the committed pages
+        run: |
+          git add -A subjects
+          git diff --cached --exit-code --stat || { echo "::error::lessons/ or sections.js is out of date. Run tools/build.mjs and commit the result."; exit 1; }
+
+  publish:
+    if: github.event_name == 'push'
+    needs: pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One upload at a time. A running one is never cut short.
+    concurrency:
+      group: production
+      queue: max
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_PUBLISH_ROLE }}
+          aws-region: ap-northeast-1
+      - run: node tools/deploy.mjs

@@ -4,6 +4,7 @@ Description: Static site of azim-memo. A private bucket that only CloudFront can
 Parameters:
   DomainName: { Type: String }
   CertificateArn: { Type: String, Description: "Output of infra/certificate.yml" }
+  GitHubSubject: { Type: String, Description: "Who may publish: the sub claim of a push to main, with the owner and repository numbers" }
 
 Resources:
   Files:
@@ -75,7 +76,46 @@ Resources:
               StringEquals:
                 AWS:SourceArn: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Site}"
 
+  GitHub:
+    Type: AWS::IAM::OIDCProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  PublishRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Lets GitHub Actions publish azim-memo from main
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Federated: !Ref GitHub }
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubject
+      Policies:
+        - PolicyName: publish
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: cloudformation:DescribeStacks
+                Resource: !Ref AWS::StackId
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt Files.Arn
+              - Effect: Allow
+                Action: [s3:PutObject, s3:DeleteObject]
+                Resource: !Sub "${Files.Arn}/*"
+              - Effect: Allow
+                Action: cloudfront:CreateInvalidation
+                Resource: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Site}"
+
 Outputs:
+  PublishRole: { Value: !GetAtt PublishRole.Arn }
   Bucket: { Value: !Ref Files }
   DistributionId: { Value: !Ref Site }
   SiteAddress: { Value: !GetAtt Site.DomainName }

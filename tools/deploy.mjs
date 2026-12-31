@@ -8,7 +8,8 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STACK = "azim-memo";
 const REGION = "ap-northeast-1";
-const PROFILE = process.env.AWS_PROFILE ?? "personal";
+// GitHub Actions is signed in already and has no profiles.
+const PROFILE_ARGS = process.env.GITHUB_ACTIONS ? [] : ["--profile", process.env.AWS_PROFILE ?? "personal"];
 // Only these files are public. The books and private notes sit in the same folders, so never replace this list with a folder upload.
 const PUBLIC_FILES = [
   /^(index|404)\.html$/,
@@ -24,7 +25,7 @@ const run = (command, args) => {
   return stdout.trim();
 };
 const git = (...args) => run("git", args);
-const aws = (...args) => run("aws", [...args, "--profile", PROFILE, "--region", REGION]);
+const aws = (...args) => run("aws", [...args, ...PROFILE_ARGS, "--region", REGION]);
 
 const files = git("ls-files", "-z").split("\0").filter(file => PUBLIC_FILES.some(pattern => pattern.test(file)));
 if (process.argv.includes("--dry-run")) {
