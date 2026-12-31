@@ -1,0 +1,310 @@
+<p class="lead">Two spinning things together form one quantum system, and there are two natural ways to label its states: by each part separately, or by the total. The two label sets are two bases of the same space. The numbers that translate between them are the Clebsch–Gordan coefficients, and you can compute every one of them with ladder operators.</p>
+
+<aside><p>You need: <a href="#3-5">ladder operators and the states \(\ket{j,m}\)</a>, <a href="#3-6">spherical harmonics</a>, <a href="#1-5">change of basis</a> and <a href="#1-4">commuting observables</a>.</p></aside>
+
+<h2>Two systems, one state: multiply the lists of possibilities</h2>
+<p>One spin ½ has two basis states. Two spins have four: up-up, up-down, down-up, down-down. In general the numbers of basis states multiply. The space built this way is called the <strong>direct product</strong>, sign \(\otimes\). In numpy it is <code>np.kron</code>.</p>
+<p>The book's first example is a single electron, which has a position and a spin:</p>
+<div class="eq"><div>\[ \ket{\vb x',\pm}=\ket{\vb x'}\otimes\ket{\pm} \]</div><small>(3.321), p. 206</small></div>
+<p>Its wave function needs two numbers at each point, \(\psi_+(\vb x')\) and \(\psi_-(\vb x')\), written as a column, (3.326). \(|\psi_+(\vb x')|^2\) is the chance density to find the electron at \(\vb x'\) with spin up.</p>
+<p>An operator that belongs to one part leaves the other part alone. So the total angular momentum is</p>
+<div class="eq"><div>\[ \vb J=\vb L\otimes1+1\otimes\vb S,\quad\text{written }\ \vb J=\vb L+\vb S \]</div><small>(3.323), (3.322), p. 206</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In code, for two spin ½</th></tr>
+<tr><td>\(\vb L\otimes1\)</td><td>acts on the first part, does nothing to the second</td><td><code>np.kron(Sz, I)</code></td></tr>
+<tr><td>\(1\otimes\vb S\)</td><td>acts on the second part, does nothing to the first</td><td><code>np.kron(I, Sz)</code></td></tr>
+<tr><td>\(\vb J\)</td><td>what generates rotations of the whole system</td><td>the sum of the two</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The total angular momentum is the sum of the parts, each acting on its own half of the state.</dd>
+<dt>Physically</dt><dd>Turn the atom and both the orbit and the spin turn, by the same angle about the same axis. A small turn of each, multiplied together, gives \(1-i(\vb L\otimes1+1\otimes\vb S)\cdot\hat{\vb n}\,\delta\phi/\hbar\) once \(\delta\phi^2\) is dropped. That is why the generators add.</dd>
+<dt>Experiment</dt><dd>In an outer magnetic field the energy levels of atoms split into \(2j+1\) parts, where \(j\) belongs to the total and not to the orbit or the spin alone.</dd>
+<dt>Everyday</dt><dd>A person walking on a merry-go-round while spinning a basketball: the total angular momentum of everything is the sum. For everyday sizes this is ordinary arrow addition. The rules below replace it when the arrows are only a few \(\hbar\) long.</dd>
+</dl>
+
+<h2>Two spin ½: worked in full</h2>
+<p>Take two electrons and ignore where they are. The total spin is \(\vb S=\vb S_1+\vb S_2\), (3.327). Operators of different electrons commute, \(\comm{S_{1x}}{S_{2y}}=0\). Within one electron the usual rules hold. Then the total obeys them too:</p>
+<ol class="derive">
+<li>\[ \comm{S_x}{S_y}=\comm{S_{1x}+S_{2x}}{S_{1y}+S_{2y}} \]<span>Definition of the total.</span></li>
+<li>\[ =\comm{S_{1x}}{S_{1y}}+\comm{S_{2x}}{S_{2y}} \]<span>The two mixed commutators are zero, (3.329).</span></li>
+<li>\[ =i\hbar S_{1z}+i\hbar S_{2z}=i\hbar S_z \]<span>(3.330) for each electron. The result is (3.331).</span></li>
+</ol>
+<p>So everything from section 3.5 applies to the total: \(\vb S^2\) has readings \(s(s+1)\hbar^2\) and \(S_z\) has readings \(m\hbar\), with \(m\) from \(-s\) to \(s\).</p>
+
+<h3>Which totals occur?</h3>
+<p>Label set 1 gives \(m_1\) and \(m_2\): \(\ket{++},\ket{+-},\ket{-+},\ket{--}\). Label set 2 gives \(s\) and \(m\). Find set 2 with ladder operators.</p>
+<ol class="derive">
+<li>\[ S_z\ket{++}=\left(\tfrac\hbar2+\tfrac\hbar2\right)\ket{++}=\hbar\ket{++} \]<span>\(S_z=S_{1z}+S_{2z}\) simply adds. So \(m=m_1+m_2\). The four states have \(m=1,0,0,-1\).</span></li>
+<li>\[ \ket{s=1,m=1}=\ket{++} \]<span>\(m=1\) is the largest value and occurs once. The largest \(m\) in a family equals \(s\), so \(s=1\). This is (3.335a).</span></li>
+<li>\[ S_-\ket{s=1,m=1}=(S_{1-}+S_{2-})\ket{++} \]<span>Lower the total, (3.337). \(S_-=S_x-iS_y\) is a sum too, so each part lowers its own electron.</span></li>
+<li>\[ \sqrt2\,\hbar\,\ket{1,0}=\hbar\ket{-+}+\hbar\ket{+-} \]<span>Rule from 3.5: \(J_-\ket{j,m}=\hbar\sqrt{(j+m)(j-m+1)}\,\ket{j,m-1}\). Left: \(\sqrt{(1+1)(1-1+1)}=\sqrt2\). Right: \(\sqrt{(\frac12+\frac12)(\frac12-\frac12+1)}=1\) each. This is (3.338).</span></li>
+<li>\[ \ket{1,0}=\tfrac1{\sqrt2}\big(\ket{+-}+\ket{-+}\big) \]<span>Divide by \(\sqrt2\,\hbar\).</span></li>
+<li>\[ \sqrt2\,\hbar\,\ket{1,-1}=\tfrac1{\sqrt2}\big(\hbar\ket{--}+\hbar\ket{--}\big)\;\Rightarrow\;\ket{1,-1}=\ket{--} \]<span>Lower again. A spin that is already down gives zero, so one term survives from each ket.</span></li>
+<li>\[ \ket{0,0}=\tfrac1{\sqrt2}\big(\ket{+-}-\ket{-+}\big) \]<span>Three states are used and the space has four. The one left must be orthogonal to \(\ket{1,0}\) with \(m=0\), and this is the only choice up to an overall phase. It stands alone, so \(s=0\).</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}\ket{s=1,m=1}&=\ket{++}\\ \ket{s=1,m=0}&=\tfrac1{\sqrt2}\big(\ket{+-}+\ket{-+}\big)\\ \ket{s=1,m=-1}&=\ket{--}\\ \ket{s=0,m=0}&=\tfrac1{\sqrt2}\big(\ket{+-}-\ket{-+}\big)\end{aligned} \]</div><small>(3.335a–d), p. 207</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\ket{+-}\)</td><td>electron 1 is up along z, electron 2 is down</td></tr>
+<tr><td>\(s=1\), the <strong>triplet</strong></td><td>three states that turn into each other when you rotate the pair</td></tr>
+<tr><td>\(s=0\), the <strong>singlet</strong></td><td>one state that no rotation changes</td></tr>
+<tr><td>\(\pm1/\sqrt2\)</td><td>the first Clebsch–Gordan coefficients: entries of the table that converts one label set to the other</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Two half-spins can add to one or cancel to zero. There are three ways to have one and one way to have zero.</dd>
+<dt>Physically</dt><dd>In the singlet neither electron has a spin direction of its own, but the two are always opposite. The only difference from \(\ket{1,0}\) is a minus sign, and that sign changes what you see along every axis except z.</dd>
+<dt>Experiment</dt><dd>In a hydrogen atom the spins of electron and proton add this way. The triplet lies about \(6\times10^{-6}\) eV above the singlet. The drop emits radio waves of 1420 MHz, wavelength 21 cm. Radio astronomers use them to map the gas of our galaxy; they were first detected in 1951.</dd>
+<dt>Everyday</dt><dd>Paired electrons in the singlet are why most materials around you are not magnetic: the two spins cancel in every direction. There is no everyday object that is "up plus down minus down plus up", so do not look for a picture of the minus sign.</dd>
+</dl>
+
+<figure id="pair">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Both electrons go through magnets tilted by the same angle from z. The bars show the chance of each pair of results. The first state is a plain "one up, one down": tilt the magnets and the results are no longer always opposite. The singlet stays opposite at every angle. The triplet \(\ket{1,0}\) is opposite along z but always the <em>same</em> along x (90°).</figcaption>
+</figure>
+<script>
+const box = K.find("#pair");
+const say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 290, "Chances of the four pairs of results");
+const h = Math.SQRT1_2;
+const states = [
+  { name: "|+−⟩, no superposition", amp: [0, 1, 0, 0] },
+  { name: "triplet |1,0⟩", amp: [0, h, h, 0] },
+  { name: "singlet |0,0⟩", amp: [0, h, -h, 0] },
+  { name: "triplet |1,1⟩", amp: [1, 0, 0, 0] },
+];
+const view = { state: 2, angle: 0 };
+const draw = () => {
+  const half = view.angle * Math.PI / 360;
+  const up = [Math.cos(half), Math.sin(half)], down = [-Math.sin(half), Math.cos(half)];
+  const { name, amp } = states[view.state];
+  const chance = (a, b) => (a[0] * b[0] * amp[0] + a[0] * b[1] * amp[1] + a[1] * b[0] * amp[2] + a[1] * b[1] * amp[3]) ** 2;
+  const results = [["up, up", chance(up, up), "var(--blue)"], ["down, down", chance(down, down), "var(--blue)"], ["up, down", chance(up, down), "var(--red)"], ["down, up", chance(down, up), "var(--red)"]];
+  const magnet = x => `<g transform="rotate(${view.angle} ${x} 90)">${K.arrow(x, 130, x, 50, "var(--ink)", 4)}</g>`;
+  picture.innerHTML = `<text x="20" y="24">state: ${name}</text>` + magnet(60) + magnet(140) + `<text x="60" y="166" text-anchor="middle">magnet 1</text><text x="140" y="166" text-anchor="middle">magnet 2</text>`
+    + results.map(([label, p, colour], i) => {
+      const x = 230 + i * 102;
+      return `<rect x="${x}" y="${240 - 190 * p}" width="70" height="${190 * p}" fill="${colour}"/><text x="${x + 35}" y="${232 - 190 * p}" text-anchor="middle">${(100 * p).toFixed(0)}%</text><text x="${x + 35}" y="262" text-anchor="middle">${label}</text>`;
+    }).join("") + `<path d="M215 240H630" stroke="var(--ink)"/>`;
+  const same = results[0][1] + results[1][1];
+  say.textContent = `Magnets at ${view.angle}°: same result ${(100 * same).toFixed(0)}%, opposite results ${(100 * (1 - same)).toFixed(0)}%.`;
+};
+K.slider(box, { label: "Angle of both magnets", min: 0, max: 180, step: 5, value: 0, format: v => v + "°" }, v => { view.angle = v; draw(); });
+states.forEach((state, i) => K.button(box, state.name, () => { view.state = i; draw(); }));
+draw();
+</script>
+
+<h3>The same answer from a matrix</h3>
+<p>Expand the square of the sum. The cross terms \(S_{1x}S_{2x}+S_{1y}S_{2y}\) become ladder operators.</p>
+<ol class="derive">
+<li>\[ \vb S^2=\vb S_1^2+\vb S_2^2+2\,\vb S_1\cdot\vb S_2 \]<span>\(\vb S_1\) and \(\vb S_2\) commute, so the two cross terms are equal.</span></li>
+<li>\[ S_{1+}S_{2-}+S_{1-}S_{2+}=2(S_{1x}S_{2x}+S_{1y}S_{2y}) \]<span>Multiply out \((S_{1x}\pm iS_{1y})(S_{2x}\mp iS_{2y})\) and add: the \(i\) terms cancel.</span></li>
+<li>\[ \vb S^2=\vb S_1^2+\vb S_2^2+2S_{1z}S_{2z}+S_{1+}S_{2-}+S_{1-}S_{2+} \]<span>Put 2 in 1. This is (3.339).</span></li>
+<li>\[ \vb S^2\ket{+-}=\hbar^2\left(\tfrac34+\tfrac34-\tfrac12\right)\ket{+-}+\hbar^2\ket{-+} \]<span>Each \(\vb S_i^2\) gives \(\frac34\hbar^2\); \(2S_{1z}S_{2z}\) gives \(-\frac12\hbar^2\); only \(S_{1-}S_{2+}\) can act without giving zero.</span></li>
+<li>\[ \vb S^2\to\hbar^2\begin{pmatrix}2&0&0&0\\0&1&1&0\\0&1&1&0\\0&0&0&2\end{pmatrix} \]<span>Do the same for the other three states. Order: \(++,+-,-+,--\).</span></li>
+<li>\[ \begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=2\begin{pmatrix}1\\1\end{pmatrix},\qquad\begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix}=0 \]<span>Eigenvectors of the middle block. Eigenvalue \(2=1(1+1)\) means \(s=1\); eigenvalue 0 means \(s=0\). Same states as before.</span></li>
+</ol>
+
+<h2>The general rule: two complete label sets</h2>
+<p>Now take any two angular momenta \(\vb J_1\) and \(\vb J_2\), with fixed \(j_1\) and \(j_2\), and \(\vb J=\vb J_1+\vb J_2\). By the same three-line argument the total is an angular momentum, (3.346). You cannot know everything at once. You choose which set of commuting observables to know:</p>
+<table>
+<tr><th></th><th>Option A, the parts</th><th>Option B, the total</th></tr>
+<tr><td>Known</td><td>\(\vb J_1^2,\vb J_2^2,J_{1z},J_{2z}\)</td><td>\(\vb J_1^2,\vb J_2^2,\vb J^2,J_z\)</td></tr>
+<tr><td>State</td><td>\(\ket{j_1j_2;m_1m_2}\)</td><td>\(\ket{j_1j_2;jm}\)</td></tr>
+<tr><td>How many</td><td>\((2j_1+1)(2j_2+1)\)</td><td>the same number</td></tr>
+<tr><td>Not known</td><td>the total size \(j\)</td><td>\(m_1\) and \(m_2\) separately</td></tr>
+</table>
+<p>The reason is (3.352): \(\comm{\vb J^2}{J_{1z}}\ne0\). An exercise below computes it. Fixing the total blurs the parts.</p>
+<div class="eq"><div>\[ \ket{j_1j_2;jm}=\sum_{m_1}\sum_{m_2}\ket{j_1j_2;m_1m_2}\braket{j_1j_2;m_1m_2}{j_1j_2;jm} \]</div><small>(3.353), p. 210</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For two spin ½</th></tr>
+<tr><td>\(\ket{j_1j_2;jm}\)</td><td>state with a known total</td><td>\(\ket{0,0}\), the singlet</td></tr>
+<tr><td>\(\ket{j_1j_2;m_1m_2}\)</td><td>state with known parts</td><td>\(\ket{+-}\)</td></tr>
+<tr><td>\(\braket{j_1j_2;m_1m_2}{j_1j_2;jm}\)</td><td>the <strong>Clebsch–Gordan coefficient</strong>, a real number between \(-1\) and 1</td><td>\(+1/\sqrt2\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>A state with a known total is a weighted sum over all ways the parts can make it up.</dd>
+<dt>Physically</dt><dd>The square of a coefficient is a chance: prepare total \((j,m)\), measure the parts, and you find \((m_1,m_2)\) with that chance.</dd>
+<dt>Experiment</dt><dd>These squares set the relative brightness of lines in atomic spectra and the shares of particle decays. The Particle Data Group prints a table of them for that reason (Appendix E, p. 534).</dd>
+<dt>Everyday</dt><dd>None that is honest. In software terms it is a change-of-basis matrix with fixed entries, which you look up or compute once.</dd>
+</dl>
+
+<h3>Rule 1: \(m=m_1+m_2\)</h3>
+<ol class="derive">
+<li>\[ (J_z-J_{1z}-J_{2z})\ket{j_1j_2;jm}=0 \]<span>The bracket is the zero operator, because \(J_z=J_{1z}+J_{2z}\). This is (3.356).</span></li>
+<li>\[ (m-m_1-m_2)\,\braket{j_1j_2;m_1m_2}{j_1j_2;jm}=0 \]<span>Put \(\bra{j_1j_2;m_1m_2}\) on the left. \(J_z\) acts to the right, the other two to the left; all three give numbers. Divide by \(\hbar\).</span></li>
+<li>\[ m\ne m_1+m_2\;\Rightarrow\;\text{the coefficient is }0 \]<span>A product is zero, so one factor is. This is (3.355).</span></li>
+</ol>
+
+<h3>Rule 2: \(|j_1-j_2|\le j\le j_1+j_2\)</h3>
+<p>The book checks this by counting on p. 211 and argues for it in Appendix D (p. 532). Here is the counting as a complete proof. Take \(j_1\ge j_2\) and draw a dot for every pair \((m_1,m_2)\).</p>
+<ol class="derive">
+<li>\[ D(m)=\text{number of dots with }m_1+m_2=m \]<span>The dots on one diagonal. That is how many independent states have this \(m\).</span></li>
+<li>\[ D(m)=\begin{cases}j_1+j_2-m+1,& j_1-j_2\le m\le j_1+j_2\\ 2j_2+1,& 0\le m\le j_1-j_2\end{cases} \]<span>Fix \(m\ge0\). \(m_2\) can be at most \(j_2\), and \(m_1=m-m_2\le j_1\) needs \(m_2\ge m-j_1\). In the first case that cuts off some values; in the second it cuts off none.</span></li>
+<li>\[ D(m)=\text{number of families with }j\ge m \]<span>Count the same states the other way. A family with total \(j\) has exactly one state for each \(m\) from \(-j\) to \(j\).</span></li>
+<li>\[ \text{families with total }j\;=\;D(j)-D(j+1) \]<span>Subtract "at least \(j+1\)" from "at least \(j\)".</span></li>
+<li>\[ =\begin{cases}1,&j=j_1+j_2,\;j_1+j_2-1,\dots,\;j_1-j_2\\0,&\text{otherwise}\end{cases} \]<span>In the first case of line 2, \(D\) grows by one per step down. In the second case it is flat. So each total in the range occurs once. This is (3.358).</span></li>
+</ol>
+<p>Check with \(j_1=1,\ j_2=\frac12\): totals \(\frac32\) and \(\frac12\), sizes \(4+2=6=3\times2\). In general \(\sum(2j+1)=(2j_1+1)(2j_2+1)\), equation (3.360): there are \(2j_2+1\) terms whose average is the average of the first and last, \(2j_1+1\).</p>
+<p>For arrows this is the triangle rule. The longest sum has the arrows parallel, the shortest has them opposed. Quantum mechanics keeps the limits and allows only whole steps between them.</p>
+
+<h3>Rule 3: the table is an orthogonal matrix</h3>
+<p>Both bases are orthonormal and the coefficients are chosen real, so rows and columns are perpendicular unit vectors:</p>
+<div class="eq"><div>\[ \sum_{m_1}\sum_{m_2}\braket{j_1j_2;m_1m_2}{j_1j_2;jm}\braket{j_1j_2;m_1m_2}{j_1j_2;j'm'}=\delta_{jj'}\delta_{mm'} \]</div><small>(3.362), p. 211</small></div>
+<p>(3.361) is the same with the roles swapped. With \(j=j'\) and \(m=m'\) it says that the squares add to 1, (3.363): the chances are complete. Going back from B to A uses the same numbers. Books on nuclear physics often use the more symmetric <strong>Wigner 3-j symbol</strong>, which is the same number times \((-1)^{j_1-j_2+m}\sqrt{2j+1}\) taken out, (3.364).</p>
+
+<figure id="grid">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Every dot is one state of option A. The gold line holds the dots with \(m_1+m_2=m\). Circles show the Clebsch–Gordan coefficients of the chosen total state: area is the chance, red is a plus sign, blue a minus sign, and the number is the coefficient. Set \(j\) to its largest value: all circles are red. For lower \(j\) plus and minus signs must mix, so that the states stay orthogonal.</figcaption>
+</figure>
+<script>
+const box = K.find("#grid");
+const say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 400, "Grid of m1 and m2 with Clebsch-Gordan coefficients");
+const factorial = k => (k < 2 ? 1 : k * factorial(k - 1));
+const clebsch = (j1, m1, j2, m2, j, m) => {
+  const f = factorial;
+  const front = Math.sqrt((2 * j + 1) * f(j + j1 - j2) * f(j - j1 + j2) * f(j1 + j2 - j) / f(j1 + j2 + j + 1)
+    * f(j + m) * f(j - m) * f(j1 - m1) * f(j1 + m1) * f(j2 - m2) * f(j2 + m2));
+  const terms = Array.from({ length: 12 }, (_, k) => [k, j1 + j2 - j - k, j1 - m1 - k, j2 + m2 - k, j - j2 + m1 + k, j - j1 - m2 + k]);
+  return front * terms.filter(list => list.every(v => v >= -1e-9)).reduce((sum, list) => sum + (-1) ** list[0] / list.reduce((product, v) => product * f(Math.round(v)), 1), 0);
+};
+const half = v => (Number.isInteger(v) ? `${v}` : `${2 * v}/2`);
+const sign = v => half(v).replace("-", "−");
+const parts = {};
+const draw = () => {
+  const j1 = parts.j1.value / 2, j2 = parts.j2.value / 2;
+  const steps = Math.min(parts.j.value, 2 * Math.min(j1, j2));
+  const j = j1 + j2 - steps, m = j - Math.min(parts.m.value, 2 * j);
+  const gap = Math.min(75, 260 / Math.max(2 * j2, 1), 430 / Math.max(2 * j1, 1));
+  const x = m1 => 300 + gap * m1, y = m2 => 185 - gap * m2;
+  const range = top => Array.from({ length: 2 * top + 1 }, (_, i) => i - top);
+  const dots = range(j1).flatMap(m1 => range(j2).map(m2 => [m1, m2]));
+  const active = dots.filter(([a, b]) => Math.abs(a + b - m) < 1e-9).map(([a, b]) => [a, b, clebsch(j1, a, j2, b, j, m)]);
+  const ends = [[m - j2 - 0.45, j2 + 0.45], [m + j2 + 0.45, -j2 - 0.45]];
+  picture.innerHTML = `<path d="M${x(ends[0][0])} ${y(ends[0][1])}L${x(ends[1][0])} ${y(ends[1][1])}" stroke="var(--gold)" stroke-width="3" stroke-dasharray="7 5"/>`
+    + dots.map(([a, b]) => `<circle cx="${x(a)}" cy="${y(b)}" r="4" fill="var(--soft)"/>`).join("")
+    + active.map(([a, b, c]) => `<circle cx="${x(a)}" cy="${y(b)}" r="${Math.max(3, 0.48 * gap * Math.abs(c))}" fill="${c < 0 ? "var(--blue)" : "var(--red)"}" opacity=".8"/><text x="${x(a) + 0.34 * gap + 8}" y="${y(b) - 8}">${c < 0 ? "−" : ""}${Math.abs(c).toFixed(3)}</text>`).join("")
+    + range(j1).map(v => `<text x="${x(v)}" y="${y(-j2) + 48}" text-anchor="middle" style="fill:var(--soft)">${sign(v)}</text>`).join("")
+    + range(j2).map(v => `<text x="${x(-j1) - 48}" y="${y(v) + 5}" text-anchor="middle" style="fill:var(--soft)">${sign(v)}</text>`).join("")
+    + `<text x="${x(j1) + 40}" y="${y(-j2) + 48}">m₁</text><text x="${x(-j1) - 48}" y="${y(j2) - 26}" text-anchor="middle">m₂</text>`;
+  const totals = Array.from({ length: 2 * Math.min(j1, j2) + 1 }, (_, i) => half(j1 + j2 - i)).join(", ");
+  say.textContent = `j₁ = ${half(j1)} and j₂ = ${half(j2)} can give j = ${totals}. Shown: j = ${half(j)}, m = ${sign(m)}.`;
+};
+parts.j1 = K.slider(box, { label: "j₁", min: 1, max: 4, value: 2, format: v => half(v / 2) }, draw);
+parts.j2 = K.slider(box, { label: "j₂", min: 1, max: 4, value: 1, format: v => half(v / 2) }, draw);
+parts.j = K.slider(box, { label: "j: steps below the largest", min: 0, max: 4, value: 1 }, draw);
+parts.m = K.slider(box, { label: "m: steps below j", min: 0, max: 8, value: 0 }, draw);
+draw();
+</script>
+
+<h2>The recipe for every coefficient: step down, then orthogonalise</h2>
+<p>For two spins you applied \(J_-\) to a known state. Do it once with symbols and you get a relation between neighbouring coefficients. Write \(\braket{m_1m_2}{jm}\) for short.</p>
+<ol class="derive">
+<li>\[ J_\pm\ket{jm}=(J_{1\pm}+J_{2\pm})\sum_{m_1',m_2'}\ket{m_1'm_2'}\braket{m_1'm_2'}{jm} \]<span>The total ladder operator acting on the expansion (3.353). This is (3.365).</span></li>
+<li>\[ J_\pm\ket{jm}=\hbar\sqrt{(j\mp m)(j\pm m+1)}\;\ket{j,m\pm1} \]<span>The ladder rule of section 3.5. Use it on the left, and for each part on the right.</span></li>
+<li>\[ \bra{m_1m_2}\text{ on the left keeps only }m_1'=m_1\mp1\text{ or }m_2'=m_2\mp1 \]<span>Orthonormality. The first part must land on \(m_1\) after a step, or the second on \(m_2\). These are (3.367) and (3.368).</span></li>
+<li>\[ \begin{aligned}&\sqrt{(j\mp m)(j\pm m+1)}\;\braket{m_1m_2}{j,m\pm1}\\&\quad=\sqrt{(j_1\mp m_1+1)(j_1\pm m_1)}\;\braket{m_1\mp1,m_2}{jm}\\&\quad\;+\sqrt{(j_2\mp m_2+1)(j_2\pm m_2)}\;\braket{m_1,m_2\mp1}{jm}\end{aligned} \]<span>Put \(m_1'=m_1\mp1\) into \(\sqrt{(j_1\mp m_1')(j_1\pm m_1'+1)}\), and the same for part 2. This is (3.369). It needs \(m_1+m_2=m\pm1\), (3.370).</span></li>
+</ol>
+<p>On the grid this ties three neighbouring dots together in a triangle. At the corner \(m_1=j_1\) one of the three is off the grid, hence zero. So from one starting number you walk to all others, dot by dot. The sum of squares fixes the size. One sign is a free convention: \(\braket{j_1,\,j-j_1}{j,j}\) is positive.</p>
+<p>In practice nobody walks the grid by hand. You use the table, a library, or the 20 lines of numpy below. (On p. 213 the book points to "Figure 3.6b"; it means Figure 3.9b.)</p>
+
+<h2>Orbit plus spin: the case that splits yellow light</h2>
+<p>An electron with orbital \(l\) and spin ½ can have total \(j=l+\frac12\) or \(j=l-\frac12\) (only \(\frac12\) if \(l=0\)), (3.373). For a given \(m\) just two dots contribute: \((m_l,m_s)=(m-\frac12,+\frac12)\) and \((m+\frac12,-\frac12)\). So the coefficients form a 2×2 rotation matrix, with one unknown angle.</p>
+<ol class="derive">
+<li>\[ \begin{aligned}&\sqrt{(l+m+\tfrac32)(l-m+\tfrac12)}\;\braket{m-\tfrac12,\tfrac12}{l+\tfrac12,m}\\&\quad=\sqrt{(l+m+\tfrac12)(l-m+\tfrac12)}\;\braket{m+\tfrac12,\tfrac12}{l+\tfrac12,m+1}\end{aligned} \]<span>The \(J_-\) relation, applied to the total state with \(m+1\) and staying in the row \(m_s=\frac12\). The third dot would need \(m_s=\frac32\), so it is absent. This is (3.374).</span></li>
+<li>\[ \braket{m-\tfrac12,\tfrac12}{l+\tfrac12,m}=\sqrt{\frac{l+m+\frac12}{l+m+\frac32}}\;\braket{m+\tfrac12,\tfrac12}{l+\tfrac12,m+1} \]<span>Divide; the factor \(l-m+\frac12\) cancels. This is (3.376).</span></li>
+<li>\[ =\sqrt{\frac{l+m+\frac12}{l+m+\frac32}}\sqrt{\frac{l+m+\frac32}{l+m+\frac52}}\cdots\sqrt{\frac{2l}{2l+1}}\;\braket{l,\tfrac12}{l+\tfrac12,l+\tfrac12} \]<span>Repeat until the top, \(m=l+\frac12\). Each top cancels the bottom before it.</span></li>
+<li>\[ \braket{m-\tfrac12,\tfrac12}{l+\tfrac12,m}=\sqrt{\frac{l+m+\frac12}{2l+1}} \]<span>Only the first top and the last bottom survive, and the top state is a single dot with coefficient 1, (3.378). This is (3.379): the cosine of the angle.</span></li>
+<li>\[ \sin^2\alpha=1-\frac{l+m+\frac12}{2l+1}=\frac{l-m+\frac12}{2l+1} \]<span>Normalisation, (3.382). For \(j=l+\frac12\) the sign is plus, because lowering \(\ket{l,\frac12}\) only ever adds positive terms. Orthogonality then fixes the other row.</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}\ket{l+\tfrac12,m}&=\sqrt{\tfrac{l+m+1/2}{2l+1}}\,\ket{m-\tfrac12,+}\\&\quad+\sqrt{\tfrac{l-m+1/2}{2l+1}}\,\ket{m+\tfrac12,-}\\ \ket{l-\tfrac12,m}&=-\sqrt{\tfrac{l-m+1/2}{2l+1}}\,\ket{m-\tfrac12,+}\\&\quad+\sqrt{\tfrac{l+m+1/2}{2l+1}}\,\ket{m+\tfrac12,-}\end{aligned} \]</div><small>(3.380) with (3.383), pp. 215, 216</small></div>
+<p>With \(Y_l^{m\mp1/2}\) in place of the orbital kets, these are the <strong>spin-angular functions</strong> \(\mathscr Y_l^{j,m}\), (3.384). They return for the relativistic atom in <a href="#8-4">section 8.4</a>.</p>
+<h3>Why it matters: \(\vb L\cdot\vb S\) becomes a number</h3>
+<ol class="derive">
+<li>\[ \vb J^2=\vb L^2+\vb S^2+2\,\vb L\cdot\vb S\;\Rightarrow\;\vb L\cdot\vb S=\tfrac12(\vb J^2-\vb L^2-\vb S^2) \]<span>Square \(\vb J=\vb L+\vb S\), using that \(\vb L\) and \(\vb S\) commute. This is (3.385).</span></li>
+<li>\[ \vb L\cdot\vb S\to\frac{\hbar^2}2\left[j(j+1)-l(l+1)-\tfrac34\right] \]<span>In option B all three squares have definite values.</span></li>
+<li>\[ =\begin{cases}+\dfrac{l\hbar^2}{2}&j=l+\frac12\\[6pt]-\dfrac{(l+1)\hbar^2}{2}&j=l-\frac12\end{cases} \]<span>Insert: \((l+\frac12)(l+\frac32)-l(l+1)-\frac34=l\), and \((l-\frac12)(l+\frac12)-l(l+1)-\frac34=-(l+1)\). This is (3.386).</span></li>
+</ol>
+<p>The electron's spin acts like a small magnet, and it feels the magnetism of its own orbit. The energy is proportional to \(\vb L\cdot\vb S\) (<a href="#5-3">section 5.3</a>). So the outer electron of a sodium atom has two slightly different p levels, \(p_{3/2}\) and \(p_{1/2}\); the subscript is \(j\). Falling from them to the s level gives two yellow lines, at 589.0 and 589.6 nm. That is the colour of old street lamps and of salt thrown in a flame.</p>
+
+<h2>Rotations of a pair split into blocks</h2>
+<p>Rotate a pair of spins. In option A the rotation matrix is the product \(\mathscr D^{(j_1)}\otimes\mathscr D^{(j_2)}\), full of entries. In option B a rotation never changes \(j\), so the matrix falls into blocks, one per total:</p>
+<div class="eq"><div>\[ \mathscr D^{(j_1)}\otimes\mathscr D^{(j_2)}=\mathscr D^{(j_1+j_2)}\oplus\mathscr D^{(j_1+j_2-1)}\oplus\cdots\oplus\mathscr D^{(|j_1-j_2|)} \]</div><small>(3.388), p. 217</small></div>
+<p>\(\oplus\) means "put in separate blocks along the diagonal". For two spins: a 4×4 matrix becomes a 3×3 block and the number 1. That 1 is the singlet, which no rotation touches. With indices written out, this is the <strong>Clebsch–Gordan series</strong>:</p>
+<ol class="derive">
+<li>\[ \mel{m_1m_2}{\mathscr D(R)}{m_1'm_2'}=\mathscr D^{(j_1)}_{m_1m_1'}(R)\,\mathscr D^{(j_2)}_{m_2m_2'}(R) \]<span>In option A each part turns by itself, (3.390).</span></li>
+<li>\[ =\sum_{j,m,m'}\braket{m_1m_2}{jm}\,\mel{jm}{\mathscr D(R)}{jm'}\,\braket{jm'}{m_1'm_2'} \]<span>Insert the complete set of option B on both sides. A rotation cannot connect different \(j\), so only one \(j\)-sum remains.</span></li>
+<li>\[ =\sum_{j,m,m'}\braket{m_1m_2}{jm}\braket{m_1'm_2'}{jm'}\,\mathscr D^{(j)}_{mm'}(R) \]<span>The coefficients are real, so the last bracket can be reversed. This is (3.389).</span></li>
+</ol>
+<p>Set \(m_1'=m_2'=0\). By (3.261) such \(\mathscr D\) elements are spherical harmonics, \(\mathscr D^{(l)}_{m0}=\sqrt{4\pi/(2l+1)}\,Y_l^{m*}\). So a product of two \(Y\)s is a sum of single \(Y\)s, (3.392). Multiply by \(Y_l^{m*}\) and integrate over all directions. Orthogonality keeps one term:</p>
+<div class="eq"><div>\[ \begin{aligned}&\int\dd\Omega\,Y_l^{m*}Y_{l_1}^{m_1}Y_{l_2}^{m_2}\\&=\sqrt{\frac{(2l_1+1)(2l_2+1)}{4\pi(2l+1)}}\;\braket{l_1l_2;00}{l_1l_2;l0}\,\braket{l_1l_2;m_1m_2}{l_1l_2;lm}\end{aligned} \]</div><small>(3.393), p. 218</small></div>
+<dl class="read">
+<dt>In words</dt><dd>The overlap of three spherical harmonics is a number that ignores orientation, times one Clebsch–Gordan coefficient.</dd>
+<dt>Physically</dt><dd>With \(l_1=1\) standing for light, this decides whether an atom can jump from \(l_2\) to \(l\). If the coefficient is zero, the jump does not happen this way.</dd>
+<dt>Experiment</dt><dd>Lines that are missing from a spectrum, although the energies would allow them. Section 3.11 takes this up as the <a href="#3-11">Wigner–Eckart theorem</a>.</dd>
+<dt>Everyday</dt><dd>No direct link.</dd>
+</dl>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+
+def spin(j):
+    m = np.arange(j, -j - 1, -1)
+    plus = np.diag(np.sqrt((j - m[1:]) * (j + m[1:] + 1)), 1)
+    return np.diag(m), plus                       # Jz and J+, in units of hbar
+
+def total(j1, j2):
+    I1, I2 = np.eye(int(2*j1 + 1)), np.eye(int(2*j2 + 1))
+    (z1, p1), (z2, p2) = spin(j1), spin(j2)
+    return np.kron(z1, I2) + np.kron(I1, z2), np.kron(p1, I2) + np.kron(I1, p2)
+
+z, p = total(0.5, 0.5)
+S2 = z @ z + (p @ p.T + p.T @ p) / 2
+print(S2)
+print("S^2 readings:", np.round(np.linalg.eigvalsh(S2), 6))
+
+def clebsch(j1, j2):
+    "table[(j, m)] is a vector over (m1, m2), m1 falling first"
+    size2, minus, table = int(2*j2 + 1), total(j1, j2)[1].T, {}
+    for j in np.arange(j1 + j2, abs(j1 - j2) - 1, -1):
+        v = np.zeros(int(2*j1 + 1) * size2)
+        v[int(j2 - (j - j1))] = 1                 # the dot m1 = j1, m2 = j - j1
+        for (J, M), w in table.items():
+            if M == j: v = v - (w @ v) * w        # orthogonal to larger totals
+        for m in np.arange(j, -j - 1, -1):
+            v = v / np.linalg.norm(v)
+            table[j, m] = v
+            v = minus @ v
+    return table
+
+for key, v in clebsch(0.5, 0.5).items():
+    print("j = %g, m = %g:" % key, np.round(v, 3))
+
+pick = clebsch(2, 1.5)[3.5, 0.5]                  # Appendix E: m1 = 1, m2 = -1/2
+print("Appendix E:", round(pick[1*4 + 2], 6), "expected", round((12/35)**0.5, 6))
+print("p3/2, m=1/2, squares:", np.round(clebsch(1, 0.5)[1.5, 0.5]**2, 4))</pre>
+<pre class="out">[[2. 0. 0. 0.]
+ [0. 1. 1. 0.]
+ [0. 1. 1. 0.]
+ [0. 0. 0. 2.]]
+S^2 readings: [0. 2. 2. 2.]
+j = 1, m = 1: [1. 0. 0. 0.]
+j = 1, m = 0: [0.    0.707 0.707 0.   ]
+j = 1, m = -1: [0. 0. 0. 1.]
+j = 0, m = 0: [ 0.     0.707 -0.707  0.   ]
+Appendix E: 0.58554 expected 0.58554
+p3/2, m=1/2, squares: [0.     0.3333 0.6667 0.     0.     0.    ]</pre>
+<p>The last line lists the dots \((1,\frac12),(1,-\frac12),(0,\frac12),(0,-\frac12),\dots\). For \(l=1\), \(m=\frac12\) formula (3.383) gives \(\frac23\) for spin up and \(\frac13\) for spin down, and the matrix agrees.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Which totals can \(j_1=1\) and \(j_2=1\) give, and how many states has each? Check the count.</summary><p>\(j=2,1,0\), with \(5+3+1=9=3\times3\) states.</p></details>
+<details class="ex"><summary>An electron is in the \(p_{3/2}\) state with \(m=\frac12\). You measure its spin along z. What are the chances?</summary><p>\(l=1\), \(m=\frac12\), \(j=l+\frac12\). Spin up: \((l+m+\frac12)/(2l+1)=2/3\). Spin down: \((l-m+\frac12)/(2l+1)=1/3\). If you find spin down, you know at once that \(m_l=1\).</p></details>
+<details class="ex"><summary>Find the readings of \(\vb S_1\cdot\vb S_2\) in the triplet and the singlet.</summary><p>\(\vb S_1\cdot\vb S_2=\frac12(\vb S^2-\vb S_1^2-\vb S_2^2)=\frac{\hbar^2}2[s(s+1)-\frac32]\). Triplet: \(\frac{\hbar^2}2(2-\frac32)=+\frac{\hbar^2}4\). Singlet: \(-\frac{3\hbar^2}4\). An energy \(A\,\vb S_1\cdot\vb S_2\) therefore splits the pair into two levels a distance \(A\hbar^2\) apart. That is the 21 cm splitting.</p></details>
+<details class="ex"><summary>Compute \(\comm{\vb J^2}{J_{1z}}\) from (3.349) and explain what it means.</summary>
+<p>In \(\vb J^2=\vb J_1^2+\vb J_2^2+2J_{1z}J_{2z}+J_{1+}J_{2-}+J_{1-}J_{2+}\) only the last two terms fail to commute with \(J_{1z}\). From \(\comm{J_{1z}}{J_{1\pm}}=\pm\hbar J_{1\pm}\) we get \(\comm{J_{1\pm}}{J_{1z}}=\mp\hbar J_{1\pm}\). So \(\comm{\vb J^2}{J_{1z}}=\hbar\,(J_{1-}J_{2+}-J_{1+}J_{2-})\ne0\). The terms move a unit of \(m\) from one part to the other. A state with known total size has no settled share for each part. Adding \(J_{2z}\) gives the opposite sign, so \(J_z\) itself does commute.</p></details>
+<details class="ex"><summary>Show that the singlet looks the same along x as along z.</summary>
+<p>With \(\ket\pm=\frac1{\sqrt2}(\ket{x+}\pm\ket{x-})\): \(\ket{+-}=\frac12(\ket{x+}+\ket{x-})(\ket{x+}-\ket{x-})\) and \(\ket{-+}=\frac12(\ket{x+}-\ket{x-})(\ket{x+}+\ket{x-})\). In the difference the equal pairs cancel: \(\ket{+-}-\ket{-+}=\ket{x-,x+}-\ket{x+,x-}\). That is the singlet along x, times \(-1\), which changes nothing.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: two spinning particles each have two possible readings. Why does the pair form a group of three states and one loner, and what is special about the loner?</p>
+<p class="where">Book problems to try next: 3.33 (the 4×4 matrix), 3.34 (1 with 1), 3.35 and 3.36, page 246.</p>
