@@ -1,0 +1,274 @@
+<p class="lead">A crystal looks the same after a step of one atom. That symmetry forces every electron state to be a wave that spreads over the whole crystal, and it gathers the energies into bands with forbidden gaps between them. Whether the electrons fill a band partly or completely decides whether the solid is a metal or an insulator.</p>
+
+<aside><p>You need: <a href="#4-2">the double well and tunnelling</a>, <a href="#1-6">the translation operator</a>, <a href="#0-2">\(e^{i\theta}\) as a turning arrow</a> and <a href="#0-4">eigenvectors</a>.</p></aside>
+
+<h2>A crystal is symmetric under steps of one lattice spacing only</h2>
+<p>A <strong>lattice</strong> is a regular row of equal places, called <strong>sites</strong>. Think of positive ions at equal distances \(a\), and one electron moving among them. Its potential energy repeats: \(V(x\pm a)=V(x)\).</p>
+<p>Let \(\tau(l)\) be the operator that shifts a state by a distance \(l\). By a definition like the one in section 1.6, \(\tau(l)\ket{x'}=\ket{x'+l}\) and \(\tau^\dagger(l)\,x\,\tau(l)=x+l\), (4.85). For most \(l\) the electron would notice the shift. For \(l=a\) it does not:</p>
+<ol class="derive">
+<li>\[ \tau^\dagger(a)V(x)\tau(a)=V(x+a)=V(x) \]<span>The potential repeats. (4.86).</span></li>
+<li>\[ \tau^\dagger(a)\frac{p^2}{2m}\tau(a)=\frac{p^2}{2m} \]<span>\(\tau\) is built from \(p\), so it commutes with \(p^2\). Motion energy does not depend on place.</span></li>
+<li>\[ \tau^\dagger(a)H\tau(a)=H\ \Rightarrow\ \comm{H}{\tau(a)}=0 \]<span>Add the two, then multiply by \(\tau(a)\) on the left, using \(\tau\tau^\dagger=1\). (4.87), (4.88).</span></li>
+</ol>
+<p>So there are states with a definite energy and a definite eigenvalue of \(\tau(a)\). \(\tau(a)\) is unitary, not Hermitian, so its eigenvalue is a complex number of length 1, an arrow \(e^{-i\theta}\). The whole section is about that angle.</p>
+
+<h2>Without tunnelling, every site has the same energy</h2>
+<p>Suppose first that the walls between sites are infinitely high. The electron can sit in site \(n\), state \(\ket n\), with energy \(E_0\). All sites are alike, so there are infinitely many states with this energy. The shift moves the electron to the next site: \(\tau(a)\ket n=\ket{n+1}\), (4.89). So \(\ket n\) is not an eigenstate of the shift. That is allowed because of the degeneracy, as with \(\ket R\) and \(\ket L\) in the double well.</p>
+<p>A state that <em>is</em> an eigenstate of the shift uses all sites equally, with the arrow turned by the same angle from each site to the next:</p>
+<div class="eq"><div>\[ \ket\theta=\sum_{n=-\infty}^{\infty}e^{in\theta}\ket n \]</div><small>(4.90), (4.96), pp. 267, 268</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\ket n\)</td><td>electron sitting at site \(n\)</td></tr>
+<tr><td>\(e^{in\theta}\)</td><td>its amplitude there: length 1, turned by \(n\theta\)</td></tr>
+<tr><td>\(\theta\)</td><td>the turn per site, between \(-\pi\) and \(\pi\)</td></tr>
+</table>
+<ol class="derive">
+<li>\[ \tau(a)\ket\theta=\sum_ne^{in\theta}\ket{n+1} \]<span>Shift every term.</span></li>
+<li>\[ =\sum_ne^{i(n-1)\theta}\ket n \]<span>Rename: what was \(n+1\) is now called \(n\). The sum runs over all integers, so nothing is lost.</span></li>
+<li>\[ =e^{-i\theta}\ket\theta \]<span>\(e^{-i\theta}\) is common to every term. (4.91).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>An electron shared by all sites, with a steady turn of the arrow from site to site, is unchanged by a shift apart from one overall turn.</dd>
+<dt>Physically</dt><dd>The chance is the same at every atom. The electron belongs to the crystal, not to an atom.</dd>
+<dt>Experiment</dt><dd>At low temperature electrons in very pure metals travel millimetres, past millions of ions, without scattering. A perfectly regular row does not get in their way. Impurities and vibrations do.</dd>
+<dt>Everyday</dt><dd>A stadium wave. Everyone does the same movement as the neighbour, a fixed moment later. Shift the whole crowd by one seat and you see the same wave slightly out of step. The link breaks in that people are not in two states at once.</dd>
+</dl>
+<p>(The book warns in a footnote that these states cannot be normalised. An infinite sum of ones is infinite, as it is for plane waves. With a finite ring of sites, used below, the problem disappears.)</p>
+
+<h2>Tunnelling to the neighbours spreads the energy into a band</h2>
+<p>Real walls are finite. The state at site \(n\) has a tail that reaches the neighbours. By symmetry \(\mel nHn=E_0\) is the same for every site, (4.92). The new part is a link between neighbours:</p>
+<div class="eq"><div>\[ \begin{aligned}&\mel{n\pm1}Hn=-\Delta\\&H\ket n=E_0\ket n-\Delta\ket{n+1}-\Delta\ket{n-1}\end{aligned} \]</div><small>(4.94), (4.95), p. 268</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(E_0\)</td><td>energy of an electron that stays at its site</td></tr>
+<tr><td>\(\Delta\)</td><td>strength of the hop to a neighbour, half the gap \(E_A-E_S\) of a double well. It falls off exponentially with the width of the wall</td></tr>
+</table>
+<p>Neglecting all links beyond the nearest neighbours is the <strong>tight-binding approximation</strong>. The word fits: the electron is held tightly by one atom and only leaks to the next. The formula also takes states at different sites as orthogonal. Now act on \(\ket\theta\):</p>
+<ol class="derive">
+<li>\[ H\sum_ne^{in\theta}\ket n=E_0\sum_ne^{in\theta}\ket n-\Delta\sum_ne^{in\theta}\ket{n+1}-\Delta\sum_ne^{in\theta}\ket{n-1} \]<span>Put in (4.95) term by term.</span></li>
+<li>\[ =E_0\sum_ne^{in\theta}\ket n-\Delta\sum_n\big(e^{i(n-1)\theta}+e^{i(n+1)\theta}\big)\ket n \]<span>Rename the sums, as before.</span></li>
+<li>\[ =\big[E_0-\Delta(e^{-i\theta}+e^{i\theta})\big]\ket\theta=(E_0-2\Delta\cos\theta)\ket\theta \]<span>\(e^{i\theta}+e^{-i\theta}=2\cos\theta\): two arrows turned opposite ways add to a real number. (4.97).</span></li>
+</ol>
+<p>With \(\theta=ka\), explained in a moment, this is the section's central result:</p>
+<div class="eq"><div>\[ E(k)=E_0-2\Delta\cos ka,\qquad -\frac\pi a\le k\le\frac\pi a \]</div><small>(4.103), p. 269</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(k\)</td><td>the wave number: turn of the arrow per metre. \(\hbar k\) is called crystal momentum</td></tr>
+<tr><td>\(E_0-2\Delta\) to \(E_0+2\Delta\)</td><td>the <strong>energy band</strong>: every energy in it is allowed</td></tr>
+<tr><td>\(|k|\le\pi/a\)</td><td>the <strong>Brillouin zone</strong>: a bigger turn per site is the same as a smaller one, since a turn of \(2\pi\) is no turn</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The single energy \(E_0\) has spread into a continuous range of width \(4\Delta\). Where you are in it depends on how fast the arrow turns from atom to atom.</dd>
+<dt>Physically</dt><dd>Neighbours in step (\(k=0\)): lowest energy, like S in the double well. Neighbours opposite (\(ka=\pi\)): highest, like A.</dd>
+<dt>Experiment</dt><dd>Photoemission. Light knocks electrons out of a crystal; measuring their speed and angle gives \(E\) and \(k\) and draws this curve directly.</dd>
+<dt>Everyday</dt><dd>The colour and conduction of solids, below. For the maths alone: a long row of equal pendulums joined by weak springs, where one frequency spreads into a range of frequencies.</dd>
+</dl>
+<aside><p>The book's sentence on p. 269 reads as if the energy band were called the Brillouin zone. The name belongs to the range of \(k\), as its Figure 4.9 correctly says.</p></aside>
+
+<figure id="bloch">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: the amplitude at each site is an arrow; the blue curve is the real part of the wave function, a sum of humps at the sites with those arrows as weights. Bottom: the energy. Slide \(ka\) from 0 to 180°: first all neighbours agree, then they gradually fall out of step, until each is opposite to the next and the energy is highest. The arrows all keep the same length: the electron is equally likely at every site.</figcaption>
+</figure>
+<script>
+const box = K.find("#bloch");
+const say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 210, "Amplitude arrows at the sites and the wave function");
+const band = K.plot(box, { x: [-180, 180], y: [-2.4, 2.4], xlabel: "ka in degrees", ylabel: "(E − E₀)/Δ", height: 230 });
+const SITES = 11, GAP = 56, LEFT = 40;
+const draw = degrees => {
+  const theta = degrees * Math.PI / 180;
+  const arrows = Array.from({ length: SITES }, (_, n) => {
+    const x = LEFT + n * GAP;
+    return `<circle cx="${x}" cy="48" r="22" fill="none" stroke="var(--line)"/>` + K.arrow(x, 48, x + 22 * Math.cos(n * theta), 48 - 22 * Math.sin(n * theta), "var(--red)", 3)
+      + `<circle cx="${x}" cy="196" r="4" fill="var(--ink)"/>`;
+  }).join("");
+  const wave = Array.from({ length: 561 }, (_, i) => {
+    const x = LEFT + i, y = Array.from({ length: SITES + 4 }, (_, j) => j - 2).reduce((sum, n) => sum + Math.cos(n * theta) * Math.exp(-(((x - LEFT) / GAP - n) ** 2) / 0.07), 0);
+    return `${i ? "L" : "M"}${x} ${(136 - 40 * y).toFixed(1)}`;
+  }).join("");
+  picture.innerHTML = `<path d="M20 136H620" stroke="var(--line)"/>${arrows}<path d="${wave}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
+  band.clear().line(d => -2 * Math.cos(d * Math.PI / 180), "var(--ink)", 2.5).vline(degrees, "var(--soft)").dots([[degrees, -2 * Math.cos(theta)]], "var(--red)", 7);
+  say.textContent = `Turn per site: ${degrees}°. Energy: E₀ ${Math.cos(theta) > 0 ? "−" : "+"} ${Math.abs(2 * Math.cos(theta)).toFixed(2)} Δ`;
+};
+K.slider(box, { label: "Turn per site ka", min: -180, max: 180, step: 5, value: 40, format: v => v + "°" }, draw);
+draw(40);
+</script>
+
+<h3>Two wells, three wells, a crystal</h3>
+<p>The book closes by noting that the double well and the crystal are the two ends of one family. You can watch it. With \(N\) sites in a row there are \(N\) levels, and they crowd between fixed limits.</p>
+<figure id="family">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Each column holds the energy levels of a row with that many wells, found by diagonalising the \(N\times N\) matrix with \(E_0\) on the diagonal and \(-\Delta\) beside it. Column 2 is the double well: \(E_0\pm\Delta\). More wells give more levels in the same range. In a real crystal \(N\) is about \(10^{23}\) and the levels are a continuum for every purpose.</figcaption>
+</figure>
+<script>
+const box = K.find("#family");
+const say = box.querySelector(".readout");
+const plot = K.plot(box, { x: [0, 31], y: [-4.4, 4.4], xlabel: "number of wells N", ylabel: "E − E₀", height: 260 });
+const draw = hop => {
+  plot.clear().line(() => 2 * hop, "var(--gold)", 2, "6 5").line(() => -2 * hop, "var(--gold)", 2, "6 5");
+  Array.from({ length: 30 }, (_, i) => i + 1).forEach(count => plot.dots(Array.from({ length: count }, (_, j) => [count, -2 * hop * Math.cos(Math.PI * (j + 1) / (count + 1))]), "var(--blue)", 2.6));
+  say.textContent = `Band from E₀ − ${(2 * hop).toFixed(1)} to E₀ + ${(2 * hop).toFixed(1)}: width 4Δ = ${(4 * hop).toFixed(1)}`;
+};
+K.slider(box, { label: "Hop strength Δ", min: 0, max: 2, step: 0.1, value: 1, format: v => v.toFixed(1) }, draw);
+draw(1);
+</script>
+
+<h2>Bloch's theorem: a wave times a pattern that repeats</h2>
+<p>What does \(\theta\) mean in space? Look at the wave function \(\braket{x'}{\theta}\).</p>
+<ol class="derive">
+<li>\[ \mel{x'}{\tau(a)}\theta=\braket{x'-a}\theta \]<span>Let \(\tau(a)\) act on the bra. Its partner is \(\tau^\dagger(a)\ket{x'}=\ket{x'-a}\). (4.98).</span></li>
+<li>\[ \mel{x'}{\tau(a)}\theta=e^{-i\theta}\braket{x'}\theta \]<span>Let it act on the ket instead, by (4.91). (4.99).</span></li>
+<li>\[ \braket{x'-a}\theta=e^{-i\theta}\braket{x'}\theta \]<span>Both are the same number. One step to the left turns the arrow by \(-\theta\). (4.100).</span></li>
+<li>\[ u_k(x')\equiv e^{-ikx'}\braket{x'}\theta,\qquad\theta=ka \]<span>Define \(u\) by taking out a plane wave with just the right rate of turn.</span></li>
+<li>\[ u_k(x'-a)=e^{-ikx'}e^{ika}\,e^{-ika}\braket{x'}\theta=u_k(x') \]<span>Put \(x'-a\) in and use step 3. The two phases cancel, so \(u_k\) repeats with period \(a\).</span></li>
+</ol>
+<div class="eq"><div>\[ \braket{x'}\theta=e^{ikx'}u_k(x'),\quad u_k(x'-a)=u_k(x') \]</div><small>(4.101), (4.102), pp. 268, 269</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Every electron state in a crystal is a plane wave, shaped at each atom in the same way.</dd>
+<dt>Physically</dt><dd>\(u_k\) is what the wave does near an ion. \(e^{ikx}\) is how it travels through the crystal.</dd>
+<dt>Experiment</dt><dd>Electrons in good crystals show the sharp behaviour of waves with a definite \(k\), for example in photoemission.</dd>
+<dt>Everyday</dt><dd>No honest direct link. For the shape of the formula: a repeated wallpaper pattern under a slow light and dark wave.</dd>
+</dl>
+<p>The derivation used only step symmetry. Tight binding was not needed. So Bloch's theorem holds for any periodic potential, strong or weak, and the next figure uses that.</p>
+
+<h2>Why some solids conduct</h2>
+<p>The book gives this one paragraph on p. 270. The rest of this part is my addition, because it is what makes the section worth knowing.</p>
+
+<h3>One: electrons fill the band from below, two per wave</h3>
+<p>The <strong>Pauli exclusion principle</strong> (<a href="#7-1">chapter 7</a>) says no two electrons can be in the same state. Take a crystal of \(N\) sites closed into a ring. The arrow must fit after \(N\) steps: \(e^{iN\theta}=1\), so \(\theta=2\pi j/N\). That is \(N\) different values of \(k\). Each holds two electrons, spin up and spin down.</p>
+\[ \text{one band holds }2N\text{ electrons: two per atom} \]
+
+<h3>Two: a state in the band moves with the slope of the curve</h3>
+<ol class="derive">
+<li>\[ x\ket n=na\ket n \]<span>Position in the tight-binding picture: site \(n\) is at \(na\).</span></li>
+<li>\[ \comm xH\ket n=-\Delta a\big(\ket{n+1}-\ket{n-1}\big) \]<span>\(xH\ket n-Hx\ket n\): the term with \(\ket{n+1}\) gets \((n+1)a-na=a\), the one with \(\ket{n-1}\) gets \(-a\), the \(E_0\) term 0.</span></li>
+<li>\[ \frac{1}{i\hbar}\comm xH\ket\theta=-\frac{\Delta a}{i\hbar}\big(e^{-i\theta}-e^{i\theta}\big)\ket\theta=\frac{2\Delta a}\hbar\sin\theta\,\ket\theta \]<span>The operator for velocity is \(\dd x/\dd t=\comm xH/i\hbar\). Rename the sums as before, and use \(e^{i\theta}-e^{-i\theta}=2i\sin\theta\).</span></li>
+<li>\[ v(k)=\frac{2\Delta a}\hbar\sin ka=\frac1\hbar\dv Ek \]<span>The slope of (4.103). This holds for every band, not only this one.</span></li>
+</ol>
+
+<h3>Three: a push moves every \(k\) steadily</h3>
+<ol class="derive">
+<li>\[ H'=H-Fx \]<span>A constant force \(F\), for example from a battery.</span></li>
+<li>\[ \tau(a)H'=(H'+Fa)\tau(a) \]<span>Shifting changes \(x\) to \(x-a\) and leaves \(H\) alone. \(Fa\) is only a number.</span></li>
+<li>\[ \tau(a)e^{-iH't/\hbar}\ket\theta=e^{-iFat/\hbar}\,e^{-iH't/\hbar}\tau(a)\ket\theta=e^{-i(\theta+Fat/\hbar)}\,e^{-iH't/\hbar}\ket\theta \]<span>Slide \(\tau\) through the time evolution, using step 2 in every power of \(H'\).</span></li>
+<li>\[ \theta(t)=\theta+\frac{Fat}\hbar\quad\Rightarrow\quad\hbar\dv kt=F \]<span>The turn per site grows steadily. At \(ka=\pi\) it comes back in at \(-\pi\), since the two are the same.</span></li>
+</ol>
+
+<h3>Four: a full band cannot carry a current</h3>
+<p>Add the velocities of all electrons in a full band:</p>
+\[ \sum_kv(k)\ \propto\ \int_{-\pi/a}^{\pi/a}\dv Ek\,\dd k=E\Big(\frac\pi a\Big)-E\Big(-\frac\pi a\Big)=0 \]
+<p>For every electron moving right there is one moving left. Push them all: each moves to the next \(k\), those that leave at one end come back at the other, and the set of filled states is exactly the same as before. No current, however hard you push (until electrons are torn into the next band). In a <strong>partly</strong> filled band the push moves the whole group to one side, and the balance is lost. That is a current.</p>
+
+<figure id="bands">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Exact bands for the potential \(2U\cos(2\pi x/a)\), found by diagonalising a matrix for each \(k\). Filled states are red. Try: 1 electron per atom and a push: the red group shifts and a current flows. 2 electrons per atom: push as much as you like, nothing changes, because the band is full and a gap lies above it. Then set \(U=0\): the gap closes, there is no difference between the bands, and it conducts again. Energies are in units of \(\hbar^2\pi^2/2ma^2\).</figcaption>
+</figure>
+<script>
+const box = K.find("#bands");
+const say = box.querySelector(".readout");
+const plot = K.plot(box, { x: [-1, 1], y: [-3, 11], xlabel: "k in units of π/a", ylabel: "energy", height: 400 });
+const POINTS = 48, WAVES = 9;
+const eigenvalues = source => {
+  const a = source.map(row => [...row]), n = a.length;
+  Array.from({ length: 9 }).forEach(() => {
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+      if (Math.abs(a[p][q]) < 1e-12) continue;
+      const theta = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+      const t = (theta >= 0 ? 1 : -1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+      const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      a.forEach(row => { const x = row[p], y = row[q]; row[p] = c * x - s * y; row[q] = s * x + c * y; });
+      const rowP = a[p].map((x, k) => c * x - s * a[q][k]), rowQ = a[p].map((x, k) => s * x + c * a[q][k]);
+      a[p] = rowP; a[q] = rowQ;
+    }
+  });
+  return a.map((row, i) => row[i]).sort((x, y) => x - y);
+};
+const energies = (k, U) => eigenvalues(Array.from({ length: WAVES }, (_, i) => Array.from({ length: WAVES }, (_, j) => i === j ? (k + 2 * (i - 4)) ** 2 : Math.abs(i - j) === 1 ? U : 0))).slice(0, 4);
+const grid = Array.from({ length: POINTS }, (_, i) => -1 + (2 * i + 1) / POINTS);
+const model = { U: 1, count: 1, push: 0, table: [] };
+const solve = () => { model.table = grid.map(k => energies(k, model.U)); };
+const draw = () => {
+  const { table, count, push, U } = model;
+  const states = table.flatMap((row, i) => row.map((e, band) => ({ i, band, e }))).sort((p, q) => p.e - q.e);
+  const filled = states.slice(0, Math.round(count * POINTS / 2));
+  const extended = ({ i, band }) => (band % 2 ? (grid[i] > 0 ? grid[i] - band - 1 : grid[i] + band + 1) : grid[i] + (grid[i] > 0 ? band : -band));
+  const edge = energies(count === 2 ? 1 : 0, U), gap = edge[count / 2] - edge[count / 2 - 1];
+  const metal = count % 2 === 1 || U === 0;
+  const shifted = filled.map(state => {
+    if (!metal || U > 0) return { i: (state.i + push + POINTS) % POINTS, band: state.band };
+    const place = Math.round((extended(state) + 1) * POINTS / 2 - 0.5) + push, k = -1 + (2 * place + 1) / POINTS;
+    return { i: ((place % POINTS) + POINTS) % POINTS, band: Math.floor(Math.abs(k)+1e-9) };
+  });
+  const slope = ({ i, band }) => {
+    const k = grid[i], h = 1e-3;
+    return (energies(k + h, U)[band] - energies(k - h, U)[band]) / (2 * h);
+  };
+  const current = shifted.reduce((sum, state) => sum + slope(state), 0) / POINTS;
+  plot.clear();
+  [0, 1, 2, 3].forEach(band => plot.line(grid.map((k, i) => [k, table[i][band]]), "var(--line)", 2).dots(grid.map((k, i) => [k, table[i][band]]), "var(--soft)", 2));
+  plot.dots(shifted.map(({ i, band }) => [grid[i], table[i][band]]), "var(--red)", 4.5);
+  say.textContent = `${metal ? "Metal: empty states lie right above the filled ones." : `Insulator or semiconductor: gap ${gap.toFixed(2)}.`} Current: ${Math.abs(current) < 0.005 ? "0" : current.toFixed(2)}`;
+};
+solve();
+K.slider(box, { label: "Electrons per atom", min: 1, max: 4, step: 1, value: 1 }, v => { model.count = v; draw(); });
+K.slider(box, { label: "Potential strength U", min: 0, max: 2.5, step: 0.25, value: 1, format: v => v.toFixed(2) }, v => { model.U = v; solve(); draw(); });
+K.slider(box, { label: "Push", min: 0, max: 8, step: 1, value: 0 }, v => { model.push = v; draw(); });
+draw();
+</script>
+<p>In a real metal, collisions with vibrations and impurities knock electrons back all the time, so the shift stays small and the current is steady. That is electrical resistance.</p>
+
+<h3>Where the gap comes from</h3>
+<p>At \(ka=\pi\) a wave turns by half a turn per atom. Waves reflected by neighbouring atoms then add up, and the travelling waves \(e^{\pm i\pi x/a}\) mix into two standing waves. One, \(\cos(\pi x/a)\), has its humps where the potential is one way; the other, \(\sin(\pi x/a)\), has them where it is the opposite way. They have the same kinetic energy but different potential energy, and no wave has an energy in between. The numpy check finds a gap of \(2U\) for a weak potential, and <a href="#5-2">section 5.2</a> gives the method that predicts it.</p>
+
+<h3>What you can see of it</h3>
+<table>
+<tr><th>Solid</th><th>Bands</th><th>What you notice</th></tr>
+<tr><td>sodium, copper</td><td>one outer electron per atom, band half full</td><td>conducts; shiny, since electrons answer to visible light freely</td></tr>
+<tr><td>diamond</td><td>full, then a gap of about 5.5 eV</td><td>does not conduct. Visible light carries 1.6 to 3.1 eV per photon, too little to lift an electron over the gap, so it passes: clear</td></tr>
+<tr><td>silicon</td><td>full, then a gap of about 1.1 eV</td><td>visible light is absorbed: dark, opaque, and usable as a solar cell or camera sensor</td></tr>
+</table>
+<p>The gap is why chips can exist. At room temperature thermal energy is about 0.025 eV, so few electrons cross silicon's gap by themselves. A tiny number of foreign atoms, or a voltage on a nearby electrode, then controls how many carriers there are.</p>
+<aside><p>"Two electrons per atom means insulator" is true in one dimension. In three dimensions bands can overlap in energy. Magnesium has two outer electrons and conducts well, because electrons spill from one band into the next before the first is full. The safe rule is: a solid with a gap right above the filled states does not conduct at low temperature. In some materials the repulsion between electrons also matters, and this whole picture fails.</p></aside>
+
+<h2>Check it in numpy</h2>
+<p>First the tight-binding ring. Then the exact bands of \(2U\cos(2\pi x/a)\): a plane wave with \(k\) is linked only to those with \(k\pm2\) (in units of \(\pi/a\)), because the potential itself is a sum of two such waves.</p>
+<pre class="py">import numpy as np
+N, hop = 12, 0.5                              # E0 = 0
+H = np.zeros((N, N))
+for n in range(N):
+    H[(n + 1) % N, n] = H[n, (n + 1) % N] = -hop
+ka = 2 * np.pi * np.arange(N) / N
+levels = np.linalg.eigvalsh(H)
+formula = np.sort(-2 * hop * np.cos(ka))
+print("ring levels = -2 hop cos(ka):", np.allclose(levels, formula))
+
+theta = ka[2]
+state = np.exp(1j * np.arange(N) * theta)     # equation (4.96)
+shifted = np.roll(state, 1)
+print("shift only turns it:", np.allclose(shifted, np.exp(-1j * theta) * state))
+
+j = np.arange(-10, 11)
+link = np.eye(21, k=1) + np.eye(21, k=-1)
+bands = lambda k, U: np.linalg.eigvalsh(np.diag((k + 2.0 * j)**2) + U * link)
+for U in (0.05, 0.2, 1.0, 6.0):
+    bottom, middle, top = (bands(k, U)[0] for k in (0, 0.5, 1))
+    print(f"U={U}: gap={bands(1, U)[1] - top:.4f} (2U={2*U})",
+          f" first band {bottom:.3f} {middle:.3f} {top:.3f}")</pre>
+<pre class="out">ring levels = -2 hop cos(ka): True
+shift only turns it: True
+U=0.05: gap=0.1000 (2U=0.1)  first band -0.001 0.248 0.950
+U=0.2: gap=0.3998 (2U=0.4)  first band -0.020 0.224 0.795
+U=1.0: gap=1.9694 (2U=2.0)  first band -0.455 -0.307 -0.110
+U=6.0: gap=8.5782 (2U=12.0)  first band -7.369 -7.366 -7.364</pre>
+<p>For small \(U\) the gap is \(2U\). For large \(U\) (deep wells) the first band is narrow, and its middle value, at \(ka=\pi/2\), lies halfway between bottom and top, just as \(E_0-2\Delta\cos ka\) says. For small \(U\) it does not: there tight binding fails, but Bloch's theorem still holds.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Why can \(\theta\) be limited to between \(-\pi\) and \(\pi\)? What would \(\theta=3\pi/2\) be?</summary><p>\(e^{in\theta}\) with whole \(n\) does not change when \(\theta\) grows by \(2\pi\). So \(\theta=3\pi/2\) gives the same amplitudes as \(\theta=-\pi/2\): it is the same state, moving left. Programmers know this as aliasing: samples at the sites cannot show a faster turn.</p></details>
+<details class="ex"><summary>Near the bottom of the band, show that the electron behaves like a free particle, and find its apparent mass.</summary><p>For small \(ka\), \(\cos ka\approx1-\tfrac12(ka)^2\). So \(E\approx E_0-2\Delta+\Delta a^2k^2\). Compare with \(\hbar^2k^2/2m^*\): \(m^*=\hbar^2/(2\Delta a^2)\). This is the <strong>effective mass</strong>. Easy hopping (large \(\Delta\)) means a light electron. With \(\Delta\to0\) it becomes infinitely heavy: it stays at its atom.</p></details>
+<details class="ex"><summary>Diagonalise the three-well matrix by hand: \(E_0\) on the diagonal and \(-\Delta\) next to it. Compare with column 3 of the figure.</summary><p>Write \(E=E_0+\Delta\lambda\). The matrix with \(-1\) beside the diagonal has \(\det\begin{pmatrix}-\lambda&-1&0\\-1&-\lambda&-1\\0&-1&-\lambda\end{pmatrix}=-\lambda(\lambda^2-1)+\lambda=-\lambda(\lambda^2-2)\). Zero for \(\lambda=0,\pm\sqrt2\). So \(E_0-\sqrt2\Delta,\ E_0,\ E_0+\sqrt2\Delta\): three levels, all within \(\pm2\Delta\).</p></details>
+<details class="ex"><summary>A constant force acts on one electron in a perfect band, with no collisions. Does it speed up for ever?</summary><p>No. \(k\) grows steadily, but \(v=(2\Delta a/\hbar)\sin ka\) rises, falls to zero at \(ka=\pi\), and becomes negative. The electron swings back and forth with period \(2\pi\hbar/(Fa)\). These are <strong>Bloch oscillations</strong>. In ordinary metals collisions come far too early. They have been seen in artificial layered crystals and with cold atoms in light waves.</p></details>
+<details class="ex"><summary>What is the parity of a Bloch state if \(V(x)=V(-x)\)?</summary><p>In general none. Parity turns \(k\) into \(-k\). \(\ket k\) and \(\ket{-k}\) have the same energy, so Theorem 6 does not apply, as for free plane waves. The exceptions are \(k=0\) and \(k=\pi/a\), where \(k\) and \(-k\) are the same state. There each level is even or odd.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: why does copper carry a current and diamond not, though both are full of electrons? Use the picture of a car park or a row of seats, and then say where that picture breaks.</p>
+<p class="where">The book has no end-of-chapter problem on lattices in chapter 4. Problem 4.6, p. 286, prepares the hop strength \(\Delta\).</p>
