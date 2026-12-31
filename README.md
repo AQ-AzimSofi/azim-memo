@@ -1,12 +1,16 @@
 # Visual learning
 
 A template for learning hard material through animations, with as few words as possible, in Japanese and English.
-The first subject is quantum mechanics.
+
+| Subject | Follows | Language |
+| --- | --- | --- |
+| `quantum-mechanics` | *Modern Quantum Mechanics*, Sakurai and Napolitano | Japanese and English |
+| `愛するということ` | *The Art of Loving* by Erich Fromm, in the Japanese translation by 鈴木晶 | Japanese |
 
 ## Read
 
 Download the repository and open `subjects/quantum-mechanics/index.html` in a browser. It needs no server and no internet.
-Start with 1.0, the story of chapter 1. The button at the top right switches the language.
+For the other subject, open `subjects/愛するということ/index.html`. Start with the story of chapter 1. The button at the top right switches the language.
 
 ## How it is organised
 
@@ -26,6 +30,9 @@ Pages use a picture by its name. Improve it once in `engine/visuals/`, and every
 2. Copy `rules/CLAUDE.example.md` to `CLAUDE.md` and describe the learner and the source.
 3. Write `src/1-0.html`, and its Japanese in `src/1-0.ja.txt`.
 4. Build and check it, then open `index.html`.
+
+For a subject in Japanese only, set `language: "ja"` in `subject.js`. Write `src/1-0.html` in Japanese and leave out the `.ja.txt` file.
+`lessonParts` in `subject.js` replaces the list of parts the build demands from pages that are not stories.
 
 ```
 node tools/build.mjs <name> 1-0
@@ -54,5 +61,10 @@ It is written with Claude (an AI) for one learner, and it has mistakes that nobo
 | Story of chapter 1 | Being revised while it is read |
 | Stories of chapters 2 to 4 | Written and checked by a second AI pass. Not read by the learner yet |
 | Chapters 5 to 8 | Unchecked drafts, some lessons missing |
+
+## State of 愛するということ
+
+The page of chapter 1 is written and has not been read by the learner yet. The other pages are planned in `outline.js`. The text of the book is not
+here: the pages explain it in their own words, so you need your own copy.
 
 KaTeX (MIT) and the Literata font (OFL) are included. Their licences are in `engine/vendor/`.
