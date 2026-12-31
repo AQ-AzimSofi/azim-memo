@@ -49,7 +49,7 @@ The tools need Node, Python and Chrome in its default Windows location.
 The site is at https://azim-memo.click. It is a private S3 bucket behind CloudFront, described in `infra/site.yml`. The AWS profile is `personal` unless `AWS_PROFILE` is set.
 
 ```
-aws cloudformation deploy --stack-name azim-memo --template-file infra/site.yml --profile personal --region ap-northeast-1 --parameter-overrides DomainName=<domain> CertificateArn=<arn>
+aws cloudformation deploy --stack-name azim-memo --template-file infra/site.yml --profile personal --region ap-northeast-1 --parameter-overrides DomainName=<domain> CertificateArn=<arn> GitHubSubject=<sub> --capabilities CAPABILITY_IAM
 node tools/deploy.mjs --dry-run
 node tools/deploy.mjs
 ```
@@ -60,6 +60,12 @@ and only from `main` as it is on GitHub. Only the files matched by `PUBLIC_FILES
 The domain needs two more stacks. `infra/certificate.yml` goes in us-east-1 and waits for a DNS record. `infra/dns.yml` adds that record and
 points the domain at the site, in the AWS account that owns the domain, which can be another one. An existing stack keeps its parameters, so later
 updates can leave them out.
+
+Usually nobody runs these by hand. `.github/workflows/site.yml` builds every page of a pull request and compares the result with the committed
+`lessons/`. After a merge to `main` it does the same and then runs `tools/deploy.mjs`. GitHub signs in to AWS with a short-lived token through the role in
+`infra/site.yml`, which only accepts `main` of this repository. `GitHubSubject` is
+`repo:<owner>@<owner number>/<repository>@<repository number>:ref:refs/heads/main`, and the role's address is the repository secret `AWS_PUBLISH_ROLE`.
+Changes in `infra/` are still deployed by hand.
 
 ## Add a picture
 
