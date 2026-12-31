@@ -78,6 +78,18 @@ const build = (id, shotFolder) => {
   return [...required, ...checkMath(html), ...checkMath(Object.values(japanese ?? {}).join("\n")), ...checkPython(html), ...checkBrowser(id, shotFolder)];
 };
 
+// The headings of every page, so the contents list can link to them without loading the pages.
+const writeSections = () => {
+  const pages = readdirSync(path.join(home, "src")).filter(f => f.endsWith(".html")).map(f => f.slice(0, -5));
+  const sections = Object.fromEntries(pages.map(id => {
+    const japanese = readJapanese(id);
+    const source = readFileSync(path.join(home, `src/${id}.html`), "utf-8").replace(/<script>[\s\S]*?<\/script>/g, "");
+    return [id, [...source.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(([, title]) => japanese?.[title.trim()] ? [title.trim(), japanese[title.trim()]] : [title.trim()])];
+  }));
+  writeFileSync(path.join(home, "sections.js"), `window.SECTIONS = ${JSON.stringify(sections, null, 1)};\n`);
+};
+writeSections();
+
 const shotAt = args.indexOf("--shot");
 const shotFolder = shotAt < 0 ? null : args[shotAt + 1];
 const named = shotAt < 0 ? args : args.toSpliced(shotAt, 2);

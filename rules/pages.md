@@ -97,6 +97,14 @@ One per chapter: `src/<n>-0.html` and `<n>-0.ja.txt`. Read `teaching.md`, then `
 With `language: "ja"` in `subject.js`, write the page itself in Japanese. There is no `.ja.txt`, and the language button is hidden. Furigana
 still comes from `ruby`, in text and tables but not inside pictures, so keep labels to easy words. `source` in `outline.js` says which part of the book a page follows.
 
+Scenes with people come from `engine/visuals/stage.js`: `me you ground under` for who stands where, `bubble card ask` for speech, labels and the
+quiz mark, `loving loved` for the two arrows, and `views` for the closing table of common belief and answer.
+
+## Section list
+
+`build.mjs` collects the `<h2>` headings of every page into `sections.js`, which fills the contents list and gives each section its address
+(`#2-3/4`). Commit it with the page. Headings show up in the list before the page is read, so they must not give the answer away.
+
 ## Japanese
 
 `src/<id>.ja.txt` holds pairs of lines: `= ` plus the exact English HTML of the element, caption or label, then the Japanese line.
