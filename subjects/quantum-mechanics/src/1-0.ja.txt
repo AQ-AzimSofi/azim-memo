@@ -628,3 +628,47 @@ AもBも決まるには？
 測る前の状態
 = length²
 長さ²
+= Right, left, front and back differ only in where the hand of the down part points
+右・左・前・後ろの違いは、下の成分の針の向きだけ
+= Up/down and right/left are two pairs. Space has a third one: <strong>front/back</strong>.
+ここまでは、上下と左右の2組を測ってきました。でも、空間にはもう1組、<strong>前後</strong>があります。
+= No direction in space is special, so all three behave alike. <strong>One pair is sure, the other two are 50/50.</strong>
+空間に特別な向きはないので、3組の関係はどれも同じです。<strong>1組が100%に決まると、残りの2組は50%ずつ</strong>になります。
+= Back to the sheet. A “right” atom never comes out left, so “left” has no shadow on “right”: they stand at <strong>90°</strong>.
+紙の図に戻りましょう。「右」の原子から「左」は絶対に出ないので、お互いの影は0です。影が0になるのは、<strong>直角</strong>のときですね。
+= Compare their parts. The up part is the same. <strong>Only the sign of the down part differs.</strong>
+「右」と「左」の成分を比べてみます。上の成分は同じ0.71です。<strong>違うのは、下の成分の＋と−だけ</strong>でした。
+= Quiz: “front” is also 50% up and 50% down, so both parts are 0.71 long. But + and − are taken. What is left?
+ここでクイズです。「前」も上下は50%ずつなので、成分の長さはどちらも0.71です。でも、＋は右、−は左で使っています。では、どうすればいいでしょうか。
+= Draw the down part as a hand on a dial. Pointing right is +, pointing left is −. So <strong>“minus” is half a turn</strong>.
+下の成分だけを取り出して、時計のような針で描いてみます。右向きなら＋、左向きなら−です。つまり、<strong>−にするとは、半回転させること</strong>なんです。
+= Then stop <strong>halfway</strong>: a quarter turn. The length is the same, and it is neither + nor −. This is “front”, and a quarter turn is written <em>i</em>.
+それなら、<strong>途中の4分の1回転</strong>で止めてみましょう。長さは同じで、＋でも−でもありません。これが「前」です。4分の1回転を、虚数の <em>i</em> で表します。
+= up atom
+「上」の原子
+= right atom
+「右」の原子
+= front atom
+「前」の原子
+= back
+後ろ
+= shadows on
+影を落とす先は
+= the “right” line
+「右」の線
+= How do we find the chance of “right”?
+「右」になる確率の求め方は？
+= Drop both parts onto the “right” line. Each leaves a shadow of 0.71 × 0.71 = 0.5. Join the two shadows, and square the total.
+2つの成分の影を「右」の線に落とします。影の長さはどちらも0.71 × 0.71 = 0.5です。この2つをつないで、始めから終わりまでの長さを2乗します。
+= What do “right” and “left” give?
+「右」と「左」だとどうなる？
+= Same direction: 0.5 + 0.5 = 1, so 100%. Opposite directions: 0.5 − 0.5 = 0, so 0%.
+同じ向きなら0.5 + 0.5 = 1で、100%です。逆向きなら0.5 − 0.5 = 0で、0%になります。
+= And a quarter turn?
+では、4分の1回転なら？
+= The two shadows meet at a right angle. From start to end it is 0.71, by the triangle of scene 4. Squared, that is 50%.
+2つの影が直角につながります。始めから終わりまでの長さは、シーン4と同じ三角形なので0.71です。2乗すると50%になります。
+= After a quarter turn, up/down and right/left are both 50/50. That is exactly what “front” needs.
+4分の1回転させると、上下も左右も50%ずつになります。これは「前」の条件にぴったり合います。
+= Leave the up part alone, and turn only the hand of the down part. Stop at each of the four marks. Which bar becomes 100%?
+上の成分はそのままにして、下の成分の針だけを回します。4つの印で止めてみてください。それぞれ、どの棒が100%になりますか。
