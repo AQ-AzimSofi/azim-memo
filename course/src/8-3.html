@@ -1,0 +1,250 @@
+<p class="lead">Ask of the Dirac equation what chapter 4 asked of Schrödinger's: what can you change without changing the law? Turning space conserves orbital plus spin angular momentum, and only the sum. A mirror, a swap of matter for antimatter, and a reversal of motion each need their own 4 × 4 matrix. All three together say that every particle has an antiparticle of exactly the same mass.</p>
+
+<aside><p>You need: the Dirac matrices of <a href="#8-2">section 8.2</a>, <a href="#4-1">symmetry and conservation</a>, <a href="#4-2">parity</a> and <a href="#4-4">time reversal</a>. Units are \(\hbar=c=1\).</p></aside>
+
+<h2>The setting</h2>
+<p>The particle sits in a fixed outside potential \(V\):</p>
+<div class="eq"><div>\[ i\pd{\Psi}{t}=H\Psi=E\Psi,\qquad H=\boldsymbol\alpha\cdot\vb p+\beta m+V(\vb x) \]</div><small>(8.77), (8.78), p. 496</small></div>
+<p>A fixed potential singles out one observer, the one for whom its source stands still, so this form is no longer covariant. The book accepts that, because a nucleus that stands still is exactly what we want to describe. A <strong>symmetry</strong> is an operation that leaves \(H\) as it was. If the operation has a generator, that generator commutes with \(H\) and is conserved.</p>
+<p>These are the matrices again, with \(\gamma^0=\beta\) and \(\gamma^i=\beta\alpha_i\):</p>
+<div class="eq"><div>\[ \begin{aligned}\boldsymbol\alpha&=\begin{bmatrix}0&\boldsymbol\sigma\\\boldsymbol\sigma&0\end{bmatrix},&\beta&=\begin{bmatrix}1&0\\0&-1\end{bmatrix}\\[4pt]\boldsymbol\gamma&=\begin{bmatrix}0&\boldsymbol\sigma\\-\boldsymbol\sigma&0\end{bmatrix},&\boldsymbol\Sigma&=\begin{bmatrix}\boldsymbol\sigma&0\\0&\boldsymbol\sigma\end{bmatrix}\end{aligned} \]</div><small>(8.55), (8.66)</small></div>
+
+<h2>Rotation: only the total angular momentum is conserved</h2>
+<p>For Schrödinger's equation the orbital angular momentum \(\vb L=\vb x\times\vb p\) commutes with \(p^2\), so a free particle keeps it. In Dirac's \(H\) the momentum stands to the first power, dotted into matrices.</p>
+<ol class="derive">
+<li>\[ [\boldsymbol\alpha\cdot\vb p,L_i]=\epsilon_{ijk}\,\alpha_\ell\,[p_\ell,x_j]\,p_k \]<span>\(L_i=\epsilon_{ijk}x_jp_k\), with sums over repeated indices. \(\epsilon_{ijk}\) is \(+1\) for the order 123, 231, 312, \(-1\) for the reverse orders, and 0 if two indices agree. The momenta commute with each other, and the matrix \(\alpha_\ell\) commutes with \(x\) and \(p\). Only \([p_\ell,x_j]\) is left.</span></li>
+<li>\[ =-i\,\epsilon_{ijk}\,\alpha_jp_k=-i(\boldsymbol\alpha\times\vb p)_i \]<span>\([p_\ell,x_j]=-i\delta_{\ell j}\) sets \(\ell=j\). This is (8.79). It is not zero.</span></li>
+<li>\[ [\alpha_i,\Sigma_j]=\begin{bmatrix}0&[\sigma_i,\sigma_j]\\ [\sigma_i,\sigma_j]&0\end{bmatrix}=2i\,\epsilon_{ijk}\,\alpha_k \]<span>Multiply the blocks and use \([\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k\). \(\beta\) commutes with \(\Sigma_j\), since both are made of blocks on the diagonal.</span></li>
+<li>\[ [\boldsymbol\alpha\cdot\vb p,\Sigma_j]=2i\,\epsilon_{ijk}\,\alpha_kp_i=2i(\boldsymbol\alpha\times\vb p)_j \]<span>(8.80). Turning the indices round in a circle, \(\epsilon_{ijk}=\epsilon_{jki}\), shows the cross product.</span></li>
+<li>\[ \big[\boldsymbol\alpha\cdot\vb p,\;\vb L+\tfrac12\boldsymbol\Sigma\big]=-i\,\boldsymbol\alpha\times\vb p+i\,\boldsymbol\alpha\times\vb p=0 \]<span>Half of the second result cancels the first. A central potential \(V(r)\) commutes with \(\vb L\) and with \(\boldsymbol\Sigma\), so it changes nothing.</span></li>
+</ol>
+<div class="eq"><div>\[ \vb J\equiv\vb L+\frac\hbar2\boldsymbol\Sigma=\vb L+\vb S,\qquad[H,\vb J]=0 \]</div><small>(8.81), p. 497</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For the electron in hydrogen</th></tr>
+<tr><td>\(\vb L\)</td><td>angular momentum of the motion through space</td><td>not fixed by itself</td></tr>
+<tr><td>\(\vb S=\frac\hbar2\boldsymbol\Sigma\)</td><td>angular momentum the particle carries inside</td><td>not fixed by itself</td></tr>
+<tr><td>\(\vb J\)</td><td>the sum</td><td>fixed: \(j=\frac12,\frac32,\dots\) label the levels</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Orbital motion and spin can trade angular momentum with each other. The sum never changes.</dd>
+<dt>Physically</dt><dd>This is the strongest reason to call \(\frac\hbar2\boldsymbol\Sigma\) angular momentum. We never assumed it. Without it, the angular momentum of a free electron would not be conserved, and the size \(\frac12\) is the only one that works.</dd>
+<dt>Experiment</dt><dd>In the Einstein–de Haas experiment (1915) an iron rod hangs from a thread, and its magnetisation is flipped with a coil. The rod starts to turn. The spins inside changed direction, and the rod takes up the difference.</dd>
+<dt>Everyday</dt><dd>Sit on a swivel chair holding a spinning bicycle wheel and turn the wheel over: the chair starts to turn. The sum is what counts. The comparison ends at the wheel itself: the electron's spin is not a rotating body.</dd>
+</dl>
+
+<h2>Parity: the mirror needs a \(\beta\)</h2>
+<p>Parity turns every position \(\vb x\) into \(-\vb x\). The operator \(\pi\) of section 4.2 does it: \(\pi^\dagger\vb x\pi=-\vb x\) and \(\pi^\dagger\vb p\pi=-\vb p\), (8.82). For \(p^2/2m\) that was enough. Here \(\boldsymbol\alpha\cdot\vb p\) changes sign, so \(\pi\) alone is not a symmetry. The spinor must be changed as well, by a matrix \(U_P\):</p>
+<ol class="derive">
+<li>\[ \mathscr P\equiv\pi U_P \]<span>The full parity operator, (8.83). \(\pi\) acts on positions and \(U_P\) on the four components.</span></li>
+<li>\[ \mathscr P^\dagger H\mathscr P=-U_P^\dagger\boldsymbol\alpha U_P\cdot\vb p+U_P^\dagger\beta U_Pm+V(-\vb x) \]<span>\(\vb p\) flips. The matrices are caught between \(U_P^\dagger\) and \(U_P\).</span></li>
+<li>\[ U_P^\dagger\boldsymbol\alpha U_P=-\boldsymbol\alpha,\qquad U_P^\dagger\beta U_P=\beta,\qquad U_P^2=1 \]<span>What we need to get \(H\) back when \(V(-\vb x)=V(\vb x)\), (8.84). The last condition says that two mirrors do nothing.</span></li>
+<li>\[ U_P=\beta \]<span>\(\beta\) anticommutes with \(\boldsymbol\alpha\), so \(\beta\boldsymbol\alpha\beta=-\boldsymbol\alpha\beta\beta=-\boldsymbol\alpha\). And \(\beta\beta\beta=\beta\), \(\beta^2=1\). All three hold.</span></li>
+</ol>
+<div class="eq"><div>\[ \mathscr P\,\Psi(\vb x)=\beta\,\Psi(-\vb x)=\begin{bmatrix}\psi_{\rm upper}(-\vb x)\\-\psi_{\rm lower}(-\vb x)\end{bmatrix} \]</div><small>p. 498</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Look at the wave function at the opposite point, and flip the sign of the lower two components.</dd>
+<dt>Physically</dt><dd>The upper and lower halves have opposite parity. So if the upper half of a state is an even function of position, the lower half must be odd. That fact does half the work in solving hydrogen in section 8.4. It also means that an electron and a positron have opposite <strong>intrinsic parity</strong>, a sign that belongs to the particle itself.</dd>
+<dt>Experiment</dt><dd>Positronium, an electron and a positron bound like a tiny hydrogen atom, lives long enough to be studied. In its ground state with spin 0 it decays into two photons whose polarisations are at right angles to each other. That is what opposite parity predicts, and it was confirmed around 1950.</dd>
+<dt>Everyday</dt><dd>Walk towards a mirror while twirling a pen like a propeller. Your image walks the opposite way, but its pen turns the same way round. Motion straight at the mirror flips; the rotation about that line does not. So a mirror turns a right-handed screw into a left-handed one.</dd>
+</dl>
+<p>With \([H,\vb J]=0\) and \([H,\mathscr P]=0\), energy levels can be labelled by \(j\), \(m\) and parity. The matching angular functions are the <strong>spin-angular functions</strong> \(\mathscr Y_l^{jm}(\theta,\phi)\) of (3.384), <a href="#3-8">section 3.8</a>: two-component columns that combine a spherical harmonic \(Y_l\) with spin up and down so that the total is \(j=l\pm\frac12\).</p>
+
+<h2>Charge conjugation: the electron equation contains the positron equation</h2>
+<p>Put the electromagnetic field in, \(p_\mu\to p_\mu-eA_\mu\). The electron with charge \(e\) obeys</p>
+<div class="eq"><div>\[ \big(i\gamma^\mu\partial_\mu-e\gamma^\mu A_\mu-m\big)\Psi=0 \]</div><small>(8.86), p. 498</small></div>
+<p>A particle of the opposite charge obeys the same equation with \(+e\gamma^\mu A_\mu\). Is there a way to turn a solution of one into a solution of the other? Notice that the first term has an \(i\) and the second does not. Conjugating changes the sign between them.</p>
+<ol class="derive">
+<li>\[ \big[-i(\gamma^\mu)^*\partial_\mu-e(\gamma^\mu)^*A_\mu-m\big]\Psi^*=0 \]<span>Take the complex conjugate of everything. \(e\), \(m\) and \(A_\mu\) are real. This is (8.87).</span></li>
+<li>\[ \tilde C(\gamma^\mu)^*\tilde C^{-1}=-\gamma^\mu \]<span>Suppose we find a matrix \(\tilde C\) that does this, (8.88).</span></li>
+<li>\[ \big[i\gamma^\mu\partial_\mu+e\gamma^\mu A_\mu-m\big]\tilde C\Psi^*=0 \]<span>Multiply from the left by \(\tilde C\) and slip \(\tilde C^{-1}\tilde C=1\) in before \(\Psi^*\). Both \(\gamma\) terms change sign, the mass term does not. This is (8.89), and the sign of \(e\) has flipped.</span></li>
+<li>\[ (\gamma^0)^*=\gamma^0,\;(\gamma^1)^*=\gamma^1,\;(\gamma^3)^*=\gamma^3,\;(\gamma^2)^*=-\gamma^2 \]<span>\(\sigma_x\) and \(\sigma_z\) are real; \(\sigma_y\) has \(\pm i\) as entries.</span></li>
+<li>\[ \tilde C=i\gamma^2 \]<span>For \(\mu=0,1,3\): \(\gamma^2\) anticommutes with \(\gamma^\mu\), which gives the minus sign. For \(\mu=2\): \(\gamma^2\) commutes with itself, but its conjugate already has the minus sign. So all four hold, (8.90).</span></li>
+</ol>
+<div class="eq"><div>\[ \mathscr C\,\Psi(\vb x,t)=i\gamma^2\,\Psi^*(\vb x,t)=U_C\,(\bar\Psi)^T,\qquad U_C\equiv i\gamma^2\gamma^0 \]</div><small>(8.90)–(8.93), p. 499</small></div>
+<p>The second form is the same thing in terms of \(\bar\Psi=\Psi^\dagger\gamma^0\): the transpose of \(\bar\Psi\) is \(\gamma^0\Psi^*\), and \(\gamma^0\gamma^0=1\).</p>
+<p>Written out, \(i\gamma^2\) sends the column \((u_1,u_2,u_3,u_4)\) to \((u_4^*,-u_3^*,-u_2^*,u_1^*)\). It swaps the upper and lower halves and flips the spin. Now apply it to a negative-energy solution, \(u_R^{(-)}\) of (8.67), with \(r=p/(E_p+m)\):</p>
+<ol class="derive">
+<li>\[ \Psi=\begin{bmatrix}-r\\0\\1\\0\end{bmatrix}e^{+iE_pt+ipz} \]<span>An electron solution with energy \(-E_p\), momentum \(+p\) along \(z\), and spin up. In Dirac's sea this state is normally filled.</span></li>
+<li>\[ \mathscr C\Psi=-\begin{bmatrix}0\\1\\0\\r\end{bmatrix}e^{-iE_pt-ipz} \]<span>Use the rule for the four components; conjugating flips the exponent.</span></li>
+<li>\[ =-u_L^{(+)}\text{ with momentum }-p \]<span>Compare with (8.67a): \(-(-p)/(E_p+m)=+r\) in slot 4. This is a solution of the positron equation with energy \(+E_p\), momentum \(-p\) and spin down.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Conjugate the wave, then shuffle its components, and you have the wave of the same particle with the opposite charge.</dd>
+<dt>Physically</dt><dd>A missing electron with energy \(-E_p\), momentum \(p\) and spin up counts as energy \(+E_p\), momentum \(-p\) and spin down. That is precisely the positron we just computed. The hole picture and the matrix agree.</dd>
+<dt>Experiment</dt><dd>Anderson's track of a particle with the electron's mass and the opposite curvature, 1932.</dd>
+<dt>Everyday</dt><dd>Positrons are used every day in PET scanners. Bananas emit a few too: potassium-40 makes a positron in roughly one of every 100 000 decays, and it vanishes against an electron within a fraction of a second.</dd>
+</dl>
+<aside><p>Common mix-up: \(\mathscr C\) acting on the wave of an ordinary electron at positive energy does not give a positive-energy positron. It gives a solution of the positron equation with energy \(-E_p\), since \(e^{-iE_pt}\) becomes \(e^{+iE_pt}\). The two equations describe the same physics, each with its own sea. In field theory the operator called \(\mathscr C\) acts on whole states and does what you would expect: it replaces an electron by a positron with the same momentum and spin.</p></aside>
+
+<figure id="cpt">
+<p class="readout" aria-live="polite"></p>
+<figcaption>What the three operations do to a real particle, as an arrow for the motion (blue), an arrow for the spin (gold) and a sign for the charge. Press the buttons in any order. P reverses the motion and leaves the spin. T reverses both. C changes only the charge. Handedness is right when the arrows are parallel and left when they are opposite. This is the field-theory meaning of the operations, and the faint copy shows the start.</figcaption>
+</figure>
+<script>
+const box = K.find("#cpt");
+const picture = K.svg(box, 640, 250, "A particle with its momentum, spin and charge");
+const say = box.querySelector(".readout");
+const start = { charge: -1, motion: 1, spin: 1 };
+const state = { ...start, log: [] };
+const particle = ({ charge, motion, spin }, y, opacity) => `<g opacity="${opacity}">`
+  + K.arrow(320, y, 320 + motion * 190, y, "var(--blue)", 7) + K.arrow(320, y - 46, 320 + spin * 100, y - 46, "var(--gold)", 6)
+  + `<circle cx="320" cy="${y}" r="24" fill="${charge < 0 ? "var(--ink)" : "var(--red)"}"/><text x="320" y="${y + 8}" text-anchor="middle" style="fill:var(--bg);font-size:26px;font-weight:600">${charge < 0 ? "−" : "+"}</text></g>`;
+const draw = () => {
+  picture.innerHTML = particle(start, 62, 0.35) + `<text x="16" y="67" style="fill:var(--soft)">start</text><text x="16" y="185">now</text>` + particle(state, 180, 1)
+    + `<text x="${320 + state.motion * 200}" y="186" text-anchor="${state.motion > 0 ? "start" : "end"}" style="fill:var(--blue)">motion</text><text x="${320 + state.spin * 110}" y="139" text-anchor="${state.spin > 0 ? "start" : "end"}" style="fill:var(--gold)">spin</text>`;
+  say.textContent = `${state.log.length ? "Applied " + state.log.join(", ") + ": " : ""}${state.charge < 0 ? "electron" : "positron"}, moving ${state.motion > 0 ? "right" : "left"}, ${state.motion * state.spin > 0 ? "right" : "left"}-handed.`;
+};
+const press = (name, flips) => K.button(box, name, () => {
+  flips.forEach(key => { state[key] = -state[key]; });
+  state.log = [...state.log, name];
+  draw();
+});
+press("C", ["charge"]);
+press("P", ["motion"]);
+press("T", ["motion", "spin"]);
+K.button(box, "Start again", () => { Object.assign(state, start, { log: [] }); draw(); });
+draw();
+</script>
+
+<h2>Time reversal: run the film backwards</h2>
+<p>Section 4.4 showed that reversing the motion needs an <strong>antiunitary</strong> operator: a matrix \(U\) times \(K\), where \(K\) conjugates every number to its right. The conjugation is needed because it turns \(e^{-iEt}\) with \(t\to-t\) back into a wave of positive energy. For a two-component spin it was \(\Theta=-i\sigma_yK\), (8.97), with \(\Theta^2=-1\). For Dirac write \(\mathscr T=U_TK\), (8.100), and find \(U_T\).</p>
+<ol class="derive">
+<li>\[ i\pd{\Psi}{t}=\big[-i\gamma^0\boldsymbol\gamma\cdot\nabla+\gamma^0m\big]\Psi \]<span>The Dirac equation with \(\boldsymbol\alpha=\gamma^0\boldsymbol\gamma\) and \(\vb p=-i\nabla\), (8.99).</span></li>
+<li>\[ \mathscr T\Big(i\pd{}{t}\Big)\mathscr T^{-1}=-i\pd{}{t}=i\pd{}{(-t)} \]<span>\(K\) flips the \(i\). So \(\mathscr T\Psi=U_T\Psi^*\) has its time derivative with respect to \(-t\): it runs backwards, (8.101).</span></li>
+<li>\[ \mathscr T(i\gamma^0\boldsymbol\gamma)\mathscr T^{-1}=i\gamma^0\boldsymbol\gamma,\qquad\mathscr T\gamma^0\mathscr T^{-1}=\gamma^0 \]<span>The right side must keep its form, or the reversed film would obey a different law, (8.102).</span></li>
+<li>\[ U_T(\gamma^0)^*U_T^{-1}=\gamma^0\;\Rightarrow\;U_T^{-1}\gamma^0U_T=(\gamma^0)^* \]<span>In the second condition \(K\) conjugates \(\gamma^0\). Then move the \(U\)'s to the other side. This is (8.103b).</span></li>
+<li>\[ -i\,U_T(\gamma^0)^*\boldsymbol\gamma^*U_T^{-1}=i\gamma^0\boldsymbol\gamma\;\Rightarrow\;U_T^{-1}\boldsymbol\gamma U_T=-\boldsymbol\gamma^* \]<span>In the first condition \(K\) also flips the \(i\). Move the \(U\)'s across, put \(U_TU_T^{-1}\) between \(\gamma^0\) and \(\boldsymbol\gamma\), and use the line above to cancel \((\gamma^0)^*\). This is (8.103a).</span></li>
+<li>\[ U_T:\quad\text{commutes with }\gamma^0,\gamma^2;\quad\text{anticommutes with }\gamma^1,\gamma^3 \]<span>\(\gamma^0,\gamma^1,\gamma^3\) are real and \(\gamma^2\) is imaginary, so \(-(\gamma^2)^*=+\gamma^2\).</span></li>
+<li>\[ U_T=\gamma^1\gamma^3 \]<span>Moving \(\gamma^0\) or \(\gamma^2\) through costs two signs, which cancel. Moving \(\gamma^1\) or \(\gamma^3\) costs one. This is (8.104), up to a phase.</span></li>
+</ol>
+<div class="eq"><div>\[ \mathscr T=\gamma^1\gamma^3K=\begin{bmatrix}i\sigma_y&0\\0&i\sigma_y\end{bmatrix}K,\qquad\mathscr T^2=-1 \]</div><small>(8.100), (8.104), pp. 500 and 501</small></div>
+<p>The block form comes from \(\gamma^1\gamma^3\) having \(-\sigma_x\sigma_z=i\sigma_y\) in both diagonal blocks. It is the spin-½ operator of chapter 4 acting on each half. (There the sign is \(-i\sigma_y\); an overall sign is a phase and has no effect.) And \((i\sigma_y)(i\sigma_y)^*=(i\sigma_y)^2=-1\), since \(i\sigma_y\) is real.</p>
+<dl class="read">
+<dt>In words</dt><dd>Conjugate the wave, flip the spin in each half, and let the clock run the other way.</dd>
+<dt>Physically</dt><dd>Positions stay, momenta and spins reverse. \(\mathscr T^2=-1\) means that every level of an electron in an electric field comes at least in pairs (Kramers, section 4.4), and relativity does not remove that.</dd>
+<dt>Experiment</dt><dd>If the electron had an electric dipole moment (a separation of plus and minus charge along its spin), \(\mathscr T\) would be broken. Searches have found none, down to a few times \(10^{-30}\) e·cm.</dd>
+<dt>Everyday</dt><dd>A film of two billiard balls colliding looks fine in reverse. A film of a glass breaking does not. The law for each atom allows both. The difference comes from the enormous number of ways to be broken, and not from the equation.</dd>
+</dl>
+
+<figure id="film">
+<p class="readout" aria-live="polite"></p>
+<figcaption>A charge in a magnetic field that points out of the page moves on a circle. The faint line is the electron's original path, travelled from A to B. Reverse the motion at B: it does not go back to A. Reverse the field as well, and it does. The field is made by moving charges, and those have to be run backwards too. In the same way, a positron follows the electron's path if the field is reversed. A symmetry of the law holds when you transform everything that takes part.</figcaption>
+</figure>
+<script>
+const box = K.find("#film");
+const picture = K.svg(box, 640, 340, "Path of a charged particle in a magnetic field");
+const say = box.querySelector(".readout");
+const radius = 80, total = 3.4, begin = { x: 320, y: 262, angle: 0 };
+const at = (from, bend, s) => ({
+  x: from.x + radius * bend * (Math.sin(from.angle + bend * s) - Math.sin(from.angle)),
+  y: from.y - radius * bend * (Math.cos(from.angle) - Math.cos(from.angle + bend * s)),
+  angle: from.angle + bend * s,
+});
+const path = (from, bend) => Array.from({ length: 90 }, (_, i) => at(from, bend, (total * i) / 89)).map(({ x, y }, i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+const end = at(begin, 1, total);
+const state = { charge: -1, field: 1, reversed: false, seconds: 0 };
+const draw = () => {
+  const from = state.reversed ? { x: end.x, y: end.y, angle: end.angle + Math.PI } : begin;
+  const bend = -state.charge * state.field;
+  const now = at(from, bend, (state.seconds * 1.1) % total);
+  const target = state.reversed ? begin : end, last = at(from, bend, total);
+  const same = Math.hypot(last.x - target.x, last.y - target.y) < 1;
+  const colour = state.charge < 0 ? "var(--blue)" : "var(--red)";
+  const marks = Array.from({ length: 40 }, (_, i) => [40 + (i % 10) * 62, 40 + Math.floor(i / 10) * 86]);
+  picture.innerHTML = marks.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--line)" stroke-width="1.5"/>` + (state.field > 0 ? `<circle cx="${x}" cy="${y}" r="2.2" fill="var(--soft)"/>` : `<path d="M${x - 4} ${y - 4}L${x + 4} ${y + 4}M${x + 4} ${y - 4}L${x - 4} ${y + 4}" stroke="var(--soft)" stroke-width="1.5"/>`)).join("")
+    + `<path d="${path(begin, 1)}" fill="none" stroke="var(--soft)" stroke-width="9" opacity=".35"/><path d="${path(from, bend)}" fill="none" stroke="${colour}" stroke-width="3"/>`
+    + `<text x="${begin.x - 8}" y="${begin.y + 22}" text-anchor="end">A</text><text x="${end.x + 10}" y="${end.y - 12}">B</text>`
+    + `<circle cx="${now.x}" cy="${now.y}" r="9" fill="${colour}"/>` + K.arrow(now.x, now.y, now.x + 42 * Math.cos(now.angle), now.y - 42 * Math.sin(now.angle), "var(--ink)", 3);
+  say.textContent = `${state.charge < 0 ? "Electron" : "Positron"}${state.reversed ? ", motion reversed at B" : ", starting at A"}, field ${state.field > 0 ? "out of" : "into"} the page: ${same ? "on the original path." : "leaves the original path."}`;
+};
+K.button(box, "Electron ↔ positron", () => { state.charge = -state.charge; draw(); });
+K.button(box, "Reverse the motion", () => { state.reversed = !state.reversed; state.seconds = 0; draw(); });
+K.button(box, "Reverse the field", () => { state.field = -state.field; draw(); });
+const clock = { last: 0 };
+K.animate(box, seconds => { state.seconds += Math.max(0, seconds - clock.last); clock.last = seconds; draw(); });
+</script>
+
+<h2>All three together: CPT</h2>
+<ol class="derive">
+<li>\[ \mathscr{CPT}\,\Psi(\vb x,t)=i\gamma^2\big[\mathscr{PT}\,\Psi(\vb x,t)\big]^* \]<span>\(\mathscr C\) conjugates and multiplies by \(i\gamma^2\).</span></li>
+<li>\[ =i\gamma^2\gamma^0\big[\mathscr T\,\Psi(-\vb x,t)\big]^* \]<span>\(\mathscr P\) flips the position and multiplies by \(\gamma^0\), which is real.</span></li>
+<li>\[ =i\gamma^2\gamma^0\gamma^1\gamma^3\,\Psi(-\vb x,t) \]<span>\(\mathscr T\Psi=\gamma^1\gamma^3\Psi^*\). The product \(\gamma^1\gamma^3\) is real, and the two conjugations cancel.</span></li>
+<li>\[ =i\gamma^0\gamma^1\gamma^2\gamma^3\,\Psi(-\vb x,t) \]<span>Move \(\gamma^2\) to the right past \(\gamma^0\) and \(\gamma^1\): two signs, which cancel. This is (8.105).</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{gathered}\mathscr{CPT}\,\Psi(\vb x,t)=\gamma^5\,\Psi(-\vb x,t)\\\gamma^5\equiv i\gamma^0\gamma^1\gamma^2\gamma^3=\begin{bmatrix}0&1\\1&0\end{bmatrix}\end{gathered} \]</div><small>(8.105)–(8.107), p. 501</small></div>
+<p>\(\gamma^5\) ("gamma five") swaps the upper and lower halves. It anticommutes with every \(\gamma^\mu\), because moving past the other three \(\gamma\)'s costs three signs. The \(t\) on the right is the time of the original film; the new wave runs with \(-t\) as its time, so as a function of the new clock it is \(\Psi'(x)=\gamma^5\Psi(-x)\), where \(x\) now stands for all four coordinates. The book leaves the consequence as a remark. It takes three lines:</p>
+<ol class="derive">
+<li>\[ i\gamma^\mu\partial_\mu\Psi'(x)=-i\gamma^\mu\gamma^5(\partial_\mu\Psi)(-x)=\gamma^5\,(i\gamma^\mu\partial_\mu\Psi)(-x) \]<span>The derivative of a function of \(-x\) gives a minus sign. Moving \(\gamma^5\) to the left gives another.</span></li>
+<li>\[ =\gamma^5\big(e\gamma^\mu A_\mu(-x)+m\big)\Psi(-x) \]<span>Use the electron equation (8.86) at the point \(-x\).</span></li>
+<li>\[ =\big(-e\gamma^\mu A_\mu(-x)+m\big)\Psi'(x) \]<span>Move \(\gamma^5\) back to \(\Psi\). It changes the sign of the \(\gamma^\mu\) term and not of the mass term. So \(\Psi'\) obeys the equation of a particle with charge \(-e\) and <em>the same mass</em>, in the field seen from the turned-round point.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Swap matter for antimatter, mirror space and reverse the motion. What you get is a process that nature allows, with the same masses.</dd>
+<dt>Physically</dt><dd>No property of electrons was used, and the statement holds for every field theory that respects relativity (the <strong>CPT theorem</strong>; the book quotes it and says its proof is far from simple). Particle and antiparticle must have the same mass and the same lifetime.</dd>
+<dt>Experiment</dt><dd>Antihydrogen, one positron around one antiproton, has been made and held at CERN. Its 1S–2S frequency agrees with that of hydrogen to about 2 parts in \(10^{12}\) (ALPHA experiment, 2018).</dd>
+<dt>Everyday</dt><dd>There is no everyday contact with this one. Its everyday face is a puzzle: if the laws treat matter and antimatter so evenly, why is everything around you made of matter? Nobody knows the full answer.</dd>
+</dl>
+
+<h2>Which of these does nature really respect?</h2>
+<p>The Dirac equation with an electromagnetic field respects C, P and T one by one. The book stops there. The rest of nature does not do so, and that is worth knowing:</p>
+<table>
+<tr><th>Symmetry</th><th>Electromagnetism</th><th>Weak force (radioactive β decay)</th></tr>
+<tr><td>P</td><td>respected</td><td>broken: Wu, 1957. Electrons from cobalt-60 leave mostly against the spin of the nucleus</td></tr>
+<tr><td>C</td><td>respected</td><td>broken: neutrinos are seen only left-handed. C would give a left-handed antineutrino, and antineutrinos are seen only right-handed</td></tr>
+<tr><td>C and P together</td><td>respected</td><td>broken slightly: decays of neutral kaons, 1964</td></tr>
+<tr><td>C, P and T together</td><td>respected</td><td>respected in every test so far</td></tr>
+</table>
+<p>Try the neutrino line in the first figure: start with a left-handed particle (press P once), then press C alone, then P.</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+s = [np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]),
+     np.diag([1, -1])]
+O, I = np.zeros((2, 2)), np.eye(2)
+alpha = np.array([np.block([[O, k], [k, O]]) for k in s])
+Sigma = np.array([np.block([[k, O], [O, k]]) for k in s])
+beta = np.block([[I, O], [O, -I]])
+g0, (g1, g2, g3) = beta, [beta @ a for a in alpha]
+same = np.allclose
+
+p = np.array([0.3, -0.4, 1.2])
+ap = np.einsum("i,ijk->jk", p, alpha)
+cross = [alpha[1]*p[2] - alpha[2]*p[1], alpha[2]*p[0] - alpha[0]*p[2],
+         alpha[0]*p[1] - alpha[1]*p[0]]
+print("[a.p, L] + [a.p, S] = 0:", all(
+    same(-1j * cross[i] + (ap @ Sigma[i] - Sigma[i] @ ap) / 2, 0) for i in range(3)))
+print("parity:", all(same(beta @ a @ beta, -a) for a in alpha))
+C = 1j * g2
+print("charge:", all(same(C @ g.conj() @ np.linalg.inv(C), -g)
+                     for g in (g0, g1, g2, g3)))
+U = g1 @ g3
+print("time:", same(U.conj().T @ g0 @ U, g0.conj()),
+      all(same(U.conj().T @ g @ U, -g.conj()) for g in (g1, g2, g3)),
+      " T^2 = -1:", same(U @ U.conj(), -np.eye(4)))
+print("gamma5:\n", (1j * g0 @ g1 @ g2 @ g3).real.astype(int))
+
+r = 0.75 / 2.25                       # p = 0.75, m = 1, Ep = 1.25
+hole = np.array([-r, 0, 1, 0])        # u_R(-)
+print("C on a negative-energy state:", np.round((C @ hole.conj()).real, 3))</pre>
+<pre class="out">[a.p, L] + [a.p, S] = 0: True
+parity: True
+charge: True
+time: True True  T^2 = -1: True
+gamma5:
+ [[0 0 1 0]
+ [0 0 0 1]
+ [1 0 0 0]
+ [0 1 0 0]]
+C on a negative-energy state: [ 0.    -1.     0.    -0.333]</pre>
+<p>In the first check, the commutator with \(\vb L\) is entered as (8.79) gives it, since \(\vb L\) is a differential operator and not a 4 × 4 matrix.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Which of these reverse sign under P, and which under T: position, momentum, orbital angular momentum, spin, helicity, electric field, magnetic field?</summary><p>P reverses position, momentum and electric field. It keeps \(\vb L\) (two sign changes in \(\vb x\times\vb p\)), spin and magnetic field, so it reverses helicity, \(\vb S\cdot\hat{\vb p}\). T keeps position and electric field. It reverses momentum, \(\vb L\), spin and magnetic field (its currents run backwards), so helicity keeps its sign.</p></details>
+<details class="ex"><summary>\(\vb L\) is not conserved for a free electron, but the helicity \(\boldsymbol\Sigma\cdot\hat{\vb p}\) is. Show the second.</summary><p>Multiply (8.80) by \(p_j\) and add: \([\boldsymbol\alpha\cdot\vb p,\boldsymbol\Sigma\cdot\vb p]=2i(\boldsymbol\alpha\times\vb p)\cdot\vb p=0\), because a cross product is at right angles to both of its factors. \(\beta\) commutes with \(\boldsymbol\Sigma\). So \(H\) and helicity share eigenstates, and that is why the solutions (8.67) could be labelled R and L. In a potential \(V(\vb x)\) the momentum changes, and helicity is no longer conserved.</p></details>
+<details class="ex"><summary>Show that applying \(\mathscr C\) twice gives the original wave function back.</summary><p>\(\mathscr C\mathscr C\Psi=i\gamma^2(i\gamma^2\Psi^*)^*\). The matrix \(i\gamma^2\) is real, so this is \((i\gamma^2)^2\Psi=-(\gamma^2)^2\Psi=+\Psi\), using \((\gamma^2)^2=-1\) from (8.49b).</p></details>
+<details class="ex"><summary>Compute \(\gamma^5\) from the blocks.</summary><p>\(\gamma^1\gamma^3=\begin{bmatrix}i\sigma_y&0\\0&i\sigma_y\end{bmatrix}\) from the text. \(\gamma^2\gamma^0=-\gamma^0\gamma^2=-\alpha_2\), because \(\gamma^0\gamma^2=\alpha_2\). By (8.105), \(\gamma^5=i\,\gamma^2\gamma^0\,\gamma^1\gamma^3=-i\begin{bmatrix}0&\sigma_y\\\sigma_y&0\end{bmatrix}\begin{bmatrix}i\sigma_y&0\\0&i\sigma_y\end{bmatrix}=\begin{bmatrix}0&\sigma_y^2\\\sigma_y^2&0\end{bmatrix}=\begin{bmatrix}0&1\\1&0\end{bmatrix}\).</p></details>
+<details class="ex"><summary>Does the mass term respect handedness? Compute \([\gamma^5,H]\) for the free Hamiltonian.</summary><p>\(\gamma^5\) commutes with \(\alpha_i=\gamma^0\gamma^i\) (two sign changes) and anticommutes with \(\beta=\gamma^0\). So \([\gamma^5,H]=2m\gamma^5\beta\). For \(m=0\) it is conserved: a massless particle keeps its handedness for ever. A mass couples the two hands. That fits the picture of overtaking the particle, which is possible only if it has a mass.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: how do we know that a positron has exactly the same mass as an electron, before anyone weighs it? And why can the spin of an electron not be conserved on its own?</p>
+<p class="where">Book problems to try next: 8.13 and 8.14, page 512.</p>
