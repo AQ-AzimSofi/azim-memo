@@ -1,0 +1,384 @@
+<p class="lead">Press <strong>Next</strong> and watch. When a scene asks you something, guess before you press it.</p>
+
+<h2>Before the story: what is flying, and where from?</h2>
+<figure id="s0"></figure>
+<details class="ex"><summary>One detail for later: the book draws a different arrow</summary><p>Here the arrow is the atom's magnet. The book's arrow is the electron's spin. An electron has negative charge, so the two point in opposite directions. The story is the same with either arrow.</p></details>
+
+<h2>1. The atoms that refuse to smear</h2>
+<figure id="s1"></figure>
+
+<h2>2. The answer that vanished</h2>
+<figure id="s2"></figure>
+
+<h2>3. What behaves like that? An arrow</h2>
+<figure id="s3"></figure>
+<div class="eq"><div>\[ \ket{\alpha}=c_{\text{up}}\ket{\text{up}}+c_{\text{down}}\ket{\text{down}} \]</div><small>(1.22), p. 12<br>for two answers</small></div>
+<p class="aloud">"The state is this much up, plus this much down."</p>
+
+<h2>4. From arrow to chance: square it</h2>
+<figure id="s4"></figure>
+<div class="eq"><div>\[ \text{chance of }a'=\left|\braket{a'}{\alpha}\right|^2 \]</div><small>(1.97), p. 22</small></div>
+<p class="aloud">"Take the shadow on the answer's axis, and square it."</p>
+<h3>Your turn: can you make both questions certain?</h3>
+<figure id="shadow"><p class="readout" aria-live="polite"></p><figcaption>Turn the state and watch both shadows. Find the arrow that is surely up. Then the one that is surely right. Then try to make <em>both</em> questions certain at once.</figcaption></figure>
+<script>
+const box = K.find("#shadow"), say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 280, "A state arrow with its shadows on the up and down axes, and the chances");
+const draw = degrees => {
+  const a = degrees * Math.PI / 180, x0 = 60, y0 = 240, size = 190;
+  const x = x0 + size * Math.cos(a), y = y0 - size * Math.sin(a);
+  const up = Math.cos(a) ** 2, right = (1 + Math.sin(2 * a)) / 2, reach = 175;
+  const bar = (at, share, colour, yes, no) => `<text x="345" y="${at - 8}">${yes} ${Math.round(100 * share)}%</text><text x="625" y="${at - 8}" text-anchor="end">${no} ${100 - Math.round(100 * share)}%</text><rect x="345" y="${at}" width="280" height="24" fill="none" stroke="var(--ink)"/><rect x="345" y="${at}" width="${280 * share}" height="24" fill="${colour}"/>`;
+  picture.innerHTML = Lang.svg(`<path d="M${x0} ${y0}H275M${x0} ${y0}V22" stroke="var(--ink)"/><text x="280" y="${y0 + 5}">up</text><text x="${x0 + 8}" y="24">down</text>
+    <path d="M${x0} ${y0}L${x0 + reach * .8} ${y0 - reach * .8}" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 6"/><text x="${x0 + reach * .8 + 6}" y="${y0 - reach * .8}" style="fill:var(--soft)">right</text>
+    <path d="M${x} ${y}V${y0}M${x} ${y}H${x0}" stroke="var(--soft)" stroke-dasharray="3 4"/><path d="M${x0} ${y0}H${x}" stroke="var(--red)" stroke-width="6"/><path d="M${x0} ${y0}V${y}" stroke="var(--gold)" stroke-width="6"/>`
+    + K.arrow(x0, y0, x, y, "var(--ink)", 4) + bar(90, up, "var(--red)", "up", "down") + bar(180, right, "var(--blue)", "right", "left"));
+  say.innerHTML = Lang.both(up > .999 ? "Surely up. And left or right? A pure coin toss." : right > .999 ? "Surely right. And up or down? A pure coin toss."
+    : `Shadow on up: ${Math.cos(a).toFixed(2)}. Squared: ${up.toFixed(2)}.`);
+};
+K.slider(box, { label: "Direction of the state", min: 0, max: 90, value: 20, format: v => v + "°" }, draw);
+draw(20);
+</script>
+<h2>5. We run out of arrows, so numbers must turn</h2>
+<figure id="s5"></figure>
+<h3>Your turn: find "front"</h3>
+<figure id="turn"><p class="readout" aria-live="polite"></p><figcaption>Both parts of the state have the same length. Turn the "down" part. Your task: make left/right a coin toss too, and see what has become certain.</figcaption></figure>
+<script>
+const box = K.find("#turn"), say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 230, "Two equal amplitudes, one turned, and the chances for three questions");
+const draw = degrees => {
+  const a = degrees * Math.PI / 180;
+  const rows = [["up", .5, "down", "var(--red)"], ["right", (1 + Math.cos(a)) / 2, "left", "var(--blue)"], ["front", (1 + Math.sin(a)) / 2, "back", "var(--gold)"]];
+  picture.innerHTML = Lang.svg(`<text x="65" y="40" text-anchor="middle">up part</text><text x="215" y="40" text-anchor="middle">down part</text><circle cx="65" cy="125" r="58" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="215" cy="125" r="58" fill="none" stroke="var(--line)" stroke-width="2"/>`
+    + K.arrow(65, 125, 123, 125, "var(--ink)", 5) + K.arrow(215, 125, 215 + 58 * Math.cos(a), 125 - 58 * Math.sin(a), "var(--ink)", 5)
+    + rows.map(([yes, p, no, colour], i) => { const y = 36 + i * 70; return `<text x="345" y="${y - 8}">${yes} ${Math.round(100 * p)}%</text><text x="625" y="${y - 8}" text-anchor="end">${no} ${100 - Math.round(100 * p)}%</text><rect x="345" y="${y}" width="280" height="22" fill="none" stroke="var(--ink)"/><rect x="345" y="${y}" width="${280 * p}" height="22" fill="${colour}"/>`; }).join(""));
+  const found = { 0: "No turn: this is surely right.", 90: "A quarter turn, which is i. Surely front!", 180: "Half a turn, which is −1: surely left.", 270: "Three quarters, which is −i. Surely back!", 360: "A full turn: surely right again." };
+  say.innerHTML = Lang.both(found[degrees] ?? "Not certain about any of the three.");
+};
+K.slider(box, { label: "Turn the down part by", min: 0, max: 360, step: 5, value: 0, format: v => v + "°" }, draw);
+draw(0);
+</script><div class="eq"><div>\[ \ket{\text{front}}=\tfrac1{\sqrt2}\ket{\text{up}}+\tfrac{i}{\sqrt2}\ket{\text{down}} \]</div><small>(1.14), p. 9</small></div>
+<p class="aloud">"Equal parts up and down, with the down part a quarter turn ahead."</p>
+
+<h2>6. A question is a matrix</h2>
+<figure id="s6"></figure>
+<div class="eq"><div>\[ A\ket{a'}=a'\ket{a'} \]</div><small>(1.19), p. 11</small></div>
+<p class="aloud">"Ask a state that is already sure, and you get its reading, with the state unharmed."</p>
+
+<h2>7. The order of questions matters</h2>
+<figure id="s7"></figure>
+<div class="eq"><div>\[ \comm AB=AB-BA \]</div><small>(1.115), p. 26</small></div>
+<p class="aloud">"How much it matters which question comes first."</p>
+
+<h2>8. The same story, for place and momentum</h2>
+<figure id="s8"></figure>
+<div class="eq"><div>\[ \comm{x}{p}=i\hbar \]</div><small>(1.215), p. 43<br>one direction</small></div>
+<p class="aloud">"Place and momentum never share their axes. The mismatch is always this same tiny amount."</p>
+
+<details class="ex"><summary>See the maths behind it, four lines</summary><ol class="derive">
+<li>\[ \text{steady turning:}\quad\psi=e^{ipx/\hbar} \]<span>"Turn by an angle that grows evenly with \(x\)." The constant \(\hbar\) converts momentum into turning per metre.</span></li>
+<li>\[ -i\hbar\,\dv{}{x}\,e^{ipx/\hbar}=-i\hbar\cdot\frac{ip}{\hbar}\,e^{ipx/\hbar}=p\,e^{ipx/\hbar} \]<span>So the question "what is your momentum?" is \(-i\hbar\,\dd/\dd x\). It gives back the same state times the reading \(p\): the equation of scene 6.</span></li>
+<li>\[ x\Big(-i\hbar\dv{\psi}{x}\Big)-\Big(-i\hbar\dv{}{x}\Big)(x\psi) \]<span>Does order matter? Momentum first, then place, minus the other way round.</span></li>
+<li>\[ =-i\hbar x\dv\psi x+i\hbar\Big(\psi+x\dv\psi x\Big)=i\hbar\,\psi \]<span>The product rule makes one extra term, and everything else cancels.</span></li>
+</ol></details>
+
+<h2>9. The price</h2>
+<figure id="s9"></figure>
+<div class="eq"><div>\[ \avg{(\Delta A)^2}\avg{(\Delta B)^2}\ge\tfrac14\left|\avg{\comm AB}\right|^2 \]</div><small>(1.146), p. 32</small></div>
+<p class="aloud">"The two spreads, squared and multiplied, never go below this floor."</p>
+<h3>Your turn: squeeze it</h3>
+<figure id="price"><p class="readout" aria-live="polite"></p><figcaption>Squeeze the particle into a small region and watch its momentum. Units with \(\hbar=1\). This bell shape is the best nature allows: it sits exactly on the floor.</figcaption></figure>
+<script>
+const box = K.find("#price"), say = box.querySelector(".readout");
+const place = K.plot(box, { x: [-6, 6], y: [-1, 1.1], xlabel: "place", ylabel: "amplitude and chance (scaled)", height: 210 });
+const speed = K.plot(box, { x: [-4, 8], y: [0, 1.1], xlabel: "momentum", ylabel: "chance (scaled)", height: 200 });
+const draw = width => {
+  const other = 1 / (2 * width);
+  place.clear().line(x => Math.exp(-(x * x) / (4 * width * width)) * Math.cos(2 * x), "var(--soft)", 1.5).area(x => Math.exp(-(x * x) / (2 * width * width)), "var(--red)").line(x => Math.exp(-(x * x) / (2 * width * width)), "var(--red)");
+  speed.clear().area(p => Math.exp(-((p - 2) ** 2) / (2 * other * other)), "var(--blue)").line(p => Math.exp(-((p - 2) ** 2) / (2 * other * other)), "var(--blue)");
+  say.innerHTML = Lang.both(`Spread of place ${width.toFixed(2)} × spread of momentum ${other.toFixed(2)} = 0.50, the floor.`);
+};
+K.slider(box, { label: "Spread of place", min: .25, max: 2, step: .05, value: 1, format: v => v.toFixed(2) }, draw);
+draw(1);
+</script>
+<h2>The whole chapter in one picture</h2>
+<figure id="s10"></figure>
+
+<h2>Explain it back</h2>
+<p>Replay the last picture, cover the right side, and say each "so" yourself. Then tell me which arrow you could not explain.</p>
+<p class="where">More detail: <a href="#1-1">1.1</a> for scenes 1, 2 and 5, <a href="#1-2">1.2</a> for 3 and 6, <a href="#1-4">1.4</a> for 4, 7 and 9, <a href="#1-6">1.6</a> and <a href="#1-7">1.7</a> for 8.</p>
+
+<script>
+const { RED, BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, ray, sweep, twoWay, gauge, poles, barMagnet } = K.draw;
+
+const whyOneMagnet = t => many(23, i => { const x = 34 + (i % 8) * 46, y = 50 + Math.floor(i / 8) * 54, gone = part(t, 0.1 + i * 0.018, 0.16 + i * 0.018); return fade(1 - 0.8 * gone, barMagnet(x, y, 90, 30) + barMagnet(x + 15, y, 270, 30)) + fade(gone, words(x + 8, y + 7, "0", INK, 20)); })
+  + words(205, 222, "46", BLUE, 24) + fade(part(t, 0.6, 0.66), words(255, 222, "= 0", INK, 24)) + words(425, 118, "+", INK, 34) + barMagnet(500, 106, 90, 84) + words(500, 222, "1", GOLD, 24)
+  + fade(part(t, 0.7, 0.76), dot(590, 106, INK, 9) + words(590, 146, "nucleus", INK, 15) + words(590, 168, "≤ 1/1000", SOFT, 15)) + fade(part(t, 0.9, 0.97), ring(500, 106, 58));
+
+const forces = (x, degrees, title, pulls, net) => t => {
+  const main = part(t, 0, 0.35), weak = part(t, 0.35, 0.6), total = part(t, 0.7, 0.95);
+  return words(x, 24, title, INK, 17) + poles(x - 45, 90) + words(x, 66, "S") + words(x, 216, "N") + barMagnet(x, 145, degrees, 76)
+    + K.arrow(x + 64, pulls[0][0], x + 64, pulls[0][0] + pulls[0][1] * ease(main), RED, 6) + fade(weak > 0 ? 1 : 0, K.arrow(x + 64, pulls[1][0], x + 64, pulls[1][0] + pulls[1][1] * ease(weak), GOLD, 6))
+    + fade(total, net ? K.arrow(x, net > 0 ? 246 : 290, x, net > 0 ? 290 : 246, INK, 9) : words(x, 278, "0", INK, 30));
+};
+const whyPulled = t => forces(105, 90, "points up", [[126, -56], [164, 22]], -1)(part(t, 0, 0.33)) + (t > 0.33 ? forces(320, 270, "points down", [[100, 56], [190, -20]], 1)(part(t, 0.33, 0.66)) : "") + (t > 0.66 ? forces(535, 0, "sideways", [[140, -36], [150, 36]], 0)(part(t, 0.66, 1)) : "");
+
+const face = (x, title, sideways) => words(x, 26, title, INK, 16) + box(x - 75, 44, 150, 150) + meter(x, 240, sideways, INK);
+const spots = (x, p, place) => many(70, i => i / 70 < p ? dot(x + place(i)[0], 119 + place(i)[1], BLUE, 3.5, 0.85) : "");
+const side = i => (noise(i + 70) < 0.5 ? -1 : 1) * 48;
+const whyTwoAnswers = t => face(110, "if “a little up” existed", false) + spots(110, part(t, 0, 0.25), i => [jitter(i, 26), jitter(i + 200, 126)])
+  + (t > 0.3 ? face(320, "what really happens", false) + spots(320, part(t, 0.3, 0.52), i => [jitter(i, 26), side(i) + jitter(i + 200, 16)]) : "") + fade(part(t, 0.54, 0.6), cross(28, 38, 164, 162))
+  + (t > 0.64 ? face(530, "magnet tipped over", true) + spots(530, part(t, 0.64, 0.86), i => [side(i) + jitter(i, 16), jitter(i + 200, 26)]) : "")
+  + fade(part(t, 0.9, 0.97), ring(320, 71, 24) + ring(320, 167, 24) + ring(482, 119, 24) + ring(578, 119, 24));
+
+// Opening scene
+const lab = box(16, 112, 64, 56) + words(48, 145, "oven") + poles(230, 90) + words(275, 66, "magnet") + words(275, 215, "magnet") + stroke("M560 24V256", INK, 5) + words(575, 18, "plate");
+const flight = (p, height) => { const x = blend(80, 556, p); return [x, 140 - height * Math.max(0, (x - 260) / 296)]; };
+const grain = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--soft)" stroke="var(--bg)" stroke-width="1"/>`;
+const SHELLS = [2, 8, 18, 18];
+const hotBox = t => box(170, 60, 190, 160) + words(265, 48, "oven") + many(5, i => stroke(`M${190 + i * 34} 246q8 -7 0 -14t0 -14`, RED, 3)) + words(150, 244, "heat", RED, 16, "end");
+const lump = many(24, i => grain(214 + (i % 8) * 14, 208 - Math.floor(i / 8) * 14, 7));
+const vapour = seconds => many(16, i => { const p = (seconds * 0.35 + noise(i)) % 1; return fade(Math.min(1, 4 * p, 4 * (1 - p)), grain(190 + 150 * noise(i + 30), 170 - 90 * p, 6)); });
+const hole = `<rect x="355" y="128" width="10" height="24" fill="var(--bg)"/>` + words(376, 112, "small hole", INK, 16, "start");
+const panel = (x, degrees, title, force, colour, result) => t => poles(x - 45, 90) + words(x, 66, "S") + words(x, 216, "N") + barMagnet(x, 146, degrees, 54) + words(x, 26, title, INK, 17)
+  + (force ? K.arrow(x + 44, 146, x + 44, 146 - force * 44 * ease(t), colour, 6) : "") + fade(part(t, 0.6, 1), words(x, 258, result, colour, 17));
+K.story("#s0", { label: "What a silver atom, the oven and the magnet are", steps: [
+  { say: "Silver is the metal in rings and spoons. Keep cutting it, and the smallest piece that is still silver is one <strong>silver atom</strong>.", secs: 3.5, draw: t => `<circle cx="105" cy="140" r="52" fill="none" stroke="${SOFT}" stroke-width="15"/>` + words(105, 230, "a silver ring") + fade(part(t, 0.2, 0.45), stroke("M160 132L252 70M160 148L252 210", LINE, 2) + `<circle cx="310" cy="140" r="80" fill="none" stroke="${LINE}" stroke-width="2"/>` + many(37, i => { const x = -66 + (i % 7) * 22, y = -55 + Math.floor(i / 7) * 22; return Math.hypot(x, y) < 70 ? grain(310 + x, 140 + y, 11) : ""; }) + words(310, 248, "zoom in")) + fade(part(t, 0.6, 0.9), stroke("M396 140H478", LINE, 2) + grain(540, 140, 46) + words(540, 218, "one silver atom")) },
+  { say: "Inside are 47 electrons. Each electron is itself a tiny magnet. 46 of them cancel each other out, and <strong>one is left over</strong>.", secs: 5, draw: t => dot(210, 140, INK, 9) + fade(1 - 0.7 * part(t, 0.5, 0.75), SHELLS.map((count, shell) => { const r = 28 + shell * 23; return `<circle cx="210" cy="140" r="${r}" fill="none" stroke="${LINE}"/>` + many(count, i => { const a = 2 * Math.PI * (i / count + t * 0.15); return dot(210 + r * Math.cos(a), 140 - r * Math.sin(a), BLUE, 4.5); }); }).join("")) + `<circle cx="210" cy="140" r="122" fill="none" stroke="${LINE}"/>` + dot(210 + 122 * Math.cos(0.5 + t), 140 - 122 * Math.sin(0.5 + t), GOLD, 5 + 5 * part(t, 0.5, 0.75)) + fade(part(t, 0.5, 0.75), words(390, 130, "46 cancel out", BLUE, 20, "start") + words(390, 170, "1 left over", GOLD, 20, "start")) },
+  { why: [["How can 47 magnets count as one?", "46 of the electrons cancel each other to zero. 0 + 1 = 1."], ["What about the middle of the atom, the nucleus?", "It is a magnet too, but less than a thousandth as strong as an electron. We can ignore it."], ["So", "One electron's magnet is all that is left, and the atom behaves like that one magnet."]],
+    whyPicture: { height: 240, secs: 8, draw: whyOneMagnet },
+    say: "So the whole atom acts as one tiny magnet. “Up” just means <strong>its N end is on top</strong>. “Down” means the N end is at the bottom.", secs: 4, draw: t => { const atom = (x, degrees) => `<circle cx="${x}" cy="130" r="66" fill="none" stroke="${LINE}" stroke-width="2"/>` + barMagnet(x, 130, degrees, 96); return atom(190, 90) + words(190, 232, "points up", RED, 20) + fade(part(t, 0.3, 0.45), atom(450, 90 - 180 * ease(part(t, 0.45, 0.8)))) + fade(part(t, 0.8, 1), words(450, 232, "points down", GOLD, 20)); } },
+  { say: "The oven is a small box that gets very hot. The silver inside melts, then evaporates, the way water turns into steam.", secs: 8, draw: t => hotBox(t) + lump + words(150, 200, "silver", INK, 16, "end") + fade(part(t, 0.15, 0.4), vapour(t * 8)) },
+  { say: "The box has one small hole, and single atoms fly out of it. That is why we need the oven: it gives us <strong>separate atoms</strong> instead of a lump.", secs: 8, draw: t => hotBox(t) + lump + vapour(t * 8) + hole + many(7, i => { const p = (t * 2.4 + i / 7) % 1; return grain(360 + 270 * p, 140 + (noise(i) - 0.5) * 30 * p, 6); }) },
+  { say: "Nobody lined them up, so each little magnet points its own way.", secs: 6, draw: t => box(20, 90, 90, 100) + words(65, 145, "oven") + many(7, i => { const x = 150 + i * 72 + 24 * t; return barMagnet(x, 140 + (noise(i + 3) - 0.5) * 90, 360 * noise(i + 21), 46); }) },
+  { why: [["N on top: why does it go up?", "The N end is close to the big magnet's S, so it is pulled up strongly. The S end is pushed down, but it is further away, so more weakly. Up wins."], ["And N at the bottom?", "Now the S end is the close one. S and S push each other away, so down wins."], ["And sideways?", "Both ends are at the same height, so the two forces are equal and opposite."], ["So", "The direction of the little magnet decides which way the atom bends."]],
+    whyPicture: { height: 300, secs: 12, draw: whyPulled },
+    say: "Now a big magnet, stronger near its pointed side. N on top: <strong>pulled up</strong>. N at the bottom: <strong>pushed down</strong>. Sideways: the two ends cancel.", secs: 3, draw: t => panel(110, 90, "points up", 1, RED, "pulled up")(t) + panel(320, 270, "points down", -1, GOLD, "pushed down")(t) + panel(530, 0, "sideways", 0, INK, "cancels out")(t) },
+  { say: "So where an atom lands should tell us how far up or down it was pointing. That is the whole idea of the experiment.", secs: 4, draw: t => lab + [[88, 90], [0, 0], [-88, 270]].map(([height, degrees]) => { const [x, y] = flight(ease(part(t, 0, 0.7)), height); return stroke(`M80 140L${Math.min(x, 260)} 140L${x} ${y}`, LINE, 2, "4 5") + barMagnet(Math.min(x, 540), y, degrees, 30); }).join("") + fade(part(t, 0.7, 1), words(515, 38, "pointed up?", RED, 17, "end") + words(515, 256, "pointed down?", GOLD, 17, "end")) },
+] });
+
+// Scene 1
+const spinner = (x, y, tilt, colour) => { const dx = 13 * Math.cos(tilt), dy = 13 * Math.sin(tilt); return dot(x, y, colour, 5) + K.arrow(x - dx, y + dy, x + dx, y - dy, colour, 3); };
+const landing = (kind, i) => (kind === "smear" ? 2 * noise(i) - 1 : noise(i) < 0.5 ? 1 : -1) * 88 + (noise(i + 500) - 0.5) * 12;
+const shower = (kind, colour) => t => lab + many(130, i => {
+  const p = part(t, i / 130 * 0.7, i / 130 * 0.7 + 0.3);
+  if (p === 0) return "";
+  const [x, y] = flight(p, landing(kind, i));
+  return dot(p === 1 ? 560 + 5 + noise(i + 900) * 34 : x, y, colour, 3.5, 0.8);
+});
+K.story("#s1", { label: "Silver atoms fly past a magnet onto a plate", steps: [
+  { say: "The whole set-up: atoms fly out of the oven, pass the magnet and stick to a plate.", secs: 4, draw: t => lab + many(9, i => { const p = part(t, i * 0.07, i * 0.07 + 0.42); return p > 0 && p < 1 || t === 1 ? spinner(t === 1 ? 105 + i * 13.5 : blend(85, 225, p), 140 + (noise(i) - 0.5) * 34, 2 * Math.PI * noise(i + 40), BLUE) : ""; }) },
+  { say: "The magnet pushes “up” atoms up and “down” atoms down. A sideways one goes nearly straight.", secs: 3.5, draw: t => lab + [[88, 90, RED], [0, 0, SOFT], [-88, 270, GOLD]].map(([height, tilt, colour]) => { const [x, y] = flight(ease(t), height); return stroke(`M80 140L260 140L${x < 260 ? 260 : x} ${x < 260 ? 140 : y}`, colour, 1.5, "4 5") + spinner(x, y, rad(tilt), colour); }).join("") },
+  { say: "Guess: they point every way at random. So what shape should they leave on the plate?", secs: 1, draw: t => lab + fade(ease(t), words(500, 150, "?", RED, 80)) },
+  { say: "Everyone expected this: a smear, with atoms at every height.", secs: 5, draw: shower("smear", BLUE) },
+  { why: [["What would we see if atoms could be “a little bit up”?", "They would bend a little and land in between. With random directions, the gap would fill up."], ["What did we see?", "Nothing lands in between. So “a little bit up” never comes out as an answer."], ["Maybe the oven only makes atoms that are exactly up or down?", "No. Tip the magnet over by 90 degrees and the same oven gives two spots, left and right. The oven cannot know how we will place the magnet."], ["So", "Whichever direction we measure, only two answers can come out."]],
+    whyPicture: { height: 285, secs: 10, draw: whyTwoAnswers },
+    say: "What silver really does: <strong>two spots, nothing between.</strong> Only two answers exist.", secs: 5, draw: shower("spots", RED) },
+] });
+
+// Scene 2
+const gates = [["up or", "down?"], ["left or", "right?"], ["up or", "down?"]];
+const gateX = i => 70 + i * 195;
+const gate = i => box(gateX(i), 95, 74, 90, INK, "var(--sky)") + words(gateX(i) + 37, 135, gates[i][0], INK, 15) + words(gateX(i) + 37, 156, gates[i][1], INK, 15);
+const sorting = (i, t, top, bottom, blocked) => many(26, n => {
+  const p = part(t, n / 26 * 0.6, n / 26 * 0.6 + 0.4), goesUp = n % 2 === 0;
+  if (p === 0) return "";
+  const x = blend(gateX(i) - 50, gateX(i) + 118, p), y = 140 + (goesUp ? -45 : 45) * part(x, gateX(i) + 30, gateX(i) + 80);
+  const stopped = blocked && !goesUp && p === 1;
+  return stopped ? "" : p < 1 ? dot(x, y, goesUp ? top : bottom, 4) : "";
+}) + fade(part(t, 0.5, 0.8), stroke(`M${gateX(i) + 74} 95H${gateX(i) + 118}`, top, 5) + stroke(`M${gateX(i) + 74} 185H${gateX(i) + 118}`, bottom, 5) + (blocked ? box(gateX(i) + 118, 170, 7, 30, INK, INK) : ""));
+const link = i => stroke(`M${gateX(i) + 118} 95L${gateX(i + 1)} 140`, i ? BLUE : RED, 5);
+const names = (i, top, bottom) => words(gateX(i) + 98, 80, top) + words(gateX(i) + 98, 218, bottom);
+const first = t => gate(0) + sorting(0, t, RED, GOLD, true) + names(0, "up", "down");
+const second = t => first(1) + link(0) + gate(1) + sorting(1, t, BLUE, SOFT, true) + names(1, "right", "left");
+// Three runs of the same atoms: nothing in between, the "still up" guess, and what happens.
+const runs = [
+  { y: 60, from: 0, title: "nothing in between", middle: false, after: () => 90, last: () => 90, share: "100%" },
+  { y: 165, from: 0.25, title: "if they stayed “up”", middle: true, after: () => 90, last: () => 90, share: "100%?" },
+  { y: 270, from: 0.5, title: "what really happens", middle: true, after: () => 0, last: i => i % 2 ? -90 : 90, share: "50%" },
+];
+const run = ({ y, from, title, middle, after, last, share, enter = 90, lastSideways = false }, t) => fade(part(t, from, from + 0.03), words(30, y - 40, title, INK, 16, "start")
+  + many(8, i => { const x = blend(40 + i * 3, 404 + i * 22, ease(part(t, from + i * 0.01, from + 0.14 + i * 0.01))); return pointer(x, y, x > 330 ? last(i) : middle && x > 190 ? after(i) : enter); })
+  + (middle ? meter(190, y, true, INK) : "") + meter(330, y, lastSideways, INK) + fade(part(t, from + 0.2, from + 0.24), words(604, y + 7, share, INK, 20)));
+const lostUp = t => runs.map(each => run(each, t)).join("")
+  + fade(part(t, 0.8, 0.86), stroke("M396 137L574 193M396 193L574 137", RED, 5))
+  + fade(part(t, 0.9, 0.98), `<circle cx="190" cy="270" r="44" fill="none" stroke="${RED}" stroke-width="5"/>` + words(190, 336, "“up” is lost here", RED, 18));
+K.story("#s2", { label: "Atoms sorted by three magnets in a row", steps: [
+  { say: "Sort the atoms. Keep the “ups”. Throw every “down” away.", secs: 3.5, draw: first },
+  { say: "Turn the magnet sideways and sort again. Half go right, half go left. Keep the “rights”.", secs: 3.5, draw: second },
+  { say: "Guess: these atoms were all “up”, then all “right”. Ask “up or down?” again. Will any be down?", secs: 1, draw: t => second(1) + link(1) + gate(2) + fade(ease(t), words(gateX(2) + 105, 155, "?", RED, 60)) },
+  { say: "<strong>Half of them are down.</strong> The atoms we threw away seem to be back.", secs: 3.5, draw: t => second(1) + link(1) + gate(2) + sorting(2, t, RED, GOLD, false) + names(2, "up", "down!") + fade(part(t, 0.7, 1), words(gateX(2) + 98, 246, "50%", GOLD, 20)) },
+  { why: [["What did we do?", "We kept only “up” atoms, then only “right” ones. Then we measured up or down again."], ["Suppose the atoms were still “up” as well as “right”. What should happen?", "All of them were “up”, so the last magnet should give 100% up."], ["What really happened?", "Only 50% were up. That does not fit, so “still up” must be wrong."], ["When was “up” lost?", "Measure up or down twice in a row, and it stays 100% up. The only thing we added in between was the left or right magnet. So that is where it was lost."], ["Could the atom secretly hold both answers, with the magnet just messing one up?", "Good question. This experiment alone cannot fully rule that out. Chapter 3 returns to it, with Bell's inequality."], ["So", "After measuring left or right, the atom is no longer “up”. It is not “up and also right”."]],
+    whyPicture: { height: 350, secs: 11, draw: lostUp },
+    say: "So an atom does not carry a list of answers. Learning “right” erased “up”.", secs: 3, draw: t => box(200, 40, 240, 190) + words(320, 74, "what an atom carries?", SOFT, 16) + words(320, 125, "up", RED, 28) + fade(part(t, 0.1, 0.4), words(320, 180, "right", BLUE, 28)) + stroke(`M270 116H${270 + 100 * part(t, 0.5, 0.8)}`, INK, 5) },
+] });
+
+// Scene 3 and 4 share one sheet of axes
+const sheet = (across, along) => stroke("M200 245H440M200 245V22") + words(448, 250, across, INK, 17, "start") + words(210, 28, along, INK, 17, "start");
+const SIZE = 190;
+const tip = degrees => [200 + SIZE * Math.cos(rad(degrees)), 245 - SIZE * Math.sin(rad(degrees))];
+const needle = (degrees, colour = INK, width = 5) => K.arrow(200, 245, ...tip(degrees), colour, width);
+const shadows = degrees => { const [x, y] = tip(degrees); return stroke(`M${x} ${y}V245M${x} ${y}H200`, SOFT, 1.5, "3 4") + stroke(`M200 245H${x}`, RED, 8) + stroke(`M200 245V${y}`, GOLD, 8); };
+const card = (y, title, picture, shares, shown) => fade(shown, words(30, y - 44, title, INK, 16, "start") + picture + gauge(330, y, true, shares[0], BLUE) + gauge(490, y, false, shares[1], RED));
+const whyArrow = t => card(75, "the experiment", pointer(120, 75, 0) + pointer(150, 75, 0) + pointer(180, 75, 0), [1, 0.5], part(t, 0, 0.1))
+  + card(195, "a list", box(90, 164, 130, 62) + words(155, 189, "right ✓", BLUE, 17) + words(155, 214, "up ✓", RED, 17), [1, 1], part(t, 0.25, 0.35)) + fade(part(t, 0.45, 0.52), cross(500, 172, 125, 46))
+  + card(320, "an arrow", stroke("M110 350H200M110 350V265") + stroke("M110 350H170", RED, 6) + stroke("M110 350V290", GOLD, 6) + K.arrow(110, 350, 170, 290, BLUE, 5), [1, ease(part(t, 0.6, 0.85)) * 0.5], part(t, 0.58, 0.68)) + fade(part(t, 0.9, 0.97), ring(140, 320, 50));
+
+const small = (x, degrees) => { const px = x + 90 * Math.cos(rad(degrees)), py = 130 - 90 * Math.sin(rad(degrees)); return stroke(`M${x} 130H${x + 105}M${x} 130V25`) + words(x + 110, 135, "up", RED, 15, "start") + words(x + 8, 28, "down", GOLD, 15, "start") + stroke(`M${x} 130H${px}`, RED, 7) + stroke(`M${x} 130V${py}`, GOLD, 7) + K.arrow(x, 130, px, py, INK, 5); };
+const again = [
+  { y: 225, from: 0.34, title: "if the arrow were still “up”", middle: false, lastSideways: true, enter: 90, last: i => i % 2 ? 180 : 0, share: "50%?" },
+  { y: 325, from: 0.6, title: "what really happens", middle: false, lastSideways: true, enter: 0, last: () => 0, share: "100%" },
+];
+const whyChanged = t => small(70, 0) + meter(290, 85, true, INK) + K.arrow(215, 85, 250, 85, SOFT, 3) + (t > 0.12 ? K.arrow(328, 85, 363, 85, SOFT, 3) + small(410, 45 * ease(part(t, 0.12, 0.25))) : "")
+  + again.map(each => run(each, t)).join("") + fade(part(t, 0.86, 0.91), cross(396, 197, 178, 56)) + fade(part(t, 0.93, 0.99), ring(410, 98, 46));
+K.story("#s3", { label: "A north-east arrow becomes the state of an atom", steps: [
+  { say: "Walk north-east. That is <strong>one</strong> direction. Nothing about it is undecided.", secs: 2.5, draw: t => sheet("east", "north") + K.arrow(200, 245, blend(200, tip(45)[0], ease(t)), blend(245, tip(45)[1], ease(t)), INK, 5) },
+  { say: "But ask “north or east?” and the answer is: some of each.", secs: 2.5, draw: t => sheet("east", "north") + fade(ease(t), shadows(45)) + needle(45) },
+  { why: [["What are we looking for?", "Something that is certain when asked one way, and 50/50 when asked another way."], ["Why not a simple list: “up: yes, right: yes”?", "A list would be certain about both. Scene 2 showed that this does not happen."], ["And an arrow?", "A north-east arrow is 100% north-east, and at the same time half north, half east. It does both."], ["So", "We use an arrow for the state. We chose it because it fits the experiments."]],
+    whyPicture: { height: 380, secs: 10, draw: whyArrow },
+    say: "Certain one way, split another way: just like the atoms. So <strong>the state of an atom is an arrow.</strong>", secs: 2.5, draw: t => stroke("M200 245H440M200 245V22") + fade(1 - part(t, 0, 0.4), words(448, 250, "east", INK, 17, "start") + words(210, 28, "north", INK, 17, "start")) + fade(part(t, 0.5, 1), words(448, 250, "surely up", RED, 17, "start") + words(210, 28, "surely down", GOLD, 17, "start")) + needle(45) },
+  { say: "“Surely right” is the arrow halfway between. That is why it is half up, half down.", secs: 2.5, draw: t => sheet("up", "down") + fade(ease(t), shadows(45)) + needle(45, BLUE) + words(345, 95, "right", BLUE, 18, "start") },
+  { why: [["Why was there no “down” at first?", "The “up” arrow lies exactly on the up axis, so its shadow on the down axis is 0."], ["Why say that the arrow itself changed?", "If you measure left or right once more, you get “right” 100% of the time. If the arrow were still “up”, that would be 50%."], ["Why does “down” appear?", "The “right” arrow sits halfway between up and down, so it has a shadow on both."], ["So", "The old “down” atoms did not come back. The new arrow simply has a down part."]],
+    whyPicture: { height: 365, secs: 12, draw: whyChanged },
+    say: "Now replay the mystery. The atom starts as “up”. We find it “right”: <strong>the arrow is now that arrow</strong>, and it has a down part again.", secs: 4, draw: t => { const a = 45 * ease(part(t, 0.35, 0.6)); return sheet("up", "down") + stroke(`M200 245L${tip(45).join(" ")}`, LINE, 2, "5 6") + words(345, 95, "right", BLUE, 18, "start") + shadows(a) + needle(a) + fade(part(t, 0.7, 1), words(185, 185, "down is back", GOLD, 17, "end")); } },
+] });
+
+const squares = (degrees, grow) => {
+  const c = Math.cos(rad(degrees)), s = Math.sin(rad(degrees)), w = 130 * c, h = 130 * s, x = 90, y = 150;
+  return stroke(`M${x} ${y}H${x + w}`, RED, 6) + stroke(`M${x + w} ${y}V${y - h}`, GOLD, 6) + K.arrow(x, y, x + w, y - h, INK, 4)
+    + `<rect x="${x}" y="${y}" width="${w}" height="${w * grow}" fill="${RED}" opacity=".45"/><rect x="${x + w}" y="${y - h}" width="${h * grow}" height="${h}" fill="${GOLD}" opacity=".45"/>`;
+};
+const tally = (red, gold, title, note) => { const x = 370, w = 170; return words(x, 78, title, INK, 17, "start") + `<rect x="${x}" y="95" width="${w * red}" height="34" fill="${RED}"/><rect x="${x + w * red}" y="95" width="${w * gold}" height="34" fill="${GOLD}"/>` + stroke(`M${x + w} 84V142`, INK, 3) + words(x + w, 162, "100%", INK, 15) + words(x, 200, note, INK, 20, "start"); };
+const whyFull = t => {
+  const a = 78, b = 45, x = 330, y = 160, grow = ease(part(t, 0.35, 0.55)), whole = ease(part(t, 0.55, 0.7));
+  return meter(60, 135, false, INK) + many(8, i => { const p = ease(part(t, i * 0.02, 0.15 + i * 0.02)), up = i % 2 === 0, slot = Math.floor(i / 2); return p === 0 ? "" : pointer(blend(60, 118 + slot * 22, p), blend(135, up ? 85 : 185, p), up ? 90 : -90); })
+    + fade(part(t, 0.3, 0.36), words(220, 92, "50%", RED, 18, "start") + words(220, 192, "50%", GOLD, 18, "start") + words(140, 262, "always 100%", INK, 18))
+    + (t > 0.33 ? `<rect x="${x}" y="${y}" width="${a}" height="${a * grow}" fill="${RED}" opacity=".5"/><rect x="${x + a}" y="${y - b}" width="${b * grow}" height="${b}" fill="${GOLD}" opacity=".5"/><path d="M${x} ${y}L${x + a} ${y - b}L${x + a - b * whole} ${y - b - a * whole}L${x - b * whole} ${y - a * whole}Z" fill="${INK}" opacity=".22"/>`
+      + stroke(`M${x} ${y}H${x + a}`, RED, 6) + stroke(`M${x + a} ${y}V${y - b}`, GOLD, 6) + K.arrow(x, y, x + a, y - b, INK, 4) : "")
+    + fade(part(t, 0.55, 0.6), words(x + a / 2, y + 45, "up²", RED, 18) + words(x + a + 50, y - 16, "down²", GOLD, 18, "start")) + fade(part(t, 0.7, 0.75), words(x + 16, y - 56, "1²", INK, 20))
+    + fade(part(t, 0.8, 0.88), words(555, 60, "up² + down² = 1²", INK, 18)) + fade(part(t, 0.9, 0.97), words(555, 94, "= 100%", RED, 24));
+};
+K.story("#s4", { label: "Squares on the two shadows always add to one", steps: [
+  { say: "“Right” must give 50% up and 50% down. Its shadows are 0.71 and 0.71.", secs: 2, draw: t => fade(ease(t), squares(45, 0)) + words(135, 178, "0.71", RED, 17) + words(205, 112, "0.71", GOLD, 17, "start") },
+  { say: "Use the shadows as chances? They add up to 141%. Nonsense.", secs: 2, draw: t => squares(45, 0) + tally(0.707 * ease(t), 0.707 * ease(t), "shadows added", `${Math.round(141 * ease(t))}%`) },
+  { say: "Draw a square on each shadow. Each area is 0.5. That is the 50% we needed!", secs: 2.5, draw: t => squares(45, ease(t)) + tally(0.5 * ease(t), 0.5 * ease(t), "squares added", `${Math.round(100 * ease(t))}%`) },
+  { why: [["Why must the total be 100%?", "Every atom ends up as either up or down. There is no third case."], ["Why does squaring always give 100%?", "The two shadows and the arrow form a right triangle. The arrow has length 1, so (up)² + (down)² = 1² = 1."], ["Is a total of 100% enough to prove it is right?", "Not by itself. It must also match experiments. For “right” it gives 50% and 50%, which is what we measure."], ["So", "Chance = shadow squared. It always adds up, and it matches what we see."]],
+    whyPicture: { height: 280, secs: 10, draw: whyFull },
+    say: "Turn the arrow any way you like. By Pythagoras the squares <strong>always</strong> fill exactly 100%.", secs: 6, draw: t => { const a = 45 + 35 * Math.sin(2 * Math.PI * t), c = Math.cos(rad(a)) ** 2; return squares(a, 1) + tally(c, 1 - c, "squares added", `${Math.round(100 * c)}% up, ${100 - Math.round(100 * c)}% down`); } },
+] });
+
+// Scene 5
+const whyNoRoom = t => {
+  const a = t < 0.35 ? 180 * ease(part(t, 0, 0.33)) : 180 - 135 * ease(part(t, 0.35, 0.45)), taken = part(t, 0.5, 0.58);
+  return fade(part(t, 0.09, 0.11), sweep(150, 150, 100, 45, SOFT, 4)) + fade(part(t, 0.22, 0.24), sweep(150, 150, 100, 135, SOFT, 4)) + fade(taken, sweep(150, 150, 100, 45, BLUE, 5) + sweep(150, 150, 100, 135, BLUE, 5) + words(238, 72, "right", BLUE, 17) + words(62, 72, "left", BLUE, 17))
+    + sweep(150, 150, 100, 0, RED, 2) + sweep(150, 150, 100, 90, RED, 2) + words(268, 156, "up", RED, 16) + words(150, 40, "down", RED, 16) + ray(150, 150, 92, a, GOLD, 7)
+    + words(360, 40, "“front” needs", GOLD, 16, "start") + gauge(382, 82, false, t < 0.45 ? Math.cos(rad(a)) ** 2 : 0.5, RED)
+    + fade(part(t, 0.62, 0.68), words(360, 138, "on the “right” line", BLUE, 16, "start") + gauge(382, 178, true, 1, BLUE)) + fade(part(t, 0.74, 0.8), words(360, 230, "what really happens", INK, 16, "start") + gauge(382, 270, true, 0.5, BLUE)) + fade(part(t, 0.86, 0.93), cross(365, 148, 150, 50));
+};
+const signColumn = (x, sign, title, colour, degrees, shown) => fade(shown, words(x, 36, sign, colour, 28) + words(x, 64, title, colour, 17) + `<circle cx="${x}" cy="135" r="52" fill="none" stroke="${LINE}" stroke-width="2"/>` + ray(x, 135, 52, degrees, colour, 6) + gauge(x - 60, 230, false, 0.5, RED) + gauge(x - 60, 290, true, (1 + Math.cos(rad(degrees))) / 2, BLUE));
+const whyQuarter = t => signColumn(110, "+1", "right", BLUE, 0, part(t, 0, 0.1)) + signColumn(320, "−1", "left", SOFT, 180 * ease(part(t, 0.25, 0.42)), part(t, 0.18, 0.25))
+  + signColumn(530, "i", "front", GOLD, 90 * ease(part(t, 0.6, 0.8)), part(t, 0.5, 0.58)) + fade(part(t, 0.88, 0.96), ring(530, 135, 58));
+K.story("#s5", { label: "Three pairs of directions do not fit on a flat sheet", steps: [
+  { say: "Space has three directions. Being sure of one pair must leave the other two pairs at 50/50.", secs: 2.5, draw: t => { const p = [[320, 55, "up / down", RED], [150, 225, "right / left", BLUE], [490, 225, "front / back", GOLD]]; return [[0, 1], [1, 2], [2, 0]].map(([a, b], i) => fade(part(t, i * 0.3, i * 0.3 + 0.4), stroke(`M${p[a][0]} ${p[a][1]}L${p[b][0]} ${p[b][1]}`, LINE, 3) + words((p[a][0] + p[b][0]) / 2, (p[a][1] + p[b][1]) / 2 + 5, "50/50", INK, 16))).join("") + p.map(([x, y, name, colour]) => `<rect x="${x - 62}" y="${y - 19}" width="124" height="38" rx="4" fill="var(--bg)" stroke="${colour}" stroke-width="3"/>` + words(x, y + 6, name, colour, 17)).join(""); } },
+  { say: "Try to fit them on our flat sheet. Up and down take two lines. Right and left take the lines halfway between.", secs: 3, draw: t => [[0, "up", RED], [90, "down", RED], [45, "right", BLUE], [135, "left", BLUE]].map(([a, name, colour], i) => { const p = part(t, i * 0.2, i * 0.2 + 0.4), c = Math.cos(rad(a)), s = Math.sin(rad(a)); return fade(p, stroke(`M${320 - 105 * c} ${145 + 105 * s}L${320 + 105 * c} ${145 - 105 * s}`, colour, 4) + words(320 + 126 * c, 150 - 120 * s, name, colour, 17)); }).join("") },
+  { why: [["Why must “front” be halfway between up and down?", "A “front” atom gives 50% up, 50% down. Equal chances mean equal shadows, and only the two halfway lines have those."], ["Can “front” share a line with “right”?", "Then a “front” atom would also be 100% right. But measured left or right, it gives 50/50."], ["So", "There is no line left for “front”. A flat sheet with ordinary numbers is not enough."]],
+    whyPicture: { height: 300, secs: 13, draw: whyNoRoom },
+    say: "“Front” must sit halfway between up and down. But both halfway lines are <strong>taken</strong>. There is no room.", secs: 5, draw: t => { const a = 180 * ease(t); return [[0, RED], [90, RED], [45, BLUE], [135, BLUE]].map(([d, colour]) => { const c = Math.cos(rad(d)), s = Math.sin(rad(d)); return stroke(`M${320 - 105 * c} ${145 + 105 * s}L${320 + 105 * c} ${145 - 105 * s}`, colour, 4); }).join("") + K.arrow(320, 145, 320 + 118 * Math.cos(rad(a)), 145 - 118 * Math.sin(rad(a)), GOLD, 6) + words(500, 70, "front?", GOLD, 24); } },
+  { why: [["What are we not allowed to change?", "The two lengths. “Front” is 50% up and 50% down, so they must stay equal."], ["What about just a plus or minus sign?", "Plus is already “right” and minus is already “left”. Both are used."], ["Why does turning work?", "Turning does not change a length, so up and down stay 50/50. It only changes how the two parts combine."], ["Why exactly a quarter turn?", "No turn is “right”. Half a turn is “left”. A quarter turn is exactly between them, so left and right are 50/50 too."], ["So", "We need a number that means “a quarter turn”. That number is i."]],
+    whyPicture: { height: 315, secs: 11, draw: whyQuarter },
+    say: "The way out: keep both parts the same length, but let one of them <strong>turn</strong>. A quarter turn is called <em>i</em>.", secs: 4, draw: t => { const a = 90 * ease(part(t, 0.2, 0.9)); return words(190, 45, "up part", RED, 18) + words(450, 45, "down part", GOLD, 18) + [190, 450].map(x => `<circle cx="${x}" cy="150" r="80" fill="none" stroke="${LINE}" stroke-width="2"/>`).join("") + K.arrow(190, 150, 270, 150, RED, 6) + K.arrow(450, 150, 450 + 80 * Math.cos(rad(a)), 150 - 80 * Math.sin(rad(a)), GOLD, 6) + fade(part(t, 0.85, 1), words(560, 110, "× i", INK, 30)); } },
+] });
+
+// Scene 6: the matrix diag(+1, -1)
+const plane = stroke("M130 140H350M240 30V250") + words(358, 145, "up", RED, 17, "start") + words(250, 32, "down", GOLD, 17, "start");
+const inside = (degrees, colour, width, scale = 1) => K.arrow(240, 140, 240 + 95 * scale * Math.cos(rad(degrees)), 140 - 95 * scale * Math.sin(rad(degrees)), colour, width);
+const legend = words(420, 70, "arrow in", BLUE, 18, "start") + words(420, 98, "arrow out", INK, 18, "start");
+const whyTwoSpots = t => {
+  const fly = ease(part(t, 0.3, 0.5));
+  return stroke("M30 170H150", RED, 5) + stroke("M50 190V60", GOLD, 5) + words(160, 176, "up", RED, 17, "start") + words(50, 48, "down", GOLD, 17)
+    + stroke("M258 62H246V188H258M392 62H404V188H392") + fade(part(t, 0.5, 0.56), words(360, 102, "0", SOFT, 24) + words(290, 166, "0", SOFT, 24)) + words(blend(115, 290, fly), blend(156, 102, fly), "+1", RED, 26) + words(blend(80, 360, fly), blend(100, 166, fly), "−1", GOLD, 26)
+    + (t > 0.58 ? stroke("M500 30V220", INK, 5) + K.arrow(420, 95, 488, 65, RED, 4) + K.arrow(420, 155, 488, 185, GOLD, 4) + many(40, i => part(t, 0.6, 0.78) > i / 40 ? dot(508 + noise(i) * 28, (i % 2 ? 185 : 65) + jitter(i + 50, 18), i % 2 ? GOLD : RED, 4, 0.85) : "") + words(560, 72, "+1", RED, 24, "start") + words(560, 192, "−1", GOLD, 24, "start") : "")
+    + fade(part(t, 0.82, 0.86), words(530, 134, "?", SOFT, 28)) + fade(part(t, 0.88, 0.94), cross(512, 106, 36, 36));
+};
+K.story("#s6", { label: "A matrix turns most arrows but keeps its own axes", steps: [
+  { say: "What did each magnet need? <strong>Axes</strong>, and a <strong>reading</strong> on each axis. That is all a question is.", secs: 2.5, draw: t => plane + fade(ease(t), stroke("M240 140H335", RED, 7) + stroke("M240 140V45", GOLD, 7) + words(420, 120, "up reads +1", RED, 20, "start") + words(420, 160, "down reads −1", GOLD, 20, "start")) },
+  { say: "A matrix stores exactly that. Feed it an arrow and another arrow comes out, usually pointing elsewhere.", secs: 5, draw: t => { const a = blend(20, 70, ease(t)); return plane + legend + inside(-a, INK, 7) + inside(a, BLUE, 4); } },
+  { say: "Feed it “up”: it stays put. Reading +1. An arrow that keeps its line is an <strong>eigenvector</strong>.", secs: 3, draw: t => { const a = 40 * (1 - ease(part(t, 0, 0.6))); return plane + legend + inside(-a, INK, 9) + inside(a, BLUE, 4) + fade(part(t, 0.65, 1), words(420, 170, "× (+1)", RED, 28, "start")); } },
+  { say: "Feed it “down”: flipped, but on the same line. Reading −1. That number is the <strong>eigenvalue</strong>.", secs: 3, draw: t => { const a = blend(50, 90, ease(part(t, 0, 0.6))); return plane + legend + inside(-a, INK, 9) + inside(a, BLUE, 4) + fade(part(t, 0.65, 1), words(420, 170, "× (−1)", GOLD, 28, "start")); } },
+  { why: [["Why are the readings the eigenvalues?", "Because we built the matrix that way: it holds each axis together with its reading. An arrow on an axis comes back multiplied by exactly that reading."], ["Why are there only two?", "Our arrow has two parts, up and down, so there are two axes. Each axis has one reading."], ["So", "There are only two possible readings, +1 and −1, and the plate shows two spots."]],
+    whyPicture: { height: 235, secs: 9, draw: whyTwoSpots },
+    say: "Two eigenvalues, so two spots. There was never a third number for an atom to land on.", secs: 3, draw: t => stroke("M320 24V256", INK, 5) + many(60, i => { const p = part(t, i / 60 * 0.6, i / 60 * 0.6 + 0.3), top = i % 2 === 0; return p === 0 ? "" : dot(blend(60, 326 + noise(i) * 34, p), blend(140, (top ? 65 : 215) + (noise(i + 9) - 0.5) * 20, p), top ? RED : GOLD, 4, 0.8); }) + words(400, 72, "+1", RED, 28, "start") + words(400, 222, "−1", GOLD, 28, "start") },
+] });
+
+// Scene 7: two filters in both orders
+const pane = (x0, title) => stroke(`M${x0} 235H${x0 + 185}M${x0} 235V50`) + words(x0 + 190, 240, "up", RED, 16, "start") + stroke(`M${x0} 235L${x0 + 125} 110`, BLUE, 1.5, "5 6") + words(x0 + 130, 106, "right", BLUE, 16, "start") + words(x0 + 90, 28, title, INK, 17);
+const route = (x0, points, t) => {
+  const last = points.length - 1, at = t * last, i = Math.min(last - 1, Math.floor(at)), p = ease(part(at - i, 0.25, 0.9));
+  const [ax, ay] = points[i], [bx, by] = points[i + 1], x = blend(ax, bx, p), y = blend(ay, by, p);
+  return stroke(`M${x0 + 165 * ax} ${235 - 165 * ay}L${x0 + 165 * x} ${235 - 165 * y}`, SOFT, 1.5, "3 4") + K.arrow(x0, 235, x0 + 165 * x, 235 - 165 * y, INK, 6);
+};
+const begin = [Math.cos(rad(20)), Math.sin(rad(20))];
+const onUp = ([x]) => [x, 0], onRight = ([x, y]) => [(x + y) / 2, (x + y) / 2];
+const upFirst = [begin, onUp(begin), onRight(onUp(begin))], rightFirst = [begin, onRight(begin), onUp(onRight(begin))];
+const project = ([x, y], degrees) => { const c = Math.cos(rad(degrees)), d = Math.sin(rad(degrees)), length = x * c + y * d; return [length * c, length * d]; };
+const AXIS = { 0: RED, 45: BLUE, 90: GOLD };
+const drop = (x, y, axes, t) => {
+  const start = [Math.cos(rad(25)), Math.sin(rad(25))], one = project(start, axes[0]), two = project(one, axes[1]), size = 86;
+  const [from, to, p] = t < 0.5 ? [start, one, ease(part(t, 0.1, 0.45))] : [one, two, ease(part(t, 0.55, 0.9))];
+  const at = v => [x + size * v[0], y - size * v[1]], end = at([blend(from[0], to[0], p), blend(from[1], to[1], p)]);
+  return [...new Set(axes)].map(d => ray(x, y, 104, d, AXIS[d], 2)).join("") + K.arrow(x, y, ...at(start), LINE, 3) + K.arrow(x, y, ...end, INK, 6);
+};
+const orders = (y, title, axes, sign, t) => t === 0 ? "" : words(20, y - 40, title, INK, 16, "start") + drop(190, y, axes, t) + drop(370, y, [axes[1], axes[0]], t) + fade(part(t, 0.9, 1), words(555, y - 30, sign, sign === "=" ? SOFT : RED, 44));
+const whyOrder = t => orders(112, "same axis", [0, 0], "=", part(t, 0, 0.28)) + orders(232, "at 90°", [0, 90], "=", part(t, 0.3, 0.58)) + orders(352, "at 45°", [0, 45], "≠", part(t, 0.6, 0.9)) + fade(part(t, 0.93, 0.99), ring(555, 307, 34));
+K.story("#s7", { label: "Two filters applied in both orders end in different states", steps: [
+  { say: "Take one arrow. First keep only its “up” shadow. Then keep only the “right” shadow of that.", secs: 5, draw: t => pane(60, "up, then right") + route(60, upFirst, t) },
+  { say: "Same arrow, other order: first “right”, then “up”.", secs: 5, draw: t => pane(60, "up, then right") + route(60, upFirst, 1) + pane(370, "right, then up") + route(370, rightFirst, t) },
+  { why: [["What if both measurements used the same axes?", "Dropping the shadow on the same axis twice changes nothing the second time. On two axes at right angles, nothing is left either way. The order would make no difference."], ["What did we see?", "The two orders ended in different arrows."], ["So", "The axes cannot be the same. A leftover difference is the sign of that."]],
+    whyPicture: { height: 365, secs: 13, draw: whyOrder },
+    say: "<strong>Different arrows.</strong> Subtract one from the other: if anything is left, the two questions do not share axes.", secs: 2.5, draw: t => { const [a, b] = [upFirst[2], rightFirst[2]]; return pane(60, "the two results") + K.arrow(60, 235, 60 + 165 * a[0], 235 - 165 * a[1], BLUE, 5) + K.arrow(60, 235, 60 + 165 * b[0], 235 - 165 * b[1], RED, 5) + fade(ease(t), K.arrow(60 + 165 * b[0], 235 - 165 * b[1], 60 + 165 * a[0], 235 - 165 * a[1], GOLD, 5) + words(360, 150, "what is left over", GOLD, 20, "start")); } },
+] });
+
+// Scene 8
+const bell = x => Math.exp(-((x - 0.45) ** 2) / 0.03);
+const columns = (n, tall = bell) => many(n, i => { const x = (i + 0.5) / n, h = 170 * tall(x), w = 520 / n; return `<rect x="${60 + i * w + w * 0.08}" y="${230 - h}" width="${w * 0.84}" height="${h}" fill="${RED}" opacity=".75"/>`; });
+const floor = stroke("M60 230H580") + words(320, 262, "place", INK, 17);
+const corkscrew = (turns, shift) => many(27, i => { const x = 70 + i * 19, a = 2 * Math.PI * (turns * i / 26) + shift; return stroke(`M${x} 90V190`, LINE, 1) + K.arrow(x, 140, x + 17 * Math.cos(a), 140 - 17 * Math.sin(a), BLUE, 3); });
+const flat = `<rect x="60" y="206" width="520" height="24" fill="${RED}" opacity=".45"/>` + floor;
+const whyAnywhere = t => many(13, i => { const x = 70 + i * 41, turnBack = ease(part(t, 0.2, 0.45)), a = blend(360 * ((i * 4 / 13) % 1), 90, turnBack), p = part(t, 0.55 + i * 0.015, 0.65 + i * 0.015); return ray(x, blend(70, 95, turnBack), 46, a, BLUE, 5) + `<rect x="${x - 15}" y="${215 - 70 * p}" width="30" height="${70 * p}" fill="${RED}" opacity=".75"/>`; })
+  + fade(part(t, 0.45, 0.52), stroke("M40 49H590", INK, 2, "5 5") + words(320, 30, "same length", BLUE, 18)) + stroke("M40 215H590") + words(320, 244, "place", INK, 16) + fade(part(t, 0.55, 0.6), words(24, 134, "length²", RED, 20, "start")) + fade(part(t, 0.9, 0.97), words(320, 132, "same chance everywhere", RED, 18));
+K.story("#s8", { label: "From two answers to a wave function, and what momentum is", steps: [
+  { say: "“Up or down?” has two answers, so two parts. “Where are you?” has one answer for every place.", secs: 5, draw: t => { const counts = [2, 4, 8, 16, 32, 64]; return columns(counts[Math.min(5, Math.floor(t * 6))]) + floor; } },
+  { say: "Endlessly many parts, side by side, make a curve. That is the famous <strong>wave function</strong> ψ(x).", secs: 3, draw: t => fade(1 - 0.75 * t, columns(64)) + stroke(Array.from({ length: 1 + Math.floor(200 * t) }, (_, i) => `${i ? "L" : "M"}${60 + i * 2.6} ${230 - 170 * bell(i / 200)}`).join(""), INK, 4) + floor + fade(part(t, 0.6, 1), words(400, 70, "ψ(x)", INK, 26, "start")) },
+  { say: "Surely <strong>here</strong>: one single spike.", secs: 2, draw: t => { const w = blend(0.03, 0.00004, ease(t)); return columns(64, x => Math.exp(-((x - 0.4453) ** 2) / w)) + floor; } },
+  { say: "Now momentum (mass × speed). Experiments with electrons say: a sure momentum means the part <strong>turns at a steady rate</strong> as you walk along.", secs: 5, draw: t => corkscrew(4, 0) + `<rect x="${60 + 520 * t}" y="60" width="600" height="150" fill="var(--bg)"/>` + floor },
+  { say: "More momentum: it turns faster per step. “How fast per step” is a derivative.", secs: 5, draw: t => corkscrew(blend(2, 7, ease(t)), 0) + words(320, 50, `momentum: ${(blend(2, 7, ease(t))).toFixed(1)} turns`, BLUE, 20) + floor },
+  { say: "Guess: every arrow has the same length. So if the momentum is sure, where is the particle?", secs: 1, draw: t => corkscrew(4, 0) + floor + fade(ease(t), words(320, 60, "?", RED, 50)) },
+  { why: [["How do we find the chance of being at a place?", "Take the length of the arrow there and square it, as in scene 4."], ["The arrows point in different directions. Does that matter?", "Not for this. Only the length is squared, and turning does not change a length."], ["So", "Every place has the same length, so every place has the same chance. We cannot say where the particle is."]],
+    whyPicture: { height: 255, secs: 9, draw: whyAnywhere },
+    say: "<strong>Anywhere, with equal chance.</strong> Sure of momentum means lost about place. It is up/down and left/right again.", secs: 2.5, draw: t => corkscrew(4, 0) + fade(ease(t), flat) + words(320, 60, "same chance everywhere", RED, 20) },
+] });
+
+// Scene 9: sound
+const sound = (width, t) => stroke(Array.from({ length: Math.max(2, Math.floor(401 * t)) }, (_, i) => { const x = (i - 200) / 200; return `${i ? "L" : "M"}${60 + i * 1.3} ${150 - 70 * Math.exp(-(x * x) / (2 * width * width)) * Math.cos(45 * x)}`; }).join(""), RED, 3) + words(320, 262, "time", INK, 16) + stroke("M60 240H580");
+const whyNotBoth = t => {
+  const a = 90 * ease(part(t, 0.05, 0.35)) - 45 * ease(part(t, 0.42, 0.62)), best = shift => Math.max(Math.cos(rad(a - shift)) ** 2, Math.sin(rad(a - shift)) ** 2);
+  const bar = (y, name, share, colour) => words(350, y + 8, name, colour, 24) + `<rect x="380" y="${y - 14}" width="${200 * share}" height="28" fill="${colour}"/><rect x="380" y="${y - 14}" width="200" height="28" fill="none" stroke="${INK}" stroke-width="2"/>` + words(612, y + 6, `${Math.round(100 * share)}%`, INK, 16);
+  return words(160, 26, "before any measurement", INK, 16) + [0, 90].map(d => sweep(160, 160, 105, d, RED, 4)).join("") + [45, 135].map(d => sweep(160, 160, 105, d, BLUE, 4)).join("") + words(278, 166, "A", RED, 22) + words(246, 80, "B", BLUE, 22) + ray(160, 160, 96, a, INK, 7)
+    + bar(75, "A", best(0), RED) + bar(125, "B", best(45), BLUE)
+    + fade(part(t, 0.7, 0.78), words(350, 208, "A", RED, 24) + `<rect x="380" y="186" width="200" height="28" fill="${RED}"/>` + words(612, 206, "100%", INK, 16) + words(350, 258, "B", BLUE, 24) + `<rect x="380" y="236" width="200" height="28" fill="${BLUE}"/>` + words(612, 256, "100%", INK, 16)) + fade(part(t, 0.86, 0.93), cross(370, 178, 220, 94));
+};
+K.story("#s9", { label: "A short clap has no clear pitch and a long note has no clear moment", steps: [
+  { say: "You can hear this one. A clap: you know exactly <strong>when</strong>. Now try to sing its pitch. You cannot.", secs: 3, draw: t => sound(0.05, t) + words(320, 40, "clap: clear moment, no pitch", INK, 20) },
+  { say: "A long flute note: a clear <strong>pitch</strong>. But at which instant did it happen? No single one.", secs: 3, draw: t => sound(0.8, t) + words(320, 40, "flute: clear pitch, no moment", INK, 20) },
+  { why: [["What does it mean to be sure of A?", "The arrow lies exactly on one of A's axes, so that answer is 100%."], ["What would it take to be sure of both A and B?", "One arrow would have to lie on an A axis and a B axis at once. For place and momentum, no axis is shared, as scene 8 showed."], ["Would a better instrument help?", "No. The limit is already in the arrow before we measure anything."], ["So", "The more surely we know one, the less surely we know the other. That is the uncertainty principle."]],
+    whyPicture: { height: 285, secs: 10, draw: whyNotBoth },
+    say: "Place and momentum trade in the same way. Nobody bumped the particle. <strong>One arrow cannot lie along two sets of axes.</strong>", secs: 5, draw: t => { const a = 45 * (0.5 - 0.5 * Math.cos(4 * Math.PI * t)); return sheet("sure of A", "") + stroke("M200 245L365 80", BLUE, 2, "5 6") + words(372, 78, "sure of B", BLUE, 17, "start") + needle(a); } },
+] });
+
+// The chain
+const links = [["two spots, and answers that vanish", "the state is an arrow", RED], ["shadows do not add to 100%", "chance = shadow squared", GOLD], ["a third direction, and no room", "numbers that turn: i", BLUE], ["a question is axes with readings", "a matrix and its eigenvectors", RED], ["the order of questions matters", "the commutator AB − BA", GOLD], ["no arrow lies on two sets of axes", "the uncertainty floor", BLUE]];
+const chain = shown => links.map(([problem, repair, colour], i) => fade(i < shown ? 1 : i === Math.floor(shown) ? shown % 1 : 0, box(8, 12 + i * 66, 282, 42, LINE) + words(149, 38 + i * 66, problem, INK, 15) + K.arrow(294, 33 + i * 66, 344, 33 + i * 66, colour, 4) + words(319, 22 + i * 66, "so", colour, 14) + box(350, 12 + i * 66, 282, 42, colour) + words(491, 38 + i * 66, repair, INK, 16) + (i < 5 ? K.arrow(491, 56 + i * 66, 200, 76 + i * 66, SOFT, 2) : ""))).join("");
+K.story("#s10", { height: 410, label: "Six problems and the repair for each", steps: [
+  { say: "Each repair leaves the next problem.", secs: 9, draw: t => chain(6 * t) },
+] });
+</script>
