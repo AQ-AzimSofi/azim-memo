@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
+import { runInNewContext } from "node:vm";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -16,6 +17,9 @@ if (!subject || !existsSync(path.join(home, "subject.js"))) {
   process.exit(1);
 }
 const { TEX_MACROS } = require(path.join(home, "macros.js"));
+const settings = { window: {} };
+runInNewContext(readFileSync(path.join(home, "subject.js"), "utf-8"), settings);
+const LESSON_PARTS = settings.window.SUBJECT.lessonParts ?? ['class="lead"', 'class="eq"', 'class="read"', 'class="derive"', "<figure", 'class="py"', 'class="ex"'];
 const browser = [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
@@ -70,7 +74,7 @@ const build = (id, shotFolder) => {
   mkdirSync(path.join(home, "lessons"), { recursive: true });
   writeFileSync(path.join(home, `lessons/${id}.js`), `addLesson(${JSON.stringify(id)}, {\nhtml: ${JSON.stringify(html)},\n${japanese ? `ja: ${JSON.stringify(japanese)},\n` : ""}run(root, K) {\n${scripts.join("\n")}\n}});\n`);
   const isStory = /^[1-9]\d*-0$/.test(id);
-  const required = isStory ? [] : ['class="lead"', 'class="eq"', 'class="read"', 'class="derive"', "<figure", 'class="py"', 'class="ex"'].filter(part => !html.includes(part)).map(part => `missing part: ${part}`);
+  const required = isStory ? [] : LESSON_PARTS.filter(part => !html.includes(part)).map(part => `missing part: ${part}`);
   return [...required, ...checkMath(html), ...checkMath(Object.values(japanese ?? {}).join("\n")), ...checkPython(html), ...checkBrowser(id, shotFolder)];
 };
 

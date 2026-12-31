@@ -1,10 +1,12 @@
 // Japanese and English occupy the same grid cell; only visibility changes, so switching never moves the page.
+// A subject with language: "ja" is written in Japanese only: its text gets furigana, and nothing is translated or switched.
 window.Lang = (() => {
   const INTERFACE = {
-    So: "だから", Play: "再生", Pause: "一時停止", "Contents": "目次", "Back": "戻る", "Next": "次へ", "Replay": "もう一度", "Why?": "なぜ？", "In words": "ことばで読む", "# of #": "# / #",
+    So: "だから", so: "だから", "# of # lessons ticked.": "#ページ読み終わりました（全部で#ページ）。", "This lesson is not written yet.": "このページは、まだ書いていません。", Play: "再生", Pause: "一時停止", "Contents": "目次", "Back": "戻る", "Next": "次へ", "Replay": "もう一度", "Why?": "なぜ？", "In words": "ことばで読む", "# of #": "# / #",
     "The story of this chapter": "この章の物語",
     "Tick when you can explain this": "説明できるようになったら押す", "I can explain this": "説明できる",
   };
+  const JAPANESE_ONLY = SUBJECT.language === "ja";
   const RUBY = SUBJECT.ruby;
   const NUMBER = /\d+(?:\.\d+)?/g;
   const targetsOf = ruby => new RegExp(String.raw`\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|<[^>]*>|${Object.keys(ruby).sort((a, b) => b.length - a.length).join("|")}`, "g");
@@ -23,18 +25,21 @@ window.Lang = (() => {
     if (page.words && needsWords(english)) reportError(new Error(`no Japanese for: ${english}`));
     return undefined;
   };
-  const pair = (english, japanese) => `<span class="two"><span lang="en">${english}</span><span lang="ja">${withRuby(japanese)}</span></span>`;
+  const pair = (english, japanese) => `<span class="two">${JAPANESE_ONLY ? "" : `<span lang="en">${english}</span>`}<span lang="ja">${withRuby(japanese)}</span></span>`;
   const both = english => {
-    const japanese = translate(english);
+    const japanese = translate(english) ?? (JAPANESE_ONLY ? english : undefined);
     return japanese === undefined ? english : pair(english, japanese);
   };
   const svg = markup => markup.replace(/<text([^>]*)>([^<]+)<\/text>/g, (whole, attributes, english) => {
     const japanese = translate(english);
+    if (JAPANESE_ONLY) return `<text${attributes} lang="ja">${japanese ?? english}</text>`;
     return japanese === undefined ? whole : `<text${attributes} lang="en">${english}</text><text${attributes} lang="ja">${japanese}</text>`;
   });
+  // Titles and messages around a lesson: bilingual subjects keep them as they are written.
+  const native = text => JAPANESE_ONLY ? both(text) : text;
   const translatePage = main => {
-    if (!page.words) return;
-    main.querySelectorAll("h2,h3,p,figcaption,summary,small,li,.eq>div").forEach(element => {
+    if (!page.words && !JAPANESE_ONLY) return;
+    main.querySelectorAll(`h2,h3,p,figcaption,summary,small,li,.eq>div${JAPANESE_ONLY ? ",th,td,dt,dd" : ""}`).forEach(element => {
       const english = element.innerHTML.trim();
       if (english) element.innerHTML = both(english);
     });
@@ -51,8 +56,9 @@ window.Lang = (() => {
   const read = () => { try { return localStorage.getItem(KEY) || "ja"; } catch { return "ja"; } };
   const set = language => {
     root.dataset.lang = root.lang = language;
+    if (JAPANESE_ONLY) return;
     try { localStorage.setItem(KEY, language); } catch { /* storage may be blocked; the choice then lasts until reload */ }
   };
-  set(read());
-  return { use, both, pair, svg, translatePage, toggle: () => set(root.dataset.lang === "ja" ? "en" : "ja") };
+  set(JAPANESE_ONLY ? "ja" : read());
+  return { use, both, pair, svg, native, translatePage, japaneseOnly: JAPANESE_ONLY, toggle: () => set(JAPANESE_ONLY || root.dataset.lang === "en" ? "ja" : "en") };
 })();
