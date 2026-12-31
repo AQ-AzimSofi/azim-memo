@@ -7,13 +7,14 @@ const leaveTasks = [];
 const report = message => { document.documentElement.dataset.error = (document.documentElement.dataset.error || "") + message + " | "; };
 addEventListener("error", event => report(event.message || "resource failed"));
 
-const DONE_KEY = "qm-course-done";
+const DONE_KEY = `${SUBJECT.storageKey}-done`;
 const readDone = () => { try { return JSON.parse(localStorage.getItem(DONE_KEY)) || []; } catch { return []; } };
 const writeDone = ids => { try { localStorage.setItem(DONE_KEY, JSON.stringify(ids)); } catch { /* storage may be blocked; the tick is a convenience */ } };
 
 const named = lesson => lesson.id.endsWith("-0") ? Lang.pair(`${lesson.number} ${lesson.title}`, `${lesson.number} この章の物語`) : `${lesson.number} ${lesson.title}`;
 const link = lesson => `<a href="#${lesson.id}" data-id="${lesson.id}">${named(lesson)}</a>`;
 nav.innerHTML = OUTLINE.map(chapter => `<details><summary>${chapter.title}</summary>${chapter.lessons.map(link).join("")}</details>`).join("");
+document.title = document.getElementById("title").textContent = SUBJECT.title;
 menu.innerHTML = Lang.both("Contents");
 document.getElementById("lang").onclick = Lang.toggle;
 menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
@@ -39,7 +40,7 @@ const load = id => lessons[id] ? Promise.resolve() : new Promise((resolve, rejec
 
 const home = () => {
   const done = readDone();
-  main.innerHTML = `<h1>The whole book, one equation at a time</h1><p class="lead">Each lesson reads the key equations symbol by symbol, derives them, and says what they mean in the physical world. Start with the foundations: they cover the maths and physics that the book assumes.</p><p>${done.length} of ${flat.length} lessons ticked.</p>`
+  main.innerHTML = `<h1>${SUBJECT.homeHeading}</h1><p class="lead">${SUBJECT.homeLead}</p><p>${done.length} of ${flat.length} lessons ticked.</p>`
     + OUTLINE.map(chapter => `<h2>${chapter.title}</h2><p>${chapter.about}</p><p>${chapter.lessons.map(link).join("<br>")}</p>`).join("");
 };
 

@@ -6,9 +6,9 @@
 # Private study notes
 /CLAUDE.md
 /progress.md
-/course/RESUME.md
+/RESUME.md
 
 # Temporary pages of the checker, and writing-tool records
-/course/_*.html
+/subjects/*/_*.html
 .yomiyasu/
 __pycache__/

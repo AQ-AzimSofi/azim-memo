@@ -1,5 +1,4 @@
 * text=auto eol=lf
 *.woff2 binary
-course/lessons/*.js linguist-generated=true
-course/vendor/** linguist-vendored=true
-tools/vendor/** linguist-vendored=true
+subjects/*/lessons/*.js linguist-generated=true
+engine/vendor/** linguist-vendored=true

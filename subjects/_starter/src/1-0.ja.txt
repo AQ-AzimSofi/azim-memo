@@ -1,0 +1,34 @@
+= Press <strong>Next</strong>. When a scene asks you something, guess first.
+<strong>次へ</strong>を押すと絵が動きます。クイズが出たら、先に自分で考えてみてください。
+= 1. How far does paper go?
+1. 紙はどこまで届く？
+= 42 folds
+42回折る
+= "Start with one sheet, and double it 42 times."
+「1枚から始めて、42回、2倍にする。」
+= A folded sheet of paper grows until it passes the Moon
+折った紙が厚くなり、月を越える
+= Fold a sheet of paper. Each fold doubles its thickness.
+紙を折ります。1回折るたびに、厚さは2倍になります。
+= Quiz: how many folds until it reaches the Moon?
+ここでクイズです。何回折ったら、月に届くでしょうか。
+= <strong>42.</strong> At 41 it is a little over half way.
+<strong>42回です。</strong>41回では、まだ半分を少し過ぎたところです。
+= Earth
+地球
+= Moon
+月
+= add one sheet each time
+1枚ずつ足す
+= double each time
+毎回2倍にする
+= What would we expect?
+普通はどう考える？
+= Each fold adds a little, so the Moon needs countless folds.
+1回で少ししか厚くならないので、月までは数えきれないほど折ることになりそうです。
+= What really happens?
+実際は？
+= Each fold adds as much as everything before it.
+1回折るだけで、それまでの厚さと同じ分が増えます。
+= the last fold alone covers half of the distance.
+最後の1回だけで、距離の半分くらいを進みます。

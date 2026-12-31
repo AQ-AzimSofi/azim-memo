@@ -1,4 +1,4 @@
-// Check a built story page: node tools/check_story.mjs 1-0 [--shot folder]
+// Check a built story page: node tools/check.mjs <subject> 1-0 [--shot folder]
 import { readFileSync, writeFileSync, unlinkSync, mkdtempSync, rmSync, mkdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -6,7 +6,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const [id, , shotFolder] = process.argv.slice(2);
+const [subject, id, , shotFolder] = process.argv.slice(2);
+const home = path.join(root, "subjects", subject);
 const browser = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const CELLS_PER_SHEET = 12;
 
@@ -78,14 +79,14 @@ const sheetPage = perSheet => {
   };
 };
 
-const pages = { movement: path.join(root, `course/_check-${id}.html`), sheet: path.join(root, `course/_sheet-${id}.html`) };
-const shell = readFileSync(path.join(root, "course/index.html"), "utf-8");
+const pages = { movement: path.join(home, `_check-${id}.html`), sheet: path.join(home, `_sheet-${id}.html`) };
+const shell = readFileSync(path.join(home, "index.html"), "utf-8");
 writeFileSync(pages.movement, shell.replace("</body>", `<script>(${movementTest})()</script></body>`));
-writeFileSync(pages.sheet, `<!DOCTYPE html><html><meta charset="utf-8"><link rel="stylesheet" href="vendor/literata.css"><link rel="stylesheet" href="style.css"><body style="font-size:15px"><div id="grid" style="display:grid;grid-template-columns:repeat(3,480px);gap:10px;padding:10px"></div><div id="hidden" hidden></div><script src="vendor/katex.min.js"></script><script src="macros.js"></script><script src="lang.js"></script><script src="kit.js"></script><script>(${sheetPage})(${CELLS_PER_SHEET})</script><script src="lessons/${id}.js"></script>`);
+writeFileSync(pages.sheet, `<!DOCTYPE html><html><meta charset="utf-8"><link rel="stylesheet" href="../../engine/style.css"><body style="font-size:15px"><div id="grid" style="display:grid;grid-template-columns:repeat(3,480px);gap:10px;padding:10px"></div><div id="hidden" hidden></div><script src="../../engine/load.js" data-parts="kit"></script><script>(${sheetPage})(${CELLS_PER_SHEET})</script><script src="lessons/${id}.js"></script>`);
 
 const chrome = (url, options) => new Promise(resolve => {
   const profile = mkdtempSync(path.join(tmpdir(), "qm-")), chunks = [];
-  const child = spawn(browser, ["--headless=new", "--disable-gpu", `--user-data-dir=${profile}`, "--virtual-time-budget=9000", ...options, url]);
+  const child = spawn(browser, ["--headless=new", "--disable-gpu", "--allow-file-access-from-files", `--user-data-dir=${profile}`, "--virtual-time-budget=9000", ...options, url]);
   child.stdout.on("data", chunk => chunks.push(chunk));
   child.on("close", () => {
     try { rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch { /* Chrome may still hold the temp folder */ }

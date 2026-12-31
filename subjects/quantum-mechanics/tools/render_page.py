@@ -1,13 +1,13 @@
 """Render PDF pages to PNG so equations and figures can be read exactly.
 
-Usage: python tools/render_page.py 31 [32 ...]   (PDF page numbers)
+Usage: python subjects/quantum-mechanics/tools/render_page.py 31 [32 ...]   (PDF page numbers)
 """
 import sys
 from pathlib import Path
 
 import fitz
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 PAGES_DIR = ROOT / "pages"
 
 

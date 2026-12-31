@@ -129,6 +129,7 @@ window.makeKit = (root, onLeave) => {
     const picture = svg(host, 640, height, label);
     const captions = append(host, `<div class="readout captions" aria-live="polite">${steps.map(step => `<p>${Lang.both(step.say)}</p>`).join("")}</div>`);
     steps.flatMap(step => [step, step.whyPicture ?? []].flat()).forEach(({ draw }) => Lang.svg(draw(1)));
+    steps.flatMap(step => step.why ?? []).flat().forEach(Lang.both);
     const scene = { step: 0, frame: 0, whyFrame: 0 };
     const play = step => {
       cancelAnimationFrame(scene.frame);
@@ -181,39 +182,8 @@ window.makeKit = (root, onLeave) => {
     seen.observe(picture);
     onLeave(() => { seen.disconnect(); cancelAnimationFrame(scene.frame); cancelAnimationFrame(scene.whyFrame); });
   };
-  // The visual vocabulary of the story pages. Same thing, same look, in every chapter.
-  // Each function returns svg markup; pictures are 640 wide.
-  const draw = (() => {
-    const RED = "var(--red)", BLUE = "var(--blue)", GOLD = "var(--gold)", INK = "var(--ink)", SOFT = "var(--soft)", LINE = "var(--line)";
-    const part = (t, from, to) => Math.max(0, Math.min(1, (t - from) / (to - from)));
-    const ease = t => t * t * (3 - 2 * t);
-    const blend = (a, b, t) => a + (b - a) * t;
-    const noise = seed => { const v = Math.sin(seed * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-    const words = (x, y, text, colour = INK, size = 16, anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${colour};font-size:${size}px">${text}</text>`;
-    const dot = (x, y, colour, r = 4, opacity = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${colour}" opacity="${opacity}"/>`;
-    const stroke = (d, colour = INK, width = 2, dash = "") => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
-    const box = (x, y, w, h, colour = INK, fill = "none") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${fill}" stroke="${colour}" stroke-width="2"/>`;
-    const fade = (opacity, markup) => `<g opacity="${opacity}">${markup}</g>`;
-    const many = (n, make) => Array.from({ length: n }, (_, i) => make(i)).join("");
-    const rad = degrees => degrees * Math.PI / 180;
-    const COLOUR_OF = { 0: BLUE, 90: RED, "-90": GOLD, 180: SOFT };
-    const pointer = (x, y, degrees) => { const dx = 9 * Math.cos(rad(degrees)), dy = 12 * Math.sin(rad(degrees)); return arrow(x - dx, y + dy, x + dx, y - dy, COLOUR_OF[degrees] ?? INK, 4); };
-    const meter = (x, y, sideways, colour) => box(x - 28, y - 28, 56, 56, colour, "var(--sky)") + (sideways ? arrow(x, y, x + 20, y, INK, 3) + arrow(x, y, x - 20, y, INK, 3) : arrow(x, y, x, y - 20, INK, 3) + arrow(x, y, x, y + 20, INK, 3));
-    const cross = (x, y, w, h) => stroke(`M${x} ${y}L${x + w} ${y + h}M${x} ${y + h}L${x + w} ${y}`, RED, 5);
-    const ring = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${RED}" stroke-width="5"/>`;
-    const ray = (x, y, length, degrees, colour, width = 5) => arrow(x, y, x + length * Math.cos(rad(degrees)), y - length * Math.sin(rad(degrees)), colour, width);
-    const sweep = (x, y, r, degrees, colour, width = 3) => { const c = r * Math.cos(rad(degrees)), d = r * Math.sin(rad(degrees)); return stroke(`M${x - c} ${y + d}L${x + c} ${y - d}`, colour, width); };
-    const twoWay = (x, y, sideways) => sideways ? arrow(x, y, x + 14, y, INK, 3) + arrow(x, y, x - 14, y, INK, 3) : arrow(x, y, x, y - 14, INK, 3) + arrow(x, y, x, y + 14, INK, 3);
-    const gauge = (x, y, sideways, share, colour) => twoWay(x, y, sideways) + `<rect x="${x + 22}" y="${y - 11}" width="${100 * share}" height="22" fill="${colour}"/><rect x="${x + 22}" y="${y - 11}" width="100" height="22" fill="none" stroke="${INK}" stroke-width="2"/>` + words(x + 72, y - 18, `${Math.round(100 * share)}%`, INK, 15);
-    const poles = (x, w) => `<path d="M${x} 40H${x + w}V70L${x + w / 2} 98L${x} 70Z" fill="var(--sky)" stroke="${INK}" stroke-width="2"/>` + box(x, 192, w, 36, INK, "var(--sky)");
-    const barMagnet = (x, y, degrees, size = 60) => {
-      const dx = size * 0.27 * Math.cos(rad(degrees)), dy = size * 0.27 * Math.sin(rad(degrees)), h = size * 0.34;
-      const letter = (at, down, name) => size < 40 ? "" : words(at, down + size * 0.09, name, "#fff", size * 0.26);
-      return `<g transform="translate(${x} ${y}) rotate(${-degrees})"><rect x="0" y="${-h / 2}" width="${size / 2}" height="${h}" fill="#c1121f"/><rect x="${-size / 2}" y="${-h / 2}" width="${size / 2}" height="${h}" fill="#0b4f8a"/></g>` + letter(x + dx, y - dy, "N") + letter(x - dx, y + dy, "S");
-    };
-    const jitter = (i, size) => (noise(i) - 0.5) * size;
-    return { RED, BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, ray, sweep, twoWay, gauge, poles, barMagnet };
-  })();
+  // Every pack in engine/visuals adds its shapes to K.draw. See them all in engine/gallery.html.
+  const draw = VISUALS.reduce((made, pack) => ({ ...made, ...pack.make(made) }), { arrow });
   // Complex numbers are [real, imaginary].
   const c = {
     add: (a, b) => [a[0] + b[0], a[1] + b[1]],
