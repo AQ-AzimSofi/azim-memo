@@ -1,0 +1,311 @@
+<p class="lead">The full wave function of many electrons is too large to store. Density functional theory answers one question: is the plain density of electrons, a single function in ordinary space, enough to get the energy? The answer is yes. The proof fits on half a page. Turning it into a calculation takes one more trick and one approximation, and at the end you run it yourself for helium.</p>
+
+<aside><p>You need: <a href="#5-4">the variational method</a>, <a href="#7-4">the helium estimates</a>, and <a href="#7-5">why many-electron wave functions explode</a>. Everything about "functionals" is explained here.</p></aside>
+
+<h2>The question: can one density replace the wave function?</h2>
+<p>For \(N\) electrons \(\Psi(\vb x_1,\dots,\vb x_N)\) lives in a space of \(3N\) dimensions. The <strong>number density</strong> \(n(\vb x)\) says how many electrons per unit volume you find, on average, near the point \(\vb x\). It lives in three dimensions, whatever \(N\) is. X-ray scattering can measure it.</p>
+<div class="eq"><div>\[ n(\vb x)=N\int\Psi^*(\vb x,\vb x_2,\dots,\vb x_N)\,\Psi(\vb x,\vb x_2,\dots,\vb x_N)\,\dd^3x_2\cdots\dd^3x_N \]</div><small>(7.79), p. 446</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For helium</th></tr>
+<tr><td>\(|\Psi|^2\)</td><td>chance density for all \(N\) positions at once</td><td>a function of 6 numbers</td></tr>
+<tr><td>integral over \(\vb x_2\dots\vb x_N\)</td><td>"I do not care where the others are"</td><td>add over the places of electron 2</td></tr>
+<tr><td>\(N\) in front</td><td>any of the \(N\) electrons may be the one at \(\vb x\), all equal by (7.77)</td><td>2</td></tr>
+<tr><td>\(n(\vb x)\)</td><td>electrons per volume; it adds up to \(N\), (7.80)</td><td>a function of \(r\) only</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Hold one electron at \(\vb x\), let all others be anywhere, add up the chance, and multiply by the number of electrons.</dd>
+<dt>Physically</dt><dd>It is the shape of the electron cloud. All information about who dodges whom has been added away.</dd>
+<dt>Experiment</dt><dd>X-rays scatter from electrons. The pattern from a crystal is turned into a map of \(n(\vb x)\), and molecules are identified from it.</dd>
+<dt>Everyday</dt><dd>A heat map of where people stand in a station. It says how crowded each spot is and nothing about who keeps away from whom.</dd>
+</dl>
+<p>Losing so much and still getting the exact ground-state energy sounds impossible. Start with one particle, where it is easy to see.</p>
+
+<h2>One particle: the energy written with the density alone</h2>
+<p>A <strong>functional</strong> takes a whole function and returns one number. Square brackets mark it. In code it is a function whose argument is an array. The variational method already used one:</p>
+<div class="eq"><div>\[ E[\tilde\psi]\equiv\int\tilde\psi^*\Big[-\frac{\hbar^2}{2m}\nabla^2+V(\vb x)\Big]\tilde\psi\,\dd^3x\ \ge E_0 \]</div><small>(7.66), p. 443</small></div>
+<ol class="derive">
+<li>\[ \int\tilde\psi^*\nabla^2\tilde\psi\,\dd^3x=-\int\nabla\tilde\psi^*\cdot\nabla\tilde\psi\,\dd^3x \]<span>Integration by parts. The edge term lies far away, where a bound state is zero. This is (7.67).</span></li>
+<li>\[ E[\tilde\psi]=\int\Big[\frac{\hbar^2}{2m}|\nabla\tilde\psi|^2+V\,|\tilde\psi|^2\Big]\dd^3x \]<span>Put it in. This is (7.68). Motion energy is now "how steep is \(\tilde\psi\)?".</span></li>
+<li>\[ \tilde\psi=\sqrt{\tilde\rho} \]<span>The lowest state of one particle can be taken real and without sign changes, so the density \(\tilde\rho=\tilde\psi^2\) gives \(\tilde\psi\) back.</span></li>
+<li>\[ \nabla\sqrt{\tilde\rho}=\frac{\nabla\tilde\rho}{2\sqrt{\tilde\rho}}\;\Rightarrow\;\frac{\hbar^2}{2m}\big(\nabla\sqrt{\tilde\rho}\,\big)^2=\frac{\hbar^2}{8m}\frac{(\nabla\tilde\rho)^2}{\tilde\rho} \]<span>Chain rule, then square: \(2^2=4\) goes into the denominator.</span></li>
+</ol>
+<div class="eq"><div>\[ E[\tilde\rho]=\int\Big[\frac{\hbar^2}{8m}\frac{(\nabla\tilde\rho)^2}{\tilde\rho}+V(\vb x)\,\tilde\rho\Big]\dd^3x \]</div><small>(7.69), p. 444</small></div>
+<table>
+<tr><th>Piece</th><th>What it is</th><th>Wants</th></tr>
+<tr><td>\((\nabla\tilde\rho)^2/\tilde\rho\)</td><td>motion energy: steep density costs</td><td>a smooth, wide cloud</td></tr>
+<tr><td>\(V\tilde\rho\)</td><td>potential energy, weighted by where the particle is</td><td>a cloud where \(V\) is low</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Give me the density as a function of place, and I give you the energy. No wave function appears.</dd>
+<dt>Physically</dt><dd>The best density is a balance between the cost of squeezing and the gain of sitting deep.</dd>
+<dt>Experiment</dt><dd>For hydrogen the best density gives exactly −13.6 eV, as it must: this is the old problem in new clothes.</dd>
+<dt>Everyday</dt><dd>A soap film. Of all shapes it could take, it settles on the one with the lowest total energy. "Energy as a number depending on a whole shape" is a functional.</dd>
+</dl>
+
+<figure id="bowl">
+<p class="readout" aria-live="polite"></p>
+<figcaption>One particle in the bowl \(V=\tfrac12m\omega^2x^2\), with the density \(\tilde\rho\propto e^{-ax^2}\) in red and the bowl in blue. (7.69) gives \(E=\tfrac{\hbar^2a}{4m}+\tfrac{m\omega^2}{4a}\). Make the cloud narrow and the motion energy grows. Make it wide and it climbs the walls. The lowest total is exactly \(\tfrac12\hbar\omega\), the true ground-state energy.</figcaption>
+</figure>
+<script>
+const box = K.find("#bowl"), say = box.querySelector(".readout");
+const graph = K.plot(box, { x: [-4, 4], y: [0, 1.1], xlabel: "x, in units of √(ħ/mω)", ylabel: "density", height: 270 });
+const draw = a => {
+  const density = x => Math.sqrt(a / Math.PI) * Math.exp(-a * x * x);
+  graph.clear().line(x => x * x / 8, "var(--blue)", 2).area(density).line(density).text(3.1, 0.7, "bowl", "var(--blue)");
+  say.textContent = `Motion ${(a / 4).toFixed(3)} + potential ${(1 / (4 * a)).toFixed(3)} = ${(a / 4 + 1 / (4 * a)).toFixed(3)} ħω`;
+};
+K.slider(box, { label: "Tightness a (units mω/ħ)", min: 0.2, max: 3, step: 0.05, value: 2.2, format: v => v.toFixed(2) }, draw);
+draw(2.2);
+</script>
+
+<h3>Finding the best density without guessing its shape</h3>
+<p>At the bottom of a valley, a small step in any direction changes the height by nothing to first order. Same here, but a "step" is a small change of the whole function, \(\delta\tilde\rho(\vb x)\). One condition must hold: the density still adds up to 1, (7.72). To keep it, subtract \(\mu\int\tilde\rho\,\dd^3x\) with a number \(\mu\) chosen at the end. This is the method of <strong>Lagrange multipliers</strong>: \(\mu\) is the price of one unit of density.</p>
+<ol class="derive">
+<li>\[ \delta\int\big[\varepsilon(\tilde\rho,\nabla\tilde\rho)-\mu\tilde\rho\big]\dd^3x=0,\qquad\varepsilon=\frac{\hbar^2}{8m}\frac{(\nabla\tilde\rho)^2}{\tilde\rho}+V\tilde\rho \]<span>\(\varepsilon\) is the energy per volume, (7.71). Demand no first-order change.</span></li>
+<li>\[ \int\Big[\pd{\varepsilon}{\tilde\rho}\,\delta\tilde\rho+\sum_{i=x,y,z}\pd{\varepsilon}{\tilde\rho_i}\,\delta\tilde\rho_i-\mu\,\delta\tilde\rho\Big]\dd^3x=0 \]<span>\(\varepsilon\) changes because \(\tilde\rho\) changes and because its slopes \(\tilde\rho_i=\partial\tilde\rho/\partial x_i\) change. This is (7.73).</span></li>
+<li>\[ \int\Big[\pd{\varepsilon}{\tilde\rho}-\sum_i\pd{}{x_i}\pd{\varepsilon}{\tilde\rho_i}-\mu\Big]\delta\tilde\rho\ \dd^3x=0 \]<span>\(\delta\tilde\rho_i=\partial(\delta\tilde\rho)/\partial x_i\). Integrate by parts to move the derivative over.</span></li>
+<li>\[ \pd{\varepsilon}{\tilde\rho}-\sum_i\pd{}{x_i}\pd{\varepsilon}{\tilde\rho_i}=\mu \]<span>This must hold for every small change, also for a bump at any single point. So the bracket is zero everywhere: (7.74).</span></li>
+<li>\[ \pd{\varepsilon}{\tilde\rho}=-\frac{\hbar^2}{8m}\frac{(\nabla\tilde\rho)^2}{\tilde\rho^2}+V,\qquad\sum_i\pd{}{x_i}\pd{\varepsilon}{\tilde\rho_i}=\frac{\hbar^2}{4m}\Big(\frac{\nabla^2\tilde\rho}{\tilde\rho}-\frac{(\nabla\tilde\rho)^2}{\tilde\rho^2}\Big) \]<span>Differentiate \(\varepsilon\). The second uses the quotient rule on \(\tilde\rho_i/\tilde\rho\), as in (7.75).</span></li>
+<li>\[ \frac{\hbar^2}{8m}\frac{(\nabla\tilde\rho)^2}{\tilde\rho}+V\tilde\rho-\frac{\hbar^2}{4m}\nabla^2\tilde\rho=\mu\tilde\rho \]<span>Insert, use \(-\tfrac18+\tfrac14=\tfrac18\), and multiply by \(\tilde\rho\). This is (7.76), the Schrödinger equation in density form.</span></li>
+<li>\[ \int(7.76)\,\dd^3x:\quad E[\tilde\rho]-0=\mu\cdot1 \]<span>The first two terms add up to the energy, the integral of \(\nabla^2\tilde\rho\) is an edge term and vanishes, and the density adds up to 1. So \(\mu=E_0\).</span></li>
+</ol>
+
+<h2>Many particles: the Hohenberg–Kohn theorem</h2>
+<p>Write the Hamiltonian of \(N\) identical particles in three parts:</p>
+<div class="eq"><div>\[ \begin{aligned}H&amp;=\sum_i\frac{\vb p_i^2}{2m}+\frac12\sum_i\sum_{j\ne i}V_{\text{pair}}(|\vb x_i-\vb x_j|)+\sum_iV_{\text{ext}}(\vb x_i)\\&amp;\equiv T+U_{\text{pair}}+U_{\text{ext}}\end{aligned} \]</div><small>(7.81), p. 446</small></div>
+<p>\(T\) and \(U_{\text{pair}}\) are the same for every collection of electrons in the world. What makes helium helium and copper copper is only \(V_{\text{ext}}\), the pull of the nuclei. That part of the energy needs only the density:</p>
+<div class="eq"><div>\[ \mel{\Psi}{U_{\text{ext}}}{\Psi}=\int V_{\text{ext}}(\vb x)\,n(\vb x)\,\dd^3x \]</div><small>(7.83), p. 446</small></div>
+<p>This is "potential at a place, times number of electrons there, added over all places". The hard question is the rest, \(T+U_{\text{pair}}\). The claim is that the ground-state density fixes it too.</p>
+
+<h3>The proof: two different sources cannot have the same density</h3>
+<p>Suppose two different external potentials, \(V_{\text{ext}}\) and \(V'_{\text{ext}}\), had different ground states \(\Psi\) and \(\Psi'\) but the same density \(n(\vb x)\).</p>
+<ol class="derive">
+<li>\[ \mel{\Psi'}{H}{\Psi'}&gt;\mel{\Psi}{H}{\Psi} \]<span>\(\Psi\) is the ground state of \(H\). Any other state has a higher average energy. This is (7.84), and it assumes there is only one ground state.</span></li>
+<li>\[ \mel{\Psi'}{T+U_{\text{pair}}}{\Psi'}+\!\int\!V_{\text{ext}}\,n\,\dd^3x&gt;\mel{\Psi}{T+U_{\text{pair}}}{\Psi}+\!\int\!V_{\text{ext}}\,n\,\dd^3x \]<span>Split \(H\). The external parts are given by (7.83), with the same \(n\) on both sides.</span></li>
+<li>\[ \mel{\Psi'}{T+U_{\text{pair}}}{\Psi'}&gt;\mel{\Psi}{T+U_{\text{pair}}}{\Psi} \]<span>Cancel the equal integrals. This is (7.85).</span></li>
+<li>\[ \mel{\Psi}{T+U_{\text{pair}}}{\Psi}&gt;\mel{\Psi'}{T+U_{\text{pair}}}{\Psi'} \]<span>Now start from \(H'\), whose ground state is \(\Psi'\), and use \(\Psi\) as the outsider. The same three steps give the opposite inequality.</span></li>
+<li>\[ \text{A}&gt;\text{B and B}&gt;\text{A}:\ \text{impossible} \]<span>So the assumption was false. One density belongs to one ground state.</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}E[n]&amp;=\int V_{\text{ext}}(\vb x)\,n(\vb x)\,\dd^3x+F[n]\\F[n]&amp;\equiv\mel{\Psi}{(T+U_{\text{pair}})}{\Psi}\end{aligned} \]</div><small>(7.86), (7.87), p. 447</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(V_{\text{ext}}\)</td><td>the only input that says which atom, molecule or crystal this is</td></tr>
+<tr><td>\(F[n]\)</td><td>one universal functional, the same for all electron systems: motion plus mutual repulsion</td></tr>
+<tr><td>\(E[n]\)</td><td>the ground-state energy as a functional of the density</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The ground-state energy depends on the density alone. There is one master recipe \(F\) that works for every material.</dd>
+<dt>Physically</dt><dd>In the ground state the shape of the cloud already encodes how the electrons move and avoid each other, because no other arrangement could have that shape.</dd>
+<dt>Experiment</dt><dd>It is a theorem, so there is nothing to measure. Hohenberg and Kohn published it in 1964. Kohn shared the 1998 Nobel Prize in Chemistry.</dd>
+<dt>Everyday</dt><dd>A footprint can be enough to identify the shoe if no two shoes leave the same print. The proof shows that no two share a print. It does not hand you the catalogue, and here the picture is exact: nobody knows \(F[n]\) in closed form.</dd>
+</dl>
+
+<h2>The Kohn–Sham trick: pretend the electrons are independent</h2>
+<p>Guessing \(F[n]\) directly works badly, mostly because motion energy is hard to read off a density when there are many electrons. Kohn and Sham (1965) went round it. Invent \(N\) electrons that do <em>not</em> repel each other but have exactly the same density as the real ones. Independent electrons are easy: one Schrödinger equation each.</p>
+<div class="eq"><div>\[ -\frac{\hbar^2}{2m}\nabla^2\phi_j(\vb x)+V_{\text{KS}}(\vb x)\,\phi_j(\vb x)=\varepsilon_j\,\phi_j(\vb x) \]</div><small>(7.90), p. 448</small></div>
+<div class="eq"><div>\[ n(\vb x)=\sum_{j=1}^N|\phi_j(\vb x)|^2 \]</div><small>(7.89), p. 448</small></div>
+<p>Their motion energy \(T_{\text{KS}}\) is easy to compute from the \(\phi_j\). It is close to the true one. So split \(F\) into large known pieces and a small unknown one:</p>
+<div class="eq"><div>\[ \begin{aligned}F[n]&amp;=T_{\text{KS}}[n]+U_{ee}[n]+U_{\text{xc}}[n]\\U_{ee}[n]&amp;=\frac{e^2}2\iint\frac{n(\vb x)\,n(\vb x')}{|\vb x-\vb x'|}\,\dd^3x\,\dd^3x'\end{aligned} \]</div><small>(7.93b), (7.94), pp. 448, 449</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Helium (hartree)</th></tr>
+<tr><td>\(\phi_j,\ \varepsilon_j\)</td><td>orbitals and levels of the invented electrons</td><td>one orbital, used twice</td></tr>
+<tr><td>\(V_{\text{KS}}\)</td><td>the potential that gives the invented electrons the right density</td><td></td></tr>
+<tr><td>\(T_{\text{KS}}\)</td><td>their motion energy, (7.92)</td><td>+2.70</td></tr>
+<tr><td>\(U_{ee}\)</td><td>repulsion of the cloud with itself, as classical charge. The ½ avoids counting each pair twice</td><td>+2.03</td></tr>
+<tr><td>\(U_{\text{xc}}\)</td><td><strong>exchange-correlation energy</strong>: everything that is left</td><td>−1.06</td></tr>
+</table>
+<p>(One hartree is \(e^2/a_0=27.2\) eV. The book calls the classical repulsion \(U_{\text{lr}}\), "long range", in general and \(U_{ee}\) for electrons.)</p>
+<p>What hides in \(U_{\text{xc}}\)? Three corrections. In \(U_{ee}\) each electron also repels itself, which is nonsense and must be taken out. Electrons of equal spin keep apart, the exchange hole of <a href="#7-3">section 7.3</a>. And all electrons dodge each other because they repel, called <strong>correlation</strong>. All three lower the energy, so \(U_{\text{xc}}\) is negative.</p>
+
+<h3>Which potential do the invented electrons need?</h3>
+<p>The <strong>functional derivative</strong> \(\delta E/\delta n(\vb x)\) is the change of the number \(E\) when you add a tiny bit of density at the point \(\vb x\), per bit added. It is one partial derivative for each point of space. If \(n\) is an array, it is the gradient.</p>
+<ol class="derive">
+<li>\[ \delta\Big[\int V_{\text{ext}}n\,\dd^3x+T_{\text{KS}}+U_{ee}+U_{\text{xc}}-\mu\int n\,\dd^3x\Big]=0 \]<span>The true density gives the lowest energy, with the number of electrons held fixed. This is (7.95).</span></li>
+<li>\[ \delta U_{ee}=\frac{e^2}2\iint\frac{\delta n(\vb x)\,n(\vb x')+n(\vb x)\,\delta n(\vb x')}{|\vb x-\vb x'|}=e^2\!\int\!\Big[\int\!\frac{n(\vb x')}{|\vb x-\vb x'|}\dd^3x'\Big]\delta n(\vb x)\,\dd^3x \]<span>Product rule. The two terms are equal after renaming \(\vb x\leftrightarrow\vb x'\), so the ½ goes. This is (7.96).</span></li>
+<li>\[ \mu=\frac{\delta T_{\text{KS}}}{\delta n}+V_{\text{ext}}(\vb x)+e^2\!\int\!\frac{n(\vb x')}{|\vb x-\vb x'|}\dd^3x'+\frac{\delta U_{\text{xc}}}{\delta n} \]<span>As before, the factor in front of \(\delta n(\vb x)\) must vanish at every point. This is (7.97). \(\mu\) is the <strong>chemical potential</strong>: the cost of adding electron density, equal everywhere.</span></li>
+<li>\[ \mu=\frac{\delta T_{\text{KS}}}{\delta n}+V_{\text{KS}}(\vb x) \]<span>For the invented electrons the energy is only \(T_{\text{KS}}+\int V_{\text{KS}}n\). The same steps give (7.98).</span></li>
+</ol>
+<div class="eq"><div>\[ V_{\text{KS}}(\vb x)=V_{\text{ext}}(\vb x)+e^2\!\int\!\dd^3x'\,\frac{n(\vb x')}{|\vb x-\vb x'|}+\frac{\delta U_{\text{xc}}[n]}{\delta n} \]</div><small>(7.99), p. 449</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Compare steps 3 and 4. The invented electrons must feel the nuclei, plus the electric push of the whole cloud, plus a correction for exchange and correlation.</dd>
+<dt>Physically</dt><dd>Each electron moves alone in the average field of all. The many-body problem has become \(N\) one-body problems.</dd>
+<dt>Experiment</dt><dd>Bond lengths and crystal spacings from such calculations usually agree with measurement to a few percent or better.</dd>
+<dt>Everyday</dt><dd>Drivers who check a traffic map instead of each other. Everyone reacts to the average, and everyone together makes the average. That circle is the next step.</dd>
+</dl>
+<aside><p><strong>The levels \(\varepsilon_j\) do not add up to the energy.</strong> Page 448 speaks of \(\sum\varepsilon_j\) "to the extent that" it approximates the true energy. It is not a good approximation here: each \(\varepsilon_j\) contains the repulsion from the whole cloud, so the sum counts every pair twice. For helium \(2\varepsilon_1\approx-1.2\) hartree, while the energy is \(-2.9\). Always use (7.100).</p></aside>
+
+<h2>The circle, and how to walk it</h2>
+<p>To find \(n\) you need the \(\phi_j\). To find the \(\phi_j\) you need \(V_{\text{KS}}\). To build \(V_{\text{KS}}\) you need \(n\). So guess and repeat until nothing changes. The result is called <strong>self-consistent</strong>.</p>
+<ol>
+<li>Guess a density.</li>
+<li>Build \(V_{\text{KS}}\) from it with (7.99).</li>
+<li>Solve (7.90) and fill the lowest orbitals, two electrons each, as exclusion demands.</li>
+<li>Get the new density from (7.89). If it moved, go to step 2.</li>
+<li>Compute the energy:</li>
+</ol>
+<div class="eq"><div>\[ E[n]=\int V_{\text{ext}}(\vb x)\,n(\vb x)\,\dd^3x+T_{\text{KS}}[n]+U_{ee}[n]+U_{\text{xc}}[n] \]</div><small>(7.100), p. 450</small></div>
+
+<h2>The one real approximation: \(U_{\text{xc}}\)</h2>
+<p>So far everything is exact. Now a model is needed. Two families, p. 450 and 451:</p>
+<div class="eq"><div>\[ U_{\text{xc}}^{\text{LDA}}[n]=\int\dd^3x\,n(\vb x)\,\varepsilon(n),\qquad U_{\text{xc}}^{\text{GGA}}[n]=\int\dd^3x\,f(n,\nabla n) \]</div><small>(7.101a), (7.101b)</small></div>
+<table>
+<tr><th>Name</th><th>Idea</th></tr>
+<tr><td><strong>LDA</strong>, local density approximation</td><td>treat each small volume as a piece of a uniform electron gas with the density found there</td></tr>
+<tr><td><strong>GGA</strong>, generalized gradient approximation</td><td>also use how fast the density changes there</td></tr>
+</table>
+<p>For helium the book uses a local form made for two-electron systems (Sun and others, 2016), in atomic units:</p>
+<div class="eq"><div>\[ \begin{aligned}\varepsilon_{\text x}(n)&amp;=-1.174\cdot\frac3{4\pi}\,(3\pi^2n)^{1/3}\\\varepsilon_{\text c}(n)&amp;=-\frac{0.0233504}{1+0.1018\,r_s^{1/2}+0.102582\,r_s}\\r_s&amp;=\Big(\frac{4\pi n}3\Big)^{-1/3}\end{aligned} \]</div><small>(7.106), p. 452, sign corrected</small></div>
+<p>\(r_s\) is the radius of a ball that holds one electron at this density. Dense means small \(r_s\) and a larger correction.</p>
+<aside><p><strong>A misprint in the book.</strong> Page 452 prints \(\varepsilon_{\text c}\) with two minus signs, which would make it positive. Correlation must lower the energy. The calculation below settles it: with one minus sign the book's Table 7.1 comes out. With two, the energy ends near −76.8 eV and does not match the table.</p></aside>
+
+<h2>Helium, from a bad guess to the answer</h2>
+<p>In atomic units (\(\hbar=e=m=1\), length in \(a_0\), energy in hartree) the nucleus gives \(V_{\text{ext}}=-Z/r\) with \(Z=2\). The book starts from a cloud that is twice too wide on purpose:</p>
+<div class="eq"><div>\[ n^{(0)}(r)=\frac{Z_{\text{eff}}^3}{4\pi}\,e^{-Z_{\text{eff}}r},\qquad Z_{\text{eff}}=2-\tfrac5{16} \]</div><small>(7.104), p. 451</small></div>
+<p>For a round cloud the electric push needs only the larger of the two distances, as in <a href="#7-4">section 7.4</a>. The book writes that as (7.105). The two electrons form a spin singlet, so both use the lowest orbital: \(\Psi=\phi_0(\vb x_1)\phi_0(\vb x_2)\), (7.107), and \(n=2|\phi_0|^2\).</p>
+
+<figure id="loop">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Your browser runs the calculation of section 7.6.5, with the same three basis functions as the book. The curve is \(r^2n(r)\): how much electron there is at distance \(r\). The gold dashes are the density that went into the last round, the red curve is what came out. Press "One round" until they agree. Try a very bad start: it still finds the same answer. Then switch off \(U_{\text{xc}}\), so that each electron repels itself, and see how wrong the energy becomes. (Without \(U_{\text{xc}}\) the plain loop swings back and forth for ever. The picture then feeds back 30% new and 70% old density, which is what real programs do too. It needs about 15 rounds.)</figcaption>
+</figure>
+<script>
+const box = K.find("#loop"), say = box.querySelector(".readout");
+const graph = K.plot(box, { x: [0, 5], y: [0, 0.2], xlabel: "distance from the nucleus r (Bohr radii)", ylabel: "r² n(r)", height: 310 });
+const Z = 2, q = 2 - 5 / 16, step = 0.01;
+const r = Array.from({ length: 2600 }, (_, i) => (i + 0.5) * step);
+const shapes = [x => 2 * Math.exp(-x), x => (1 - x / 2) * Math.exp(-x / 2) / Math.SQRT2, x => 2 / Math.sqrt(27) * (1 - 2 * x / 3 + 2 * x * x / 27) * Math.exp(-x / 3)];
+const basis = shapes.map(f => r.map(x => q ** 1.5 * f(q * x)));
+const free = [1, 4, 9].map(n => -q * q / 2 / n);
+const integrate = f => r.reduce((sum, _, i) => sum + f(i), 0) * step;
+const xcPer = n => {
+  const rs = (4 * Math.PI * n / 3) ** (-1 / 3);
+  return -1.174 * 3 / (4 * Math.PI) * (3 * Math.PI ** 2 * n) ** (1 / 3) - 0.0233504 / (1 + 0.1018 * Math.sqrt(rs) + 0.102582 * rs);
+};
+const xcPotential = n => n < 1e-25 ? 0 : (1.0001 * xcPer(1.0001 * n) - 0.9999 * xcPer(0.9999 * n)) / 0.0002;
+const pushOf = n => {
+  const inner = n.map((v, i) => 4 * Math.PI * r[i] ** 2 * v * step), outer = n.map((v, i) => 4 * Math.PI * r[i] * v * step);
+  const total = outer.reduce((a, b) => a + b, 0), sums = { inside: 0, passed: 0 };
+  return n.map((_, i) => {
+    const value = (sums.inside + inner[i] / 2) / r[i] + total - sums.passed - outer[i] / 2;
+    sums.inside += inner[i];
+    sums.passed += outer[i];
+    return value;
+  });
+};
+const lowest = H => Array.from({ length: 400 }).reduce(v => {
+  const next = v.map((x, a) => 6 * x - H[a].reduce((s, h, b) => s + h * v[b], 0));
+  const size = Math.hypot(...next);
+  return next.map(x => x / size);
+}, [1, 0, 0]);
+const run = { round: 0, density: [], input: [], before: null, energy: null, xc: true };
+const start = () => {
+  const s = guess.value;
+  Object.assign(run, { round: 0, before: null, energy: null });
+  run.density = run.input = r.map(x => s ** 3 / (4 * Math.PI) * Math.exp(-s * x));
+  draw();
+};
+const oneRound = () => {
+  const push = pushOf(run.input);
+  const felt = r.map((x, i) => (q - Z) / x + push[i] + (run.xc ? xcPotential(run.input[i]) : 0));
+  const H = basis.map((f, a) => basis.map((g, b) => (a === b ? free[a] : 0) + integrate(i => f[i] * felt[i] * g[i] * r[i] ** 2)));
+  const mix = lowest(H);
+  const orbital = r.map((_, i) => mix.reduce((s, c, a) => s + c * basis[a][i], 0));
+  const density = orbital.map(v => v * v / (2 * Math.PI));
+  const newPush = pushOf(density), shell = i => 4 * Math.PI * r[i] ** 2 * density[i];
+  const motion = 2 * (mix.reduce((s, c, a) => s + c * c * free[a], 0) + integrate(i => q / r[i] * orbital[i] ** 2 * r[i] ** 2));
+  const energy = integrate(i => shell(i) * (-Z / r[i] + newPush[i] / 2 + (run.xc ? xcPer(density[i]) : 0))) + motion;
+  // Without exchange-correlation the plain loop swings for ever, so feed back an average.
+  const input = run.xc ? density : density.map((v, i) => 0.3 * v + 0.7 * run.input[i]);
+  Object.assign(run, { before: run.input, density, input, energy: energy * 27.2114, round: run.round + 1 });
+  draw();
+};
+const curve = density => density.slice(0, 520).map((v, i) => [r[i], r[i] ** 2 * v]);
+const draw = () => {
+  graph.clear();
+  if (run.before) graph.line(curve(run.before), "var(--gold)", 2.5, "7 5");
+  graph.area(curve(run.density)).line(curve(run.density));
+  const words = run.round === 0 ? "Round 0: only a guess." : `Round ${run.round}: energy ${run.energy.toFixed(2)} eV. Measured: −79.01 eV.`;
+  say.textContent = words + (run.xc ? "" : " (without exchange-correlation)");
+};
+K.button(box, "One round", oneRound);
+K.button(box, "Start again", () => start());
+const switchXc = K.button(box, "U_xc is on", () => {
+  run.xc = !run.xc;
+  switchXc.textContent = run.xc ? "U_xc is on" : "U_xc is off";
+  start();
+});
+const guess = K.slider(box, { label: "Starting cloud, exponent", min: 0.6, max: 6, step: 0.0375, value: 1.6875, format: v => v.toFixed(2) + (v < 3 ? " (too wide)" : v > 3.8 ? " (too tight)" : " (good)") }, () => start());
+start();
+</script>
+
+<h2>The same calculation in numpy</h2>
+<p>The three basis states are the \(1s,2s,3s\) states of a one-electron atom with charge \(q=Z_{\text{eff}}\). For them \((-\tfrac12\nabla^2-q/r)R_a=-\tfrac{q^2}{2a^2}R_a\). So the matrix of (7.102) is \(-q^2/2a^2\) on the diagonal, plus the averages of \(V_{\text{KS}}+q/r\).</p>
+<pre class="py">import numpy as np
+Z, q = 2, 2 - 5/16
+r = np.linspace(1e-4, 40, 80001); h = r[1] - r[0]
+integral = lambda f: h * (f.sum() - (f[0] + f[-1]) / 2)
+running = lambda f: np.concatenate([[0], np.cumsum((f[1:] + f[:-1]) / 2)]) * h
+shell = 4 * np.pi * r**2
+x = q * r
+R = q**1.5 * np.array([2 * np.exp(-x),
+                       (1 - x/2) * np.exp(-x/2) / np.sqrt(2),
+                       2/np.sqrt(27) * (1 - 2*x/3 + 2*x**2/27) * np.exp(-x/3)])
+free = -q**2 / 2 / np.array([1, 4, 9])
+
+def push(n):                                  # integral of n(x')/|x-x'|
+    outside = running(shell / r * n)
+    return running(shell * n) / r + outside[-1] - outside
+
+def e_xc(n):                                  # (7.106)
+    rs = (4 * np.pi * n / 3)**(-1/3)
+    exchange = -1.174 * 3 / (4*np.pi) * (3 * np.pi**2 * n)**(1/3)
+    return exchange - 0.0233504 / (1 + 0.1018 * np.sqrt(rs) + 0.102582 * rs)
+
+def v_xc(n, d=1e-5):                          # derivative of n * e_xc(n)
+    return ((1+d) * e_xc(n*(1+d)) - (1-d) * e_xc(n*(1-d))) / (2*d)
+
+n = q**3 / (4*np.pi) * np.exp(-q * r)         # the bad guess (7.104)
+print("round  U_ext    T_KS     U_ee     U_xc     E (eV)")
+for k in range(1, 7):
+    V = (q - Z) / r + push(n) + v_xc(n)       # V_KS + q/r
+    H = np.diag(free) + np.array([[integral(a * V * b * r**2) for b in R] for a in R])
+    levels, modes = np.linalg.eigh(H)
+    c = modes[:, 0] * np.sign(modes[0, 0])
+    if k == 1: print("first orbital:", np.round(c, 3))
+    phi = c @ R                               # radial part, normalised with r^2
+    n = 2 * phi**2 / (4 * np.pi)
+    parts = [integral(-Z / r * n * shell),
+             2 * (c**2 @ free + integral(q / r * phi**2 * r**2)),
+             integral(push(n) * n * shell) / 2,
+             integral(e_xc(n) * n * shell)]
+    print(k, "   ", " ".join(f"{p:8.3f}" for p in parts), f" {sum(parts) * 27.2114:.2f}")
+print("2 * level:", round(2 * levels[0], 2))</pre>
+<pre class="out">round  U_ext    T_KS     U_ee     U_xc     E (eV)
+first orbital: [0.999 0.048 0.025]
+1       -6.909    2.988    2.176   -1.132  -78.28
+2       -6.485    2.636    1.996   -1.046  -78.85
+3       -6.566    2.698    2.031   -1.062  -78.87
+4       -6.549    2.686    2.024   -1.059  -78.87
+5       -6.553    2.688    2.025   -1.059  -78.87
+6       -6.552    2.688    2.025   -1.059  -78.87
+2 * level: -1.22</pre>
+<p>The book's Table 7.1 (p. 453) has −78.2649, −78.8379 and −78.8478 eV for the first three rounds, and its first orbital (7.108) is 0.99851, 0.04831, 0.02519. Our numbers agree to about 0.02 eV. We did not find the source of the small difference. It may be the integration method.</p>
+<table>
+<tr><th>Method</th><th>Helium energy (eV)</th></tr>
+<tr><td>First-order perturbation, (7.47)</td><td>−74.8</td></tr>
+<tr><td>Variational with \(Z_{\text{eff}}\), (7.52)</td><td>−77.5</td></tr>
+<tr><td>Kohn–Sham, converged here</td><td>−78.87</td></tr>
+<tr><td>Measured, (7.48)</td><td>−79.005</td></tr>
+</table>
+<p>Two honest remarks. First, \(U_{\text{xc}}\) is about 40% of the total here, so helium leans heavily on the model. The book says so on p. 453. Second, more rounds do not bring you to −79.005. They bring you to the best answer of this model with this basis. A better model is needed to go further, and no one knows how to improve it step by step with certainty. That is the weak spot of the method.</p>
+<p>What makes it worth it is the cost. The work grows roughly like \(N^3\) with the number of electrons, where the full wave function grows exponentially. So the same loop runs for hundreds of atoms. It is used every day to screen battery materials, catalysts and new crystals before anyone makes them.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Show that \(\tilde\rho=\sqrt{a/\pi}\,e^{-ax^2}\) solves (7.76) for the bowl \(V=\tfrac12m\omega^2x^2\), and find \(a\) and \(\mu\).</summary><p>\(\tilde\rho'=-2ax\tilde\rho\) and \(\tilde\rho''=(4a^2x^2-2a)\tilde\rho\). Put them in and divide by \(\tilde\rho\): \(\frac{\hbar^2}{8m}4a^2x^2+\tfrac12m\omega^2x^2-\frac{\hbar^2}{4m}(4a^2x^2-2a)=\mu\). The \(x^2\) terms: \(-\frac{\hbar^2a^2}{2m}+\tfrac12m\omega^2=0\), so \(a=m\omega/\hbar\). The constants: \(\mu=\frac{\hbar^2a}{2m}=\tfrac12\hbar\omega\), the ground-state energy.</p></details>
+<details class="ex"><summary>Compute the functional derivative of \(U[n]=C\int n^{4/3}\,\dd^3x\). What does it say about the exchange term in (7.106)?</summary><p>Change \(n\) to \(n+\delta n\): \((n+\delta n)^{4/3}\approx n^{4/3}+\tfrac43n^{1/3}\delta n\). So \(\delta U/\delta n=\tfrac43C\,n^{1/3}\). The exchange energy is \(\int n\,\varepsilon_{\text x}\) with \(\varepsilon_{\text x}\propto n^{1/3}\), exactly this form. Its potential is \(\tfrac43\varepsilon_{\text x}(n)\).</p></details>
+<details class="ex"><summary>For a one-electron atom, what should \(U_{ee}+U_{\text{xc}}\) be?</summary><p>Zero. There is no other electron to repel. But \(U_{ee}[n]\) is not zero, because the cloud repels itself in the formula. So the exact \(U_{\text{xc}}\) must be \(-U_{ee}\). Simple local models cancel only most of it. This is called the self-interaction error.</p></details>
+<details class="ex"><summary>Where exactly does the Hohenberg–Kohn proof use that both states have the same density?</summary><p>In step 2. The external energy depends on the state only through \(n\), so equal densities make the two integrals equal and they cancel. With different densities they would not cancel, and the two inequalities would not contradict each other.</p></details>
+<details class="ex"><summary>Two possible crystal structures differ by 0.001 hartree per atom. Is that small enough to ignore?</summary><p>No. 0.001 hartree is 0.027 eV. Heat at room temperature has the scale \(k_BT\approx0.025\) eV. Differences of this size decide which structure or which reaction wins. That is why the quality of \(U_{\text{xc}}\) matters so much.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: why can a map of how crowded each spot is contain the energy of the whole crowd? And what does "self-consistent" mean in the calculation that follows?</p>
+<p class="where">Book problems to try next: 7.12 (the bowl in density form, worked above and good to redo alone), 7.13 (checking the density formula) and 7.14 (the helium calculation), page 477.</p>
