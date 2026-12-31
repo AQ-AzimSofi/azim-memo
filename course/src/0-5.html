@@ -1,0 +1,195 @@
+<p class="lead">Quantum mechanics predicts chances, so its results are averages and spreads over many repeats. The average tells you where the results centre, the standard deviation tells you how far they scatter, and for a position the chance becomes a density: chance per metre.</p>
+
+<aside><p>You need: sums from <a href="#0-1">lesson 0.1</a> and the idea that an integral adds up value × width. No earlier statistics.</p></aside>
+
+<h2>A chance is a fraction in the long run</h2>
+<p>Prepare the same thing \(N\) times and measure it each time. If result \(a'\) came up \(N_{a'}\) times, the fraction \(N_{a'}/N\) settles down as \(N\) grows. The number it settles to is the <strong>probability</strong> \(P(a')\). A collection of identically prepared systems is what the book calls an <strong>ensemble</strong>.</p>
+<p>Three rules follow from counting:</p>
+<table>
+<tr><th>Rule</th><th>Equation</th><th>Why</th></tr>
+<tr><td>something happens</td><td>\(\sum_{a'}P(a')=1\)</td><td>the counts add up to \(N\)</td></tr>
+<tr><td>either of two exclusive results</td><td>\(P(a'\ \text{or}\ a'')=P(a')+P(a'')\)</td><td>the counts add</td></tr>
+<tr><td>both of two independent things</td><td>\(P(a\ \text{and}\ b)=P(a)\,P(b)\)</td><td>take the fraction \(P(b)\) of the fraction \(P(a)\)</td></tr>
+</table>
+<p>The word <strong>independent</strong> means that knowing one result does not change the chances for the other. When it does change them, the third rule becomes \(P(a\ \text{and}\ b)=P(a)\,P(b|a)\), where \(P(b|a)\) is read "the chance of b given a".</p>
+<aside><p>One rule of everyday probability fails in quantum mechanics. If a result can be reached by two routes and nothing records which was taken, you must not add the chances of the routes. You add amplitudes, as in <a href="#0-2">lesson 0.2</a>. All the rules on this page still hold for the final results.</p></aside>
+
+<h2>The expected value is a weighted average</h2>
+<div class="eq"><div>\[ \avg A=\sum_{a'}a'\,P(a') \]</div><small>used in 1.4, (1.99)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>One roll of a die</th></tr>
+<tr><td>\(a'\)</td><td>a possible result, a number</td><td>1, 2, 3, 4, 5, 6</td></tr>
+<tr><td>\(P(a')\)</td><td>its chance</td><td>\(\tfrac16\) each</td></tr>
+<tr><td>\(\avg A\)</td><td>the average over very many repeats</td><td>\(\tfrac{1+2+3+4+5+6}6=3.5\)</td></tr>
+</table>
+<ol class="derive">
+<li>\[ \text{average}=\frac1N\big(\text{result}_1+\text{result}_2+\dots+\text{result}_N\big) \]<span>The ordinary average of all the readings you wrote down.</span></li>
+<li>\[ =\frac1N\sum_{a'}a'\,N_{a'} \]<span>Sort the list: the value \(a'\) appears \(N_{a'}\) times.</span></li>
+<li>\[ =\sum_{a'}a'\,\frac{N_{a'}}N\ \longrightarrow\ \sum_{a'}a'\,P(a') \]<span>For large \(N\) each fraction becomes the probability.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Multiply each possible result by its chance and add.</dd>
+<dt>Physically</dt><dd>It is what the average of a long run of measurements comes to. The book calls it the <strong>expectation value</strong>.</dd>
+<dt>Experiment</dt><dd>Count 640 atoms up and 360 down out of 1000. The average spin along z is \(\tfrac\hbar2(0.64-0.36)=0.28\,\tfrac\hbar2\), though every single atom read \(+\tfrac\hbar2\) or \(-\tfrac\hbar2\).</dd>
+<dt>Everyday</dt><dd>"1.4 children per family." No family has 1.4 children. "Expected" does not mean that you should expect to see it.</dd>
+</dl>
+<p>The same recipe averages anything computed from the result: \(\avg{f(A)}=\sum_{a'}f(a')P(a')\). It is also linear: \(\avg{A+B}=\avg A+\avg B\) and \(\avg{cA}=c\avg A\), because sums can be split and numbers can be taken out.</p>
+
+<h2>The variance measures scatter</h2>
+<p>Two bus lines both take 10 minutes on average. One always takes between 9 and 11. The other takes 2 or 18. The average does not see the difference. We need a number for the scatter. Averaging the deviation \(A-\avg A\) is useless: pluses and minuses cancel, always to exactly zero. So square it first.</p>
+<div class="eq"><div>\[ \avg{(\Delta A)^2}=\avg{(A-\avg A)^2}=\avg{A^2}-\avg A^2 \]</div><small>used in 1.4, (1.143), (1.144)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For the die</th></tr>
+<tr><td>\(\Delta A=A-\avg A\)</td><td>how far a result is from the average</td><td>\(-2.5\) for a roll of 1</td></tr>
+<tr><td>\(\avg{(\Delta A)^2}\)</td><td>the <strong>variance</strong>, which the book calls <strong>dispersion</strong></td><td>\(\tfrac{91}6-3.5^2=2.92\)</td></tr>
+<tr><td>\(\sigma=\sqrt{\avg{(\Delta A)^2}}\)</td><td>the <strong>standard deviation</strong>: a typical distance from the average</td><td>1.71</td></tr>
+</table>
+<ol class="derive">
+<li>\[ (A-\avg A)^2=A^2-2A\avg A+\avg A^2 \]<span>Multiply out the square. \(\avg A\) is a plain number.</span></li>
+<li>\[ \avg{(\Delta A)^2}=\avg{A^2}-2\avg A\avg A+\avg A^2 \]<span>Average term by term. In the middle term the number \(2\avg A\) comes out, leaving another \(\avg A\).</span></li>
+<li>\[ =\avg{A^2}-\avg A^2 \]<span>Minus two plus one is minus one. "Average of the square minus square of the average." It is never negative, since it is an average of squares.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>The mean squared distance from the mean.</dd>
+<dt>Physically</dt><dd>Zero means that every repeat gives the same reading: the state is an eigenstate of what you measure. Heisenberg's uncertainty relation is a statement about two of these numbers.</dd>
+<dt>Experiment</dt><dd>It is taken from the scatter of the data. It is not a fault of the instrument: with a perfect instrument the scatter of a quantum state remains.</dd>
+<dt>Everyday</dt><dd>The difference between a reliable train and an unreliable one with the same average delay.</dd>
+</dl>
+<aside><p>Notation: in the book \(\Delta A\) is the deviation, an operator, and the spread is \(\sqrt{\avg{(\Delta A)^2}}\). Many texts and people write \(\Delta x\) for the spread itself. Look for the angle brackets.</p></aside>
+
+<h2>More data sharpens the average, slowly</h2>
+<p>Add up \(N\) independent readings, each with variance \(\sigma^2\), and divide by \(N\). How far off is that average, typically?</p>
+<div class="eq"><div>\[ \sigma_{\text{average}}=\frac{\sigma}{\sqrt N} \]</div><small>the reason section 1.4 speaks of ensembles</small></div>
+<ol class="derive">
+<li>\[ S=\Delta_1+\Delta_2+\dots+\Delta_N \]<span>The total deviation of the sum is the sum of the single deviations. Each one has average zero.</span></li>
+<li>\[ \avg{S^2}=\sum_i\avg{\Delta_i^2}+\sum_{i\ne j}\avg{\Delta_i\Delta_j} \]<span>Square a sum: all the squares, plus all the cross products.</span></li>
+<li>\[ \avg{\Delta_i\Delta_j}=\avg{\Delta_i}\avg{\Delta_j}=0 \]<span>For independent readings the chances multiply, so the averages multiply, and each is zero. Hits above and below cancel.</span></li>
+<li>\[ \avg{S^2}=N\sigma^2\quad\Rightarrow\quad\sigma_S=\sqrt N\,\sigma \]<span>So variances add, and the spread of the sum grows only like \(\sqrt N\).</span></li>
+<li>\[ \sigma_{\text{average}}=\frac{\sqrt N\,\sigma}N=\frac\sigma{\sqrt N} \]<span>Divide the sum by \(N\). For ten times better precision you need a hundred times more data.</span></li>
+</ol>
+<p>For a yes/no result with chance \(p\), score 1 for yes and 0 for no. Then \(\avg A=p\) and \(\avg{A^2}=p\), since \(1^2=1\). The variance is \(p-p^2=p(1-p)\). So in \(N\) trials you expect \(Np\) yeses, give or take \(\sqrt{Np(1-p)}\).</p>
+
+<figure id="shots">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Each press fires 1000 atoms at a magnet and plots the running fraction that went up. The gold lines are \(p\pm\sqrt{p(1-p)/N}\), the typical error. No single result can be predicted. The fraction can.</figcaption>
+</figure>
+<script>
+const box = K.find("#shots");
+const picture = K.plot(box, { x: [0, 1000], y: [0, 1], xlabel: "atoms so far", ylabel: "fraction up", height: 300 });
+const say = box.querySelector(".readout");
+const fire = () => {
+  const p = chance.value / 100;
+  const hits = Array.from({ length: 1000 }, () => Math.random() < p ? 1 : 0);
+  const running = hits.reduce((list, hit) => [...list, (list.at(-1) || 0) + hit], []);
+  const edge = sign => n => n < 1 ? NaN : p + sign * Math.sqrt(p * (1 - p) / n);
+  picture.clear().line(edge(1), "var(--gold)", 2).line(edge(-1), "var(--gold)", 2).line(() => p, "var(--soft)", 2, "6 5")
+    .line(running.map((up, i) => [i + 1, up / (i + 1)]), "var(--red)", 2.5).text(1000, Math.min(0.94, p + 0.09), "typical error", "var(--gold)", "end");
+  say.textContent = `After 10: ${running[9]} up. After 1000: ${running[999]} up, expected ${Math.round(1000 * p)} ± ${Math.round(Math.sqrt(1000 * p * (1 - p)))}.`;
+};
+const chance = K.slider(box, { label: "Chance of up", min: 0, max: 100, step: 1, value: 50, format: v => v + "%" }, () => fire());
+K.button(box, "Fire 1000 atoms", () => fire());
+fire();
+</script>
+
+<h2>For a position, the chance becomes a density</h2>
+<p>What is the chance that a particle is at exactly \(x=0.5\) metres? Zero, since there are infinitely many other points. Only a range has a chance. So we use a <strong>probability density</strong> \(\rho(x)\).</p>
+<div class="eq"><div>\[ \begin{gathered}P(\text{between }x\text{ and }x+\dd x)=\rho(x)\,\dd x\\ \int_{-\infty}^{\infty}\rho(x)\,\dd x=1\end{gathered} \]</div><small>used in 1.6, (1.188) to (1.190)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Unit</th></tr>
+<tr><td>\(\dd x\)</td><td>a very narrow slice</td><td>metre</td></tr>
+<tr><td>\(\rho(x)\)</td><td>chance per metre near \(x\). In the book it is \(|\psi(x)|^2\)</td><td>1/metre</td></tr>
+<tr><td>\(\rho(x)\,\dd x\)</td><td>the area of the slice, a chance</td><td>none</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Chance is area under the curve. The total area is one.</dd>
+<dt>Physically</dt><dd>Where \(\rho\) is high, the particle is often found. Because \(\rho\) is per metre, it can be larger than 1.</dd>
+<dt>Experiment</dt><dd>Electrons sent one at a time through a two-path device land as single dots on a screen. After many thousands the dots form a pattern of stripes, which is the density. Tonomura and colleagues filmed this in 1989.</dd>
+<dt>Everyday</dt><dd>Population density. A city has no people at a point, but it has people per square kilometre, and you get a head count only for an area.</dd>
+</dl>
+<p>All formulas carry over: replace the sum by an integral and \(P(a')\) by \(\rho(x)\,\dd x\).</p>
+\[ \avg x=\int\dd x\;x\,\rho(x),\qquad \avg{x^2}=\int\dd x\;x^2\rho(x) \]
+<p>A worked case: a particle equally likely to be anywhere from 0 to \(L\).</p>
+<ol class="derive">
+<li>\[ \rho=\frac1L\ \text{between 0 and }L \]<span>Constant, and height × width must be 1.</span></li>
+<li>\[ \avg x=\int_0^L\frac xL\,\dd x=\frac1L\cdot\frac{L^2}2=\frac L2 \]<span>The middle, as it should be.</span></li>
+<li>\[ \avg{x^2}=\int_0^L\frac{x^2}L\,\dd x=\frac1L\cdot\frac{L^3}3=\frac{L^2}3 \]<span>The integral of \(x^2\) is \(x^3/3\).</span></li>
+<li>\[ \avg{(\Delta x)^2}=\frac{L^2}3-\frac{L^2}4=\frac{L^2}{12},\qquad\sigma=\frac L{\sqrt{12}}\approx0.29\,L \]<span>Average of the square minus square of the average.</span></li>
+</ol>
+
+<h2>The Gaussian: the bell curve with the simplest algebra</h2>
+<div class="eq"><div>\[ \rho(x)=\frac1{\sqrt{2\pi}\,\sigma}\;\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right) \]</div><small>used in 1.7, for (1.267); and 2.3, (2.151)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\mu\)</td><td>the centre, equal to the average (nothing to do with a magnetic moment here)</td></tr>
+<tr><td>\(\sigma\)</td><td>the standard deviation: how wide the bell is</td></tr>
+<tr><td>\(1/(\sqrt{2\pi}\sigma)\)</td><td>the height that makes the area 1, derived in <a href="#0-6">lesson 0.6</a></td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The chance falls off with the square of the distance from the centre, counted in units of sigma, in the exponent.</dd>
+<dt>Physically</dt><dd>It is the lowest-energy state of anything held by a spring, and the shape with the least combined uncertainty in position and momentum. About 68.3% of results lie within one \(\sigma\) of the centre and 95.4% within two.</dd>
+<dt>Experiment</dt><dd>Repeat almost any careful measurement and the errors look like this.</dd>
+<dt>Everyday</dt><dd>People's heights, for one sex and region, are close to it. The reason is that a sum of many small independent influences tends to a Gaussian, whatever each looks like alone. This is the central limit theorem. For a quantum ground state the reason is different: the spring itself.</dd>
+</dl>
+
+<figure id="bell">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Make it narrower and it gets taller, because the area must stay 1. The shaded part is the chance of a result within the chosen distance of the centre.</figcaption>
+</figure>
+<script>
+const box = K.find("#bell");
+const picture = K.plot(box, { x: [-5, 5], y: [0, 1.4], xlabel: "x (metres)", ylabel: "chance per metre", height: 320 });
+const say = box.querySelector(".readout");
+const draw = () => {
+  const m = centre.value, s = width.value, reach = within.value * s;
+  const rho = x => Math.exp(-((x - m) ** 2) / (2 * s * s)) / (Math.sqrt(2 * Math.PI) * s);
+  const n = 400, slice = Array.from({ length: n + 1 }, (_, i) => m - reach + 2 * reach * i / n).map(x => [x, rho(x)]);
+  const area = slice.slice(1).reduce((sum, [, y], i) => sum + (y + slice[i][1]) / 2 * (2 * reach / n), 0);
+  picture.clear().area(slice, "var(--blue)").line(rho, "var(--red)", 3).vline(m, "var(--soft)");
+  say.textContent = `Peak ${rho(m).toFixed(2)} per metre. Chance inside: ${(100 * area).toFixed(1)}%`;
+};
+const centre = K.slider(box, { label: "Centre μ", min: -2, max: 2, step: 0.1, value: 0, format: v => v.toFixed(1) + " m" }, () => draw());
+const width = K.slider(box, { label: "Width σ", min: 0.3, max: 2, step: 0.05, value: 1, format: v => v.toFixed(2) + " m" }, () => draw());
+const within = K.slider(box, { label: "Within", min: 0.1, max: 3, step: 0.1, value: 1, format: v => v.toFixed(1) + " σ" }, () => draw());
+draw();
+</script>
+<aside><p>The book writes its Gaussian wave function as \(\exp(-x'^2/2d^2)\). The chance is the square of that, \(\exp(-x'^2/d^2)\). Compare with \(\exp(-x^2/2\sigma^2)\): the spread is \(\sigma=d/\sqrt2\), not \(d\). That is where \(\avg{(\Delta x)^2}=d^2/2\) in (1.270) comes from.</p></aside>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+rng = np.random.default_rng(0)
+die = np.arange(1, 7)
+mean, mean_square = die.mean(), (die**2).mean()
+print("die: mean", mean, " variance", round(mean_square - mean**2, 3))
+
+# measurement as sampling: chances from amplitudes
+c = np.array([0.8, 0.6j])
+p = np.abs(c)**2
+readings = rng.choice([+1, -1], size=1000, p=p)      # in units of hbar/2
+print("exact mean", round(p @ [1, -1], 3), " sampled", readings.mean())
+spread = np.sqrt(1 - 0.28**2)
+print("exact spread", round(spread, 3), " sampled", round(readings.std(), 3))
+
+# the error of an average falls like 1/sqrt(N)
+for N in (100, 10000):
+    averages = rng.choice([1, 0], size=(2000, N)).mean(axis=1)
+    print(f"N={N}: scatter {averages.std():.4f}, formula {0.5 / np.sqrt(N):.4f}")
+
+x = rng.normal(0, 1, 100000)
+print("inside one sigma:", round((abs(x) &lt; 1).mean(), 3))</pre>
+<pre class="out">die: mean 3.5  variance 2.917
+exact mean 0.28  sampled 0.234
+exact spread 0.96  sampled 0.972
+N=100: scatter 0.0500, formula 0.0500
+N=10000: scatter 0.0049, formula 0.0050
+inside one sigma: 0.679</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>A state gives \(+\tfrac\hbar2\) with chance \(p\) and \(-\tfrac\hbar2\) otherwise. Find the average and the variance. When is the variance largest, and when zero?</summary>
+<p>\(\avg S=\tfrac\hbar2p-\tfrac\hbar2(1-p)=\tfrac\hbar2(2p-1)\). The square is always \(\tfrac{\hbar^2}4\), so \(\avg{S^2}=\tfrac{\hbar^2}4\). The variance is \(\tfrac{\hbar^2}4\big[1-(2p-1)^2\big]=\hbar^2p(1-p)\). It is largest at \(p=\tfrac12\), where it is \(\hbar^2/4\), the book's (1.145). It is zero at \(p=0\) and \(p=1\): a certain result does not scatter.</p></details>
+<details class="ex"><summary>You count 5120 atoms up and 4880 down. Is that evidence against a 50% chance?</summary><p>\(N=10000\), so you expect \(5000\pm\sqrt{10000\cdot\tfrac14}=5000\pm50\). The result is 120 away, or 2.4 standard deviations. For a Gaussian that happens by luck in under 2% of runs. It is a reason to take more data, not yet a proof.</p></details>
+<details class="ex"><summary>Show that \(\avg{A^2}\ge\avg A^2\) always. When are they equal?</summary><p>The difference is \(\avg{(A-\avg A)^2}\), an average of squares with chances that are not negative. So it is at least zero. It is zero only if \(A=\avg A\) for every result that has a non-zero chance, so there is only one result.</p></details>
+<details class="ex"><summary>A density is \(\rho(x)=\tfrac1a e^{-x/a}\) for \(x\ge0\). Check the total, and find the chance that \(x&gt;a\).</summary><p>The integral of \(e^{-x/a}\) is \(-a\,e^{-x/a}\). From 0 to infinity: \(\tfrac1a\big[0-(-a)\big]=1\). From \(a\) to infinity: \(\tfrac1a\cdot a\,e^{-1}=e^{-1}\approx37\%\). Waiting times for radioactive decay follow this law, with \(x\) a time and \(a\) the mean lifetime.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: what does physics promise when it cannot say what the next atom will do? And what is the difference between "the average is zero" and "it is always zero"?</p>
+<p class="where">This is what section 1.4 assumes. Book problem 1.3, page 55, asks for averages and spreads of two spin components.</p>
