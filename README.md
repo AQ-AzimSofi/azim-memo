@@ -12,6 +12,9 @@ A template for learning hard material through animations, with as few words as p
 Download the repository and open `subjects/quantum-mechanics/index.html` in a browser. It needs no server and no internet.
 For the other subject, open `subjects/愛するということ/index.html`. Start with the story of chapter 1. In quantum mechanics, the button at the top right switches the language.
 
+The contents list shows the sections of the open page. Every page and section has its own address, such as `index.html#2-3` or
+`index.html#2-3/4` for its fourth section, so an ordinary browser bookmark brings you back to the same place.
+
 ## How it is organised
 
 | Folder | What it holds | Reused by every subject |
@@ -64,7 +67,7 @@ It is written with Claude (an AI) for one learner, and it has mistakes that nobo
 
 ## State of 愛するということ
 
-The page of chapter 1 is written and has not been read by the learner yet. The other pages are planned in `outline.js`. The text of the book is not
+All four chapters are written, in 14 pages. The learner has read chapter 1 only. No native Japanese reader has checked them. The text of the book is not
 here: the pages explain it in their own words, so you need your own copy.
 
 KaTeX (MIT) and the Literata font (OFL) are included. Their licences are in `engine/vendor/`.
