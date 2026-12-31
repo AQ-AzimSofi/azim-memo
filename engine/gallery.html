@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visuals</title>
+<link rel="stylesheet" href="style.css">
+<style>main{max-width:1100px;margin:auto}main>*{max-width:none}.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}.shelf svg{width:100%;border:1px solid var(--line)}.shelf p{font-size:15px}</style>
+</head><body><main><h1>Visuals</h1><p class="lead">Every reusable picture, playing. Change one in <code>engine/visuals/</code> and every page that uses it changes.</p><div id="packs"></div></main>
+<script>window.SUBJECT = { ruby: {} };window.TEX_MACROS = {};</script>
+<script src="load.js" data-parts="kit"></script>
+<script>
+const { draw } = makeKit(document.body, () => {});
+document.getElementById("packs").innerHTML = VISUALS.map(pack => `<h2>${pack.name}</h2><div class="shelf">${Object.entries(pack.show).map(([name, [about]]) => `<div><svg viewBox="0 0 200 120" data-pack="${pack.name}" data-name="${name}"></svg><strong><code>${name}</code></strong><p>${about}</p></div>`).join("")}</div>`).join("");
+const pictures = [...document.querySelectorAll("svg")].map(svg => [svg, VISUALS.find(pack => pack.name === svg.dataset.pack).show[svg.dataset.name][1]]);
+const LOOP_MS = 3000, HOLD = 1.3;
+const paint = now => {
+  const t = Math.min(1, (now % LOOP_MS) / LOOP_MS * HOLD);
+  pictures.forEach(([svg, example]) => { svg.innerHTML = example(draw, t); });
+  requestAnimationFrame(paint);
+};
+paint(LOOP_MS - 1);
+</script></body></html>
