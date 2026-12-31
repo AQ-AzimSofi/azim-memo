@@ -152,14 +152,6 @@
 「前」も、上と下の真ん中に置きたいところです。でも、真ん中の線は2本とも<strong>右と左で埋まっています。</strong>もう置く場所がありません。
 = The way out: keep both parts the same length, but let one of them <strong>turn</strong>. A quarter turn is called <em>i</em>.
 そこで、長さはそのままで、片方の成分を<strong>回転させる</strong>ことにします。この4分の1回転が、虚数の <em>i</em> です。
-= What did each magnet need? <strong>Axes</strong>, and a <strong>reading</strong> on each. Let us simply agree: up reads +1, down reads −1.
-ここまでの測定に必要だったのは、<strong>どの軸で測るか</strong>と、<strong>その軸でどんな値が出るか</strong>だけでした。値は、上なら+1、下なら−1と決めておきます。
-= A matrix stores exactly that. Feed it an arrow and another arrow comes out, usually pointing elsewhere.
-この2つをまとめて書いたものが行列です。矢印に行列を掛けると別の矢印になり、たいていは向きも変わります。
-= Feed it “up”: it stays put. Reading +1. An arrow that keeps its line is an <strong>eigenvector</strong>.
-ところが、「上」の矢印は向きが変わりません。値は +1 です。このように同じ線の上に残る矢印を、<strong>固有ベクトル</strong>といいます。
-= Feed it “down”: flipped, but on the same line. Reading −1. That number is the <strong>eigenvalue</strong>.
-「下」の矢印は反対向きになりますが、やはり同じ線の上に残ります。値は −1 です。この +1 や −1 を<strong>固有値</strong>といいます。
 = Two eigenvalues, so two spots. There was never a third number for an atom to land on.
 固有値が2つしかないから、当たる場所も2か所だけ。最初の実験の結果は、これで説明がつきます。
 = Take one arrow. First keep only its “up” shadow. Then keep only the “right” shadow of that.
@@ -672,3 +664,69 @@ AもBも決まるには？
 4分の1回転させると、上下も左右も50%ずつになります。これは「前」の条件にぴったり合います。
 = Leave the up part alone, and turn only the hand of the down part. Stop at each of the four marks. Which bar becomes 100%?
 上の成分はそのままにして、下の成分の針だけを回します。4つの印で止めてみてください。それぞれ、どの棒が100%になりますか。
+= We can already write an atom's state as two numbers. Our example has parts 0.8 and 0.6, chosen because their squares add up to exactly 1.
+原子の状態は、もう2つの数で書けます。ここでは、上の成分が0.8、下の成分が0.6の矢印を例にします。2乗して足すと、ちょうど1になる数を選びました。
+= Can the <strong>machine</strong> be written as numbers too? It gives “up” or “down”. We agree to write up as +1 and down as −1.
+では、<strong>測る装置</strong>も数で書けるでしょうか。この装置で出る答えは「上」か「下」です。そこで、上を+1、下を−1と書くことに決めます。
+= Now combine the two: <strong>multiply each part by its own reading</strong>. The up part stays, and the down part turns over.
+この2つを組み合わせて、<strong>それぞれの成分に、その値を掛けて</strong>みます。上の成分はそのままで、下の成分だけがひっくり返りました。
+= The machine has two facts: its two directions, and the reading for each. Multiplying each part by its own reading puts both facts into one calculation.
+装置について知りたいことは、測る方向と、それぞれの値の2つです。成分ごとに自分の値を掛ければ、その両方が1つの計算に入ります。
+= Why multiply?
+なぜ掛け算をするの？
+= Not yet. So far it is only a way of writing that we chose. Whether it is useful, we see in a moment.
+いいえ、今のところは、私たちが選んだ書き方にすぎません。役に立つかどうかは、このあと確かめます。
+= Is this a law of nature?
+これは自然の法則なの？
+= We try it: up part × (+1), down part × (−1).
+まずは、上の成分に+1、下の成分に−1を掛けて試してみます。
+= Written as a table, this calculation is a <strong>matrix</strong>. Go along one row: multiply, then add. A 0 means “do not mix in the other part”.
+この計算を表にしたものが<strong>行列</strong>です。横に1行ずつ見て、掛けてから足します。0は「もう一方の成分を混ぜない」という意味です。
+= Careful: the new arrow is <strong>not the atom after measuring</strong>. A real atom ends as up or as down. The matrix is only a calculation on paper.
+ここで注意です。新しい矢印は、<strong>測ったあとの原子ではありません</strong>。本物の原子は、上か下のどちらかになります。行列は、あくまで紙の上の計算です。
+= Then what is the new arrow good for? Compare it with the old one. Most arrows come out pointing elsewhere. Quiz: is there one that <strong>stays on its own line</strong>?
+では、新しい矢印は何の役に立つのでしょうか。元の矢印と比べてみます。たいていは向きが変わりますね。ここでクイズです。<strong>同じ線の上に残る矢印</strong>はあるでしょうか。
+= The first is “up”. It has no down part to turn over, so nothing changes. It is simply multiplied by <strong>+1</strong>.
+1つ目は「上」です。ひっくり返る下の成分がないので、何も変わりません。元の矢印を<strong>+1倍</strong>しただけです。
+= The second is “down”. It turns over, but it is still on the same line. It is the old arrow multiplied by <strong>−1</strong>.
+2つ目は「下」です。逆を向きますが、同じ線の上に残っています。元の矢印を<strong>−1倍</strong>したものです。
+= Yes. A chance is a part squared, and (−1)² = 1. So it is still 100% down.
+はい、「下」のままです。確率は成分の2乗で、(−1)² = 1だからです。下が出る確率は100%のまま変わりません。
+= The arrow turned over. Is it still “down”?
+矢印が逆を向いたのに、まだ「下」なの？
+= There, only one of the two parts changed sign. Here the whole arrow does, so every chance stays the same.
+あのときは、2つの成分の片方だけに−が付きました。今回は矢印全体に付くので、どの確率も変わりません。
+= But a minus sign turned “right” into “left”.
+でも、「右」は−が付くと「左」になったのでは？
+= What matters is the line, not which way along it.
+大事なのはどの線の上にあるかで、線のどちらを向くかではありません。
+= Now measure all three. <strong>The arrows that stay on their line are the ones whose answer is certain.</strong> The other one is still undecided.
+この3つを、装置で測るとどうなるでしょうか。<strong>線の上に残る矢印は、測る前から答えが決まっています。</strong>線から外れた矢印は、まだ決まっていません。
+= As an equation: matrix × arrow = number × the same arrow. Such an arrow is an <strong>eigenvector</strong>, and its number, the reading, is the <strong>eigenvalue</strong>.
+式で書くと「行列 × 矢印 = 数 × 同じ矢印」です。このような矢印を<strong>固有ベクトル</strong>、掛かる数を<strong>固有値</strong>といいます。固有値は、測ったときに出る値です。
+= \(A\): the matrix of the measuring machine. \(\ket{a'}\): an arrow whose answer is certain, here “up” or “down”. \(a'\): the reading it gives, here +1 or −1. The mark ′ only says “one of the possible ones”.
+\(A\)は測る装置を表す行列です。\(\ket{a'}\)は答えが決まっている矢印で、ここでは「上」か「下」です。\(a'\)はそのとき出る値で、ここでは+1か−1です。′の印は「いくつかあるうちの1つ」という意味で、計算には関係ありません。
+= before
+元の矢印
+= after the table
+行列を掛けた後
+= measuring machine
+測る装置
+= matrix
+行列
+= real atom
+本物の原子
+= calculation on paper
+紙の上の計算
+= not the atom
+原子ではない
+= 0.8 and 0.6
+0.8と0.6
+= answer is certain
+答えは決まっている
+= not decided yet
+まだ決まっていない
+= eigenvalue
+固有値
+= eigenvector
+固有ベクトル
