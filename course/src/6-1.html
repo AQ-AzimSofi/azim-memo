@@ -1,0 +1,253 @@
+<p class="lead">To learn what something is made of, throw particles at it and count where they go. The count is turned into an area, the <strong>cross section</strong>. This section shows how that area follows from quantum mechanics: from the potential \(V\), through a matrix called \(T\), to the number of clicks in a detector.</p>
+
+<aside><p>You need: <a href="#5-7">time-dependent perturbation theory and Fermi's golden rule</a>, the <a href="#5-5">interaction picture</a>, <a href="#0-8">the delta function</a> and <a href="#2-5">plane waves in a box</a>. Reminders are given where they are used.</p></aside>
+
+<h2>What the detector counts</h2>
+<p>A scattering experiment has three parts. A <strong>beam</strong>: many particles with the same momentum, flying the same way. A <strong>target</strong>: the thing you want to know about. A <strong>detector</strong>: a small box standing far away at some angle, which clicks when a particle enters it. Nobody sees the collision. All you ever have is a list: at this angle, this many clicks.</p>
+<p>The number of clicks depends on dull things such as how strong the beam is. Divide those out. The strength of a beam is its <strong>flux</strong>: particles per second crossing each square metre. Then</p>
+<div class="eq"><div>\[ \sigma=\frac{\text{particles scattered per second}}{\text{particles arriving per second per unit area}} \]</div><small>in words, p. 374</small></div>
+<p>Per second cancels per second. What is left is an area. It is the area of beam that the target removes: if every particle passing through a patch of size \(\sigma\) were scattered and no others, the count would be the same.</p>
+
+<figure id="area">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Looking along the beam. The square is a patch of beam, 10 by 10 fm (1 fm, a femtometre, is \(10^{-15}\) m). The target is hidden. Red dots are particles that got scattered, grey ones went straight on. From the counts alone you can work out the area of something you cannot see. Then reveal it.</figcaption>
+</figure>
+<script>
+const box = K.find("#area");
+const picture = K.svg(box, 640, 340, "A square patch of beam with random hits, red where a particle was scattered");
+const say = box.querySelector(".readout");
+const state = { shots: [], shown: false };
+const side = 10, scale = 30, left = 170, top = 20;
+const draw = radius => {
+  const hit = ([x, y]) => Math.hypot(x - 5, y - 5) < radius;
+  const hits = state.shots.filter(hit).length, fired = state.shots.length;
+  picture.innerHTML = `<rect x="${left}" y="${top}" width="300" height="300" fill="none" stroke="var(--ink)" stroke-width="2"/>`
+    + (state.shown ? `<circle cx="${left + 150}" cy="${top + 150}" r="${radius * scale}" fill="var(--gold)" opacity=".3"/>` : "")
+    + state.shots.map(p => `<circle cx="${left + p[0] * scale}" cy="${top + p[1] * scale}" r="2.2" fill="${hit(p) ? "var(--red)" : "var(--soft)"}"/>`).join("")
+    + `<text x="${left - 12}" y="${top + 155}" text-anchor="end">10 fm</text><text x="${left + 312}" y="40" style="fill:var(--red)">scattered</text><text x="${left + 312}" y="64" style="fill:var(--soft)">straight on</text>`;
+  say.textContent = `${hits} of ${fired} scattered. Estimated area: 100 × ${hits}/${fired} = ${(100 * hits / fired).toFixed(1)} fm²` + (state.shown ? `. True area: ${(Math.PI * radius ** 2).toFixed(1)} fm²` : "");
+};
+const fire = count => state.shots.push(...Array.from({ length: count }, () => [Math.random() * side, Math.random() * side]));
+const size = K.slider(box, { label: "Target radius", min: 0.5, max: 4.5, step: 0.1, value: 2.2, format: v => state.shown ? v + " fm" : "hidden until you reveal it" }, draw);
+K.button(box, "Fire 300 more", () => { fire(300); draw(size.value); });
+K.button(box, "Reveal or hide the target", () => { state.shown = !state.shown; size.set(size.value); });
+fire(300);
+draw(size.value);
+</script>
+
+<p>The unit used in nuclear physics is the <strong>barn</strong>: \(1\text{ barn}=10^{-28}\text{ m}^2=100\text{ fm}^2\), roughly the face of a large nucleus.</p>
+<aside><p>Do not take the disc literally. A quantum target has no sharp edge, and a passing wave can miss it or be bent by it with some chance. \(\sigma\) is the area of an all-or-nothing disc that would give the same count. It changes with the energy of the beam, which a real disc would not do. It can be far larger than the object: section 6.7 shows how.</p></aside>
+
+<h3>The part of the area that belongs to one detector</h3>
+<p>A detector only catches particles that leave in its direction. Its size is measured as a <strong>solid angle</strong> \(\dd\Omega\): the area it covers on a sphere of radius 1 around the target. The whole sphere is \(4\pi\). A detector with a 1 cm² window at 1 m covers \(10^{-4}\).</p>
+<p>So the useful quantity is \(\dv{\sigma}{\Omega}\), the <strong>differential cross section</strong>: how much beam area is sent into each unit of solid angle. Marbles bouncing off a hard ball show what this means as a picture.</p>
+<figure id="ring">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Classical marbles on a hard ball of radius \(R\). Left: from the side. Right: looking along the beam. Choose the detector's angle. The red marbles that reach it all came through the red ring. The area of that ring is \(\dd\sigma\). Divide by the solid angle the detector band covers and you get \(\dv{\sigma}{\Omega}\). For a hard ball it is \(R^2/4\) at every angle: the ball sprays marbles evenly in all directions.</figcaption>
+</figure>
+<script>
+const box = K.find("#ring");
+const picture = K.svg(box, 700, 320, "Marbles bouncing off a ball, and the ring of the beam that reaches the detector");
+const say = box.querySelector(".readout");
+const R = 60, cx = 250, cy = 200, half = 7;
+const rad = d => d * Math.PI / 180;
+const heightFor = angle => R * Math.cos(rad(angle) / 2);
+const path = (b, colour, width) => {
+  const theta = Math.PI - 2 * Math.asin(b / R);
+  const x = cx - Math.sqrt(R * R - b * b), y = cy - b;
+  const reach = 120;
+  return `<path d="M10 ${y}H${x}L${x + reach * Math.cos(theta)} ${y - reach * Math.sin(theta)}" fill="none" stroke="${colour}" stroke-width="${width}"/>`;
+};
+const draw = angle => {
+  const inner = heightFor(angle + half), outer = heightFor(angle - half);
+  const plain = Array.from({ length: 11 }, (_, i) => 2 + i * 5.7).filter(b => b < inner || b > outer);
+  const caught = Array.from({ length: 4 }, (_, i) => inner + (outer - inner) * (i + 0.5) / 4);
+  const mid = (inner + outer) / 2;
+  const endX = cx - Math.sqrt(R * R - mid * mid) + 130 * Math.cos(rad(angle)), endY = cy - mid - 130 * Math.sin(rad(angle));
+  picture.innerHTML = plain.map(b => path(b, "var(--soft)", 1)).join("") + caught.map(b => path(b, "var(--red)", 2)).join("")
+    + `<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>`
+    + `<text x="${endX}" y="${endY}" text-anchor="${angle < 90 ? "start" : "middle"}" style="fill:var(--red)">to the detector</text>`
+    + `<text x="${cx}" y="${cy + 5}" text-anchor="middle">ball</text><text x="10" y="${cy + 26}">beam</text>`
+    + `<circle cx="600" cy="${cy}" r="${R}" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>`
+    + `<circle cx="600" cy="${cy}" r="${mid}" fill="none" stroke="var(--red)" stroke-width="${outer - inner}"/>`
+    + `<text x="600" y="${cy + 90}" text-anchor="middle">seen along the beam</text><text x="600" y="${cy - 80}" text-anchor="middle" style="fill:var(--red)">ring area = dσ</text>`;
+  const ring = Math.PI * (outer ** 2 - inner ** 2) / R ** 2;
+  const solid = 2 * Math.PI * (Math.cos(rad(angle - half)) - Math.cos(rad(angle + half)));
+  say.textContent = `Ring area ${ring.toFixed(3)} R², solid angle ${solid.toFixed(3)}, ratio ${(ring / solid).toFixed(3)} R²`;
+};
+K.slider(box, { label: "Detector angle, measured from straight ahead", min: 10, max: 165, step: 1, value: 70, format: v => v + "°" }, draw);
+draw(70);
+</script>
+<p>Everything in this chapter is about computing \(\dv{\sigma}{\Omega}\) from the potential, and reading the potential back from it.</p>
+
+<h2>Scattering is a push that comes and goes</h2>
+<p>The total energy operator is split in two:</p>
+<div class="eq"><div>\[ H=H_0+V(\vb{x}),\qquad H_0=\frac{\vb{p}^2}{2m},\qquad E_{\vb k}=\frac{\hbar^2\vb{k}^2}{2m} \]</div><small>(6.1) to (6.3), p. 371</small></div>
+<p>\(H_0\) is the energy of a free particle. Its eigenvectors are plane waves \(\ket{\vb k}\), waves with momentum \(\hbar\vb k\) that fill all of space. \(V\) is the target's push or pull. It is always there, but the particle feels it only while passing. So the passing particle sees \(V\) as something switched on for a while, and that is the situation of section 5.7.</p>
+<p>In the <strong>interaction picture</strong> you factor out the boring turning that \(H_0\) causes and follow only the change due to \(V\). The operator \(U_I(t,t_0)\) carries a state from \(t_0\) to \(t\), and</p>
+<div class="eq"><div>\[ \mel{n}{U_I(t,t_0)}{i}=\delta_{ni}-\frac{i}{\hbar}\sum_m\mel{n}{V}{m}\int_{t_0}^{t}e^{i\omega_{nm}t'}\mel{m}{U_I(t',t_0)}{i}\,\dd t' \]</div><small>(6.7), p. 372</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In the experiment</th></tr>
+<tr><td>\(\ket i\), \(\ket n\)</td><td>initial and final plane waves</td><td>the beam, and the wave heading to one detector</td></tr>
+<tr><td>\(\delta_{ni}\)</td><td>1 if \(n=i\), else 0</td><td>the particle that flew straight through</td></tr>
+<tr><td>\(\mel nVm\)</td><td>a number: how strongly \(V\) links waves \(m\) and \(n\)</td><td>set by the target's shape</td></tr>
+<tr><td>\(\omega_{nm}=(E_n-E_m)/\hbar\)</td><td>how fast the two waves drift out of step</td><td>zero if the energies match</td></tr>
+</table>
+<p>In words: the amplitude to be in \(n\) now is what you started with, plus everything that was in some \(m\) at an earlier moment \(t'\) and was pushed from there to \(n\) by \(V\).</p>
+
+<h3>Two repairs before this can describe a beam</h3>
+<p><strong>A box.</strong> A plane wave fills all space, so it cannot have total chance 1. Put the world in a cube of side \(L\), do the sum, and let \(L\to\infty\) at the end:</p>
+<div class="eq"><div>\[ \braket{\vb x}{\vb k}=\frac{1}{L^{3/2}}e^{i\vb k\cdot\vb x} \]</div><small>(6.8), p. 372</small></div>
+<p>Squared, this is \(1/L^3\) everywhere: one particle per box. \(L\) must cancel from any answer.</p>
+<p><strong>A slow switch.</strong> The start is long ago, \(t_0\to-\infty\), and an integral of a turning arrow over an endless past never settles. So multiply by \(e^{\varepsilon t'}\) with \(\varepsilon\) tiny and positive. In the far past the push is off; near the present it is fully on. This gives the definition of the <strong>T matrix</strong>, the numbers \(T_{ni}\):</p>
+<div class="eq"><div>\[ \mel{n}{U_I(t,t_0)}{i}=\delta_{ni}-\frac{i}{\hbar}T_{ni}\int_{t_0}^{t}e^{i\omega_{ni}t'+\varepsilon t'}\,\dd t' \]</div><small>(6.10), p. 372</small></div>
+<dl class="read">
+<dt>In words</dt><dd>\(T_{ni}\) is the total strength of the link from \(i\) to \(n\), with all detours through other states already included.</dd>
+<dt>Physically</dt><dd>If the push is weak, one kick is enough and \(T_{ni}\approx\mel nVi\), as in (6.9). If it is strong, the particle can be kicked many times inside the target. \(T\) counts the lot.</dd>
+<dt>Experiment</dt><dd>\(|T_{ni}|^2\) is what the detector in direction \(n\) measures, as (6.22) below shows.</dd>
+<dt>Everyday</dt><dd>Travel time between two cities on a map with every route counted, compared with the direct road only. The analogy breaks because amplitudes are arrows: two routes can cancel.</dd>
+</dl>
+<p>Let time run from the endless past to the endless future and you get the <strong>S matrix</strong>, which maps "what went in" to "what came out":</p>
+<div class="eq"><div>\[ S_{ni}=\delta_{ni}-2\pi i\,\delta(E_n-E_i)\,T_{ni} \]</div><small>(6.11), p. 372</small></div>
+<p>First term: nothing happened. Second term: scattering, and the delta function lets it happen only if energy in equals energy out. The \(2\pi\hbar\,\delta(E_n-E_i)\) is the integral of \(e^{i\omega_{ni}t'}\) over all time: if the two waves drift out of step, the arrows go round and round and add up to nothing.</p>
+
+<h2>From the T matrix to a rate</h2>
+<p>The rate \(w(i\to n)\) is how fast the chance of being in \(n\) grows, (6.12).</p>
+<ol class="derive">
+<li>\[ \int_{-\infty}^{t}e^{(i\omega_{ni}+\varepsilon)t'}\dd t'=\frac{e^{(i\omega_{ni}+\varepsilon)t}}{i\omega_{ni}+\varepsilon} \]<span>The integral of \(e^{at'}\) is \(e^{at'}/a\). At the lower end \(e^{\varepsilon t'}\to0\), so that end gives nothing. This is why the switch was needed.</span></li>
+<li>\[ \mel{n}{U_I(t,-\infty)}{i}=-\frac i\hbar T_{ni}\frac{e^{i\omega_{ni}t+\varepsilon t}}{i\omega_{ni}+\varepsilon}\qquad(n\ne i) \]<span>Equation (6.13). \(\delta_{ni}=0\) because the final state differs from the initial one.</span></li>
+<li>\[ \big|\cdots\big|^2=\frac{1}{\hbar^2}|T_{ni}|^2\frac{e^{2\varepsilon t}}{\omega_{ni}^2+\varepsilon^2} \]<span>The squared length of a product is the product of squared lengths. \(|e^{i\omega t}|=1\), and \(|i\omega+\varepsilon|^2=\omega^2+\varepsilon^2\).</span></li>
+<li>\[ w=\frac{1}{\hbar^2}|T_{ni}|^2\,\frac{2\varepsilon\,e^{2\varepsilon t}}{\omega_{ni}^2+\varepsilon^2} \]<span>Take \(\dd/\dd t\). Only \(e^{2\varepsilon t}\) depends on time, and it brings down \(2\varepsilon\).</span></li>
+<li>\[ \int_{-\infty}^{\infty}\frac{\dd\omega}{\omega^2+\varepsilon^2}=\frac1\varepsilon\int_{-\pi/2}^{\pi/2}\dd u=\frac\pi\varepsilon \]<span>Put \(\omega=\varepsilon\tan u\). Then \(\dd\omega=\varepsilon(1+\tan^2u)\,\dd u\) and the bracket cancels. This is (6.14).</span></li>
+<li>\[ \lim_{\varepsilon\to0}\frac{2\varepsilon\,e^{2\varepsilon t}}{\omega_{ni}^2+\varepsilon^2}=2\pi\,\delta(\omega_{ni})=2\pi\hbar\,\delta(E_n-E_i) \]<span>As \(\varepsilon\to0\) the curve goes to zero wherever \(\omega\ne0\), but its area stays \(2\varepsilon\cdot\pi/\varepsilon=2\pi\). That is what a delta function is. The \(\hbar\) comes from \(E=\hbar\omega\): the same area spread on an axis stretched by \(\hbar\). This is twice (6.15).</span></li>
+<li>\[ w(i\to n)=\frac{2\pi}{\hbar}|T_{ni}|^2\,\delta(E_n-E_i) \]<span>Put step 6 into step 4: \(\frac1{\hbar^2}\cdot2\pi\hbar\). Equation (6.16). It no longer depends on time: a steady beam gives a steady count.</span></li>
+</ol>
+<p>This is Fermi's golden rule of section 5.7 with \(V_{ni}\) replaced by \(T_{ni}\). The golden rule was the one-kick version. This one has no weak-push approximation in it.</p>
+<figure id="narrow">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The factor \(2\varepsilon/(\omega^2+\varepsilon^2)\) of step 4. Switch the push on more slowly (smaller \(\varepsilon\)) and only final states with matching energy are reached. The area under the curve does not change. A longer time to act means a sharper demand on energy.</figcaption>
+</figure>
+<script>
+const box = K.find("#narrow");
+const graph = K.plot(box, { x: [-4, 4], y: [0, 10], xlabel: "ω, energy mismatch divided by ħ", ylabel: "rate factor", height: 280 });
+const say = box.querySelector(".readout");
+const draw = eps => {
+  const f = w => 2 * eps / (w * w + eps * eps);
+  graph.clear().area(f, "var(--red)").line(f, "var(--red)");
+  say.textContent = `Peak height 2/ε = ${(2 / eps).toFixed(1)}. Total area over all ω = 2π = 6.28, always.`;
+};
+K.slider(box, { label: "ε, how fast the push is switched on", min: 0.1, max: 2, step: 0.05, value: 1 }, draw);
+draw(1);
+</script>
+
+<h2>From a rate to an area</h2>
+<p>A detector does not catch one single plane wave. It catches all those whose direction lies in \(\dd\Omega\), so count them. In a box with side \(L\), a whole number of wavelengths has to fit along each edge, so \(\vb k'=\frac{2\pi}{L}\vb n\) with \(\vb n\) a list of three whole numbers.</p>
+<ol class="derive">
+<li>\[ E_{\vb n}=\frac{\hbar^2}{2m}\Big(\frac{2\pi}L\Big)^2|\vb n|^2\;\Rightarrow\;\Delta E_{\vb n}=\frac{\hbar^2}{m}\Big(\frac{2\pi}L\Big)^2|\vb n|\,\Delta|\vb n| \]<span>(6.17). Differentiate \(|\vb n|^2\): \(2|\vb n|\,\Delta|\vb n|\). The 2 cancels the one below.</span></li>
+<li>\[ \Delta n=4\pi|\vb n|^2\,\Delta|\vb n|\times\frac{\dd\Omega}{4\pi}=|\vb n|^2\,\Delta|\vb n|\,\dd\Omega \]<span>(6.18). There is one state per unit cube of \(\vb n\) space. Take a thin shell, area times thickness, and keep the fraction facing the detector.</span></li>
+<li>\[ \rho(E_n)=\frac{\Delta n}{\Delta E_n}=\frac{m}{\hbar^2}\Big(\frac{L}{2\pi}\Big)^2|\vb n|\,\dd\Omega=\frac{mk}{\hbar^2}\Big(\frac L{2\pi}\Big)^3\dd\Omega \]<span>(6.19), the <strong>density of states</strong>: how many final states per unit of energy. The last step uses \(|\vb n|=Lk/2\pi\).</span></li>
+<li>\[ w=\frac{2\pi}\hbar|T_{ni}|^2\rho=\frac{mkL^3}{(2\pi)^2\hbar^3}|T_{ni}|^2\,\dd\Omega \]<span>(6.20). Summing (6.16) over final states turns \(\delta(E_n-E_i)\) into \(\rho\). Powers of \(2\pi\): one above, three below.</span></li>
+<li>\[ j=\frac{\hbar k}{m}\frac1{L^3}=\frac v{L^3} \]<span>(6.21). The flux of the incoming wave: density \(1/L^3\) times speed \(v=\hbar k/m\).</span></li>
+<li>\[ \dv{\sigma}{\Omega}=\frac{w}{j\,\dd\Omega}=\frac{mkL^3}{(2\pi)^2\hbar^3}\cdot\frac{mL^3}{\hbar k}|T_{ni}|^2=\Big(\frac{mL^3}{2\pi\hbar^2}\Big)^2|T_{ni}|^2 \]<span>Rate divided by flux, the definition of the area. \(k\) cancels.</span></li>
+</ol>
+<div class="eq"><div>\[ \dv{\sigma}{\Omega}=\left(\frac{mL^3}{2\pi\hbar^2}\right)^2|T_{ni}|^2 \]</div><small>(6.22), p. 374</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\dv{\sigma}{\Omega}\)</td><td>beam area sent into each unit of solid angle, in m² (often barns)</td></tr>
+<tr><td>\(m\)</td><td>mass of the thrown particle</td></tr>
+<tr><td>\(L^3\)</td><td>box volume. \(T_{ni}\) contains two plane waves with \(1/L^{3/2}\) each, so \(L^3T_{ni}\) does not depend on the box</td></tr>
+<tr><td>\(T_{ni}\)</td><td>full strength of the link from the beam wave to the detector wave, in joules</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The area a target shows to a detector is the squared size of the amplitude for sending the beam wave into that detector's direction, times constants.</dd>
+<dt>Physically</dt><dd>Left side: something you count. Right side: something you compute from \(V\). This is the bridge between the lab and the theory.</dd>
+<dt>Experiment</dt><dd>Geiger and Marsden, 1909: alpha particles sent at thin metal foils. A few came back at large angles. Rutherford turned those counts into a picture of the atom with a tiny heavy nucleus, 1911.</dd>
+<dt>Everyday</dt><dd>Headlights in fog. How far you see is set by the number of droplets per cubic metre times the area each one removes from the beam. An X-ray image is the same: bone removes more beam area per centimetre than flesh.</dd>
+</dl>
+
+<h2>Solving for the T matrix</h2>
+<p>So far \(T_{ni}\) is only a name. To find it, demand that (6.10) and (6.7) agree.</p>
+<ol class="derive">
+<li>\[ \mel{n}{U_I(t,-\infty)}{i}=\delta_{ni}+\frac1\hbar T_{ni}\frac{e^{i\omega_{ni}t+\varepsilon t}}{-\omega_{ni}+i\varepsilon} \]<span>(6.23): the same as (6.13), tidied. \(-i=1/i\), and \(i(i\omega+\varepsilon)=-\omega+i\varepsilon\).</span></li>
+<li>\[ -\frac i\hbar\sum_mV_{nm}\int_{-\infty}^te^{i\omega_{nm}t'}\Big[\delta_{mi}+\frac1\hbar T_{mi}\frac{e^{i\omega_{mi}t'+\varepsilon t'}}{-\omega_{mi}+i\varepsilon}\Big]\dd t' \]<span>Put step 1, with \(n\to m\) and \(t\to t'\), inside the sum of (6.7).</span></li>
+<li>\[ e^{i\omega_{nm}t'}e^{i\omega_{mi}t'}=e^{i\omega_{ni}t'} \]<span>Because \((E_n-E_m)+(E_m-E_i)=E_n-E_i\). So both pieces in the bracket have the same time integral, the one done before.</span></li>
+<li>\[ \frac1\hbar\,\frac{e^{i\omega_{ni}t+\varepsilon t}}{-\omega_{ni}+i\varepsilon}\Big[V_{ni}+\sum_mV_{nm}\frac{T_{mi}}{\hbar(-\omega_{mi}+i\varepsilon)}\Big] \]<span>Do the integral and pull out the common factor.</span></li>
+<li>\[ T_{ni}=V_{ni}+\sum_mV_{nm}\frac{T_{mi}}{E_i-E_m+i\hbar\varepsilon} \]<span>Compare with step 1: the bracket must be \(T_{ni}\). And \(-\hbar\omega_{mi}=E_i-E_m\). This is (6.26).</span></li>
+</ol>
+<p class="where">The book is brief at step 2: the \(\delta_{mi}\) term also needs the slow switch \(e^{\varepsilon t'}\) for its integral to exist. The book puts it in without comment, saying the term "looks just like (6.23)".</p>
+<p>Read (6.26) as a story. The full link from \(i\) to \(n\) is the direct kick, plus: get to some \(m\) by any route, then one more kick to \(n\). The fraction gives each stop-over a weight. States with nearly the right energy count most. In code it is one line of linear algebra, as the numpy check shows.</p>
+
+<h3>The Lippmann–Schwinger equation</h3>
+<p>Define a state \(\ket{\psi^{(+)}}\) by \(T_{ni}=\mel nV{\psi^{(+)}}\), equation (6.27). It is the true wave: the beam together with everything the target has done to it. Put it into (6.26) on both sides:</p>
+<ol class="derive">
+<li>\[ \mel nV{\psi^{(+)}}=\mel nVi+\sum_m\mel nVm\frac{\mel mV{\psi^{(+)}}}{E_i-E_m+i\hbar\varepsilon} \]<span>(6.28). Every term starts with \(\bra nV\), and it holds for every \(n\).</span></li>
+<li>\[ \ket{\psi^{(+)}}=\ket i+\sum_m\ket m\frac{\mel mV{\psi^{(+)}}}{E_i-E_m+i\hbar\varepsilon} \]<span>So take the kets that stand to the right of \(\bra nV\) to be equal.</span></li>
+<li>\[ \frac{1}{E_i-E_m+i\hbar\varepsilon}\ket m=\frac1{E_i-H_0+i\hbar\varepsilon}\ket m \]<span>\(H_0\ket m=E_m\ket m\), so any function of \(H_0\) acting on \(\ket m\) is that function of the number \(E_m\).</span></li>
+<li>\[ \ket{\psi^{(+)}}=\ket i+\frac1{E_i-H_0+i\hbar\varepsilon}V\ket{\psi^{(+)}} \]<span>The leftover \(\sum_m\ketbra mm\) is 1, by completeness (section 1.3).</span></li>
+</ol>
+<div class="eq"><div>\[ \ket{\psi^{(+)}}=\ket i+\frac{1}{E_i-H_0+i\hbar\varepsilon}\,V\ket{\psi^{(+)}} \]</div><small>(6.29), p. 375</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\ket{\psi^{(+)}}\)</td><td>the full steady wave: beam plus scattered part</td></tr>
+<tr><td>\(\ket i\)</td><td>the beam alone, as if there were no target</td></tr>
+<tr><td>\(V\ket{\psi^{(+)}}\)</td><td>the wave at the target, multiplied by the push there. It acts as a source</td></tr>
+<tr><td>\(\frac{1}{E_i-H_0+i\hbar\varepsilon}\)</td><td>an inverse matrix, the <strong>propagator</strong>: it carries the wave freely away from the source</td></tr>
+<tr><td>\(+i\hbar\varepsilon\)</td><td>a tiny nudge that keeps the inverse from dividing by zero, and chooses waves that go outwards (section 6.2)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The true wave is the beam plus what the target sends out, and what the target sends out depends on the true wave.</dd>
+<dt>Physically</dt><dd>The unknown is on both sides because the target reacts to the wave it is itself bending. It is the Schrödinger equation with the starting condition "a beam came in" built in. Check: multiply by \(E_i-H_0\) with \(\varepsilon\to0\). Since \((E_i-H_0)\ket i=0\), you get \((E_i-H_0)\ket\psi=V\ket\psi\), which is \(H\ket\psi=E_i\ket\psi\).</dd>
+<dt>Experiment</dt><dd>Only through \(T\): put it in (6.22) and you have (6.30), the count.</dd>
+<dt>Everyday</dt><dd>Sound in a hall. What you hear is the singer plus the echoes, and the walls echo the echoes too. That structure is the same maths, for sound waves.</dd>
+</dl>
+
+<h3>A series of kicks</h3>
+<p>Write \(T\ket i=V\ket{\psi^{(+)}}\) and multiply (6.29) by \(V\). Then put the equation into itself again and again:</p>
+<div class="eq"><div>\[ \begin{aligned}T&=V+V\frac{1}{E_i-H_0+i\hbar\varepsilon}T\\&=V+V\frac1{E_i-H_0+i\hbar\varepsilon}V+\cdots\end{aligned} \]</div><small>(6.31), (6.32), p. 375</small></div>
+<p>One kick; or a kick, free flight, another kick; and so on. If \(V\) is weak the first term does the job. Section 6.3 is built on that. It is the matrix version of \(\frac1{1-x}=1+x+x^2+\cdots\), and like that series it fails when the push is too strong.</p>
+
+<h3>Running the film backwards</h3>
+<p>You can also fix the plane wave in the far future and ask what past leads to it. Then the switch must die off towards the future, \(e^{-\varepsilon t'}\), equations (6.33) and (6.34). The only change is \(+i\hbar\varepsilon\to-i\hbar\varepsilon\), and the solution is named \(\ket{\psi^{(-)}}\). In section 6.2 you will see that it is a wave collapsing inwards onto the target. Nobody can prepare it in a lab, but it is needed in the symmetry arguments of section 6.8.</p>
+<aside><p>The book writes \(T\ket i=V\ket{\psi^{(-)}}\) here with the same letter \(T\). It is not the same operator as before. Working out the series with \(-i\hbar\varepsilon\) shows that \(V\ket{\psi^{(-)}}=T^\dagger\ket i\), with \(T\) the one in (6.31). This uses \(V=V^\dagger\) and \(H_0=H_0^\dagger\).</p></aside>
+
+<h2>Check it in numpy</h2>
+<p>A case with a known answer: one dimension, and a potential that is a single sharp spike of strength \(g\) at the origin. With \(\hbar=m=1\) the exact chance of bouncing back is \(g^2/(k^2+g^2)\). Here (6.26) is solved as a matrix equation in a big box and compared.</p>
+<pre class="py">import numpy as np
+rng = np.random.default_rng(1)
+# 1. An area from counts: hidden disc of radius 2 in a 10 x 10 window
+shots = rng.uniform(-5, 5, (200000, 2))
+hits = np.sum(np.hypot(*shots.T) &lt; 2)
+print("area from counts:", round(100 * hits / len(shots), 2), " true:", round(4 * np.pi, 2))
+
+# 2. The T matrix of a spike, from T = V + V G T
+L, g, k0, eps = 400, 0.6, 2 * np.pi * 64 / 400, 0.03
+n = np.arange(-1500, 1501)
+k = 2 * np.pi * n / L
+V = np.full((n.size, n.size), g / L)               # the spike links all waves equally
+G = 1 / (k0**2 / 2 - k**2 / 2 + 1j * eps)
+i, back = np.argmin(abs(k - k0)), np.argmin(abs(k + k0))
+T = np.linalg.solve(np.eye(n.size) - V * G, V[:, i])
+chance = lambda t: abs(L * t / k0)**2              # 1D version of (6.22)
+one = V[:, i]
+two = one + V @ (G * one)
+three = one + V @ (G * two)
+print("one kick   :", chance(one[back]).round(3))
+print("two kicks  :", chance(two[back]).round(3))
+print("three kicks:", chance(three[back]).round(3))
+print("all kicks  :", chance(T[back]).round(3), " exact:", round(g**2 / (g**2 + k0**2), 3))</pre>
+<pre class="out">area from counts: 12.59  true: 12.57
+one kick   : 0.356
+two kicks  : 0.482
+three kicks: 0.273
+all kicks  : 0.262  exact: 0.263</pre>
+<p>The one-kick answer is too big. The second kick makes it worse, the third nearly right, and the full series settles on the truth. The small difference left is the price of a finite box and a finite \(\varepsilon\).</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>A gold foil 1 µm thick has \(5.9\times10^{28}\) atoms per m³. The classical area for turning a 7.7 MeV alpha particle by more than 90° is about 680 fm² per atom. What fraction of the beam comes back?</summary><p>Look along the beam. Each m² of foil contains \(5.9\times10^{28}\times10^{-6}=5.9\times10^{22}\) atoms. Each blocks \(680\times10^{-30}=6.8\times10^{-28}\) m². Together they block \(5.9\times10^{22}\times6.8\times10^{-28}=4.0\times10^{-5}\) of each m². About 1 in 25,000 turns back. As a disc, 680 fm² has radius \(\sqrt{680/\pi}\approx15\) fm, while the gold atom has a radius of about 140,000 fm. So the thing that turns alphas round is tiny. That was Rutherford's discovery.</p></details>
+<details class="ex"><summary>Check that the right side of (6.22) is an area.</summary><p>\(\hbar^2k^2/m\) is an energy, so \(m/\hbar^2\) is \(1/(\text{energy}\times\text{length}^2)\). Times \(L^3\) and times \(T\) (an energy) leaves length³/length² = length. Squared: an area. Good.</p></details>
+<details class="ex"><summary>Read aloud, in plain words: \(w(i\to n)=\frac{2\pi}\hbar|T_{ni}|^2\delta(E_n-E_i)\).</summary><p>"The number of particles per second going from the beam wave to a given outgoing wave is set by the squared strength of the link between them, and is zero unless both have the same energy."</p></details>
+<details class="ex"><summary>Two states only, both with energy \(E\), and \(V_{12}=V_{21}=g\), \(V_{11}=V_{22}=0\). Solve (6.26) for \(T_{21}\), with \(\eta=\hbar\varepsilon\). When is one kick a good approximation?</summary><p>Here \(E_i-E_m=0\) always, so \(T_{21}=g+g\,T_{11}/(i\eta)\) and \(T_{11}=0+g\,T_{21}/(i\eta)\). Insert the second in the first: \(T_{21}=g+g^2T_{21}/(i\eta)^2=g-\frac{g^2}{\eta^2}T_{21}\). So \(T_{21}=\dfrac{g}{1+g^2/\eta^2}\). One kick, \(T_{21}\approx g\), is good when \(g\ll\eta\): the push does little during the time \(\hbar/\eta\) for which it is on.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: you may only count clicks. How can a count tell you the size of something, and why is that size not simply how big the thing is?</p>
+<p class="where">Book problem to try next: 6.1, parts a to c, page 424. Part b asks for the spike used in the numpy check.</p>
