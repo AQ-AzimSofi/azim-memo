@@ -1,0 +1,232 @@
+<p class="lead">Push a two-level system at exactly its own frequency and it swings completely from the lower level to the upper one and back, over and over. Push at another frequency and it barely moves. That one result, Rabi's formula, is how MRI scanners, masers and atomic clocks work.</p>
+
+<aside><p>You need: <a href="#2-1">time evolution</a> (each energy state turns as \(e^{-iEt/\hbar}\)), <a href="#2-2">the Schrödinger and Heisenberg pictures</a>, <a href="#0-2">the turning arrow</a>, and <a href="#0-7">differential equations</a>. The spin example uses <a href="#3-2">spin 1/2</a>.</p></aside>
+
+<h2>The question: what does a changing push do?</h2>
+<p>Until now the Hamiltonian was fixed. Now part of it changes with time: a light wave passes, a radio coil is switched on. Split it, (5.173):</p>
+<div class="eq"><div>\[ H=H_0+V(t),\qquad H_0\ket n=E_n\ket n \]</div><small>(5.173), (5.174), p. 320</small></div>
+<p>\(H_0\) is the solved, quiet system. \(V(t)\) is the push. Start in one level \(\ket i\) (for "initial"). What is the chance of finding the system in another level \(\ket n\) at time \(t\)?</p>
+<p>Without the push, each level only turns its own arrow. So take that known turning out, and give what is left a name:</p>
+<div class="eq"><div>\[ \ket{\alpha,t_0=0;t}=\sum_n c_n(t)\,e^{-iE_nt/\hbar}\ket n \]</div><small>(5.176), p. 320</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For a proton in an MRI scanner</th></tr>
+<tr><td>\(\ket{\alpha,t_0=0;t}\)</td><td>the state at time \(t\), if it was \(\ket\alpha\) at time 0</td><td>the direction the proton's spin points</td></tr>
+<tr><td>\(e^{-iE_nt/\hbar}\)</td><td>the turning every level does anyway</td><td>the spin circling the big magnet's field</td></tr>
+<tr><td>\(c_n(t)\)</td><td>what changes <em>because of the push</em>. Constant if \(V=0\)</td><td>the slow tipping caused by the radio pulse</td></tr>
+<tr><td>\(|c_n(t)|^2\)</td><td>the chance of finding level \(n\). The turning factor has length 1 and drops out</td><td>chance of "along" or "against" the field</td></tr>
+</table>
+
+<h2>The interaction picture: ride along with the known motion</h2>
+<p>You met two ways to do the bookkeeping. In the Schrödinger picture states move. In the Heisenberg picture operators move. The <strong>interaction picture</strong>, or Dirac picture, splits the job: undo only the turning due to \(H_0\).</p>
+<div class="eq"><div>\[ \ket{\alpha,t_0;t}_I=e^{iH_0t/\hbar}\ket{\alpha,t_0;t}_S,\qquad V_I=e^{iH_0t/\hbar}Ve^{-iH_0t/\hbar} \]</div><small>(5.177), (5.179), p. 321</small></div>
+<p>Subscript \(S\) means Schrödinger, \(I\) means interaction. Here is how the new state moves.</p>
+<ol class="derive">
+<li>\[ i\hbar\pd{}t\ket{\ }_I=i\hbar\pd{}t\Big(e^{iH_0t/\hbar}\ket{\ }_S\Big) \]<span>Differentiate the definition. The labels inside the kets are left out to save space.</span></li>
+<li>\[ =-H_0e^{iH_0t/\hbar}\ket{\ }_S+e^{iH_0t/\hbar}(H_0+V)\ket{\ }_S \]<span>Product rule. The exponential gives \(i\hbar\cdot iH_0/\hbar=-H_0\). The state obeys the Schrödinger equation with the full \(H\).</span></li>
+<li>\[ =e^{iH_0t/\hbar}V\ket{\ }_S \]<span>\(H_0\) commutes with its own exponential, so the two \(H_0\) terms cancel. That was the purpose.</span></li>
+<li>\[ =e^{iH_0t/\hbar}V\underbrace{e^{-iH_0t/\hbar}e^{iH_0t/\hbar}}_{1}\ket{\ }_S=V_I\ket{\ }_I \]<span>Insert 1 and read off the two definitions. This is (5.182).</span></li>
+</ol>
+<div class="eq"><div>\[ i\hbar\pd{}t\ket{\alpha,t_0;t}_I=V_I\ket{\alpha,t_0;t}_I \]</div><small>(5.183), p. 321</small></div>
+<dl class="read">
+<dt>In words</dt><dd>In this picture only the push moves the state. No push, no motion.</dd>
+<dt>Physically</dt><dd>The same physics seen from a moving seat. All predictions agree with the other pictures.</dd>
+<dt>Experiment</dt><dd>An NMR machine does this in hardware. It mixes the received signal with a reference tone, so that the fast oscillation cancels and only the slow part is recorded.</dd>
+<dt>Everyday</dt><dd>On a merry-go-round, the horse next to you is at rest and you notice only what it does beyond the turning. If you know signal processing, this is demodulation: remove the carrier, keep the message.</dd>
+</dl>
+<table>
+<tr><th>Table 5.2, in short</th><th>Heisenberg</th><th>Interaction</th><th>Schrödinger</th></tr>
+<tr><td>State moves because of</td><td>nothing</td><td>\(V_I\)</td><td>\(H\)</td></tr>
+<tr><td>Observables move because of</td><td>\(H\)</td><td>\(H_0\), (5.184)</td><td>nothing</td></tr>
+</table>
+
+<h2>The equations for the amplitudes</h2>
+<ol class="derive">
+<li>\[ \ket{\alpha,t_0;t}_I=\sum_nc_n(t)\ket n \]<span>Apply \(e^{iH_0t/\hbar}\) to (5.176). It cancels each \(e^{-iE_nt/\hbar}\). So these are the same \(c_n\), (5.185).</span></li>
+<li>\[ i\hbar\,\dot c_n=\sum_m\mel n{V_I}m\,c_m \]<span>Put \(\bra n\) in front of (5.183) and insert \(\sum_m\ketbra mm=1\), (5.186). The dot means the rate of change in time.</span></li>
+<li>\[ \mel n{e^{iH_0t/\hbar}Ve^{-iH_0t/\hbar}}m=V_{nm}(t)\,e^{i(E_n-E_m)t/\hbar} \]<span>The left exponential meets \(\bra n\) and the right one meets \(\ket m\). Each becomes a number.</span></li>
+</ol>
+<div class="eq"><div>\[ i\hbar\dv{}tc_n(t)=\sum_mV_{nm}(t)\,e^{i\omega_{nm}t}\,c_m(t),\qquad\omega_{nm}\equiv\frac{E_n-E_m}\hbar \]</div><small>(5.187), (5.188), p. 322</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(V_{nm}\)</td><td>\(\mel n{V}m\), how strongly the push links level \(m\) to level \(n\)</td></tr>
+<tr><td>\(\omega_{nm}\)</td><td>the beat between the turning rates of the two levels, in radians per second</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Every level \(m\) feeds amplitude into level \(n\), at a rate given by the link times how much is in \(m\), with a phase that turns at the beat frequency.</dd>
+<dt>Physically</dt><dd>If the phase turns quickly, the feed points in all directions and adds to almost nothing. If \(V\) itself turns the opposite way at the same rate, the phase stands still and the feed piles up. That is resonance, before any solving.</dd>
+<dt>Experiment</dt><dd>Atoms absorb sharp colours, where the light's frequency matches a level gap.</dd>
+<dt>Everyday</dt><dd>A child on a swing. Pushes in step build up height; pushes at random times cancel. The maths of this pile-up is the same.</dd>
+</dl>
+<p>No approximation has been made. Written out it is one matrix equation, (5.189), and in most problems you cannot solve it exactly. Here is one where you can.</p>
+
+<h2>Two levels and one frequency: Rabi's formula</h2>
+<p>Take two levels, \(E_2&gt;E_1\), and a push that turns at angular frequency \(\omega\):</p>
+<div class="eq"><div>\[ V(t)=\gamma e^{i\omega t}\ketbra12+\gamma e^{-i\omega t}\ketbra21 \]</div><small>(5.190), p. 323</small></div>
+<p>\(\gamma\) (an energy) is the strength of the push. Start in the lower level: \(c_1(0)=1\), \(c_2(0)=0\). The book quotes the answer and leaves the proof as Problem 5.37. Here it is. Write \(\delta=\omega-\omega_{21}\) for the <strong>detuning</strong>, how far the push is off the system's own frequency.</p>
+<ol class="derive">
+<li>\[ i\hbar\dot c_1=\gamma e^{i\delta t}c_2,\qquad i\hbar\dot c_2=\gamma e^{-i\delta t}c_1 \]<span>Put \(V\) into (5.187). For the first, \(e^{i\omega t}e^{i\omega_{12}t}=e^{i(\omega-\omega_{21})t}\), since \(\omega_{12}=-\omega_{21}\).</span></li>
+<li>\[ c_1=e^{i\delta t/2}b_1,\qquad c_2=e^{-i\delta t/2}b_2 \]<span>Rename, sharing the leftover turning equally. Lengths do not change: \(|c|=|b|\).</span></li>
+<li>\[ i\hbar\begin{pmatrix}\dot b_1\\\dot b_2\end{pmatrix}=\underbrace{\begin{pmatrix}\hbar\delta/2&amp;\gamma\\\gamma&amp;-\hbar\delta/2\end{pmatrix}}_{M}\begin{pmatrix}b_1\\b_2\end{pmatrix} \]<span>Insert. For example \(i\hbar\dot c_1=e^{i\delta t/2}(i\hbar\dot b_1-\tfrac{\hbar\delta}2b_1)\), and move the last term over. All time dependence is gone from the matrix.</span></li>
+<li>\[ M^2=\Big(\gamma^2+\frac{\hbar^2\delta^2}4\Big)\mathbb 1=\hbar^2\Omega^2\,\mathbb 1 \]<span>Multiply it out: the off-diagonal entries cancel. This defines \(\Omega\).</span></li>
+<li>\[ \begin{pmatrix}b_1\\b_2\end{pmatrix}=e^{-iMt/\hbar}\begin{pmatrix}1\\0\end{pmatrix}=\Big[\cos\Omega t-\frac{iM}{\hbar\Omega}\sin\Omega t\Big]\begin{pmatrix}1\\0\end{pmatrix} \]<span>A constant matrix gives an exponential. Because \(M^2\) is a number, the even powers sum to a cosine and the odd ones to a sine, as for spin rotations in section 3.2.</span></li>
+<li>\[ b_2=-\frac{i\gamma}{\hbar\Omega}\sin\Omega t \]<span>Read the lower entry. Square its length to get the chance.</span></li>
+</ol>
+<div class="eq"><div>\[ \begin{aligned}|c_2(t)|^2&amp;=\frac{\gamma^2/\hbar^2}{\gamma^2/\hbar^2+(\omega-\omega_{21})^2/4}\,\sin^2\Omega t\\[4pt]\Omega&amp;=\sqrt{\frac{\gamma^2}{\hbar^2}+\frac{(\omega-\omega_{21})^2}4}\end{aligned} \]</div><small>(5.193a), (5.195), p. 323</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For a proton at 3 tesla</th></tr>
+<tr><td>\(\omega_{21}\)</td><td>the system's own frequency, \((E_2-E_1)/\hbar\)</td><td>128 million turns per second</td></tr>
+<tr><td>\(\omega\)</td><td>frequency of the push</td><td>that of the radio pulse</td></tr>
+<tr><td>\(\gamma/\hbar\)</td><td>strength of the push, as a rate</td><td>about a thousand per second</td></tr>
+<tr><td>\(\Omega\)</td><td>how fast the swing goes. The chance itself repeats at \(2\Omega\)</td><td>one full swing in a few milliseconds</td></tr>
+<tr><td>the fraction</td><td>the highest chance ever reached</td><td>1 when tuned</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The chance of being up swings as a sine squared. The swing is complete only when the push is tuned to the gap.</dd>
+<dt>Physically</dt><dd>When tuned, the system takes energy from the field until it is surely up, at \(t=\pi\hbar/2\gamma\). Then the same field makes it give the energy back. The same push causes absorption and emission. Off tune, the swing is smaller but faster.</dd>
+<dt>Experiment</dt><dd>Isidor Rabi's molecular beams, 1938: tune through the resonance and the number of molecules reaching the detector dips. From the frequency he read off nuclear magnetic moments.</dd>
+<dt>Everyday</dt><dd>A swing pushed in rhythm, up to a point. A swing pushed for ever goes higher and higher; a two-level system has a top. After it is reached, the same rhythm brings it down.</dd>
+</dl>
+
+<figure id="rabi">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: chance of the upper level (red) and the lower level (blue) as time passes. Bottom: the highest chance reached, for every possible detuning; the red dot is yours. First set the detuning to 0 and watch full swings. Then detune: the swings shrink and speed up. Then make the push weaker: the peak below gets narrower, so the system becomes choosier about frequency. Its width at half height is \(4\gamma/\hbar\).</figcaption>
+</figure>
+<script>
+const box = K.find("#rabi");
+const swing = K.plot(box, { x: [0, 12], y: [0, 1.15], xlabel: "time", ylabel: "chance", height: 260, label: "Chances of the two levels against time" });
+const peak = K.plot(box, { x: [-6, 6], y: [0, 1.15], xlabel: "detuning ω − ω₂₁", ylabel: "highest chance of the upper level", height: 220, label: "Resonance curve" });
+const say = box.querySelector(".readout");
+const now = { seconds: 0 };
+const top = (g, d) => g * g / (g * g + d * d / 4);
+const draw = () => {
+  const g = push.value, d = detuning.value, rate = Math.hypot(g, d / 2);
+  const chance = t => top(g, d) * Math.sin(rate * t) ** 2;
+  const t = (now.seconds * 1.2) % 12;
+  swing.clear().line(x => 1 - chance(x), "var(--blue)", 2).line(chance, "var(--red)", 3)
+    .dots([[t, 1 - chance(t)]], "var(--blue)", 6).dots([[t, chance(t)]], "var(--red)", 7)
+    .text(9.0, 1.06, "upper level", "var(--red)").text(6.6, 1.06, "lower level", "var(--blue)");
+  peak.clear().line(x => top(g, x), "var(--gold)", 3).line([[-2 * g, 0.5], [2 * g, 0.5]], "var(--soft)", 2, "5 5").dots([[d, top(g, d)]], "var(--red)", 7);
+};
+const tell = () => {
+  const g = push.value, d = detuning.value;
+  say.textContent = `Highest chance ${(100 * top(g, d)).toFixed(0)}%, first reached at time ${(Math.PI / 2 / Math.hypot(g, d / 2)).toFixed(2)}`;
+  draw();
+};
+const push = K.slider(box, { label: "Strength γ/ħ", min: 0.2, max: 1.5, step: 0.05, value: 0.6, format: v => v.toFixed(2) }, () => tell());
+const detuning = K.slider(box, { label: "Detuning", min: -5, max: 5, step: 0.1, value: 0, format: v => v.toFixed(1) }, () => tell());
+K.animate(box, seconds => { now.seconds = seconds; draw(); });
+tell();
+</script>
+<h3>Why the width is \(4\gamma/\hbar\)</h3>
+<p>The highest chance is one half when \((\omega-\omega_{21})^2/4=\gamma^2/\hbar^2\), so at \(\omega-\omega_{21}=\pm2\gamma/\hbar\). The distance between those two points is \(4\gamma/\hbar\), as in Figure 5.6. A weak push is slow but selective, which is what you want in a clock.</p>
+
+<h2>Spin magnetic resonance: the physics inside MRI</h2>
+<p>Put a spin 1/2 with a magnetic moment in a strong steady field \(B_0\) along z, plus a weak field \(B_1\) that turns in the xy-plane:</p>
+<div class="eq"><div>\[ \vb B=B_0\hat{\vb z}+B_1(\hat{\vb x}\cos\omega t+\hat{\vb y}\sin\omega t) \]</div><small>(5.198), p. 325</small></div>
+<ol class="derive">
+<li>\[ H=-\boldsymbol\mu\cdot\vb B=-\frac e{m_ec}\big[B_0S_z+B_1(S_x\cos\omega t+S_y\sin\omega t)\big] \]<span>Energy of a magnet in a field, with \(\boldsymbol\mu=e\vb S/m_ec\) for an electron, (5.199).</span></li>
+<li>\[ S_x=\tfrac\hbar2(\ketbra+-+\ketbra-+),\qquad S_y=\tfrac\hbar2(-i\ketbra+-+i\ketbra-+) \]<span>The ket-bra forms from chapter 3.</span></li>
+<li>\[ V(t)=-\frac{e\hbar B_1}{2m_ec}\big[e^{-i\omega t}\ketbra+-+e^{i\omega t}\ketbra-+\big] \]<span>Collect: \(\cos\omega t-i\sin\omega t=e^{-i\omega t}\). Equation (5.200) in tidier form.</span></li>
+<li>\[ \ket+\to\ket2,\quad\ket-\to\ket1,\quad\omega_{21}=\frac{|e|B_0}{m_ec},\quad\gamma=\frac{-e\hbar B_1}{2m_ec} \]<span>Compare with (5.190). The electron's charge \(e\) is negative, so spin up has the higher energy, and \(\gamma\) is positive. These are (5.201) to (5.203).</span></li>
+</ol>
+<p>So the spin's own frequency is its precession frequency, set by \(B_0\) alone. The strength of the push is set by \(B_1\). A tiny \(B_1\) can turn the spin over completely if it keeps in step.</p>
+
+<figure id="tip">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The average spin direction of a spin that starts down. The gold arrow is the weak turning field, drawn far larger than its true size. In the lab view the spin winds up from the bottom to the top. Press the button to ride along with the field: the winding disappears and only the tipping is left. Then detune: in the riding view the spin circles a tilted axis and never reaches the top.</figcaption>
+</figure>
+<script>
+const box = K.find("#tip");
+const picture = K.svg(box, 640, 330, "Spin direction on a sphere, driven by a rotating field");
+const say = box.querySelector(".readout");
+const g = 0.5, own = 7, view = { ride: false, t: 0 };
+const spin = (t, d) => {
+  const rate = Math.hypot(g, d / 2), s = Math.sin(rate * t), c = Math.cos(rate * t);
+  const across = [g * d / (2 * rate * rate) * s * s, g / rate * s * c];
+  const turn = view.ride ? 0 : (own + d) * t;
+  return [...K.c.mul(across, K.c.polar(2, turn)), 2 * (g / rate * s) ** 2 - 1];
+};
+const flat = ([x, y, z]) => [320 + 130 * (0.88 * y - 0.47 * x), 165 - 130 * (0.94 * z - 0.34 * (0.47 * y + 0.88 * x))];
+const draw = () => {
+  const t = view.t, d = off.value;
+  const trail = Array.from({ length: 420 }, (_, i) => flat(spin(Math.max(0, t - 3.3) + Math.min(t, 3.3) * i / 419, d)));
+  const ring = Array.from({ length: 61 }, (_, i) => flat([Math.cos(i * Math.PI / 30), Math.sin(i * Math.PI / 30), 0]));
+  const path = points => points.map(([a, b], i) => `${i ? "L" : "M"}${a.toFixed(1)} ${b.toFixed(1)}`).join("");
+  const angle = view.ride ? 0 : (own + d) * t;
+  const field = flat([0.75 * Math.cos(angle), 0.75 * Math.sin(angle), 0]), tip = flat(spin(t, d));
+  picture.innerHTML = `<circle cx="320" cy="165" r="130" fill="none" stroke="var(--line)" stroke-width="2"/><path d="${path(ring)}" fill="none" stroke="var(--line)"/><path d="M320 12V318" stroke="var(--line)"/>`
+    + `<text x="332" y="24">up: higher energy</text><text x="332" y="322">down: lower energy</text>`
+    + `<path d="${path(trail)}" fill="none" stroke="var(--red)" stroke-width="1.5" opacity=".6"/>`
+    + K.arrow(320, 165, field[0], field[1], "var(--gold)", 3) + K.arrow(320, 165, tip[0], tip[1], "var(--red)", 6)
+    + `<text x="20" y="40" style="fill:var(--red)">spin</text><text x="20" y="64" style="fill:var(--gold)">turning field</text>`;
+  say.textContent = `${view.ride ? "Riding with the field" : "Lab view"}. Chance of up: ${(50 * (1 + spin(t, d)[2])).toFixed(0)}%`;
+};
+const off = K.slider(box, { label: "Detuning", min: -2, max: 2, step: 0.1, value: 0, format: v => v.toFixed(1) }, () => draw());
+K.button(box, "Ride with the field", element => { view.ride = !view.ride; element.textContent = view.ride ? "Back to the lab" : "Ride with the field"; draw(); });
+K.animate(box, seconds => { view.t = seconds + 1.2; draw(); });
+</script>
+
+<h3>A coil that only swings back and forth is good enough</h3>
+<p>A turning field is hard to make. A single coil gives a field along x that swings. But a swing is two opposite turns added together:</p>
+<div class="eq"><div>\[ \begin{aligned}2B_1\hat{\vb x}\cos\omega t={}&amp;B_1(\hat{\vb x}\cos\omega t+\hat{\vb y}\sin\omega t)\\&amp;+B_1(\hat{\vb x}\cos\omega t-\hat{\vb y}\sin\omega t)\end{aligned} \]</div><small>(5.204), p. 326</small></div>
+<p>If the anticlockwise part is in tune, the clockwise part is the same formula with \(\omega\to-\omega\). It is off tune by about \(2\omega_{21}\), which is enormous compared with \(\gamma/\hbar\) whenever \(B_1\ll B_0\). By Rabi's formula its effect is negligible. Dropping it is called the <strong>rotating-wave approximation</strong>, a name the book does not use.</p>
+<aside><p>On p. 326 the book says you get "the effect of the counterclockwise component" by reversing the sign of \(\omega\). It must mean the clockwise one: the counterclockwise component is the one already solved, and three lines later the book itself uses \(\omega\to-\omega\) for the clockwise part.</p></aside>
+<p>In a hospital scanner, the spins are the protons in the water and fat of your body. They resonate at 42.6 MHz per tesla, so 128 MHz at 3 T: a radio frequency, not far above the FM band. The scanner makes \(B_0\) slightly different from place to place, so frequency tells position. A radio pulse tips the spins, and the scanner listens as they precess.</p>
+
+<h2>The maser: a beam of excited molecules feeds a wave</h2>
+<p>The ammonia molecule has two states close together: symmetric \(\ket S\) and antisymmetric \(\ket A\), with \(\ket A\) a little higher (section 4.2). The gap corresponds to 24 GHz, a microwave. The molecule's <strong>electric dipole</strong> operator \(\boldsymbol\mu_{el}\) (how its plus and minus charge are separated) links the two states, (5.211). It has no average in either one, by parity, (5.210). So an oscillating electric field gives exactly the two-level problem.</p>
+<ol>
+<li>Ammonia gas flows out as a beam with both kinds of molecule.</li>
+<li>A non-uniform electric field pushes \(\ket S\) and \(\ket A\) apart, as a Stern–Gerlach magnet does with spins. Keep only \(\ket A\).</li>
+<li>The \(\ket A\) beam enters a metal box, the cavity, holding a microwave with \(\omega\simeq(E_A-E_S)/\hbar\), (5.209).</li>
+<li>The box is long enough for the molecule to spend the time \(\tfrac\pi2\hbar/\gamma\) in it. This is half a swing: \(\ket A\) goes in, \(\ket S\) comes out.</li>
+<li>The lost energy goes into the wave. The wave grows.</li>
+</ol>
+<p>This is Microwave Amplification by Stimulated Emission of Radiation. The first one ran in Charles Townes's group at Columbia in 1954. A laser is the same idea with light.</p>
+<p>An atomic clock uses two levels of caesium. A microwave is held at the peak of the resonance curve, and its oscillations are counted. Since 1967 the second is defined as 9 192 631 770 of them. GPS works because its satellites carry such clocks.</p>
+
+<h2>Check it in numpy</h2>
+<p>Solve (5.187) step by step, with no formula, and compare. The method (Runge–Kutta) averages four slope estimates per step.</p>
+<pre class="py">import numpy as np
+
+def solve(push12, w21, t_end, steps=40000):     # hbar = 1
+    dt = t_end/steps
+    def slope(t, c):
+        v = push12(t)*np.exp(-1j*w21*t)
+        return -1j*np.array([v*c[1], np.conj(v)*c[0]])
+    c = np.array([1, 0], complex)
+    for k in range(steps):
+        t = k*dt
+        k1 = slope(t, c); k2 = slope(t + dt/2, c + dt/2*k1)
+        k3 = slope(t + dt/2, c + dt/2*k2); k4 = slope(t + dt, c + dt*k3)
+        c = c + dt/6*(k1 + 2*k2 + 2*k3 + k4)
+    return abs(c[1])**2
+
+g, w21, t = 0.1, 20.0, 12.0
+for w in (20.0, 20.2, 21.0):
+    W = np.sqrt(g**2 + (w - w21)**2/4)
+    rabi = (g/W)**2*np.sin(W*t)**2
+    turning  = solve(lambda s: g*np.exp(1j*w*s), w21, t)
+    swinging = solve(lambda s: 2*g*np.cos(w*s), w21, t)
+    print(f"w={w}: Rabi {rabi:.4f}  turning {turning:.4f}  swinging {swinging:.4f}")
+
+proton = 2.6752e8                               # radians per second per tesla
+print("MRI at 3 T:", round(proton*3/2/np.pi/1e6, 1), "MHz")
+print("full flip with B1 = 10 microtesla:", round(np.pi/(proton*1e-5)*1e3, 2), "ms")</pre>
+<pre class="out">w=20.0: Rabi 0.8687  turning 0.8687  swinging 0.8697
+w=20.2: Rabi 0.4921  turning 0.4921  swinging 0.4894
+w=21.0: Rabi 0.0010  turning 0.0010  swinging 0.0009
+MRI at 3 T: 127.7 MHz
+full flip with B1 = 10 microtesla: 1.17 ms</pre>
+<p>The numbers agree with Rabi's formula for the turning field, and the plain swinging field differs only slightly.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>You double the strength \(\gamma\), exactly on resonance. What happens to the highest chance, and to the time to reach it?</summary><p>The highest chance stays 1. The time \(\pi\hbar/2\gamma\) halves. On resonance any push, however weak, flips the system fully if you wait.</p></details>
+<details class="ex"><summary>The push is off resonance by \(\omega-\omega_{21}=4\gamma/\hbar\). What is the largest chance of the upper level?</summary><p>\(\frac{\gamma^2/\hbar^2}{\gamma^2/\hbar^2+16\gamma^2/4\hbar^2}=\frac1{1+4}=20\%\).</p></details>
+<details class="ex"><summary>On resonance you want the state \((\ket1\) and \(\ket2\) with equal chance\()\). How long do you push?</summary><p>\(\sin^2(\gamma t/\hbar)=\tfrac12\) gives \(\gamma t/\hbar=\pi/4\), so \(t=\pi\hbar/4\gamma\), half the flip time. In MRI this is the "90-degree pulse": it lays the spins flat, where their turning makes the largest radio signal. The same pulse makes a superposition in many kinds of quantum computer.</p></details>
+<details class="ex"><summary>Show (5.184): \(\dv{A_I}t=\frac1{i\hbar}\comm{A_I}{H_0}\), for an \(A\) that does not itself depend on time.</summary><p>\(A_I=e^{iH_0t/\hbar}A\,e^{-iH_0t/\hbar}\). The product rule gives \(\frac{iH_0}\hbar A_I-A_I\frac{iH_0}\hbar=\frac i\hbar(H_0A_I-A_IH_0)=\frac{-i}\hbar\comm{A_I}{H_0}\), and \(-i=1/i\).</p></details>
+<details class="ex"><summary>Molecules in a maser beam stay in the cavity twice the ideal time. What comes out?</summary><p>\(t=\pi\hbar/\gamma\) is a full swing. The molecule gives its energy to the wave and then takes it back. It leaves as \(\ket A\), and the wave gains nothing. In a real beam speeds vary, so the effect is an average.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: how can a radio wave that is thousands of times weaker than the magnet turn a spin completely over? Why does the frequency matter more than the strength?</p>
+<p class="where">Book problems to try next: 5.37 on page 367, which asks for the derivation above and then for perturbation theory, and 5.32 on page 365.</p>
