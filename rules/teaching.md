@@ -36,5 +36,7 @@ Equations do not count as text. Show them, and tie each symbol to the thing in t
   furigana on hard words.
 - **Nothing may jump.** Buttons, captions and pictures keep their place when something is pressed or the language changes. Only a panel
   the reader opens may add height.
+- **Space looks like space.** Three directions drawn as flat lines look like one plane. Use perspective, a floor, nearer things bigger, and a
+  camera that moves (`view`, `sixWays`, `spaceArrow` in `engine/visuals/space.js`).
 - **Motion is computed, not decorated.** Animate the real formula or the real process.
 - **Be honest.** Keep what the source says apart from what is added. Mark a guess as a guess, and an unchecked page as unchecked.
