@@ -1,0 +1,16 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: HTTPS certificate of azim-memo. CloudFront only accepts certificates from us-east-1.
+
+Parameters:
+  DomainName: { Type: String }
+
+Resources:
+  # The stack waits here until the validation record of infra/dns.yml exists.
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      ValidationMethod: DNS
+
+Outputs:
+  CertificateArn: { Value: !Ref Certificate }
