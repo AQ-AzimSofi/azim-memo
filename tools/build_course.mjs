@@ -1,0 +1,80 @@
+// Build and check lessons: node tools/build_course.mjs 1-2 [1-3 ...] | all   [--shot folder]
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const require = createRequire(import.meta.url);
+const katex = require("./vendor/katex.min.js");
+const { TEX_MACROS } = require("../course/macros.js");
+const browser = [
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+].find(existsSync);
+
+const decode = text => text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
+const checkMath = html => [...html.matchAll(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g)].flatMap(match => {
+  const source = decode(match[1] ?? match[2]);
+  try {
+    katex.renderToString(source, { displayMode: match[1] !== undefined, macros: { ...TEX_MACROS }, strict: "ignore" });
+    return [];
+  } catch (error) { return [`math: ${source.trim().slice(0, 90)} -> ${error.message}`]; }
+});
+
+const checkPython = html => [...html.matchAll(/<pre class="py">([\s\S]*?)<\/pre>(?:\s*<pre class="out">([\s\S]*?)<\/pre>)?/g)].flatMap(match => {
+  const run = spawnSync("python", ["-"], { input: decode(match[1]), encoding: "utf-8", timeout: 60000, env: { ...process.env, PYTHONIOENCODING: "utf-8", MPLBACKEND: "Agg" } });
+  if (run.status !== 0) return [`python failed: ${(run.stderr || "timeout").trim().split("\n").at(-1)}`];
+  const tidy = text => text.trim().split(/\r?\n/).map(line => line.trimEnd()).join("\n");
+  const printed = tidy(run.stdout), claimed = tidy(decode(match[2] ?? ""));
+  return printed === claimed ? [] : [`python output differs.\n--- printed\n${printed}\n--- lesson says\n${claimed}`];
+});
+
+const checkBrowser = (id, shotFolder) => {
+  const profile = mkdtempSync(path.join(tmpdir(), "qm-"));
+  const url = `${pathToFileURL(path.join(root, "course/index.html"))}#${id}`;
+  const common = ["--headless=new", "--disable-gpu", `--user-data-dir=${profile}`, "--window-size=1100,1400", "--virtual-time-budget=6000"];
+  const run = spawnSync(browser, [...common, "--dump-dom", url], { encoding: "utf-8", maxBuffer: 1 << 28, timeout: 60000 });
+  if (shotFolder) {
+    const height = 22000;
+    spawnSync(browser, [...common, `--window-size=1100,${height}`, `--screenshot=${path.join(shotFolder, id + ".png")}`, url], { timeout: 60000 });
+  }
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch { /* Chrome may still hold the folder; it is in the temp directory */ }
+  const tag = (run.stdout || "").match(/<html[^>]*>/)?.[0] ?? "";
+  const error = tag.match(/data-error="([^"]*)"/)?.[1];
+  if (error) return [`browser: ${error}`];
+  return tag.includes(`data-ready="${id}"`) ? [] : ["browser: lesson did not finish loading"];
+};
+
+// A translation file holds pairs of lines: "= English" and then the Japanese.
+const readJapanese = id => {
+  const file = path.join(root, `course/src/${id}.ja.txt`);
+  if (!existsSync(file)) return null;
+  return Object.fromEntries(readFileSync(file, "utf-8").trim().split(/\r?\n(?== )/).map(entry => entry.slice(2).split(/\r?\n/)));
+};
+
+const build = (id, shotFolder) => {
+  const source = readFileSync(path.join(root, `course/src/${id}.html`), "utf-8");
+  const japanese = readJapanese(id);
+  const scripts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => `{${match[1]}}`);
+  const html = source.replace(/<script>[\s\S]*?<\/script>/g, "").trim();
+  writeFileSync(path.join(root, `course/lessons/${id}.js`), `addLesson(${JSON.stringify(id)}, {\nhtml: ${JSON.stringify(html)},\n${japanese ? `ja: ${JSON.stringify(japanese)},\n` : ""}run(root, K) {\n${scripts.join("\n")}\n}});\n`);
+  const isStory = /^[1-8]-0$/.test(id);
+  const required = isStory ? [] : ['class="lead"', 'class="eq"', 'class="read"', 'class="derive"', "<figure", 'class="py"', 'class="ex"'].filter(part => !html.includes(part)).map(part => `missing part: ${part}`);
+  return [...required, ...checkMath(html), ...checkMath(Object.values(japanese ?? {}).join("\n")), ...checkPython(html), ...checkBrowser(id, shotFolder)];
+};
+
+const args = process.argv.slice(2);
+const shotAt = args.indexOf("--shot");
+const shotFolder = shotAt < 0 ? null : args[shotAt + 1];
+const named = shotAt < 0 ? args : args.toSpliced(shotAt, 2);
+const ids = named[0] === "all" ? readdirSync(path.join(root, "course/src")).filter(f => f.endsWith(".html")).map(f => f.slice(0, -5)) : named;
+const failed = ids.filter(id => {
+  const problems = build(id, shotFolder);
+  console.log(problems.length ? `FAIL ${id}\n  ${problems.join("\n  ")}` : `ok   ${id}`);
+  return problems.length;
+});
+process.exit(failed.length ? 1 : 0);
