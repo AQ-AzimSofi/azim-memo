@@ -1,0 +1,405 @@
+<p class="lead">In classical physics only forces matter; potentials are bookkeeping. In quantum mechanics a potential turns the arrow of the wave function even where there is no force, and two beams can compare how far their arrows have turned. What you can measure is always a difference between two routes, and that is why the freedom to redefine potentials survives.</p>
+
+<aside><p>You need: <a href="#0-11">electricity and magnetism</a>, the Heisenberg picture from <a href="#2-2">section 2.2</a>, probability flux from <a href="#2-4">section 2.4</a> and the sum over paths from <a href="#2-6">section 2.6</a>. The book uses Gaussian units here, so magnetic terms carry a factor \(1/c\), with \(c\) the speed of light. The charge \(e\) has its sign: \(e&lt;0\) for an electron.</p></aside>
+
+<h2>Moving the zero of energy turns every arrow equally</h2>
+<p>Measure heights from the floor or from sea level: a ball falls the same way. Only the slope of the potential gives a force. What happens to a quantum state if we add a constant \(V_0\) to the potential energy? Let \(\ket{\alpha,t_0;t}\) be the state with \(V\), and put a tilde on the state with \(V+V_0\). Both start as \(\ket\alpha\).</p>
+<ol class="derive">
+<li>\[ \widetilde{\ket{\alpha,t_0;t}}=\exp\Big[-\frac i\hbar\Big(\frac{\vb p^2}{2m}+V+V_0\Big)(t-t_0)\Big]\ket\alpha \]<span>The time-evolution operator for the new Hamiltonian.</span></li>
+<li>\[ =e^{-iV_0(t-t_0)/\hbar}\,\exp\Big[-\frac i\hbar\Big(\frac{\vb p^2}{2m}+V\Big)(t-t_0)\Big]\ket\alpha \]<span>\(V_0\) is a plain number, so it commutes with everything and its exponential comes out.</span></li>
+<li>\[ =e^{-iV_0(t-t_0)/\hbar}\ket{\alpha,t_0;t} \]<span>(2.322). What is left is the old state.</span></li>
+</ol>
+<p>Every energy moves up by \(V_0\), (2.323), and every arrow gets the same extra turn. Averages contain each arrow together with its conjugate, so the extra turn cancels. This is the simplest <strong>gauge transformation</strong>: change the convention for the potential, change the state's phase to match, and no measurement notices.</p>
+<p>If \(V_0\) depends on time but not on place, slice the time into short pieces and multiply the turns. The angles add up to an integral:</p>
+<div class="eq"><div>\[ \ket{\alpha,t_0;t}\to\exp\Big[-i\int_{t_0}^t\dd t'\,\frac{V_0(t')}\hbar\Big]\ket{\alpha,t_0;t} \]</div><small>(2.327), p. 121</small></div>
+<dl class="read">
+<dt>In words</dt><dd>Sitting at potential energy \(V_0\) for a time turns the arrow clockwise by energy times time over \(\hbar\).</dd>
+<dt>Physically</dt><dd>If every part of the wave turns together, nothing happens. If one part turns and another does not, you can see it.</dd>
+<dt>Experiment</dt><dd>Two beams at different potential, brought back together. Gravity does exactly this in the next heading.</dd>
+<dt>Everyday</dt><dd>Clocks. If all clocks in the world were moved by an hour overnight, nobody could tell from the clocks. Move only yours, and you miss the train.</dd>
+</dl>
+
+<h3>Two cages: a potential without a force</h3>
+<p>Now a thought experiment (Figure 2.8). Split a beam of charged particles. Send each half as a short packet through its own long metal tube. While both packets are deep inside, switch on a voltage between the tubes, then switch it off before they come out. Inside a metal tube the potential is the same everywhere, so there is no electric field and no force on either packet, ever. Then join the beams.</p>
+<ol class="derive">
+<li>\[ \psi=\tfrac12\psi_0\,(e^{i\phi_1}+e^{i\phi_2}),\qquad\phi_{1,2}=-\frac1\hbar\int_{t_i}^{t_f}\dd t\,V_{1,2}(t) \]<span>Each half carries the turn from (2.327).</span></li>
+<li>\[ |\psi|^2=\tfrac14|\psi_0|^2\,\big(2+2\cos(\phi_1-\phi_2)\big) \]<span>\(|e^{i\phi_1}+e^{i\phi_2}|^2=1+1+e^{i(\phi_1-\phi_2)}+e^{-i(\phi_1-\phi_2)}\).</span></li>
+<li>\[ \phi_1-\phi_2=\frac1\hbar\int_{t_i}^{t_f}\dd t\,\big[V_2(t)-V_1(t)\big] \]<span>(2.329). Only the difference counts. Add the same constant to both and nothing changes.</span></li>
+</ol>
+<p>So the brightness where the beams meet depends on a voltage that never pushed anything. As \(\hbar\to0\) the angle grows without limit, the bands become infinitely fine, and the effect washes out: classical physics never saw it coming.</p>
+
+<h2>Gravity turns arrows too: the neutron experiment</h2>
+<p>For a falling body \(m\ddot{\vb x}=-m\nabla\Phi_{\text{grav}}=-mg\hat{\vb z}\), (2.330), and the mass cancels. Feather and stone fall alike. In Schrödinger's equation it does not cancel:</p>
+<div class="eq"><div>\[ \Big[-\frac{\hbar^2}{2m}\nabla^2+m\Phi_{\text{grav}}\Big]\psi=i\hbar\pd\psi t \]</div><small>(2.331), p. 122</small></div>
+<p>Divide by \(m\) and you see that only the combination \(\hbar/m\) is left. The path integral says the same: the arrow is \(\exp[\frac{im}\hbar\int(\frac12\dot{\vb x}^2-gz)\dd t]\). But the average position obeys \(\frac{\dd^2}{\dd t^2}\avg{\vb x}=-g\hat{\vb z}\), (2.334), without \(\hbar\) and without \(m\). So watching things fall never tests the gravity term in the quantum equation. You need an effect where \(\hbar\) shows.</p>
+<p>Atoms held together by gravity would be one, but gravity is absurdly weak. Between an electron and a neutron it is about \(2\times10^{39}\) times weaker than the electric pull in hydrogen. Their "atom" would have radius \(\hbar^2/(G_Nm_e^2m_n)\), (2.335), about \(10^{13}\) light years, larger than the visible universe. (The book prints "\(10^{31}\)" without a unit. It is centimetres.)</p>
+<p>Neutrons in two beams do it on a table. A crystal splits a slow neutron beam at A. One half goes along the bottom, A to C, and then up to D. The other goes up first, A to B, and then along the top to D. Tilt the rectangle by an angle \(\delta\) around the side AC, so that BD is higher than AC by \(l_2\sin\delta\).</p>
+
+<figure id="tilt">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: the loop seen from the front and a little from above. Tilting it out of the horizontal lifts the upper side. The dials show how far gravity has turned the arrow in each beam at D (the parts from AB and CD are equal and left out). Bottom: the predicted share of neutrons in one exit, from (2.337) with the book's numbers, \(\lambda=1.42\) Å and \(l_1l_2=10\) cm². In the real data the swings are smaller, because the two beams never overlap perfectly.</figcaption>
+</figure>
+<script>
+const box = K.find("#tilt");
+const picture = K.svg(box, 700, 230, "A tilted neutron loop with two beams and their phase dials");
+const chart = K.plot(box, { x: [-90, 90], y: [0, 1.1], xlabel: "tilt δ in degrees", ylabel: "share of neutrons", height: 230 });
+const say = box.querySelector(".readout");
+const phaseAt = degrees => 55.9 * Math.sin(degrees * Math.PI / 180);
+const dial = (x, y, angle, colour) => `<circle cx="${x}" cy="${y}" r="34" fill="none" stroke="var(--line)" stroke-width="2"/>` + K.arrow(x, y, x + 30 * Math.cos(angle), y - 30 * Math.sin(angle), colour, 4);
+const draw = degrees => {
+  const lift = 60 * Math.sin(degrees * Math.PI / 180), top = 115 - lift, low = 145;
+  const phase = phaseAt(degrees);
+  picture.innerHTML = `<path d="M70 ${low}L110 ${top}H410" stroke="var(--red)" stroke-width="4" fill="none"/><path d="M70 ${low}H370L410 ${top}" stroke="var(--blue)" stroke-width="4" fill="none"/>`
+    + `<text x="48" y="${low + 6}">A</text><text x="92" y="${top - 8}">B</text><text x="376" y="${low + 20}">C</text><text x="418" y="${top + 5}">D</text>`
+    + `<text x="200" y="${top - 10}" style="fill:var(--red)">beam ABD</text><text x="200" y="${low + 22}" style="fill:var(--blue)">beam ACD</text>`
+    + dial(520, 90, -phase, "var(--red)") + dial(630, 90, 0, "var(--blue)") + `<text x="520" y="150" text-anchor="middle">ABD</text><text x="630" y="150" text-anchor="middle">ACD</text>`;
+  chart.clear().line(Array.from({ length: 1801 }, (_, i) => [-90 + i / 10, (1 + Math.cos(phaseAt(-90 + i / 10))) / 2]), "var(--red)", 2.5).vline(degrees)
+    .dots([[degrees, (1 + Math.cos(phase)) / 2]], "var(--ink)", 6);
+  say.textContent = `Tilt ${degrees.toFixed(1)}°: the arrow of beam ABD is ${Math.abs(phase / (2 * Math.PI)).toFixed(2)} turns ${phase < 0 ? "ahead of" : "behind"} the other.`;
+};
+K.slider(box, { label: "Tilt δ", min: -90, max: 90, step: 0.5, value: 4, format: v => v.toFixed(1) + "°" }, draw);
+draw(4);
+</script>
+<ol class="derive">
+<li>\[ \phi_{ABD}-\phi_{ACD}=-\frac{m_ng\,l_2\sin\delta}\hbar\,T \]<span>(2.336). The upper side sits at extra potential energy \(m_ngl_2\sin\delta\) for the time \(T\) it takes to fly along \(l_1\). AB and CD are climbed equally by both beams and cancel.</span></li>
+<li>\[ T=\frac{l_1}v,\qquad v=\frac p{m_n}=\frac\hbar{m_n\bar\lambda}\ \Rightarrow\ T=\frac{l_1m_n\bar\lambda}\hbar \]<span>\(\bar\lambda=\lambda/2\pi\) is the de Broglie wavelength over \(2\pi\), and \(p=\hbar/\bar\lambda\). (The book writes it as a crossed lambda.)</span></li>
+</ol>
+<div class="eq"><div>\[ \phi_{ABD}-\phi_{ACD}=-\frac{m_n^2\,g\,l_1l_2\,\bar\lambda\,\sin\delta}{\hbar^2} \]</div><small>(2.337), p. 124</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In the book's example</th></tr>
+<tr><td>\(m_n\)</td><td>neutron mass</td><td>\(1.675\times10^{-27}\) kg</td></tr>
+<tr><td>\(l_1l_2\)</td><td>area inside the loop</td><td>10 cm²</td></tr>
+<tr><td>\(\bar\lambda\)</td><td>wavelength over \(2\pi\)</td><td>\(1.42\) Å\(/2\pi\)</td></tr>
+<tr><td>\(\delta\)</td><td>tilt of the loop</td><td>0 to 90°</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The upper beam falls behind by an angle proportional to the enclosed area, the tilt and the mass squared.</dd>
+<dt>Physically</dt><dd>For \(\delta=90°\) this is about 56 radians, nine full turns. Neither tiny nor huge, by luck: slow neutrons on a table are just right.</dd>
+<dt>Experiment</dt><dd>Colella, Overhauser and Werner, 1975 (Figure 2.10): the neutron count goes up and down as the crystal is tilted, as predicted. It was the first test of gravity inside the Schrödinger equation.</dd>
+<dt>Everyday</dt><dd>None. You feel gravity as a pull. Here the pull is irrelevant; what counts is the height times the time spent there.</dd>
+</dl>
+<p>The same answer comes from thinking of wavelength (the book leaves this as Problem 2.46). Energy is fixed, \(\frac{p^2}{2m}+mgz=E\), (2.338). Higher up, \(p\) is smaller by \(\Delta p\), with \(p\,\Delta p/m=mgl_2\sin\delta\). The phase along the top is \(pl_1/\hbar\), so it is less by \(\Delta p\,l_1/\hbar=\frac{m^2gl_1l_2\sin\delta}{p\hbar}\). With \(p=\hbar/\bar\lambda\) this is (2.337). A longer wave fits fewer turns into the same length.</p>
+<p>Because the mass stays in the answer, as \((m/\hbar)^2\), gravity at the quantum level is not only a matter of geometry in the way the fall of a stone is.</p>
+
+<h2>Electromagnetism: two kinds of momentum</h2>
+<p>Electric and magnetic fields can be written as slopes and swirls of two potentials, the scalar potential \(\phi\) and the <strong>vector potential</strong> \(\vb A\), an arrow at every point:</p>
+<div class="eq"><div>\[ \vb E=-\nabla\phi,\qquad\vb B=\nabla\times\vb A \]</div><small>(2.339), p. 126</small></div>
+<p>\(\nabla\times\vb A\), the <strong>curl</strong>, measures how much \(\vb A\) circulates around a point: put a tiny paddle wheel into the flow \(\vb A\), and \(\vb B\) says how fast it spins and around which axis. A particle of charge \(e\) has the Hamiltonian</p>
+<div class="eq"><div>\[ H=\frac1{2m}\Big(\vb p-\frac{e\vb A}c\Big)^2+e\phi \]</div><small>(2.340), p. 126</small></div>
+<p>\(\vb A\) depends on position, and \(\vb p\) does not commute with position, so the square must be written out in order: \(p^2-\frac ec(\vb p\cdot\vb A+\vb A\cdot\vb p)+\frac{e^2}{c^2}\vb A^2\), (2.341). To see what \(\vb p\) means here, ask how fast the particle moves. The Heisenberg equation gives:</p>
+<ol class="derive">
+<li>\[ \frac{\dd x_i}{\dd t}=\frac{\comm{x_i}{H}}{i\hbar}=\frac1{2m\,i\hbar}\comm{x_i}{\Pi_i^2},\qquad\Pi_i\equiv p_i-\frac{eA_i}c \]<span>\(x_i\) commutes with \(\phi\), with \(\vb A\), and with the other two components of \(\vb p\).</span></li>
+<li>\[ \comm{x_i}{\Pi_i^2}=\comm{x_i}{\Pi_i}\Pi_i+\Pi_i\comm{x_i}{\Pi_i}=2i\hbar\,\Pi_i \]<span>Product rule for commutators, with \(\comm{x_i}{p_i}=i\hbar\).</span></li>
+</ol>
+<div class="eq"><div>\[ \boldsymbol\Pi\equiv m\frac{\dd\vb x}{\dd t}=\vb p-\frac{e\vb A}c \]</div><small>(2.342), (2.343), p. 126</small></div>
+<table>
+<tr><th>Symbol</th><th>Name</th><th>What it is</th></tr>
+<tr><td>\(\vb p\)</td><td><strong>canonical momentum</strong></td><td>generator of shifts in space, \(-i\hbar\nabla\): how fast the phase of \(\psi\) turns from place to place</td></tr>
+<tr><td>\(\boldsymbol\Pi\)</td><td><strong>kinematical momentum</strong></td><td>mass times velocity: what a detector feels</td></tr>
+<tr><td>\(e\vb A/c\)</td><td></td><td>the difference, which depends on your choice of \(\vb A\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Mass times velocity is the phase slope minus the charge times the vector potential over \(c\).</dd>
+<dt>Physically</dt><dd>With a magnetic field around, the winding of the phase no longer tells you the speed by itself.</dd>
+<dt>Experiment</dt><dd>Superconductors: in a suitable gauge the phase is completely uniform, and still a current flows, from the \(\vb A\) term alone. That current expels magnetic fields, which is why a magnet floats above a cold superconductor.</dd>
+<dt>Everyday</dt><dd>Walking on a moving walkway: your speed over the ground is not the speed your legs make. The link breaks because the walkway's speed is a fact, while \(\vb A\) can be redefined.</dd>
+</dl>
+
+<h3>The components of velocity do not commute</h3>
+<ol class="derive">
+<li>\[ \comm{\Pi_i}{\Pi_j}=-\frac ec\Big(\comm{p_i}{A_j}+\comm{A_i}{p_j}\Big) \]<span>\(\comm{p_i}{p_j}=0\), and \(\comm{A_i}{A_j}=0\) since both are functions of position.</span></li>
+<li>\[ =-\frac ec\Big(-i\hbar\pd{A_j}{x_i}+i\hbar\pd{A_i}{x_j}\Big)=\frac{i\hbar e}c\Big(\pd{A_j}{x_i}-\pd{A_i}{x_j}\Big) \]<span>\(\comm{p_i}{F(\vb x)}=-i\hbar\,\partial F/\partial x_i\), (2.97b).</span></li>
+<li>\[ \comm{\Pi_i}{\Pi_j}=\frac{i\hbar e}c\,\varepsilon_{ijk}B_k \]<span>(2.345). The bracket is a component of the curl. \(\varepsilon_{ijk}\) is \(+1\) for \(xyz\) in cyclic order, \(-1\) for reversed order, 0 if two are equal; sum over \(k\). For example \(\comm{\Pi_x}{\Pi_y}=i\hbar eB_z/c\).</span></li>
+</ol>
+<p>So in a magnetic field you cannot know both sideways velocities at once. Now the acceleration, from \(H=\boldsymbol\Pi^2/2m+e\phi\), for fields that do not change in time:</p>
+<ol class="derive">
+<li>\[ \frac{\dd\Pi_i}{\dd t}=\frac1{i\hbar}\Big(\frac1{2m}\sum_j\comm{\Pi_i}{\Pi_j^2}+e\comm{\Pi_i}\phi\Big) \]<span>Heisenberg equation again.</span></li>
+<li>\[ \frac e{i\hbar}\comm{\Pi_i}\phi=-e\pd\phi{x_i}=eE_i \]<span>Only the \(p_i\) part of \(\Pi_i\) fails to commute with \(\phi\).</span></li>
+<li>\[ \sum_j\comm{\Pi_i}{\Pi_j^2}=\frac{i\hbar e}c\sum_{jk}\varepsilon_{ijk}(B_k\Pi_j+\Pi_jB_k) \]<span>Product rule with (2.345).</span></li>
+<li>\[ m\frac{\dd^2\vb x}{\dd t^2}=\frac{\dd\boldsymbol\Pi}{\dd t}=e\Big[\vb E+\frac1{2c}\Big(\frac{\dd\vb x}{\dd t}\times\vb B-\vb B\times\frac{\dd\vb x}{\dd t}\Big)\Big] \]<span>(2.347). \(\sum\varepsilon_{ijk}\Pi_jB_k\) is \((\boldsymbol\Pi\times\vb B)_i\); with the order swapped it is \(-(\vb B\times\boldsymbol\Pi)_i\). Use \(\boldsymbol\Pi/m=\dd\vb x/\dd t\).</span></li>
+</ol>
+<p>This is the <strong>Lorentz force</strong>, \(e(\vb E+\frac1c\vb v\times\vb B)\), with the operator order treated fairly. The Hamiltonian (2.340) is right because it gives the force we measure.</p>
+
+<h3>The wave equation and the flow of probability</h3>
+<p>In the position picture \(\vb p\to-i\hbar\nabla\), so \(\vb p-\frac{e\vb A}c\to-i\hbar\big(\nabla-\frac{ie}{\hbar c}\vb A\big)\). Name the bracket \(\vb D\). The wave equation (2.349) reads \(i\hbar\,\partial\psi/\partial t=-\frac{\hbar^2}{2m}\vb D\cdot\vb D\psi+e\phi\psi\). In \(\vb D\cdot\vb D\psi\) the first \(\nabla\) acts on both \(\vb A\) and \(\psi\).</p>
+<ol class="derive">
+<li>\[ \pd{|\psi|^2}t=\psi^*\pd\psi t+\text{c.c.}=\frac{i\hbar}{2m}\big[\psi^*\vb D\cdot\vb D\psi-\text{c.c.}\big] \]<span>Use the wave equation. "c.c." is the complex conjugate of what stands before it. The \(e\phi|\psi|^2\) terms are imaginary and cancel with their conjugates.</span></li>
+<li>\[ \psi^*\vb D\cdot\vb D\psi=\nabla\cdot(\psi^*\vb D\psi)-|\vb D\psi|^2 \]<span>Product rule. The left-over \(\big[\nabla\psi^*+\frac{ie}{\hbar c}\vb A\psi^*\big]\cdot\vb D\psi\) is \((\vb D\psi)^*\cdot\vb D\psi\), a real number, which cancels with its conjugate.</span></li>
+<li>\[ \pd\rho t+\nabla\cdot\vb j=0,\qquad\vb j=\frac\hbar m\operatorname{Im}(\psi^*\vb D\psi) \]<span>(2.350). \(z-z^*=2i\operatorname{Im}z\).</span></li>
+</ol>
+<div class="eq"><div>\[ \vb j=\frac\hbar m\operatorname{Im}(\psi^*\nabla\psi)-\frac e{mc}\vb A|\psi|^2=\frac\rho m\Big(\nabla S-\frac{e\vb A}c\Big) \]</div><small>(2.351), (2.353), p. 127</small></div>
+<p>The second form uses \(\psi=\sqrt\rho\,e^{iS/\hbar}\) from (2.193). In words: probability flows at the kinematical velocity, density times \(\boldsymbol\Pi/m\). Summed over all space, \(\int\dd^3x\,\vb j=\avg{\boldsymbol\Pi}/m\), (2.354). The recipe behind it all is one replacement, \(\nabla\to\nabla-\frac{ie}{\hbar c}\vb A\), (2.352).</p>
+
+<h2>Gauge transformations: the freedom in A is a freedom of phase</h2>
+<p>Many different \(\vb A\) give the same \(\vb B\). Add the gradient (the slope arrows) of any function \(\Lambda(\vb x)\):</p>
+<div class="eq"><div>\[ \phi\to\phi,\qquad\vb A\to\vb A+\nabla\Lambda \]</div><small>(2.356), p. 128</small></div>
+<p>A slope field never circulates: walk in a circle on a hill and you end at the height where you began. So \(\nabla\times\nabla\Lambda=0\) and \(\vb B\) is unchanged. (With time dependence one also needs \(\phi\to\phi-\frac1c\,\partial\Lambda/\partial t\), (2.357).)</p>
+<p>The book's example: a uniform field \(\vb B=B\hat{\vb z}\) comes from \(\vb A=(-\frac12By,\frac12Bx,0)\), (2.360), and also from \(\vb A=(-By,0,0)\), (2.361). They differ by \(\nabla\Lambda\) with \(\Lambda=-\frac12Bxy\). The particle circles in the same way for both. But with the second one \(x\) does not appear in \(H\), so \(\dd p_x/\dd t=-\partial H/\partial x=0\) and \(p_x\) is constant; with the first it is not. So \(\vb p\) depends on our choice, and only \(\boldsymbol\Pi\) is physical.</p>
+<p>Now quantum states. If you use \(\tilde{\vb A}=\vb A+\nabla\Lambda\), the same physical situation needs a different ket \(\ket{\tilde\alpha}=\mathcal G\ket\alpha\). What is \(\mathcal G\)? Demand that averages of \(\vb x\) and of \(\boldsymbol\Pi\) do not change, and that the length stays 1.</p>
+<ol class="derive">
+<li>\[ \mathcal G^\dagger\mathcal G=1,\qquad\mathcal G^\dagger\vb x\,\mathcal G=\vb x,\qquad\mathcal G^\dagger\Big(\vb p-\frac{e\vb A}c-\frac{e\nabla\Lambda}c\Big)\mathcal G=\vb p-\frac{e\vb A}c \]<span>(2.366), (2.368a), (2.368b). The demands, written with \(\ket{\tilde\alpha}=\mathcal G\ket\alpha\) for every \(\ket\alpha\).</span></li>
+<li>\[ \text{try}\quad\mathcal G=\exp\Big[\frac{ie\Lambda(\vb x)}{\hbar c}\Big] \]<span>(2.369). A pure phase, so the first demand holds. A function of \(\vb x\), so it commutes with \(\vb x\) and with \(\vb A\): the second holds.</span></li>
+<li>\[ \mathcal G^\dagger\vb p\,\mathcal G=\mathcal G^\dagger\comm{\vb p}{\mathcal G}+\mathcal G^\dagger\mathcal G\,\vb p=\mathcal G^\dagger(-i\hbar\nabla\mathcal G)+\vb p \]<span>Write \(\vb p\,\mathcal G=\comm{\vb p}{\mathcal G}+\mathcal G\,\vb p\), then use (2.97b).</span></li>
+<li>\[ -i\hbar\nabla\mathcal G=-i\hbar\cdot\frac{ie}{\hbar c}(\nabla\Lambda)\,\mathcal G=\frac{e\nabla\Lambda}c\,\mathcal G \]<span>Chain rule.</span></li>
+<li>\[ \mathcal G^\dagger\vb p\,\mathcal G=\vb p+\frac{e\nabla\Lambda}c \]<span>(2.370). Subtract \(e\nabla\Lambda/c\) and the third demand is met.</span></li>
+</ol>
+<div class="eq"><div>\[ \tilde\psi(\vb x',t)=\exp\Big[\frac{ie\Lambda(\vb x')}{\hbar c}\Big]\psi(\vb x',t) \]</div><small>(2.375), p. 130</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\Lambda(\vb x')\)</td><td>any smooth real function of place: your free choice</td></tr>
+<tr><td>\(e\Lambda/\hbar c\)</td><td>the angle by which you turn the arrow at \(\vb x'\), different at each place</td></tr>
+<tr><td>\(\tilde\psi\)</td><td>the wave function that goes with \(\vb A+\nabla\Lambda\)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Turn the arrow at each place by an angle of your choice, correct \(\vb A\) to match, and nothing you can measure changes.</dd>
+<dt>Physically</dt><dd>There is no meaning in "the" phase of \(\psi\) at a point. \(\vb A\) is the rule for comparing phases at neighbouring points. \(\rho\) stays, \(S\to S+e\Lambda/c\), (2.376), and in \(\vb j\) the change of \(\nabla S\) cancels the change of \(e\vb A/c\).</dd>
+<dt>Experiment</dt><dd>Every electromagnetic measurement: none has ever depended on the gauge. Physicists later turned the argument round and used this freedom to find the laws of the other forces.</dd>
+<dt>Everyday</dt><dd>Prices in local currencies. If a country redefines its money and all exchange rates follow, trade does not notice. This is close to where the word comes from: H. Weyl tried a theory in which the <em>scale</em> (gauge) changes from place to place, \(1\to1+\boldsymbol\Sigma\cdot\dd\vb x\), (2.378). It failed. With an \(i\) in front, turning instead of stretching, it became this one.</dd>
+</dl>
+<p>Because (2.370) can be applied twice, \(\mathcal G^\dagger\big(\vb p-\frac{e\tilde{\vb A}}c\big)^2\mathcal G=\big(\vb p-\frac{e\vb A}c\big)^2\), (2.374). So if \(\psi\) solves the wave equation with \(\vb A\), then \(\tilde\psi\) solves it with \(\tilde{\vb A}\).</p>
+
+<figure id="twist">
+<p class="readout" aria-live="polite"></p>
+<figcaption>A steady wave moving right at constant speed, no field anywhere, units \(\hbar=m=e/c=1\). Turn the knob to add \(\Lambda=a\sin x\). Top: the real part of \(\tilde\psi\) gets squeezed and stretched, but its length, the gold line, does not move. Bottom: the phase slope (canonical momentum, red) and \(A\) (blue) both change by the same amount. Their difference (black or white, thick) is the real momentum, and it stays put.</figcaption>
+</figure>
+<script>
+const box = K.find("#twist");
+const wave = K.plot(box, { x: [0, 12], y: [-1.3, 1.6], xlabel: "position x", ylabel: "wave function", height: 220 });
+const slopes = K.plot(box, { x: [0, 12], y: [-3, 6.4], xlabel: "position x", ylabel: "momentum", height: 250 });
+const say = box.querySelector(".readout");
+const draw = a => {
+  wave.clear().line(() => 1, "var(--gold)", 3).line(Array.from({ length: 1201 }, (_, i) => [i / 100, Math.cos(2 * i / 100 + a * Math.sin(i / 100))]), "var(--red)", 2.5)
+    .text(0.2, 1.3, "length of the arrow", "var(--gold)").text(5, 1.3, "real part", "var(--red)");
+  slopes.clear().line(x => 2 + a * Math.cos(x), "var(--red)", 2.5).line(x => a * Math.cos(x), "var(--blue)", 2.5).line(() => 2, "var(--ink)", 5)
+    .text(0.2, 5.7, "phase slope p", "var(--red)").text(3.4, 5.7, "eA/c", "var(--blue)").text(5.2, 5.7, "p − eA/c = mass × velocity");
+  say.textContent = a === 0 ? "A = 0: phase slope and real momentum agree." : `At x = 0: p = ${(2 + a).toFixed(1)}, eA/c = ${a.toFixed(1)}, difference 2.0. Speed unchanged.`;
+};
+K.slider(box, { label: "Strength a of the gauge change", min: -2.5, max: 3, step: 0.1, value: 1.5, format: v => v.toFixed(1) }, draw);
+draw(1.5);
+</script>
+
+<h2>A field the particle never touches: the ring</h2>
+<p>If \(\vb A\) is only convention, it should not matter where \(\vb B=0\). Test that. Take a long thin coil (a solenoid) of radius \(\rho_a\) with field \(B\) inside and nothing outside. A charged particle is locked into a region around it and can never enter. (In what follows \(\rho\) is the distance from the axis and \(\phi\) the angle around it, no longer density and potential. The book reuses the letters.)</p>
+<p>First we need \(\vb A\) outside. <strong>Stokes's theorem</strong>: the sum of \(\vb A\cdot\dd\vb s\) around a closed loop equals the magnetic flux through it, the field times the area it pierces. The small swirls inside the loop cancel between neighbours, and only the edge is left.</p>
+<ol class="derive">
+<li>\[ \oint\vb A\cdot\dd\vb s=\int\vb B\cdot\dd\boldsymbol\sigma=\Phi_B \]<span>Stokes, with \(\vb B=\nabla\times\vb A\).</span></li>
+<li>\[ 2\pi\rho\,A_\phi=B\,\pi\rho_a^2 \]<span>Loop: a circle of radius \(\rho&gt;\rho_a\). By symmetry \(\vb A\) runs round with constant size. Only the coil's area has field.</span></li>
+<li>\[ \vb A=\frac{B\rho_a^2}{2\rho}\,\hat{\boldsymbol\phi} \]<span>(2.382). Nonzero outside, where \(\vb B=0\). No gauge can make it zero all the way round, because the loop sum is \(\Phi_B\) in every gauge.</span></li>
+</ol>
+<aside><p>The book's sentence at the top of p. 132, "use a gauge transformation to set \(\vb B=0\)", cannot be meant literally: a gauge transformation never changes \(\vb B\). Outside the coil you can remove \(\vb A\) with a gauge transformation in any region that does not go all the way round, and pay with a phase (2.375). Going once round, that phase does not close up. That mismatch is the whole effect.</p></aside>
+<p>The book treats a hollow cylinder and leaves the energies to Problem 2.37. The simplest version shows the point fully: a particle on a thin ring of radius \(R\) around the coil. This example is an addition to the book.</p>
+<ol class="derive">
+<li>\[ \frac1\rho\pd{}\phi\to\frac1\rho\Big(\pd{}\phi-\frac{ie}{\hbar c}\frac{B\rho_a^2}2\Big)=\frac1\rho\Big(\pd{}\phi-if\Big),\qquad f=\frac{e\Phi_B}{2\pi\hbar c} \]<span>(2.383): the replacement \(\nabla\to\nabla-\frac{ie}{\hbar c}\vb A\) for the part of the gradient that goes round. \(B\rho_a^2/2=\Phi_B/2\pi\).</span></li>
+<li>\[ -\frac{\hbar^2}{2mR^2}\Big(\frac{\dd}{\dd\phi}-if\Big)^2u=Eu \]<span>Free motion round the ring, \(\rho=R\).</span></li>
+<li>\[ u=e^{in\phi},\quad n=0,\pm1,\pm2,\dots \]<span>After one round \(u\) must be itself again, so \(n\) is a whole number.</span></li>
+<li>\[ E_n=\frac{\hbar^2}{2mR^2}(n-f)^2 \]<span>\(\big(\frac{\dd}{\dd\phi}-if\big)e^{in\phi}=i(n-f)e^{in\phi}\), twice.</span></li>
+</ol>
+<p>The energies depend on \(f\), the flux in a place the particle never visits. When \(f\) is a whole number the list of energies is the same as with no field, only relabelled. So the natural unit of flux is the one that makes \(|f|=1\).</p>
+
+<figure id="ring">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Energies of a charge on a ring as the flux through the hole grows. Each curve is one \(n\). The gold line is the lowest energy. It rises and falls with a period of one flux unit, although the ring itself sits in zero field.</figcaption>
+</figure>
+<script>
+const box = K.find("#ring");
+const chart = K.plot(box, { x: [-2, 2], y: [0, 4], xlabel: "flux through the hole, in units 2πħc/|e|", ylabel: "energy, in units ħ²/2mR²", height: 280 });
+const say = box.querySelector(".readout");
+const numbers = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+const draw = f => {
+  chart.clear();
+  numbers.forEach(n => chart.line(x => (n - x) ** 2, "var(--soft)", 1.5));
+  chart.line(x => (x - Math.round(x)) ** 2, "var(--gold)", 5).vline(f, "var(--soft)").dots(numbers.map(n => [f, (n - f) ** 2]).filter(([, e]) => e <= 4), "var(--red)", 6);
+  const list = numbers.map(n => (n - f) ** 2).sort((a, b) => a - b).slice(0, 4).map(e => e.toFixed(2)).join(", ");
+  say.textContent = `Lowest energies: ${list}.` + (Math.abs(f - Math.round(f)) < 0.001 ? " Same list as with no field." : "");
+};
+K.slider(box, { label: "Flux", min: -2, max: 2, step: 0.05, value: 0.3, format: v => v.toFixed(2) }, draw);
+draw(0.3);
+</script>
+
+<h2>The Aharonov–Bohm effect</h2>
+<p>Now open the ring into two beams (Figure 2.12). Electrons leave A, pass above or below a thin coil that they cannot enter, and meet at B. Add up arrows over all paths. We need to know how \(\vb A\) changes the arrow of one path.</p>
+<ol class="derive">
+<li>\[ L^{(0)}=\frac m2\dot{\vb x}^2\;\to\;L^{(0)}+\frac ec\,\dot{\vb x}\cdot\vb A \]<span>(2.385). The classical Lagrangian with a magnetic field. Check: \(\vb p=\partial L/\partial\dot{\vb x}=m\dot{\vb x}+e\vb A/c\), which is (2.343).</span></li>
+<li>\[ \frac ec\int_{t_1}^{t_N}\dd t\,\frac{\dd\vb x}{\dd t}\cdot\vb A=\frac ec\int_{\vb x_1}^{\vb x_N}\vb A\cdot\dd\vb s \]<span>(2.387). \(\frac{\dd\vb x}{\dd t}\dd t=\dd\vb s\), a step along the path. Speed drops out; only the route matters.</span></li>
+<li>\[ e^{iS^{(0)}/\hbar}\to e^{iS^{(0)}/\hbar}\,\exp\Big[\frac{ie}{\hbar c}\int_{\vb x_1}^{\vb x_N}\vb A\cdot\dd\vb s\Big] \]<span>(2.388). The arrow of each path gets an extra turn.</span></li>
+<li>\[ \Big[\int\vb A\cdot\dd\vb s\Big]_{\text{path 1}}-\Big[\int\vb A\cdot\dd\vb s\Big]_{\text{path 2}}=\oint\vb A\cdot\dd\vb s=\text{flux between them} \]<span>Out along path 1 and back along path 2 is a closed loop; use Stokes. Two paths that pass on the same side of the coil enclose no flux, so they get the <em>same</em> extra turn.</span></li>
+<li>\[ \psi_{\text{above}}+\psi_{\text{below}}\to e^{i\theta_{\text a}}\psi_{\text{above}}+e^{i\theta_{\text b}}\psi_{\text{below}} \]<span>(2.389). So the sum over all paths above keeps its shape and gets one common factor, and the same for below. No path integral has to be computed.</span></li>
+</ol>
+<div class="eq"><div>\[ \theta_{\text a}-\theta_{\text b}=\frac e{\hbar c}\oint\vb A\cdot\dd\vb s=\frac e{\hbar c}\Phi_B \]</div><small>(2.390), p. 134</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\theta_{\text a},\theta_{\text b}\)</td><td>extra turn for all paths above, for all paths below</td></tr>
+<tr><td>\(\Phi_B\)</td><td>flux inside the coil: field times cross-section. In the loop "out above, back below" with A on the left, it counts as positive when \(\vb B\) points into the page</td></tr>
+<tr><td>\(e/\hbar c\)</td><td>converts flux to angle</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The arrows of the two sides are turned against each other by an angle proportional to the flux they go around.</dd>
+<dt>Physically</dt><dd>The light and dark bands shift, and return after each full unit of flux. No force acts, and no electron ever meets the field. In classical physics nothing at all would happen.</dd>
+<dt>Experiment</dt><dd>Seen first around 1960 with thin magnetised iron whiskers. The sceptics' doubt was leaking field. Tonomura and coworkers used tiny ring magnets, 1982, and in 1986 wrapped them in a superconductor, which keeps the field in. The shift was still there. (The book's footnote 16 cites the 1982 paper right after mentioning whiskers. That experiment used the ring magnets.)</dd>
+<dt>Everyday</dt><dd>A spiral car park. Every bit of floor looks almost flat, but going round the middle once changes your level. The link breaks because a level is visible, and a phase only shows by comparing two routes.</dd>
+</dl>
+<div class="eq"><div>\[ \frac{2\pi\hbar c}{|e|}=4.135\times10^{-7}\ \text{gauss cm}^2 \]</div><small>(2.391), p. 134</small></div>
+<p>This is the flux that turns the arrows by one full circle, the <strong>fundamental unit of magnetic flux</strong>. The Earth's field, about half a gauss, puts that much through a square about 9 micrometres on a side.</p>
+
+<figure id="bohm">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Charges (here \(e&gt;0\)) start at the left, pass one of two slits, and land on the screen at the right. Behind the wall sits a coil with field into the page, sealed off. The red curve is how many land at each height. Turn up the flux: the bands slide, but the dashed overall outline does not move, because nothing pushes the particles. The arrows on the right belong to the marked spot on the screen: one for above, one for below, and their sum.</figcaption>
+</figure>
+<script>
+const box = K.find("#bohm");
+const picture = K.svg(box, 700, 380, "Two slits with a sealed magnetic coil behind them, the pattern on a screen, and two phase arrows");
+const say = box.querySelector(".readout");
+const state = { flux: 0, spot: 0 };
+const bands = 34, slitWidthRatio = 0.22;
+const outline = y => { const u = Math.PI * slitWidthRatio * y / bands; return Math.abs(u) < 1e-9 ? 1 : (Math.sin(u) / u) ** 2; };
+const angleBetween = (y, flux) => 2 * Math.PI * (flux - y / bands);
+const share = (y, flux) => outline(y) * (1 + Math.cos(angleBetween(y, flux))) / 2;
+const mid = 190, screen = 420;
+const draw = () => {
+  const { flux, spot } = state;
+  const ys = Array.from({ length: 321 }, (_, i) => i - 160);
+  const curve = f => ys.map((y, i) => `${i ? "L" : "M"}${(screen + 90 * f(y)).toFixed(1)} ${mid - y}`).join("");
+  const swirl = [28, 38].map(r => `<circle cx="225" cy="${mid}" r="${r}" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="4 5" opacity="${Math.min(1, 0.15 + Math.abs(flux))}"/>`).join("");
+  const crosses = [[-8, -8], [8, -8], [-8, 8], [8, 8]].map(([a, b]) => `<path d="M${225 + a - 4} ${mid + b - 4}l8 8m0 -8l-8 8" stroke="var(--blue)" stroke-width="2" opacity="${Math.min(1, Math.abs(flux))}"/>`).join("");
+  const size = Math.sqrt(outline(spot)) * 44, x0 = 610, y0 = 170;
+  const half = angleBetween(spot, flux) / 2;
+  const a = [size * Math.cos(half), size * Math.sin(half)], b = [a[0], -a[1]];
+  picture.innerHTML = `<circle cx="30" cy="${mid}" r="6" fill="var(--ink)"/><text x="14" y="${mid + 28}">A</text>`
+    + `<path d="M150 20V${mid - 62}M150 ${mid - 46}V${mid + 46}M150 ${mid + 62}V360" stroke="var(--ink)" stroke-width="6"/>`
+    + `<path d="M30 ${mid}Q90 ${mid - 45} 150 ${mid - 54}Q300 ${mid - 70} ${screen} ${mid - spot}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`
+    + `<path d="M30 ${mid}Q90 ${mid + 45} 150 ${mid + 54}Q300 ${mid + 70} ${screen} ${mid - spot}" fill="none" stroke="var(--gold)" stroke-width="2.5"/>`
+    + swirl + `<circle cx="225" cy="${mid}" r="19" fill="var(--bg)" stroke="var(--blue)" stroke-width="4"/>` + crosses
+    + `<path d="M${screen} 25V355" stroke="var(--ink)" stroke-width="2"/><path d="${curve(outline)}" fill="none" stroke="var(--soft)" stroke-dasharray="5 5"/><path d="${curve(y => share(y, flux))}" fill="none" stroke="var(--red)" stroke-width="3"/>`
+    + `<circle cx="${screen}" cy="${mid - spot}" r="6" fill="var(--ink)"/>`
+    + K.arrow(x0 - 40, y0, x0 - 40 + a[0], y0 - a[1], "var(--red)", 8) + K.arrow(x0 - 40, y0, x0 - 40 + b[0], y0 - b[1], "var(--gold)", 3)
+    + K.arrow(x0 - 40, y0 + 95, x0 - 40 + 2 * a[0], y0 + 95, "var(--blue)", 5)
+    + `<text x="535" y="100" style="fill:var(--red)">above</text><text x="590" y="100" style="fill:var(--gold)">below</text><text x="535" y="${y0 + 130}" style="fill:var(--blue)">their sum</text><text x="${screen - 8}" y="16" text-anchor="end">screen</text><text x="270" y="${mid + 5}" style="fill:var(--blue)">coil</text>`;
+  say.textContent = `Flux ${flux.toFixed(2)} units: the bands have moved by ${flux.toFixed(2)} spacings. At the spot: ${(100 * share(spot, flux)).toFixed(0)}% of the maximum.`;
+};
+K.slider(box, { label: "Flux in the coil, in units 2πħc/|e|", min: -2, max: 2, step: 0.05, value: 0, format: v => v.toFixed(2) }, v => { state.flux = v; draw(); });
+K.slider(box, { label: "Spot on the screen", min: -120, max: 120, step: 1, value: 0, format: v => v }, v => { state.spot = v; draw(); });
+draw();
+</script>
+<p>Is \(\vb A\) then more real than \(\vb B\)? Some say so. The book points out that the result depends only on \(\Phi_B\), which is made from \(\vb B\), and that the loop sum is the same in every gauge: adding \(\nabla\Lambda\) changes both sides by the same \(\Lambda(\vb x_N)-\Lambda(\vb x_1)\). What is clear: the value of \(\vb B\) at the place of the electron does not tell the whole story. You need something that knows about loops.</p>
+
+<h2>Magnetic monopoles: why charge would come in steps</h2>
+<p>Cut a magnet in half and you get two magnets. No one has found a north pole alone, a <strong>magnetic monopole</strong>. Quantum mechanics does not demand that one exists. It says: if there is even one, its strength cannot be arbitrary. Suppose a magnetic charge \(e_M\) sits at the origin,</p>
+<div class="eq"><div>\[ \vb B=\frac{e_M}{r^2}\,\hat{\vb r} \]</div><small>(2.394), p. 135</small></div>
+<p>and look for its \(\vb A\). Use a trick with flux. Draw a circle around the \(z\) axis at polar angle \(\theta\) (the angle from the north pole), on a sphere of radius \(r\).</p>
+<ol class="derive">
+<li>\[ \Phi_{\text{cap}}=\frac{e_M}{r^2}\cdot2\pi r^2(1-\cos\theta)=2\pi e_M(1-\cos\theta) \]<span>Flux through the cap above the circle: field times cap area. The area is \(\int_0^\theta2\pi r^2\sin\theta'\,\dd\theta'\).</span></li>
+<li>\[ 2\pi r\sin\theta\,A_\phi=\Phi_{\text{cap}}\ \Rightarrow\ A^{(\text I)}_\phi=\frac{e_M(1-\cos\theta)}{r\sin\theta} \]<span>Stokes; the circle has radius \(r\sin\theta\). This is (2.395). At the north pole \(1-\cos\theta\approx\frac12\theta^2\) goes to zero faster than \(\sin\theta\): fine.</span></li>
+<li>\[ \theta\to\pi:\quad A^{(\text I)}_\phi\to\frac{2e_M}{r\sin\theta}\to\infty \]<span>At the south pole the circle shrinks to nothing, but the cap has become the whole sphere, with flux \(4\pi e_M\). A tiny loop would need a huge \(\vb A\).</span></li>
+</ol>
+<p>No single smooth \(\vb A\) can work: if it did, the flux out of the closed sphere would be the loop sum around a loop of zero length, which is 0, (2.399), and not \(4\pi e_M\), (2.397). The way out, due to Wu and Yang, is to use two, like two maps in an atlas:</p>
+<div class="eq"><div>\[ \begin{aligned}\vb A^{(\text I)}&amp;=\frac{e_M(1-\cos\theta)}{r\sin\theta}\hat{\boldsymbol\phi}\quad(\theta&lt;\pi-\varepsilon)\\ \vb A^{(\text{II})}&amp;=-\frac{e_M(1+\cos\theta)}{r\sin\theta}\hat{\boldsymbol\phi}\quad(\theta&gt;\varepsilon)\end{aligned} \]</div><small>(2.400), p. 136</small></div>
+<p>I is good everywhere but near the south pole. II is good everywhere but near the north pole. (It is step 2 with the cap below the circle.) Between the poles both are good and give the same \(\vb B\), so they must differ by a gauge transformation.</p>
+<ol class="derive">
+<li>\[ \vb A^{(\text{II})}-\vb A^{(\text I)}=-\frac{2e_M}{r\sin\theta}\hat{\boldsymbol\phi} \]<span>(2.401). The \(\cos\theta\) terms cancel.</span></li>
+<li>\[ \nabla\Lambda=\hat{\boldsymbol\phi}\,\frac1{r\sin\theta}\pd\Lambda\phi\ \Rightarrow\ \Lambda=-2e_M\phi \]<span>(2.402), (2.403). The gradient along the circle: change per angle, divided by the radius of the circle.</span></li>
+<li>\[ \psi^{(\text{II})}=\exp\Big[\frac{-2iee_M\phi}{\hbar c}\Big]\psi^{(\text I)} \]<span>(2.404), from the gauge rule (2.375).</span></li>
+<li>\[ \phi\to\phi+2\pi:\quad\exp\Big[\frac{-2iee_M\cdot2\pi}{\hbar c}\Big]=1 \]<span>Go once round the equator. You are back at the same place, so both wave functions must return to their own values. Then their ratio must too.</span></li>
+</ol>
+<div class="eq"><div>\[ \frac{2ee_M}{\hbar c}=\pm N,\qquad N=0,\pm1,\pm2,\dots \]</div><small>(2.405), p. 137</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(e\)</td><td>any electric charge in the universe</td></tr>
+<tr><td>\(e_M\)</td><td>any magnetic charge in the universe</td></tr>
+<tr><td>\(N\)</td><td>how many full turns the arrow makes on one trip round the equator</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Electric charge times magnetic charge comes only in steps of \(\hbar c/2\).</dd>
+<dt>Physically</dt><dd>An arrow taken round a closed loop must come back as itself, up to whole turns. The smallest magnetic charge is \(\hbar c/2|e|\simeq\frac{137}2|e|\), (2.406): very strong. Read backwards: one monopole anywhere would explain why all electric charges are multiples of one unit, for which there is no other explanation inside this theory.</dd>
+<dt>Experiment</dt><dd>None found so far. That charges come in equal units is tested extremely well: electron and proton agree in size to a few parts in \(10^{19}\), according to the book.</dd>
+<dt>Everyday</dt><dd>The strip of a paper bracelet: with a whole number of full twists the pattern on it joins up at the glue, otherwise it does not. Whole numbers appear because the thing closes on itself.</dd>
+</dl>
+
+<figure id="mono">
+<p class="readout" aria-live="polite"></p>
+<figcaption>The equator around a monopole, seen from above. At each place the arrow is the ratio \(\psi^{(\text{II})}/\psi^{(\text I)}=e^{-iN\phi}\), with \(N=2ee_M/\hbar c\) set by the slider. Start at the right (\(\phi=0\)) and go round anticlockwise. Red: the first arrow and the one you arrive with. If they do not agree, the wave function would have two values at one place, and that magnetic charge is impossible.</figcaption>
+</figure>
+<script>
+const box = K.find("#mono");
+const picture = K.svg(box, 640, 350, "Phase arrows around the equator of a magnetic monopole");
+const say = box.querySelector(".readout");
+const draw = n => {
+  const x0 = 320, y0 = 175, radius = 118, count = 32;
+  const arrowAt = (k, colour, width, shift = 0) => {
+    const at = 2 * Math.PI * k / count, x = x0 + (radius + shift) * Math.cos(at), y = y0 - (radius + shift) * Math.sin(at), turn = -n * at;
+    return K.arrow(x - 13 * Math.cos(turn), y + 13 * Math.sin(turn), x + 13 * Math.cos(turn), y - 13 * Math.sin(turn), colour, width);
+  };
+  const mismatch = Math.abs(n - Math.round(n));
+  picture.innerHTML = `<circle cx="${x0}" cy="${y0}" r="${radius}" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="${x0}" cy="${y0}" r="12" fill="var(--blue)"/><text x="${x0}" y="${y0 + 34}" text-anchor="middle">monopole</text>`
+    + Array.from({ length: count - 1 }, (_, k) => arrowAt(k + 1, "var(--soft)", 2)).join("") + arrowAt(0, "var(--red)", 4) + arrowAt(count, "var(--red)", 4, 48)
+    + `<text x="${x0 + radius - 20}" y="${y0 + 34}" text-anchor="end" style="fill:var(--red)">start</text><text x="${x0 + radius + 70}" y="${y0 + 5}" style="fill:var(--red)">arrive</text>`;
+  say.textContent = `N = ${n.toFixed(2)}: ` + (mismatch < 0.001 ? "start and arrival agree. Allowed." : `off by ${(360 * mismatch).toFixed(0)}°. Not allowed.`);
+};
+K.slider(box, { label: "N = 2ee<sub>M</sub>/ħc", min: 0, max: 4, step: 0.05, value: 1.3, format: v => v.toFixed(2) }, draw);
+draw(1.3);
+</script>
+<p>Dirac found the condition in 1931. Section 5.6 returns to it with Berry's phase. The pattern of this whole section is one sentence: local phases are free, but the turn around a closed loop is not.</p>
+
+<h2>Check it in numpy</h2>
+<p>First, three numbers from the text. Then a ring of 400 sites: a random change of gauge must leave the energies alone, while flux through the hole must change them.</p>
+<pre class="py">import numpy as np
+hbar, m_n, g = 1.054572e-34, 1.674927e-27, 9.80665
+phase = m_n**2*g*10e-4*(1.42e-10/(2*np.pi))/hbar**2
+print(f"neutron loop: {phase:.1f} rad, {phase/(2*np.pi):.1f} turns")
+
+hbar_c, e = 1.054572e-27*2.997925e10, 4.803204e-10          # Gaussian units
+print(f"flux unit: {2*np.pi*hbar_c/e:.4g} gauss cm^2")
+print(f"smallest monopole: {hbar_c/(2*e*e):.2f} |e|")
+
+def levels(link_phase):                                     # (e/hbar c) A ds on each link
+    N = len(link_phase)
+    H = 2*np.eye(N, dtype=complex)
+    for j in range(N):
+        k = (j + 1) % N
+        H[k, j] -= np.exp(1j*link_phase[j])
+        H[j, k] -= np.exp(-1j*link_phase[j])
+    return np.linalg.eigvalsh(H)[:4]*(N/(2*np.pi))**2       # in units hbar^2/2mR^2
+
+N = 400
+rng = np.random.default_rng(1)
+Lam = rng.uniform(-3, 3, N)                                 # any gauge function
+flux = lambda f: np.full(N, 2*np.pi*f/N)
+print("no flux:            ", abs(levels(flux(0))).round(3))
+print("no flux, new gauge: ", abs(levels(flux(0) + np.roll(Lam, -1) - Lam)).round(3))
+print("flux 0.3:           ", levels(flux(0.3)).round(3))
+print("(n - 0.3)^2:        ", np.sort((np.arange(-3, 4) - 0.3)**2)[:4].round(3))
+print("flux 1:             ", abs(levels(flux(1.0))).round(3))</pre>
+<pre class="out">neutron loop: 55.9 rad, 8.9 turns
+flux unit: 4.136e-07 gauss cm^2
+smallest monopole: 68.52 |e|
+no flux:             [0. 1. 1. 4.]
+no flux, new gauge:  [0. 1. 1. 4.]
+flux 0.3:            [0.09 0.49 1.69 2.89]
+(n - 0.3)^2:         [0.09 0.49 1.69 2.89]
+flux 1:              [0. 1. 1. 4.]</pre>
+<p>The book gives 55.6 for the first number; these constants give 55.9. The gap of half a percent probably comes from rounded inputs: with \(1.67\times10^{-27}\) kg and 9.8 m/s² you get 55.5. The flux unit is 4.1357 in full, which the book cuts to 4.135. Next, that only the winding counts: sum \(\vb A\cdot\dd\vb s\) along wiggly routes from A to B outside a coil with \(\Phi_B=1\).</p>
+<pre class="py">import numpy as np
+s = np.linspace(0, 1, 20001)
+def line_sum(side, wiggle):
+    x = -2 + 4*s
+    y = side*(1.5*np.sin(np.pi*s) + wiggle*np.sin(3*np.pi*s)*np.sin(np.pi*s))
+    xm, ym = (x[1:] + x[:-1])/2, (y[1:] + y[:-1])/2
+    r2 = xm**2 + ym**2
+    Ax, Ay = -ym/(2*np.pi*r2), xm/(2*np.pi*r2)              # A = flux/(2 pi rho), going round
+    return np.sum(Ax*np.diff(x) + Ay*np.diff(y))
+for wiggle in (0.0, 0.4, 0.8):
+    print("wiggle", wiggle, " above:", round(line_sum(+1, wiggle), 5), " below:", round(line_sum(-1, wiggle), 5))</pre>
+<pre class="out">wiggle 0.0  above: -0.5  below: 0.5
+wiggle 0.4  above: -0.5  below: 0.5
+wiggle 0.8  above: -0.5  below: 0.5</pre>
+<p>All routes on one side agree, and above and below differ by exactly one unit of flux. The sign is negative for "above minus below" because here the field points out of the page.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>Read (2.390) aloud, in plain words, to someone who has never seen a vector potential.</summary><p>"Take all the ways to pass above the coil and all the ways to pass below. The magnetism locked inside the coil turns the arrows of the first group relative to the second. The angle is the amount of magnetic flux in the coil, times the charge, divided by \(\hbar c\). It does not depend on how far from the coil the paths run."</p></details>
+<details class="ex"><summary>A solenoid 1 micrometre in diameter is used in an Aharonov–Bohm experiment. By how much must its field change to move the pattern by one full band?</summary><p>One unit of flux: \(4.135\times10^{-7}\) gauss cm². The area is \(\pi(0.5\times10^{-4}\,\text{cm})^2=7.85\times10^{-9}\) cm². So \(\Delta B=4.135\times10^{-7}/7.85\times10^{-9}\approx53\) gauss, about the field of a weak fridge magnet.</p></details>
+<details class="ex"><summary>For \(\vb B=B\hat{\vb z}\) check that \((-\tfrac12By,\tfrac12Bx,0)\) and \((-By,0,0)\) both give the right field, and find the phase factor that links the two wave functions.</summary><p>\(B_z=\partial A_y/\partial x-\partial A_x/\partial y\). First: \(\frac12B+\frac12B=B\). Second: \(0+B=B\). The difference second minus first is \((-\frac12By,-\frac12Bx,0)=\nabla\big(-\frac12Bxy\big)\). So \(\Lambda=-\frac12Bxy\) and \(\tilde\psi=\exp\big[-\frac{ieBxy}{2\hbar c}\big]\psi\).</p></details>
+<details class="ex"><summary>Show that \(\vb j\) in (2.353) does not change under a gauge transformation.</summary><p>\(\rho=|\psi|^2\) is unchanged since the factor in (2.375) has length 1. \(S\to S+\frac{e\Lambda}c\), so \(\nabla S\to\nabla S+\frac ec\nabla\Lambda\). And \(\frac{e\vb A}c\to\frac{e\vb A}c+\frac ec\nabla\Lambda\). In the difference \(\nabla S-\frac{e\vb A}c\) the extra terms cancel.</p></details>
+<details class="ex"><summary>Dirac's own picture: the potential \(\vb A^{(\text I)}\) used everywhere describes a monopole plus an infinitely thin coil (a "string") coming in along the negative \(z\) axis. Use the Aharonov–Bohm effect to say when that string cannot be detected.</summary><p>The string brings in flux \(4\pi e_M\), the same amount that flows out of the monopole. A particle passing on both sides of it gets a phase difference \(\frac{e}{\hbar c}4\pi e_M\). The string is invisible if this is a multiple of \(2\pi\): \(\frac{4\pi ee_M}{\hbar c}=2\pi N\), so \(\frac{2ee_M}{\hbar c}=N\). That is (2.405) again, from a different side.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: how can a magnet change where electrons land if no electron ever comes near its field? Then say why this does not contradict the statement that you may choose the potential freely.</p>
+<p class="where">Book problems to try next: 2.37 (the hollow cylinder) and 2.46 to 2.49, pages 146 to 148. Problem 2.47 asks for the commutator, force and flux derived above; try it without looking.</p>
