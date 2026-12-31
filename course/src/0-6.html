@@ -1,0 +1,240 @@
+<p class="lead">You know what a derivative and an integral mean. This page gives you the handful of rules that the book actually uses, each with its reason: products and chains, Taylor series, moving a derivative to the other side, the Gaussian integral, and derivatives in three dimensions.</p>
+
+<aside><p>You need: the picture of a derivative as a rate of change and an integral as adding up small pieces. The exponential of an imaginary number is in <a href="#0-2">lesson 0.2</a>.</p></aside>
+
+<h2>Derivatives: a short table and two rules</h2>
+<p>\(\dv fx\) is the change in \(f\) divided by the small change in \(x\) that caused it. So for a small step, \(f(x+\dd x)=f(x)+\dv fx\,\dd x\). That rewriting is the most useful form, and the book works with it all the time.</p>
+<table>
+<tr><th>\(f(x)\)</th><th>\(\dd f/\dd x\)</th><th>Where you meet it</th></tr>
+<tr><td>\(x^n\)</td><td>\(n\,x^{n-1}\)</td><td>energies such as \(\tfrac12m\omega^2x^2\)</td></tr>
+<tr><td>\(e^{ax}\)</td><td>\(a\,e^{ax}\), also when \(a\) is imaginary</td><td>every wave and every time evolution</td></tr>
+<tr><td>\(\sin ax,\ \cos ax\)</td><td>\(a\cos ax,\ -a\sin ax\)</td><td>oscillators, particles in a box</td></tr>
+<tr><td>\(\ln x\)</td><td>\(1/x\)</td><td>separating variables, <a href="#0-7">lesson 0.7</a></td></tr>
+</table>
+<div class="eq"><div>\[ \dv{}{x}(fg)=\dv fx\,g+f\,\dv gx,\qquad \dv{}{x}f\big(g(x)\big)=\dv fg\,\dv gx \]</div><small>used in 2.2, (2.89)</small></div>
+<ol class="derive">
+<li>\[ f(x+\dd x)\,g(x+\dd x)=(f+\dd f)(g+\dd g) \]<span>Each factor changes a little.</span></li>
+<li>\[ =fg+\dd f\,g+f\,\dd g+\dd f\,\dd g \]<span>Multiply out. Picture a rectangle with sides \(f\) and \(g\): it gains two thin strips and a tiny corner.</span></li>
+<li>\[ \dv{(fg)}x=\dv fx\,g+f\,\dv gx \]<span>Subtract \(fg\) and divide by \(\dd x\). The corner is tiny × tiny, so after division it still goes to zero.</span></li>
+<li>\[ \dv{}xf(g(x))=\frac{\dd f}{\dd g}\,\frac{\dd g}{\dd x} \]<span>The chain rule. If \(g\) changes 3 times as fast as \(x\), and \(f\) 2 times as fast as \(g\), then \(f\) changes 6 times as fast as \(x\).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Product: change one factor at a time and add. Chain: multiply the rates along the chain.</dd>
+<dt>Physically</dt><dd>When something depends on time through two factors, both contribute to how fast it changes. The Heisenberg equation of motion in section 2.2 is the product rule applied to three matrices.</dd>
+<dt>Experiment</dt><dd>None of its own. This is mathematics, tested every time a prediction works.</dd>
+<dt>Everyday</dt><dd>Your electricity bill is price × usage. If both go up by 2%, the bill goes up by about 4%. The missing 0.04% is the tiny corner.</dd>
+</dl>
+<p>One worked case, needed often: \(f=e^{-x^2/2\sigma^2}\). The inside is \(g=-x^2/2\sigma^2\) with \(\dd g/\dd x=-x/\sigma^2\). So \(\dd f/\dd x=-\tfrac{x}{\sigma^2}\,e^{-x^2/2\sigma^2}\).</p>
+<aside><p>For matrices the product rule holds, but keep the order: \(\dv{}t(AB)=\dot AB+A\dot B\). You may not write \(\dot AB\) as \(B\dot A\).</p></aside>
+
+<h2>Taylor series: rebuild a function from what it does at one point</h2>
+<div class="eq"><div>\[ f(x)=f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\cdots \]</div><small>used in 1.6,<br>(1.219)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(f(0)\)</td><td>the value at the starting point</td></tr>
+<tr><td>\(f'(0),\ f''(0)\)</td><td>slope and curvature there. Here a prime is a derivative</td></tr>
+<tr><td>\(n!\)</td><td>\(1\cdot2\cdots n\). It comes from differentiating \(x^n\) \(n\) times</td></tr>
+</table>
+<ol class="derive">
+<li>\[ f(x)=c_0+c_1x+c_2x^2+c_3x^3+\cdots \]<span>Suppose the function can be written as a sum of powers. (This works for all functions we need, at least near the point.)</span></li>
+<li>\[ f(0)=c_0 \]<span>Put in \(x=0\). Everything else vanishes.</span></li>
+<li>\[ f'(x)=c_1+2c_2x+3c_3x^2+\cdots\ \Rightarrow\ f'(0)=c_1 \]<span>Differentiate once and put in 0 again.</span></li>
+<li>\[ f''(0)=2c_2,\qquad f'''(0)=3\cdot2\,c_3,\ \dots\ \Rightarrow\ c_n=\frac{f^{(n)}(0)}{n!} \]<span>Each differentiation brings down the next power, and the product of these is \(n!\).</span></li>
+</ol>
+<p>The ones to know, each from this recipe:</p>
+\[ \begin{aligned} e^x&=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\\ \cos x&=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots,\qquad \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\\ (1+x)^p&=1+p\,x+\frac{p(p-1)}{2!}x^2+\cdots\qquad(|x|&lt;1) \end{aligned} \]
+<p>Put \(x=i\phi\) in the first: the even powers give \(\cos\phi\) and the odd ones \(i\sin\phi\). That is a second proof of \(e^{i\phi}=\cos\phi+i\sin\phi\).</p>
+<dl class="read">
+<dt>In words</dt><dd>Value, plus slope times distance, plus a correction for the bend, plus smaller and smaller corrections.</dd>
+<dt>Physically</dt><dd>Near the bottom of any smooth valley the slope is zero, so the first thing that counts is the \(x^2\) term. That is why almost everything that is slightly disturbed behaves like a mass on a spring, and why section 2.3 is about the oscillator.</dd>
+<dt>Experiment</dt><dd>Atoms in a molecule vibrate at nearly equally spaced energies, as for a spring. The spacing shrinks slightly at higher energies, which is the \(x^3\) term and beyond showing up.</dd>
+<dt>Everyday</dt><dd>The Earth looks flat from where you stand. You see the value and the slope; the \(x^2\) term is too small at short distances.</dd>
+</dl>
+
+<figure id="taylor">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Blue is the true function and red is the series cut off after the chosen power. Each extra term makes the match reach further out. Near zero, one or two terms are already enough. That is what the book does when it writes "to first order".</figcaption>
+</figure>
+<script>
+const box = K.find("#taylor");
+const picture = K.plot(box, { x: [-7, 7], y: [-3, 3], xlabel: "x", ylabel: "f(x)", height: 320 });
+const say = box.querySelector(".readout");
+const factorial = n => n < 2 ? 1 : n * factorial(n - 1);
+const kinds = {
+  "cos x": { f: Math.cos, c: n => n % 2 ? 0 : (n % 4 ? -1 : 1) / factorial(n) },
+  "sin x": { f: Math.sin, c: n => n % 2 ? (n % 4 === 1 ? 1 : -1) / factorial(n) : 0 },
+  "exp x": { f: Math.exp, c: n => 1 / factorial(n) },
+};
+const chosen = { name: "cos x" };
+const draw = () => {
+  const { f, c } = kinds[chosen.name], top = order.value;
+  const series = x => Array.from({ length: top + 1 }, (_, n) => c(n) * x ** n).reduce((a, b) => a + b, 0);
+  picture.clear().line(f, "var(--blue)", 5).line(series, "var(--red)", 2.5).text(-6.8, 2.6, chosen.name, "var(--blue)").text(-6.8, 2.1, `series up to power ${top}`, "var(--red)");
+  say.textContent = `At x = 1: true ${f(1).toFixed(5)}, series ${series(1).toFixed(5)}. At x = 3: true ${f(3).toFixed(3)}, series ${series(3).toFixed(3)}.`;
+};
+const order = K.slider(box, { label: "Highest power kept", min: 0, max: 16, step: 1, value: 4 }, () => draw());
+Object.keys(kinds).forEach(name => K.button(box, name, () => { chosen.name = name; draw(); }));
+draw();
+</script>
+
+<h2>Integrals: undo a derivative, and move a derivative across</h2>
+<p>If \(F\) has derivative \(f\), then the area is a difference of two values: \(\int_a^bf\,\dd x=F(b)-F(a)\). Adding up all the small changes \(\dd F=f\,\dd x\) gives the total change. So the derivative table read backwards is an integral table. For example \(\int_0^\infty e^{-ax}\dd x=\big[-\tfrac1ae^{-ax}\big]_0^\infty=\tfrac1a\) for \(a>0\).</p>
+<p><strong>Substitution</strong> is the chain rule backwards. To find \(\int_0^\infty x\,e^{-x^2}\dd x\), put \(u=x^2\). Then \(\dd u=2x\,\dd x\), so \(x\,\dd x=\tfrac12\dd u\), and the integral is \(\tfrac12\int_0^\infty e^{-u}\dd u=\tfrac12\).</p>
+<p><strong>Integration by parts</strong> is the product rule backwards:</p>
+<div class="eq"><div>\[ \int_a^b f\,\dv gx\,\dd x=\Big[fg\Big]_a^b-\int_a^b\dv fx\,g\,\dd x \]</div><small>used in 5.8,<br>(5.340)</small></div>
+<ol class="derive">
+<li>\[ \dv{}x(fg)=\dv fx\,g+f\,\dv gx \]<span>The product rule.</span></li>
+<li>\[ \Big[fg\Big]_a^b=\int_a^b\dv fx\,g\,\dd x+\int_a^bf\,\dv gx\,\dd x \]<span>Integrate both sides from \(a\) to \(b\). On the left the integral undoes the derivative.</span></li>
+<li>\[ \int_a^bf\,\dv gx\,\dd x=\Big[fg\Big]_a^b-\int_a^b\dv fx\,g\,\dd x \]<span>Move one integral to the other side.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>You may move a derivative from one factor to the other, at the price of a minus sign and a value at the edges.</dd>
+<dt>Physically</dt><dd>A particle that is somewhere has a wave function that dies away at infinity, so the edge term is zero. Then \(\int f\,g'\,\dd x=-\int f'g\,\dd x\). In section 1.7 momentum is \(-i\hbar\) times a derivative. The minus sign from parts and the minus sign from conjugating \(i\) cancel, and that makes momentum Hermitian, with real averages.</dd>
+<dt>Experiment</dt><dd>None of its own; it is a rule of calculation.</dd>
+<dt>Everyday</dt><dd>No honest everyday match.</dd>
+</dl>
+
+<h2>The Gaussian integral, and all its relatives</h2>
+<div class="eq"><div>\[ \int_{-\infty}^\infty e^{-ax^2}\,\dd x=\sqrt{\frac\pi a} \]</div><small>used in 1.7, to normalise (1.267)</small></div>
+<p>No ordinary function has \(e^{-x^2}\) as its derivative. The trick is to compute the square of the integral, as a volume under a round hill.</p>
+<ol class="derive">
+<li>\[ I=\int_{-\infty}^\infty e^{-x^2}\dd x,\qquad I^2=\int\!\!\int e^{-x^2}e^{-y^2}\,\dd x\,\dd y \]<span>The same integral twice, with different dummy variables. The product of two sums is a double sum.</span></li>
+<li>\[ I^2=\int\!\!\int e^{-(x^2+y^2)}\,\dd x\,\dd y \]<span>\(x^2+y^2=r^2\) is the squared distance from the origin. The hill is round.</span></li>
+<li>\[ I^2=\int_0^\infty e^{-r^2}\,2\pi r\,\dd r \]<span>Cut the plane into thin rings. A ring of radius \(r\) and width \(\dd r\) has area circumference × width.</span></li>
+<li>\[ I^2=2\pi\cdot\tfrac12=\pi\quad\Rightarrow\quad I=\sqrt\pi \]<span>The integral of \(r\,e^{-r^2}\) was found above by substitution. The ring's factor \(r\) is what makes it possible.</span></li>
+<li>\[ \int e^{-ax^2}\dd x=\frac1{\sqrt a}\int e^{-u^2}\dd u=\sqrt{\frac\pi a} \]<span>Substitute \(u=\sqrt a\,x\), so \(\dd x=\dd u/\sqrt a\).</span></li>
+</ol>
+<p>With \(a=1/2\sigma^2\) this is \(\sqrt{2\pi}\,\sigma\), the factor in the bell curve of <a href="#0-5">lesson 0.5</a>. Now two relatives. To get \(x^2\) in front, differentiate both sides with respect to \(a\):</p>
+\[ -\int x^2e^{-ax^2}\dd x=\sqrt\pi\cdot\Big(-\tfrac12\Big)a^{-3/2}\quad\Rightarrow\quad\int_{-\infty}^\infty x^2e^{-ax^2}\dd x=\frac1{2a}\sqrt{\frac\pi a} \]
+<p>So the average of \(x^2\) for this shape is \(\tfrac1{2a}\), which equals \(\sigma^2\). Any odd power gives zero, because left and right cancel. The second relative has a linear term in the exponent, and it turns a Gaussian in position into a Gaussian in momentum:</p>
+<div class="eq"><div>\[ \int_{-\infty}^\infty e^{-ax^2+bx}\,\dd x=\sqrt{\frac\pi a}\;e^{b^2/4a} \]</div><small>used in 1.7,<br>for (1.274)</small></div>
+<ol class="derive">
+<li>\[ 0=\int_{-\infty}^\infty\dv{}x\,e^{-ax^2+bx}\,\dd x \]<span>The integral of a derivative is the difference of the end values, and both are zero.</span></li>
+<li>\[ 0=\int(-2ax+b)\,e^{-ax^2+bx}\,\dd x \]<span>Do the derivative with the chain rule.</span></li>
+<li>\[ \int x\,e^{-ax^2+bx}\,\dd x=\frac b{2a}\,G(b),\qquad G(b)=\int e^{-ax^2+bx}\,\dd x \]<span>Rearrange. \(G\) is the integral we want.</span></li>
+<li>\[ \dv Gb=\int x\,e^{-ax^2+bx}\,\dd x=\frac b{2a}\,G \]<span>Differentiating with respect to \(b\) brings down an \(x\).</span></li>
+<li>\[ G(b)=G(0)\,e^{b^2/4a}=\sqrt{\frac\pi a}\,e^{b^2/4a} \]<span>Check: the derivative of \(e^{b^2/4a}\) is \(\tfrac{b}{2a}\) times itself, and \(b=0\) gives the known value. Nothing here required \(b\) to be real. For \(b=-ik\) the factor is \(e^{-k^2/4a}\).</span></li>
+</ol>
+
+<h2>Several variables: hold the others still</h2>
+<p>A temperature \(T(x,y,z,t)\) has four inputs. The <strong>partial derivative</strong> \(\pd Tx\) changes only \(x\) and keeps the rest fixed. For a small step in all directions the changes add:</p>
+\[ \dd T=\pd Tx\dd x+\pd Ty\dd y+\pd Tz\dd z+\pd Tt\dd t \]
+<p>Collect the three space derivatives into a vector, the <strong>gradient</strong>:</p>
+<div class="eq"><div>\[ \nabla V=\Big(\pd Vx,\ \pd Vy,\ \pd Vz\Big),\qquad \vb F=-\nabla V \]</div><small>used in 2.2, (2.109)</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For a hill</th></tr>
+<tr><td>\(V(x,y,z)\)</td><td>one number at each point: a potential energy</td><td>height</td></tr>
+<tr><td>\(\nabla V\)</td><td>an arrow at each point</td><td>points straight uphill, longer where it is steeper</td></tr>
+<tr><td>\(\vb F\)</td><td>the force</td><td>points straight downhill</td></tr>
+</table>
+<p>Why uphill: a step \(\dd\vb x\) changes \(V\) by \(\nabla V\cdot\dd\vb x=|\nabla V||\dd\vb x|\cos\theta\). That is largest when the step is along \(\nabla V\), and zero when it is at right angles, along a contour line.</p>
+<dl class="read">
+<dt>In words</dt><dd>The force points where the energy falls fastest, and its size is the energy lost per metre.</dd>
+<dt>Physically</dt><dd>Only differences of \(V\) matter. Add a constant to it everywhere and no force changes.</dd>
+<dt>Experiment</dt><dd>A charged drop between two metal plates feels a force equal to its charge × voltage ÷ plate distance. That is a gradient.</dd>
+<dt>Everyday</dt><dd>Contour lines on a hiking map. Lines close together mean a steep slope, and water runs at right angles to them.</dd>
+</dl>
+
+<figure id="hill">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Contours of a valley \(V=\tfrac12x^2+y^2\). Move the point. Red is \(\nabla V\) and blue is the force \(-\nabla V\), both drawn at 40% of their length. They are always at right angles to the contour, and in general they do not point at the centre, because this valley is steeper in \(y\).</figcaption>
+</figure>
+<script>
+const box = K.find("#hill");
+const picture = K.svg(box, 660, 340, "Contour map with gradient and force arrows");
+const say = box.querySelector(".readout");
+const X = v => 330 + 70 * v, Y = v => 170 - 70 * v;
+const draw = () => {
+  const x = across.value, y = up.value, gx = x, gy = 2 * y, V = x * x / 2 + y * y;
+  const ring = (level, colour, wide) => `<ellipse cx="330" cy="170" rx="${70 * Math.sqrt(2 * level)}" ry="${70 * Math.sqrt(level)}" fill="none" stroke="${colour}" stroke-width="${wide}"/>`;
+  picture.innerHTML = [0.25, 1, 2.25, 4, 6.25].map(level => ring(level, "var(--line)", 1.5)).join("") + ring(V, "var(--gold)", 2)
+    + K.arrow(X(x), Y(y), X(x + 0.4 * gx), Y(y + 0.4 * gy), "var(--red)", 5) + K.arrow(X(x), Y(y), X(x - 0.4 * gx), Y(y - 0.4 * gy), "var(--blue)", 5)
+    + `<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="var(--ink)"/><text x="8" y="24" style="fill:var(--red)">gradient, uphill</text><text x="8" y="46" style="fill:var(--blue)">force, downhill</text><text x="8" y="68" style="fill:var(--gold)">contour here</text>`;
+  say.textContent = `V = ${V.toFixed(2)}, gradient = (${gx.toFixed(1)}, ${gy.toFixed(1)}), force = (${(-gx || 0).toFixed(1)}, ${(-gy || 0).toFixed(1)})`;
+};
+const across = K.slider(box, { label: "x", min: -2.5, max: 2.5, step: 0.1, value: 1.7, format: v => v.toFixed(1) }, () => draw());
+const up = K.slider(box, { label: "y", min: -1.3, max: 1.3, step: 0.1, value: 0.9, format: v => v.toFixed(1) }, () => draw());
+draw();
+</script>
+
+<h2>Divergence and Laplacian: outflow, and comparison with the neighbours</h2>
+<table>
+<tr><th>Symbol</th><th>Definition</th><th>Meaning</th></tr>
+<tr><td>\(\nabla\cdot\vb j\)</td><td>\(\pd{j_x}x+\pd{j_y}y+\pd{j_z}z\)</td><td><strong>divergence</strong>: how much flows out of a tiny box, per volume. One number</td></tr>
+<tr><td>\(\nabla\times\vb A\)</td><td>\(\Big(\pd{A_z}y-\pd{A_y}z,\ \pd{A_x}z-\pd{A_z}x,\ \pd{A_y}x-\pd{A_x}y\Big)\)</td><td><strong>curl</strong>: how much the arrows swirl round the point. A vector</td></tr>
+<tr><td>\(\nabla^2f\)</td><td>\(\nabla\cdot\nabla f=\pd{^2f}{x^2}+\pd{^2f}{y^2}+\pd{^2f}{z^2}\)</td><td><strong>Laplacian</strong>: how far \(f\) is below the average of its neighbours. One number</td></tr>
+</table>
+<p>For the divergence, take a box of width \(\dd x\) with end faces of area \(\dd y\,\dd z\). Out through the right face goes \(j_x(x+\dd x)\,\dd y\,\dd z\), in through the left comes \(j_x(x)\,\dd y\,\dd z\). The difference is \(\pd{j_x}x\,\dd x\,\dd y\,\dd z\). Add the other two directions and divide by the volume. If you add up all the boxes in a region, whatever leaves one box enters the next, and only the outer surface counts. That is the <strong>divergence theorem</strong>: the integral of \(\nabla\cdot\vb j\) over a volume equals the total flow out through its surface. Section 2.4 uses it for the flow of probability.</p>
+<p>The Laplacian is in the Schrödinger equation, so its meaning is worth a derivation. In one dimension:</p>
+<div class="eq"><div>\[ \dv{^2f}{x^2}\simeq\frac2{h^2}\left[\frac{f(x+h)+f(x-h)}2-f(x)\right] \]</div><small>used in 2.4, for \(\nabla^2\psi\) in (2.183)</small></div>
+<ol class="derive">
+<li>\[ f(x+h)=f+f'h+\tfrac12f''h^2+\cdots \]<span>Taylor series around \(x\), one step to the right.</span></li>
+<li>\[ f(x-h)=f-f'h+\tfrac12f''h^2-\cdots \]<span>One step to the left. The odd terms change sign.</span></li>
+<li>\[ \tfrac12\big[f(x+h)+f(x-h)\big]=f+\tfrac12f''h^2+\cdots \]<span>In the average the slopes cancel. Subtract \(f\) and multiply by \(2/h^2\). What is left out is of size \(h^2\).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>The second derivative says how much the average of the two neighbours is above the point itself.</dd>
+<dt>Physically</dt><dd>For a wave function, \(-\nabla^2\) measures how sharply it bends, and that is its kinetic energy. A particle squeezed into a small space must bend its wave strongly, so squeezing costs energy.</dd>
+<dt>Experiment</dt><dd>Quantum dots, tiny crystals of one material: the smaller the crystal, the higher the energy and the bluer its light.</dd>
+<dt>Everyday</dt><dd>Heat. A spot colder than its surroundings warms up at a rate proportional to the Laplacian of the temperature. The same operator pulls each point of a string back towards its neighbours.</dd>
+</dl>
+
+<h2>Spherical coordinates: made for atoms</h2>
+<p>An atom looks the same from all sides, so use the distance \(r\) and two angles: \(\theta\) down from the z axis (0 to \(\pi\)), \(\phi\) round it (0 to \(2\pi\)).</p>
+\[ x=r\sin\theta\cos\phi,\qquad y=r\sin\theta\sin\phi,\qquad z=r\cos\theta \]
+<div class="eq"><div>\[ \dd^3x=r^2\sin\theta\;\dd r\,\dd\theta\,\dd\phi \]</div><small>used in 3.6, 3.7 and 6.2</small></div>
+<ol class="derive">
+<li>\[ \text{edge along }r:\ \dd r \]<span>Move straight out.</span></li>
+<li>\[ \text{edge along }\theta:\ r\,\dd\theta \]<span>Swing down along a circle of radius \(r\). Arc is radius × angle in radians.</span></li>
+<li>\[ \text{edge along }\phi:\ r\sin\theta\,\dd\phi \]<span>Go round the axis. The circle has radius \(r\sin\theta\), the distance from the axis. Near the poles it is small.</span></li>
+<li>\[ \dd^3x=\dd r\cdot r\,\dd\theta\cdot r\sin\theta\,\dd\phi \]<span>The three edges are at right angles, so the volume of the tiny box is their product.</span></li>
+</ol>
+<p>Test: all angles together give \(\int_0^\pi\sin\theta\,\dd\theta\int_0^{2\pi}\dd\phi=2\cdot2\pi=4\pi\), and \(\int_0^R4\pi r^2\dd r=\tfrac43\pi R^3\), the volume of a ball. The combination \(\dd\Omega=\sin\theta\,\dd\theta\,\dd\phi\) is called the <strong>solid angle</strong>. Everyday version: on a world map one degree of longitude is about 111 km at the equator and zero at the pole. That is the \(\sin\theta\).</p>
+<p>The same tiny box gives the Laplacian. The slope of \(f\) along each edge is the change divided by the edge length. Outflow is slope × face area, and the Laplacian is net outflow ÷ volume.</p>
+<table>
+<tr><th>Direction</th><th>Slope of \(f\)</th><th>Face area</th><th>Net outflow ÷ volume</th></tr>
+<tr><td>\(r\)</td><td>\(\pd fr\)</td><td>\(r^2\sin\theta\,\dd\theta\,\dd\phi\)</td><td>\(\dfrac1{r^2}\pd{}r\Big(r^2\pd fr\Big)\)</td></tr>
+<tr><td>\(\theta\)</td><td>\(\dfrac1r\pd f\theta\)</td><td>\(r\sin\theta\,\dd r\,\dd\phi\)</td><td>\(\dfrac1{r^2\sin\theta}\pd{}\theta\Big(\sin\theta\pd f\theta\Big)\)</td></tr>
+<tr><td>\(\phi\)</td><td>\(\dfrac1{r\sin\theta}\pd f\phi\)</td><td>\(r\,\dd r\,\dd\theta\)</td><td>\(\dfrac1{r^2\sin^2\theta}\pd{^2f}{\phi^2}\)</td></tr>
+</table>
+<div class="eq"><div>\[ \nabla^2f=\frac1{r^2}\pd{}r\Big(r^2\pd fr\Big)+\frac1{r^2}\left[\frac1{\sin\theta}\pd{}\theta\Big(\sin\theta\pd f\theta\Big)+\frac1{\sin^2\theta}\pd{^2f}{\phi^2}\right] \]</div><small>used in 3.6</small></div>
+<p>The square bracket contains only angles. Section 3.6 shows that it is \(-1/\hbar^2\) times the squared angular momentum. If \(f\) depends only on \(r\), the bracket is zero.</p>
+
+<h2>Check it in numpy</h2>
+<pre class="py">import numpy as np
+x = np.linspace(-12, 12, 200001)
+dx = x[1] - x[0]
+a, k = 0.7, 1.3
+bell = np.exp(-a * x**2)
+print("plain:   ", round(bell.sum() * dx, 6), round(np.sqrt(np.pi / a), 6))
+area = np.sqrt(np.pi / a)
+print("with x^2:", round((x**2 * bell).sum() * dx, 6), round(area / (2 * a), 6))
+wave = (bell * np.exp(-1j * k * x)).sum() * dx
+print("b = -ik: ", round(wave.real, 6), round(area * np.exp(-k**2 / (4 * a)), 6))
+
+f, h = np.sin, 1e-3
+bend = 2 / h**2 * ((f(1 + h) + f(1 - h)) / 2 - f(1))
+print("neighbours:", round(bend, 5), " true f'':", round(-f(1), 5))
+
+# volume of a ball of radius 1 from r^2 sin(theta) dr dtheta dphi
+n = 400
+r = (np.arange(n) + 0.5) / n
+theta = np.pi * r
+ball = (r**2).sum() / n * np.sin(theta).sum() * np.pi / n * 2 * np.pi
+print("ball:", round(ball, 4), " 4 pi / 3 =", round(4 * np.pi / 3, 4))</pre>
+<pre class="out">plain:    2.118488 2.118488
+with x^2: 1.513205 1.513205
+b = -ik:  1.158506 1.158506
+neighbours: -0.84147  true f'': -0.84147
+ball: 4.1888  4 pi / 3 = 4.1888</pre>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>In section 2.1 the energy of a fast particle is \(E=\sqrt{p^2c^2+m^2c^4}\). Show that for \(p\gg mc\), \(E\approx pc\big(1+\tfrac{m^2c^2}{2p^2}\big)\), and find the result for \(p\ll mc\).</summary>
+<p>Take out the large part: \(E=pc\,\sqrt{1+m^2c^2/p^2}\). With \((1+x)^{1/2}\approx1+\tfrac12x\) and \(x=m^2c^2/p^2\) small, this is the book's (2.64). For slow particles take out the other part: \(E=mc^2\sqrt{1+p^2/m^2c^2}\approx mc^2+\tfrac{p^2}{2m}\). That is the rest energy plus the ordinary kinetic energy.</p></details>
+<details class="ex"><summary>Find \(\int_0^\infty x\,e^{-x/a}\dd x\) by parts.</summary><p>Take \(f=x\) and \(g=-a\,e^{-x/a}\), so \(g'=e^{-x/a}\). The edge term \([-ax\,e^{-x/a}]_0^\infty\) is zero at both ends. What remains is \(+a\int_0^\infty e^{-x/a}\dd x=a^2\). Repeating it gives \(\int_0^\infty x^ne^{-x/a}\dd x=n!\,a^{n+1}\), which is used for hydrogen in chapters 3 and 5.</p></details>
+<details class="ex"><summary>Let \(\psi(x)\) die away at infinity. Show that \(\int\psi^*\big(-i\hbar\,\psi'\big)\dd x\) is real.</summary><p>Its conjugate is \(\int\psi\,(+i\hbar)\,\psi'^*\,\dd x\). By parts, with no edge term, \(\int\psi\,\psi'^*\dd x=-\int\psi'\psi^*\dd x\). So the conjugate is \(-i\hbar\int\psi^*\psi'\dd x\), the number we started from. A number equal to its conjugate is real. This is the average momentum of section 1.7.</p></details>
+<details class="ex"><summary>Find \(\nabla\tfrac1r\) with \(r=\sqrt{x^2+y^2+z^2}\), and show that \(\nabla^2\tfrac1r=0\) away from the origin.</summary><p>\(\pd rx=\tfrac{2x}{2r}=\tfrac xr\). Chain rule: \(\pd{}x\tfrac1r=-\tfrac1{r^2}\tfrac xr=-\tfrac x{r^3}\). So \(\nabla\tfrac1r=-\vb x/r^3\), an arrow of length \(1/r^2\) pointing inwards. That is why a \(1/r\) potential gives a \(1/r^2\) force. For the Laplacian use the radial formula: \(\tfrac1{r^2}\pd{}r\big(r^2\cdot(-\tfrac1{r^2})\big)=\tfrac1{r^2}\pd{}r(-1)=0\).</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: why does every smooth valley look like the same simple curve if you zoom in on its lowest point? And what does it mean that a point is "lower than the average of its neighbours"?</p>
+<p class="where">These tools carry sections 1.6, 1.7 and all of chapter 2. Book problem 1.23, page 59, is a good integral exercise after <a href="#0-7">lesson 0.7</a>.</p>
