@@ -1,0 +1,204 @@
+<p class="lead">At certain energies a target suddenly looks enormous. The particle has found a place inside where it almost fits, stays for a while, and leaks out again. The peak in the count has a width \(\Gamma\), and \(\hbar/\Gamma\) is how long the particle stayed. Most known particles were found as such peaks.</p>
+
+<aside><p>You need: <a href="#6-4">phase shifts and the unitary circle</a>, the <a href="#6-6">effective potential and poles of \(S\)</a>, and <a href="#5-9">energy shift and decay width</a>.</p></aside>
+
+<h2>Almost trapped</h2>
+<p>For \(l\ge1\), an attractive potential plus the centrifugal barrier makes a well with a rim around it (the book's Figure 6.14). If the rim were endlessly high, a particle inside would have sharp energies above zero and stay for ever. The real rim has a finite height, so the particle tunnels out after some time. The book calls this a <strong>quasi-bound state</strong>.</p>
+<p>Now send a particle in from outside. At most energies it bounces off the rim and never gets in. If its energy matches a quasi-bound state, (6.219), the little that leaks in at each oscillation adds up in step, like small pushes on a swing, and a large wave builds up inside. The outgoing wave is then changed as much as it can be: \(\delta_l\) rises through \(\pi/2\), and \(\sigma_l\) reaches its maximum \(4\pi(2l+1)/k^2\). This is a <strong>resonance</strong>.</p>
+
+<h3>A model you can solve on one line: the shell</h3>
+<p>Take a thin repulsive shell at \(r=R\), and \(l=0\):</p>
+<div class="eq"><div>\[ \frac{2m}{\hbar^2}V(r)=\gamma\,\delta(r-R) \]</div><small>(6.216), p. 413</small></div>
+<p>\(\gamma\) is the strength of the wall. Everything else is free space.</p>
+<ol class="derive">
+<li>\[ u=B\sin kr\ (r\lt R),\qquad u=\sin(kr+\delta_0)\ (r\gt R) \]<span>Free waves on both sides. Inside, \(u(0)=0\). \(B\) is how strong the wave is inside, compared with outside.</span></li>
+<li>\[ u'(R^+)-u'(R^-)=\gamma\,u(R) \]<span>Integrate \(u''=(\gamma\,\delta(r-R)-k^2)u\) over a tiny interval around \(R\). The delta gives \(\gamma u(R)\), the rest gives nothing. So the slope jumps.</span></li>
+<li>\[ k\cot(kR+\delta_0)=k\cot kR+\gamma \]<span>Divide by \(u(R)\), which is the same from both sides.</span></li>
+<li>\[ B=\frac{\sin(kR+\delta_0)}{\sin kR} \]<span>Equal value at \(R\).</span></li>
+</ol>
+<p>With \(\gamma=\infty\) there are two worlds. Inside: standing waves with \(kR=\pi,2\pi,\dots\), (6.217). Outside: a hard ball, \(\delta_0=-kR\), (6.218). With a finite wall they talk to each other, but only close to those energies.</p>
+<figure id="shell">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: the wave at the chosen speed; the wall is at \(r=R\). Middle: phase shift, with the hard-ball line dashed. Bottom: share of the largest possible S-wave cross section. Move the speed slowly through \(kR\approx3.02\): the phase shift jumps by almost 180°, the count peaks, and the wave inside becomes large. Raise the wall and the peak gets sharper.</figcaption>
+</figure>
+<script>
+const box = K.find("#shell");
+const waves = K.plot(box, { x: [0, 5], y: [-9, 9], xlabel: "distance r, in units of R", ylabel: "wave u", height: 240 });
+const phase = K.plot(box, { x: [0, 10], y: [-360, 45], xlabel: "speed kR", ylabel: "phase shift, degrees", height: 220 });
+const share = K.plot(box, { x: [0, 10], y: [0, 1.15], xlabel: "speed kR", ylabel: "sin²δ, share of the maximum", height: 220 });
+const say = box.querySelector(".readout");
+const state = { k: 2.95, g: 25 };
+const total = (k, g) => {
+  const cot = Math.cos(k) / Math.sin(k) + g / k;
+  return Math.PI * Math.floor(k / Math.PI) + Math.PI / 2 - Math.atan(cot);
+};
+const draw = () => {
+  const { k, g } = state, sum = total(k, g), delta = sum - k;
+  const inside = Math.sin(sum) / Math.sin(k);
+  const grid = Array.from({ length: 4000 }, (_, i) => 0.02 + 9.98 * i / 3999);
+  waves.clear().vline(1, "var(--ink)").line(r => r < 1 ? inside * Math.sin(k * r) : Math.sin(k * r + delta), "var(--red)").text(1.08, 7.5, "wall", "var(--ink)");
+  phase.clear().line(q => -q * 180 / Math.PI, "var(--soft)", 2, "6 6").line(grid.map(q => [q, (total(q, g) - q) * 180 / Math.PI]), "var(--blue)").vline(k, "var(--gold)").text(9.9, -320, "dashed: hard ball", "var(--soft)", "end");
+  share.clear().line(q => Math.sin(q) ** 2, "var(--soft)", 2, "6 6").line(grid.map(q => [q, Math.sin(total(q, g) - q) ** 2]), "var(--red)").vline(k, "var(--gold)");
+  say.textContent = `δ = ${(delta * 180 / Math.PI).toFixed(0)}°. Share of the maximum: ${(100 * Math.sin(delta) ** 2).toFixed(0)}%. Wave inside is ${Math.abs(inside).toFixed(2)} times the wave outside.`;
+};
+K.slider(box, { label: "Speed kR", min: 0.2, max: 9.9, step: 0.01, value: 2.95 }, v => { state.k = v; draw(); });
+K.slider(box, { label: "Wall strength γR", min: 0, max: 60, step: 1, value: 25 }, v => { state.g = v; draw(); });
+draw();
+</script>
+<p>Between the peaks the curve follows the hard ball. So you get sharp peaks on a smooth background. Slow neutrons on nuclei look just like this: hundreds of narrow peaks on a gentle curve.</p>
+
+<h2>The shape of every peak</h2>
+<p>Near the resonance energy \(E_r\) you need no details of the potential. \(\delta_l\) goes up through \(\pi/2\), so \(\cot\delta_l\) goes down through zero. (The book's sentence says "\(\delta_l\) must go through zero from above"; it means \(\cot\delta_l\).) Any smooth curve looks straight close to its zero:</p>
+<ol class="derive">
+<li>\[ \cot\delta_l\approx-c\,(E-E_r),\qquad c\equiv\frac2\Gamma \]<span>(6.221), (6.223). First term of a Taylor series. The slope is negative; its size is given the name \(2/\Gamma\). \(\Gamma\) is an energy.</span></li>
+<li>\[ f_l=\frac{1}{k(\cot\delta_l-i)}=\frac1k\,\frac{1}{-\frac2\Gamma(E-E_r)-i} \]<span>The third form of \(f_l\) from (6.125).</span></li>
+<li>\[ f_l=-\frac{\Gamma/2}{k\big[(E-E_r)+\frac{i\Gamma}2\big]} \]<span>(6.222). Multiply top and bottom by \(-\Gamma/2\).</span></li>
+<li>\[ \sigma_l=4\pi(2l+1)|f_l|^2 \]<span>One term of (6.127), since \(|f_l|=|\sin\delta_l|/k\).</span></li>
+</ol>
+<div class="eq"><div>\[ \sigma_l=\frac{4\pi}{k^2}\,\frac{(2l+1)(\Gamma/2)^2}{(E-E_r)^2+\Gamma^2/4} \]</div><small>(6.224), p. 415</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For the peak in \(\pi^+p\)</th></tr>
+<tr><td>\(E_r\)</td><td>energy of the quasi-bound state</td><td>1232 MeV in total, rest energies included</td></tr>
+<tr><td>\(\Gamma\)</td><td>width: distance between the two energies where the count is half of its maximum</td><td>about 117 MeV</td></tr>
+<tr><td>\(4\pi(2l+1)/k^2\)</td><td>height: the most that particle conservation allows</td><td>about 190 mb, see below</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Near a resonance the count rises to the largest value possible and falls again, in a shape fixed by two numbers: where, and how wide. It is called the <strong>Breit–Wigner formula</strong>.</dd>
+<dt>Physically</dt><dd>\(E_r\) is where the particle fits, and \(\Gamma\) is how badly it is held. Half-way check: at \(E-E_r=\pm\Gamma/2\) the denominator doubles.</dd>
+<dt>Experiment</dt><dd>The \(Z\) particle at CERN: a peak at 91.19 GeV with width 2.50 GeV, scanned from 1989 on. The width says into how many kinds of particles it can decay, and so there are three kinds of light neutrinos.</dd>
+<dt>Everyday</dt><dd>The same curve describes a wine glass that rings at one note, or a radio tuned to one station. A swing answers small pushes only at its own rhythm. In all of them a sharp peak means slow loss. This link is exact: near its peak a weakly damped oscillator follows this formula.</dd>
+</dl>
+
+<h3>Width is one over lifetime</h3>
+<p>The book leaves this to section 5.9. Here are the two short arguments that connect it to scattering.</p>
+<ol class="derive">
+<li>\[ f_l=\infty\quad\text{at}\quad E=E_r-\frac{i\Gamma}2 \]<span>The pole of (6.222). In section 6.6 a bound state was a pole on the imaginary \(k\) axis. Here the energy has a small negative imaginary part.</span></li>
+<li>\[ \Big|e^{-iEt/\hbar}\Big|^2=\Big|e^{-iE_rt/\hbar}e^{-\Gamma t/2\hbar}\Big|^2=e^{-\Gamma t/\hbar} \]<span>A state with that energy fades. The chance of still being inside falls by a factor \(e\) in the time \(\tau=\hbar/\Gamma\).</span></li>
+</ol>
+<p>And seen from outside, a wave packet comes out late:</p>
+<ol class="derive">
+<li>\[ \int\dd E\,g(E)\,e^{i[kr+2\delta_l(E)-Et/\hbar]} \]<span>The outgoing packet is a sum over energies, each with its factor \(S_l=e^{2i\delta_l}\).</span></li>
+<li>\[ \dv{}E\Big[kr+2\delta_l-\frac{Et}\hbar\Big]=0\;\Rightarrow\;t=\frac rv+2\hbar\dv{\delta_l}E \]<span>The arrows add up where neighbouring energies agree in angle. \(\hbar\,\dd k/\dd E=1/v\). The first term is plain flight.</span></li>
+<li>\[ \cot\delta_l=-\tfrac2\Gamma(E-E_r)\;\Rightarrow\;\dv{\delta_l}E\Big|_{E_r}=\frac2\Gamma\;\Rightarrow\;\text{delay}=\frac{4\hbar}\Gamma \]<span>The slope of \(\cot\delta\) at \(\pi/2\) is \(-1\). So a rise of \(\delta_l\) means the particle came out late: it was held inside.</span></li>
+</ol>
+<p>This is what the editor's note on p. 413 says. A steep <em>fall</em> of \(\delta_l\) would mean leaving before arriving, and that does not happen. So \(\delta_l\) has to go up through \(\pi/2\) for a true resonance.</p>
+
+<h2>The book's example: a spherical well and \(l=3\)</h2>
+<p>A square well alone can hold a particle when \(l\) is large enough, because the centrifugal term makes the rim. The book takes \(\sqrt{2m|V_0|}R/\hbar=5.5\) and \(l=3\), and finds the resonance at \(kR=1.41\) (Figure 6.15).</p>
+<figure id="well">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Top: effective potential for \(l=3\), with the resonance energy as a gold line inside the well. Bottom: the exact cross section \(\sigma_3\) (red), the Breit–Wigner formula (gold, dashed) and the largest value allowed (dashed). Make the well deeper: the level sinks, the rim it has to tunnel through gets thicker, and the peak gets narrow. At 5.76 it drops below zero and becomes a true bound state.</figcaption>
+</figure>
+<script>
+const box = K.find("#well");
+const levels = K.plot(box, { x: [0, 4], y: [-35, 15], xlabel: "distance r, in units of R", ylabel: "effective potential, in ħ²/2mR²", height: 250 });
+const counts = K.plot(box, { x: [0.2, 3], y: [0, 100], xlabel: "speed kR", ylabel: "cross section σ₃, in R²", height: 280 });
+const say = box.querySelector(".readout");
+const l = 3;
+const ladder = (first, second, x) => [1, 2, 3].reduce((list, i) => [...list, (2 * i + 1) / x * list[i] - list[i - 1]], [first, second]);
+const jn = x => ladder(Math.sin(x) / x, Math.sin(x) / x ** 2 - Math.cos(x) / x, x);
+const nn = x => ladder(-Math.cos(x) / x, -Math.cos(x) / x ** 2 - Math.sin(x) / x, x);
+const slope = (f, x) => l * f[l] / x - f[l + 1];
+const cot = (depth, k) => {
+  const inner = Math.hypot(k, depth), a = jn(inner), j = jn(k), n = nn(k);
+  return (k * slope(n, k) * a[l] - inner * slope(a, inner) * n[l]) / (k * slope(j, k) * a[l] - inner * slope(a, inner) * j[l]);
+};
+const resonance = depth => {
+  const grid = Array.from({ length: 560 }, (_, i) => 0.2 + 0.005 * i);
+  const at = grid.findIndex((k, i) => i && cot(depth, grid[i - 1]) > 0 && cot(depth, k) <= 0 && Math.abs(cot(depth, k)) < 1e7);
+  if (at < 0) return null;
+  const [low, high] = Array.from({ length: 50 }).reduce(([a, b]) => cot(depth, (a + b) / 2) > 0 ? [(a + b) / 2, b] : [a, (a + b) / 2], [grid[at - 1], grid[at]]);
+  const k = (low + high) / 2, h = 1e-5 * k;
+  const perEnergy = (cot(depth, k + h) - cot(depth, k - h)) / (2 * h) / (2 * k);
+  return { k, width: -2 / perEnergy };
+};
+const draw = depth => {
+  const found = resonance(depth);
+  levels.clear().line([...Array.from({ length: 200 }, (_, i) => 0.3 + 0.7 * i / 199).map(r => [r, 12 / r ** 2 - depth ** 2]), ...Array.from({ length: 200 }, (_, i) => 1 + 3 * i / 199).map(r => [r, 12 / r ** 2])], "var(--blue)");
+  const base = Array.from({ length: 1200 }, (_, i) => 0.2 + 2.8 * i / 1199);
+  const near = found ? Array.from({ length: 401 }, (_, i) => Math.sqrt(Math.max(0.04, found.k ** 2 + found.width * Math.tan(1.5 * (i - 200) / 200)))) : [];
+  const grid = [...base, ...near].sort((a, b) => a - b);
+  counts.clear().line(k => 28 * Math.PI / k ** 2, "var(--soft)", 2, "6 6").line(grid.map(k => [k, 28 * Math.PI / k ** 2 / (1 + cot(depth, k) ** 2)]), "var(--red)");
+  if (!found) { say.textContent = "No resonance in this range."; return; }
+  const E = found.k ** 2, half = found.width / 2;
+  levels.line([[0.3, E], [4, E]], "var(--gold)", 3).text(3.95, E - 5, "resonance energy", "var(--gold)", "end");
+  counts.line(grid.map(k => [k, 28 * Math.PI / k ** 2 * half ** 2 / ((k * k - E) ** 2 + half ** 2)]), "var(--gold)", 3, "3 5").text(2.95, 92, "dashed grey: the limit 28π/k²", "var(--soft)", "end");
+  say.textContent = `Resonance at kR = ${found.k.toFixed(3)}. Width Γ = ${found.width.toPrecision(2)}, energy ${E.toFixed(2)}, both in ħ²/2mR².`;
+};
+K.slider(box, { label: "Depth, √(2m|V₀|) R/ħ", min: 4.8, max: 5.74, step: 0.01, value: 5.5 }, draw);
+draw(5.5);
+</script>
+<aside><p>The gold line sits below the top of the rim. Rim height at \(r=R\) is \(12\) in these units, the energy only \(1.99\). A classical particle with this energy could never get in or out.</p></aside>
+
+<h2>A real one: the \(\Delta(1232)\)</h2>
+<p>Shoot positive pions at protons and count (Figure 6.16). At a momentum of about 0.23 GeV/c in the frame where both move equally, the count has a big peak of about 200 mb. If this is one partial wave at its limit, the height tells the angular momentum. The proton has spin, so replace \(2l+1\) by:</p>
+<div class="eq"><div>\[ \sigma_{\max}=\frac{4\pi}{k^2}\,g,\qquad g\equiv\frac{2j+1}{(2s_1+1)(2s_2+1)} \]</div><small>(6.225), p. 416</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(j\)</td><td>total angular momentum of the resonance, spin included</td></tr>
+<tr><td>\(2j+1\)</td><td>number of orientations the resonance can have: all of them can be reached and add to the count</td></tr>
+<tr><td>\((2s_1+1)(2s_2+1)\)</td><td>number of spin settings of the incoming pair. The beam is a random mixture, so divide by it</td></tr>
+</table>
+<ol class="derive">
+<li>\[ k=\frac{pc}{\hbar c}=\frac{227\text{ MeV}}{197\text{ MeV fm}}=1.15\text{ fm}^{-1},\qquad\frac{4\pi}{k^2}=9.5\text{ fm}^2=95\text{ mb} \]<span>1 mb (millibarn) is \(0.1\) fm².</span></li>
+<li>\[ g=\frac{2j+1}{1\cdot2}=1,\ 2,\ 3\quad\text{for}\quad j=\tfrac12,\tfrac32,\tfrac52 \]<span>The pion has spin 0, the proton ½.</span></li>
+<li>\[ \sigma_{\max}=95,\ 190,\ 285\text{ mb} \]<span>The data peak near 200 mb. So \(j=\frac32\).</span></li>
+</ol>
+<p>You counted particles and found the spin of something that lives for \(\hbar/\Gamma\approx\frac{6.6\times10^{-22}\text{ MeV s}}{117\text{ MeV}}\approx6\times10^{-24}\) seconds. In that time light crosses about one proton. Nobody will ever see it move. It is known only as this peak. In quark language it is three up quarks with all spins parallel.</p>
+<p>A resonance also had a part in why you exist. In stars, carbon is made from three helium nuclei. That would be far too slow, if carbon did not have a resonance at 7.65 MeV, at almost the right energy. Fred Hoyle argued in 1953 that it had to exist, because there is carbon, and it was then found in the lab.</p>
+
+<h2>Check it in numpy</h2>
+<p>Reproduce the book's well: find where \(\cot\delta_3=0\), take \(\Gamma\) from the slope as in (6.223), and compare with the width measured on the curve. Then the delay.</p>
+<pre class="py">import numpy as np
+L, depth = 3, 5.5
+
+def ladder(first, second, x):
+    f = [first, second]
+    for i in range(1, L + 1):
+        f.append((2 * i + 1) / x * f[i] - f[i - 1])
+    return f[L], L * f[L] / x - f[L + 1]        # value and slope
+
+def cot_delta(k):
+    K = np.sqrt(k**2 + depth**2)
+    s, c = np.sin, np.cos
+    bessel_j = lambda x: ladder(s(x) / x, s(x) / x**2 - c(x) / x, x)
+    a, da = bessel_j(K)
+    j, dj = bessel_j(k)
+    n, dn = ladder(-c(k) / k, -c(k) / k**2 - s(k) / k, k)
+    return (k * dn * a - K * da * n) / (k * dj * a - K * da * j)
+
+low, high = 1.3, 1.5
+for _ in range(60):
+    mid = (low + high) / 2
+    low, high = (mid, high) if cot_delta(mid) &gt; 0 else (low, mid)
+E_r = low**2
+h = 1e-5
+gamma = -2 / ((cot_delta(np.sqrt(E_r + h)) - cot_delta(np.sqrt(E_r - h))) / (2 * h))
+print("k_res R =", round(low, 3), "  width from the slope =", round(gamma, 4))
+
+E = np.linspace(1.6, 2.5, 200001)
+share = 1 / (1 + cot_delta(np.sqrt(E))**2)      # sin^2 delta
+above = E[share &gt; 0.5]
+print("width at half height =", round(above[-1] - above[0], 4))
+print("sigma_3 at the peak =", round(28 * np.pi / E_r, 1), "R^2")
+
+delta = np.arctan2(1, cot_delta(np.sqrt(E)))
+i = np.argmin(abs(E - E_r))
+print("delay at the peak, in units hbar/Gamma:", round(2 * np.gradient(delta, E)[i] * gamma, 2))
+print("unit limits for pi+ p, mb:", [round(40 * np.pi * (197.33 / 227)**2 * g) for g in (1, 2, 3)])</pre>
+<pre class="out">k_res R = 1.411   width from the slope = 0.09
+width at half height = 0.0906
+sigma_3 at the peak = 44.2 R^2
+delay at the peak, in units hbar/Gamma: 4.0
+unit limits for pi+ p, mb: [95, 190, 285]</pre>
+<p>\(kR=1.41\) and a peak of about 44 \(R^2\), as in the book's Figure 6.15.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>The \(Z\) particle has \(\Gamma=2.50\) GeV. How long does it live?</summary><p>\(\tau=\hbar/\Gamma=\frac{6.58\times10^{-25}\text{ GeV s}}{2.50\text{ GeV}}\approx2.6\times10^{-25}\) s.</p></details>
+<details class="ex"><summary>Where is \(kf_l\) on the unitary circle at \(E=E_r-\Gamma/2\), \(E_r\) and \(E_r+\Gamma/2\)?</summary><p>\(\cot\delta_l=1,0,-1\), so \(\delta_l=45°,90°,135°\). The point is at the right edge, the top and the left edge of the circle: \(\frac12+\frac i2\), \(i\), \(-\frac12+\frac i2\). A resonance runs round the circle anticlockwise. Analysts look for this loop, because a peak alone can have other causes.</p></details>
+<details class="ex"><summary>For the shell with a very strong wall, where are the resonances, to first order in \(1/\gamma\)?</summary><p>The inside wave is large where \(\sin(kR+\delta_0)\) is not small although \(\sin kR\) is. From \(k\cot(kR+\delta_0)=k\cot kR+\gamma\) this needs \(k\cot kR\approx-\gamma\). Put \(kR=n\pi-\epsilon\): \(\cot kR\approx-\frac1\epsilon\), so \(\epsilon\approx\frac k\gamma\approx\frac{n\pi}{\gamma R}\). So \(kR\approx n\pi\big(1-\frac1{\gamma R}\big)\): a little below the levels of the closed box. For \(\gamma R=25\) this gives 3.02, as in the figure. This is part of Problem 6.10.</p></details>
+<details class="ex"><summary>A slow neutron meets a nucleus of radius 7 fm at a resonance energy of 5 eV, with \(l=0\). How large can the cross section be compared with \(\pi R^2\)? Ignore spin and absorption.</summary><p>\(k=\sqrt{2mE}/\hbar=\frac{\sqrt{2\cdot939.6\times10^{6}\cdot5}}{197.3\times10^{6}\text{ fm}}\approx4.9\times10^{-4}\) fm⁻¹ (energies in eV). \(\frac{4\pi}{k^2}\approx5.2\times10^{7}\) fm², and \(\pi R^2\approx154\) fm². A factor of about 340,000. The size of the nucleus does not matter: the wavelength sets the limit. Real peaks are lower, because most of the captured neutrons are not sent back out but absorbed.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: a target looks a thousand times larger at one exact speed. What is going on inside it? And how does the narrowness of that peak tell you how long the particle stayed?</p>
+<p class="where">Book problems to try next: 6.10 (the shell) and 6.13 (reproduce Figure 6.15), pages 427 and 428.</p>
