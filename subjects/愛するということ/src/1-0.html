@@ -26,7 +26,7 @@
 
 <h2>4. ときめきは何の大きさ？</h2>
 <figure id="s4"></figure>
-<p class="aloud">思いこみ3「はじめのときめきが、愛の強さだ」</p>
+<p class="aloud">思いこみ3「恋に落ちることと、愛しつづけることは同じだ」</p>
 <h3>試してみよう：壁の高さを変える</h3>
 <figure id="walls"><p class="readout" aria-live="polite"></p><figcaption>壁を高くしたり低くしたりして、線のいちばん高い所と、右の端を見くらべてください。線の形は考え方を表した絵で、測ったデータではありません。</figcaption></figure>
 
@@ -211,7 +211,7 @@ K.story("#s7", { label: "自分の力を何に使っているか", steps: [
     whyPicture: { height: 240, secs: 4, draw: t => box(40, 40, 250, 150, INK, "var(--sky)") + words(165, 80, "成功・名誉・富・権力", INK, 17) + fade(part(t, 0.1, 0.3), many(5, i => dot(95 + i * 35, 135, INK, 14)) + words(165, 178, "利益が見える", INK, 16)) + box(350, 40, 250, 150, RED, "var(--sky)") + words(475, 80, "愛", RED, 20) + fade(part(t, 0.4, 0.6), heart(475, 130, 1.5) + words(475, 178, "心の利益だけ", INK, 16)) + fade(part(t, 0.7, 0.9), words(475, 222, "だから贅沢？", INK, 18)) } },
 ] });
 
-const VIEWS = [["愛は「落ちる」もの", "愛は技術（前提）", INK], ["問題は「愛される」こと", "問題は「愛する」力", RED], ["むずかしいのは相手探し", "足りないのは能力", RED], ["ときめきは愛の強さ", "瞬間と長い時間は別", GREEN], ["愛に学ぶことはない", "理論・習練・何より大切", INK]];
+const VIEWS = [["愛は「落ちる」もの", "愛は技術（前提）", INK], ["問題は「愛される」こと", "問題は「愛する」力", RED], ["むずかしいのは相手探し", "足りないのは能力", RED], ["恋に落ちれば、愛は続く", "瞬間と長い時間は別", GREEN], ["愛に学ぶことはない", "理論・習練・何より大切", INK]];
 const views = shown => words(150, 26, "思いこみ", SOFT, 17) + words(490, 26, "フロムの考え", INK, 17) + VIEWS.map(([belief, fromm, colour], i) => {
   const at = part(shown, i, i + 1), y = 42 + i * 60;
   return fade(blend(part(at, 0, 0.3), 0.55, part(at, 0.5, 0.8)), box(10, y, 280, 42, SOFT) + words(150, y + 27, belief, SOFT, 17)) + fade(part(at, 0.4, 0.8), arrow(300, y + 21, 340, y + 21, colour, 4) + box(350, y, 280, 42, colour, "var(--sky)") + words(490, y + 27, fromm, INK, 17));
