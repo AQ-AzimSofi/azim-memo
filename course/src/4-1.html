@@ -1,0 +1,342 @@
+<p class="lead">If you can shift, turn or otherwise change a system without changing its Hamiltonian, two things follow at once. Some measurable quantity stays fixed for ever, and different states are forced to share the same energy. You learn both before solving any equation.</p>
+
+<aside><p>You need: <a href="#0-9">the Hamiltonian</a>, <a href="#1-6">momentum as the generator of shifts</a>, <a href="#2-2">the Heisenberg equation of motion</a>, <a href="#3-1">angular momentum as the generator of rotations</a> and <a href="#3-5">the states \(\ket{j,m}\)</a>. The last part uses the hydrogen energies of <a href="#3-7">section 3.7</a>.</p></aside>
+
+<h2>Classically, "nothing depends on where I am" means momentum stays fixed</h2>
+<p>A <strong>symmetry</strong> is a change you can make that leaves the physics as it was. Slide a puck and its whole ice rink one metre east: nothing about the motion differs. The ice has a symmetry under shifts.</p>
+<p>The book starts with the <strong>Lagrangian</strong> \(L\), a single function that holds all of the mechanics: kinetic energy minus potential energy, written with a position \(q_i\) and its speed \(\dot q_i\) (the dot means "rate of change in time"). For one particle on a line \(L=\tfrac12m\dot q^2-V(q)\). Its equation of motion is the <strong>Lagrange equation</strong>, which is Newton's law in a form that works for any coordinate, including angles.</p>
+<ol class="derive">
+<li>\[ \dv{}{t}\left(\pd{L}{\dot q_i}\right)-\pd{L}{q_i}=0 \]<span>The Lagrange equation. For the example, \(\partial L/\partial\dot q=m\dot q\) and \(\partial L/\partial q=-V'(q)\), so it says \(m\ddot q=-V'(q)\): mass times acceleration equals force.</span></li>
+<li>\[ p_i=\pd{L}{\dot q_i} \]<span>Give the first bracket a name, the <strong>canonical momentum</strong>, (4.4). In the example it is the ordinary \(m\dot q\). If \(q\) is an angle, it is an angular momentum.</span></li>
+<li>\[ q_i\to q_i+\delta q_i\ \text{changes nothing}\quad\Rightarrow\quad\pd{L}{q_i}=0 \]<span>That is what a zero slope means: move a little and the value stays the same. (4.1), (4.2).</span></li>
+<li>\[ \dv{p_i}{t}=0 \]<span>Put the last two lines into the first. This is (4.3): the momentum that belongs to \(q_i\) never changes. It is <strong>conserved</strong>.</span></li>
+</ol>
+<p>With the Hamiltonian the same statement takes one line. Hamilton's equation is \(\dd p_i/\dd t=-\partial H/\partial q_i\), so \(\partial H/\partial q_i=0\) gives \(\dd p_i/\dd t=0\), (4.5) and (4.6).</p>
+<p>In the example: no slope in \(V\) means no force, and no force means steady momentum. You knew that. The new part is that it works for every symmetry, including ones where "force" is not a useful word.</p>
+
+<h2>In quantum mechanics the symmetry is an operator that commutes with \(H\)</h2>
+<p>Shifting or turning a state is done by a <strong>unitary</strong> operator, one that keeps all lengths and overlaps, so \(\mathscr S^\dagger\mathscr S=1\). The book writes \(\mathscr S\) and calls it a <strong>symmetry operator</strong>. A warning about that name: \(\mathscr S\) is called this even when the system does not have the symmetry. It is the <em>action</em> of turning. Whether the turned system behaves the same is a separate question.</p>
+<p>A very small shift or turn differs from "do nothing" by a very small amount:</p>
+<div class="eq"><div>\[ \mathscr S=1-\frac{i\varepsilon}{\hbar}G \]</div><small>(4.7), p. 250</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For a shift along x</th><th>For a turn about z</th></tr>
+<tr><td>\(\mathscr S\)</td><td>the operation</td><td>slide the state</td><td>rotate the state</td></tr>
+<tr><td>\(\varepsilon\)</td><td>how much, very small</td><td>a tiny distance</td><td>a tiny angle</td></tr>
+<tr><td>\(G\)</td><td>the <strong>generator</strong>, a Hermitian operator, so something you can measure</td><td>\(p_x\)</td><td>\(J_z\)</td></tr>
+</table>
+<p>The system has the symmetry when changing the state, then asking for the energy, gives the same as asking directly. For every state \(\ket\alpha\) that means \(\mel{\alpha}{\mathscr S^\dagger H\mathscr S}{\alpha}=\mel{\alpha}{H}{\alpha}\), which is:</p>
+<div class="eq"><div>\[ \mathscr S^\dagger H\mathscr S=H\quad\Longleftrightarrow\quad\comm{G}{H}=0 \]</div><small>(4.8), (4.9), p. 250</small></div>
+<dl class="read">
+<dt>In words</dt><dd>The Hamiltonian looks the same after the change exactly when the generator and the Hamiltonian commute.</dd>
+<dt>Physically</dt><dd>Left: moving the apparatus makes no difference. Right: the energy and the quantity \(G\) can both be sharp at once, and time evolution leaves \(G\) alone.</dd>
+<dt>Experiment</dt><dd>Particle tracks in a detector: add up the momenta before and after a collision and the totals agree. No collision result depends on which corner of the building it happens in, and these are the same fact.</dd>
+<dt>Everyday</dt><dd>Billiard balls, recoil when you jump off a small boat, a spinning skater who speeds up when pulling the arms in. The first two are the shift symmetry of space, the last is its turn symmetry.</dd>
+</dl>
+
+<h3>From symmetry to a commutator, and from there to a conserved quantity</h3>
+<ol class="derive">
+<li>\[ \mathscr S^\dagger=1+\frac{i\varepsilon}{\hbar}G \]<span>Take the adjoint of (4.7): \(i\) changes sign, \(G^\dagger=G\).</span></li>
+<li>\[ \mathscr S^\dagger H\mathscr S=\Big(1+\frac{i\varepsilon}{\hbar}G\Big)H\Big(1-\frac{i\varepsilon}{\hbar}G\Big)=H+\frac{i\varepsilon}{\hbar}(GH-HG)+O(\varepsilon^2) \]<span>Multiply out and keep the order of the operators. \(O(\varepsilon^2)\) means terms with \(\varepsilon\) squared, far smaller still.</span></li>
+<li>\[ \mathscr S^\dagger H\mathscr S=H\ \Rightarrow\ \comm GH=0 \]<span>The part proportional to \(\varepsilon\) must vanish by itself, because \(\varepsilon\) can be any small number. For the other direction: a finite change is many small ones, \(e^{-i\lambda G/\hbar}\), a power series in \(G\). If \(H\) commutes with \(G\) it commutes with every power, so with \(\mathscr S\).</span></li>
+<li>\[ \dv{G}{t}=\frac1{i\hbar}\comm GH=0 \]<span>The Heisenberg equation of motion, (2.93) in section 2.2, for a \(G\) with no built-in time dependence. This is (4.10): \(G\) is a <strong>constant of the motion</strong>.</span></li>
+</ol>
+
+<h3>The same fact seen from one state</h3>
+<p>Prepare a state with a certain reading \(g'\) of \(G\). Let it evolve with the time-evolution operator \(U(t,t_0)\).</p>
+<ol class="derive">
+<li>\[ U=e^{-iH(t-t_0)/\hbar}\ \Rightarrow\ GU=UG \]<span>\(U\) is a power series in \(H\), and \(G\) commutes with \(H\).</span></li>
+<li>\[ G\big[U\ket{g'}\big]=UG\ket{g'}=g'\big[U\ket{g'}\big] \]<span>Slide \(G\) through \(U\), let it act, pull the number out. This is (4.12).</span></li>
+</ol>
+<p>The state may change, but the reading \(g'\) stays certain. More is true: for any state, the full list of chances for the readings of \(G\) is frozen, because each \(g'\) part only evolves within itself. The average is only one number from that list.</p>
+<p>The figure tests this for a bead on a ring. The generator of turning is the angular momentum \(L_z=m\hbar\), and "the ring is the same everywhere" is the symmetry. You can spoil it with bumps.</p>
+
+<figure id="ring">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Press Play. Top: the ring seen from above. The red outline bulges where the bead is likely to be; the gold outline is pushed outwards where the energy is high. Bottom: the chance of each angular momentum. With bump height 0 the red shape runs round and spreads, but every bar stands still. Add one bump and the bars start to move: the bead gains and loses angular momentum by pushing on the bump. With three equal bumps and a single starting value \(m=1\), only the bars at 1, −2, 4, −5, 7, ... fill up: a third of a turn is still a symmetry, so jumps come in steps of 3. Section 4.3 is about that leftover.</figcaption>
+</figure>
+<script>
+const box = K.find("#ring");
+const say = box.querySelector(".readout");
+const top = K.svg(box, 640, 250, "A bead on a ring and the energy bumps on it");
+const bars = K.plot(box, { x: [-10.5, 10.5], y: [0, 1], xlabel: "angular momentum m, in units of ħ", ylabel: "chance", height: 230 });
+const LIMIT = 16, SIZE = 2 * LIMIT + 1;
+const eigen = source => {
+  const a = source.map(row => [...row]), n = a.length;
+  const v = a.map((_, i) => a.map((_, j) => +(i === j)));
+  Array.from({ length: 12 }).forEach(() => {
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+      if (Math.abs(a[p][q]) < 1e-12) continue;
+      const theta = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+      const t = (theta >= 0 ? 1 : -1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+      const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      const turn = (row, i, j) => { const x = row[i], y = row[j]; row[i] = c * x - s * y; row[j] = s * x + c * y; };
+      a.forEach(row => turn(row, p, q));
+      const rowP = a[p].map((x, k) => c * x - s * a[q][k]), rowQ = a[p].map((x, k) => s * x + c * a[q][k]);
+      a[p] = rowP; a[q] = rowQ;
+      v.forEach(row => turn(row, p, q));
+    }
+  });
+  return { values: a.map((row, i) => row[i]), vectors: v };
+};
+const setup = { bumps: 1, height: 0, packet: true, solved: null, start: null, from: 0, now: 0 };
+const prepare = () => {
+  const m = i => i - LIMIT;
+  const H = Array.from({ length: SIZE }, (_, i) => Array.from({ length: SIZE }, (_, j) => i === j ? m(i) ** 2 / 2 : Math.abs(i - j) === setup.bumps ? setup.height / 2 : 0));
+  setup.solved = eigen(H);
+  const raw = Array.from({ length: SIZE }, (_, i) => setup.packet ? Math.exp(-((m(i) - 4) ** 2) / 5) : +(m(i) === 1));
+  const norm = Math.hypot(...raw);
+  setup.start = setup.solved.values.map((_, k) => raw.reduce((sum, value, i) => sum + value / norm * setup.solved.vectors[i][k], 0));
+  setup.from = setup.now;
+};
+const paint = seconds => {
+  setup.now = seconds;
+  const t = (seconds - setup.from) * 0.35;
+  const amp = Array.from({ length: SIZE }, (_, i) => setup.solved.values.reduce((sum, e, k) => {
+    const size = setup.start[k] * setup.solved.vectors[i][k];
+    return [sum[0] + size * Math.cos(e * t), sum[1] - size * Math.sin(e * t)];
+  }, [0, 0]));
+  const outline = radius => Array.from({ length: 121 }, (_, i) => {
+    const phi = i / 120 * 2 * Math.PI, r = radius(phi);
+    return `${i ? "L" : "M"}${(320 + r * Math.cos(phi)).toFixed(1)} ${(125 - r * Math.sin(phi)).toFixed(1)}`;
+  }).join("") + "Z";
+  const density = phi => {
+    const psi = amp.reduce((sum, c, i) => K.c.add(sum, K.c.mul(c, K.c.polar(1, (i - LIMIT) * phi))), [0, 0]);
+    return K.c.abs2(psi) / (2 * Math.PI);
+  };
+  top.innerHTML = `<circle cx="320" cy="125" r="62" fill="none" stroke="var(--line)" stroke-width="2"/>`
+    + `<path d="${outline(phi => 62 + 52 * density(phi))}" fill="none" stroke="var(--red)" stroke-width="3"/>`
+    + `<path d="${outline(phi => 40 + 2.6 * setup.height * Math.cos(setup.bumps * phi))}" fill="none" stroke="var(--gold)" stroke-width="2.5"/>`
+    + `<text x="20" y="30" style="fill:var(--red)">where the bead is</text><text x="20" y="54" style="fill:var(--gold)">energy bumps</text>`;
+  const chance = amp.map(K.c.abs2);
+  bars.clear().bars(chance.map((c, i) => [i - LIMIT, c]), "var(--blue)");
+  const mean = chance.reduce((sum, c, i) => sum + c * (i - LIMIT), 0);
+  say.textContent = `Average angular momentum: ${mean.toFixed(2)} ħ. ` + (setup.height === 0 ? "Symmetric ring: conserved." : "Symmetry broken: it changes.");
+};
+prepare();
+K.slider(box, { label: "Bump height", min: 0, max: 6, step: 0.5, value: 0 }, v => { setup.height = v; prepare(); paint(setup.now); });
+K.button(box, "Bumps: one", b => { setup.bumps = setup.bumps === 1 ? 3 : 1; b.textContent = setup.bumps === 1 ? "Bumps: one" : "Bumps: three"; prepare(); paint(setup.now); });
+K.button(box, "Start: a packet", b => { setup.packet = !setup.packet; b.textContent = setup.packet ? "Start: a packet" : "Start: only m = 1"; prepare(); paint(setup.now); });
+K.animate(box, paint);
+</script>
+
+<table>
+<tr><th>You can change this and see no difference</th><th>Generator</th><th>Stays fixed</th><th>Broken when</th></tr>
+<tr><td>place (shift)</td><td>\(\vb p\)</td><td>momentum</td><td>a wall or an outside field is present</td></tr>
+<tr><td>direction (turn)</td><td>\(\vb J\)</td><td>angular momentum</td><td>a field picks out a direction</td></tr>
+<tr><td>start time</td><td>\(H\)</td><td>energy</td><td>someone varies a field in time</td></tr>
+</table>
+<p>The third row is my addition to this section; the generator of time evolution was found in <a href="#2-1">section 2.1</a>.</p>
+
+<h2>Symmetry forces different states to have equal energy</h2>
+<p>Two different states with the same energy are called <strong>degenerate</strong>.</p>
+<div class="eq"><div>\[ H\big(\mathscr S\ket n\big)=\mathscr S H\ket n=E_n\big(\mathscr S\ket n\big) \]</div><small>(4.14), p. 251</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\ket n\)</td><td>a state of certain energy \(E_n\)</td></tr>
+<tr><td>\(\mathscr S\ket n\)</td><td>the same state after the change, for example turned by 40°</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>If \(H\) commutes with \(\mathscr S\), the changed state has the same energy as the original.</dd>
+<dt>Physically</dt><dd>In empty space an atom pointing north cannot have a different energy from one pointing east. If the two are different states, you have found a degeneracy.</dd>
+<dt>Experiment</dt><dd>Put the atom in a magnetic field. Now directions differ, and one spectral line splits into several (the Zeeman effect, <a href="#5-3">section 5.3</a>).</dd>
+<dt>Everyday</dt><dd>A square drum skin has pairs of vibrations with exactly the same pitch, one the quarter-turn of the other. Stretch it into a rectangle and the pair separates into two notes. This is the same maths of symmetric operators, applied to a classical wave.</dd>
+</dl>
+<aside><p>The step "\(\ket n\) and \(\mathscr S\ket n\) are different states" has to be checked every time. A round \(s\) state turned by any angle is still the same state, so it gives no degeneracy.</p></aside>
+
+<h3>Rotation gives exactly \(2j+1\) equal levels</h3>
+<ol class="derive">
+<li>\[ \comm{\mathscr D(R)}{H}=0\ \Rightarrow\ \comm{\vb J}{H}=0,\quad \comm{\vb J^2}{H}=0 \]<span>\(\mathscr D(R)\) is the rotation operator. Its generators are \(J_x,J_y,J_z\), so each commutes with \(H\). Then so does \(\vb J^2=J_x^2+J_y^2+J_z^2\). (4.15), (4.16).</span></li>
+<li>\[ H\ket{n;j,m}=E\ket{n;j,m} \]<span>\(H,\vb J^2,J_z\) all commute with one another, so there are states with all three readings certain. \(j\) labels the total angular momentum, \(m\) its z part, \(n\) everything else.</span></li>
+<li>\[ \mathscr D(R)\ket{n;j,m}=\sum_{m'}\ket{n;j,m'}\,\mathscr D^{(j)}_{m'm}(R) \]<span>Turning mixes the \(m\) values but never \(j\) (<a href="#3-5">section 3.5</a>). This is (4.18). The left side has energy \(E\) for every \(R\).</span></li>
+<li>\[ H\big(J_\pm\ket{n;j,m}\big)=J_\pm H\ket{n;j,m}=E\big(J_\pm\ket{n;j,m}\big) \]<span>The quickest way to finish. \(J_\pm=J_x\pm iJ_y\) commutes with \(H\) and moves \(m\) by one step.</span></li>
+<li>\[ m=-j,\,-j+1,\,\dots,\,j\quad\text{all have energy }E \]<span>Step up and down until you reach the ends: \(2j+1\) values.</span></li>
+</ol>
+<p>The book's example is an electron in an atom with potential \(V(r)+V_{LS}(r)\,\vb L\cdot\vb S\). The distance \(r\) and the dot product \(\vb L\cdot\vb S\) do not change when everything is turned, so each level is \((2j+1)\)-fold, whatever the functions \(V\) and \(V_{LS}\) are. A field along z leaves only turns about z, and the levels with different \(m\) may separate.</p>
+
+<h2>Hydrogen has more equal levels than rotation can explain</h2>
+<p>For hydrogen, all states with the same \(n\) have the same energy: \(l=0,1,\dots,n-1\), and \(2l+1\) values of \(m\) for each, \(n^2\) in total, (3.318). Rotation explains why the \(2l+1\) values of \(m\) agree. It does not explain why \(l=0\) and \(l=1\) agree. Turning a state never changes \(l\). So another symmetry must be hiding.</p>
+<p>The clue is in the sky. In a \(1/r\) potential a planet's ellipse closes on itself and always points the same way. Something that points along the ellipse must be conserved. Classically it is the <strong>Lenz vector</strong> (or Runge–Lenz vector):</p>
+<div class="eq"><div>\[ \vb M=\frac{\vb p\times\vb L}{m}-\frac{Ze^2}{r}\,\vb x \]</div><small>(4.19), p. 252</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(\vb L=\vb x\times\vb p\)</td><td>orbital angular momentum, pointing out of the plane of the orbit</td></tr>
+<tr><td>\(Ze^2\)</td><td>strength of the attraction: nuclear charge \(Ze\) times electron charge \(e\), in the book's Gaussian units. For a planet put \(GMm\) here</td></tr>
+<tr><td>\(\vb M\)</td><td>an arrow in the orbit plane from the attracting centre towards the point of closest approach. A circle has \(\vb M=0\)</td></tr>
+</table>
+
+<h3>Classical proof that the arrow stands still</h3>
+<ol class="derive">
+<li>\[ \dot{\vb p}=-\frac{Ze^2}{r^3}\,\vb x,\qquad \dot{\vb L}=0 \]<span>The inverse-square force, pulling along \(-\vb x\). It has no lever arm, so \(\vb L\) is fixed.</span></li>
+<li>\[ \dv{}{t}\frac{\vb p\times\vb L}{m}=-\frac{Ze^2}{mr^3}\,\vb x\times(\vb x\times\vb p)=-\frac{Ze^2}{mr^3}\big[\vb x(\vb x\cdot\vb p)-r^2\vb p\big] \]<span>Only \(\vb p\) changes. Then the rule \(\vb a\times(\vb b\times\vb c)=\vb b(\vb a\cdot\vb c)-\vb c(\vb a\cdot\vb b)\).</span></li>
+<li>\[ \dv{}{t}\frac{\vb x}{r}=\frac{\vb p}{mr}-\frac{\vb x(\vb x\cdot\vb p)}{mr^3} \]<span>Product rule, with \(\dot{\vb x}=\vb p/m\) and \(\dot r=\vb x\cdot\vb p/(mr)\).</span></li>
+<li>\[ \dot{\vb M}=-\frac{Ze^2}{m}\Big[\frac{\vb x(\vb x\cdot\vb p)}{r^3}-\frac{\vb p}{r}\Big]-\frac{Ze^2}{m}\Big[\frac{\vb p}{r}-\frac{\vb x(\vb x\cdot\vb p)}{r^3}\Big]=0 \]<span>The two brackets are opposites. This needed exactly the \(1/r^2\) force: any other power spoils the match.</span></li>
+</ol>
+
+<figure id="kepler">
+<p class="readout" aria-live="polite"></p>
+<figcaption>Press Play. A real computed orbit. The potential is \(-1/r-\beta/r^2\) (with \(m=1\)). At \(\beta=0\) the ellipse closes and the gold Lenz arrow never moves. A tiny \(\beta\) of either sign makes the ellipse turn, and the arrow turns with it. Turn symmetry is intact in all cases, so \(\vb L\) is always conserved: the extra constant belongs to \(1/r\) alone.</figcaption>
+</figure>
+<script>
+const box = K.find("#kepler");
+const say = box.querySelector(".readout");
+const picture = K.svg(box, 640, 330, "An orbit and its Lenz vector");
+const STEP = 0.01, STEPS = 3600, SCALE = 135, CX = 320, CY = 165;
+const force = (x, y, beta) => { const r2 = x * x + y * y, k = -(1 / (r2 * Math.sqrt(r2)) + 2 * beta / (r2 * r2)); return [k * x, k * y]; };
+const travel = beta => {
+  const path = [[1, 0, 0, 0.8]];
+  while (path.length < STEPS) {
+    const [x, y, u, v] = path[path.length - 1];
+    const rate = s => [s[2], s[3], ...force(s[0], s[1], beta)];
+    const shift = (s, k, h) => s.map((value, i) => value + h * k[i]);
+    const s = [x, y, u, v], k1 = rate(s), k2 = rate(shift(s, k1, STEP / 2)), k3 = rate(shift(s, k2, STEP / 2)), k4 = rate(shift(s, k3, STEP));
+    path.push(s.map((value, i) => value + STEP / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])));
+  }
+  return path;
+};
+const lenz = ([x, y, u, v]) => { const L = x * v - y * u, r = Math.hypot(x, y); return [v * L - x / r, -u * L - y / r]; };
+const farthest = path => path.findIndex((s, i) => i > 50 && Math.hypot(s[0], s[1]) > Math.hypot(path[i + 1]?.[0] ?? 9, path[i + 1]?.[1] ?? 9));
+const model = { path: travel(0), turn: 0 };
+const paint = seconds => {
+  const at = Math.floor(Math.max(0, seconds) * 150) % STEPS;
+  const now = model.path[at], [mx, my] = lenz(now);
+  const trail = model.path.slice(0, at + 1).filter((_, i) => i % 3 === 0).map(([x, y], i) => `${i ? "L" : "M"}${(CX + SCALE * x).toFixed(1)} ${(CY - SCALE * y).toFixed(1)}`).join("");
+  picture.innerHTML = `<path d="${trail}" fill="none" stroke="var(--blue)" stroke-width="1.8"/><circle cx="${CX}" cy="${CY}" r="7" fill="var(--ink)"/>`
+    + `<circle cx="${CX + SCALE * now[0]}" cy="${CY - SCALE * now[1]}" r="7" fill="var(--red)"/>` + K.arrow(CX, CY, CX + 260 * mx, CY - 260 * my, "var(--gold)", 5)
+    + `<text x="14" y="28" style="fill:var(--gold)">Lenz vector M</text><text x="14" y="52" style="fill:var(--red)">particle</text><text x="14" y="76" style="fill:var(--blue)">path so far</text>`;
+};
+const change = beta => {
+  model.path = travel(beta);
+  const far = model.path[farthest(model.path)];
+  model.turn = Math.atan2(far[1], far[0]) * 180 / Math.PI;
+  say.textContent = beta === 0 ? "Pure 1/r: the ellipse closes, M stands still." : `The ellipse turns by about ${model.turn.toFixed(0)}° per round.`;
+};
+change(0);
+const clock = K.animate(box, paint);
+K.slider(box, { label: "Extra term β", min: -0.05, max: 0.05, step: 0.01, value: 0, format: v => v.toFixed(2) }, v => { change(v); clock.restart(); });
+</script>
+<p>Mercury does this. Its ellipse turns slowly, mostly because other planets pull on it. About 43 arcseconds per century were left over, and general relativity explained them in 1915 by a small departure from the pure \(1/r\) potential.</p>
+
+<h3>The quantum version</h3>
+<p>As an operator, \(\vb p\times\vb L\) is not Hermitian, because \(\vb p\) and \(\vb L\) do not commute. Since \((\vb A\times\vb B)^\dagger=-\vb B\times\vb A\) for Hermitian \(\vb A,\vb B\) (taking the adjoint reverses the order, and a cross product changes sign when its order is reversed), the average of the two orders is Hermitian:</p>
+<div class="eq"><div>\[ \vb M=\frac1{2m}(\vb p\times\vb L-\vb L\times\vb p)-\frac{Ze^2}{r}\,\vb x,\qquad H=\frac{\vb p^2}{2m}-\frac{Ze^2}{r} \]</div><small>(4.20), (4.21), p. 252</small></div>
+<p>The book says "it can be shown" that \(\comm{\vb M}{H}=0\), (4.22), and sets it as Problem 3.31. Here is the proof. "+ h.c." means "plus the Hermitian conjugate of what stands before it".</p>
+<ol class="derive">
+<li>\[ \comm{p_i}{\tfrac1r}=-i\hbar\,\partial_i\tfrac1r=i\hbar\frac{x_i}{r^3},\qquad \comm{\tfrac{x_i}{r}}{p_j}=i\hbar\Big(\frac{\delta_{ij}}r-\frac{x_ix_j}{r^3}\Big) \]<span>A commutator with \(\vb p\) is \(-i\hbar\) times a derivative (<a href="#1-6">section 1.6</a>). \(\delta_{ij}\) is 1 if \(i=j\) and 0 otherwise.</span></li>
+<li>\[ (\vb x\times\vb L)_i=x_i(\vb x\cdot\vb p)-r^2p_i,\qquad -(\vb L\times\vb x)_i=(\vb x\times\vb L)_i^\dagger \]<span>The rule for a double cross product, keeping \(\vb x\) left of \(\vb p\), then the adjoint rule above.</span></li>
+<li>\[ A_i\equiv\Big[\frac{x_i}{r^3}(\vb x\cdot\vb p)-\frac1rp_i\Big]+\text{h.c.} \]<span>A name for the piece that will appear twice.</span></li>
+<li>\[ \comm{\tfrac1{2m}(\vb p\times\vb L-\vb L\times\vb p)_i}{-\tfrac{Ze^2}r}=-\frac{i\hbar Ze^2}{2m}A_i \]<span>\(\vb L\) commutes with \(1/r\) (it is round), so only \(\vb p\) contributes, by step 1. Then step 2. With \(\vb p^2\) this part of \(\vb M\) commutes, since \(\vb p\) and \(\vb L\) both do.</span></li>
+<li>\[ \comm{\tfrac{x_i}r}{\vb p^2}=\sum_j\Big(\comm{\tfrac{x_i}r}{p_j}p_j+p_j\comm{\tfrac{x_i}r}{p_j}\Big)=-i\hbar A_i \]<span>The product rule for commutators, then step 1.</span></li>
+<li>\[ \comm{M_i}{H}=-\frac{i\hbar Ze^2}{2m}A_i-\frac{Ze^2}{2m}(-i\hbar A_i)=0 \]<span>The two parts of \(\vb M\) cancel each other, as they did classically.</span></li>
+</ol>
+
+<h2>The hidden symmetry is rotation in four dimensions</h2>
+<p>The book then needs two facts about lengths and angles:</p>
+<div class="eq"><div>\[ \vb L\cdot\vb M=0=\vb M\cdot\vb L,\qquad \vb M^2=\frac2mH(\vb L^2+\hbar^2)+Z^2e^4 \]</div><small>(4.23), (4.24), p. 253</small></div>
+<p>Classically both take a moment. \(\vb L\) is at right angles to \(\vb p\times\vb L\) and to \(\vb x\), so \(\vb L\cdot\vb M=0\). For the length, square (4.19):</p>
+<ol class="derive">
+<li>\[ \vb M^2=\frac{p^2L^2}{m^2}-\frac{2Ze^2}{mr}\,\vb x\cdot(\vb p\times\vb L)+Z^2e^4 \]<span>\(\vb p\perp\vb L\), so \(|\vb p\times\vb L|=pL\). The last term is \((Ze^2)^2\) times \(|\vb x/r|^2=1\).</span></li>
+<li>\[ \vb x\cdot(\vb p\times\vb L)=(\vb x\times\vb p)\cdot\vb L=L^2 \]<span>In a triple product you can swap dot and cross.</span></li>
+<li>\[ \vb M^2=\frac2m\Big(\frac{p^2}{2m}-\frac{Ze^2}r\Big)L^2+Z^2e^4=\frac2mHL^2+Z^2e^4 \]<span>Collect. The quantum result differs only by \(L^2\to\vb L^2+\hbar^2\), which comes from reordering operators that do not commute.</span></li>
+</ol>
+<p>I take the \(\hbar^2\) and the next two lines from the book without the long operator algebra. The numpy check below tests what they imply.</p>
+\[ \begin{aligned}
+\comm{L_i}{L_j}&=i\hbar\varepsilon_{ijk}L_k &&(4.25)\\
+\comm{M_i}{L_j}&=i\hbar\varepsilon_{ijk}M_k &&(4.26)\\
+\comm{M_i}{M_j}&=-i\hbar\varepsilon_{ijk}\frac2mHL_k &&(4.27)
+\end{aligned} \]
+<p>Here \(\varepsilon_{ijk}\) is \(+1\) for \(ijk=123,231,312\), \(-1\) for the reversed orders, 0 if two are equal, and a repeated letter (\(k\)) is summed. The first line is ordinary angular momentum. The second says that \(\vb M\) turns like any vector. The third is new: two components of \(\vb M\) give back an \(\vb L\).</p>
+<p>The \(H\) in the third line is a nuisance. So look only at states of one bound level, where \(H\) is just the number \(E\lt0\), and rescale:</p>
+<div class="eq"><div>\[ \vb N\equiv\Big(-\frac m{2E}\Big)^{1/2}\vb M \]</div><small>(4.28), p. 253</small></div>
+<p>Then \(\comm{N_i}{N_j}=-\frac{m}{2E}\cdot\big(-i\hbar\varepsilon_{ijk}\tfrac{2E}m L_k\big)=i\hbar\varepsilon_{ijk}L_k\), and the six operators form a closed set, (4.29): \(\comm LL\to L\), \(\comm NL\to N\), \(\comm NN\to L\). (The minus sign under the root is needed because \(E\) is negative. That is why this works for bound states.)</p>
+<p>What do six such generators do? A rotation mixes two axes. In \(n\) dimensions there are \(n(n-1)/2\) pairs of axes: 1 in a plane, 3 in space, and 6 in four dimensions. To see that the rules match, invent a fourth coordinate \(x_4\) with momentum \(p_4\) and define \(N_1=x_1p_4-x_4p_1\), and the same for 2 and 3, (4.30). Then:</p>
+<ol class="derive">
+<li>\[ \comm{N_1}{L_2}=\comm{x_1p_4-x_4p_1}{x_3p_1-x_1p_3} \]<span>\(L_2=x_3p_1-x_1p_3\) as usual.</span></li>
+<li>\[ =p_4\comm{x_1}{p_1}x_3+x_4\comm{p_1}{x_1}p_3 \]<span>Only an \(x\) and a \(p\) with the same number fail to commute. The other two pairings vanish.</span></li>
+<li>\[ =i\hbar(x_3p_4-x_4p_3)=i\hbar N_3 \]<span>\(\comm{x_1}{p_1}=i\hbar\). This is (4.31), one line of (4.29b).</span></li>
+<li>\[ \comm{N_1}{N_2}=-x_1p_2\comm{p_4}{x_4}-x_2p_1\comm{x_4}{p_4}=i\hbar(x_1p_2-x_2p_1)=i\hbar L_3 \]<span>The book leaves this one out. It gives (4.29c).</span></li>
+</ol>
+<p>The group of these rotations is called <strong>SO(4)</strong>: \(4\times4\) matrices that keep lengths, with determinant 1.</p>
+<aside><p>No real fourth direction of space is involved. The six conserved quantities of the bound electron obey the same rules as rotations in a four-dimensional space would.</p></aside>
+
+<h2>Four-dimensional rotation gives the hydrogen energies</h2>
+<p>Take the sum and the difference:</p>
+<div class="eq"><div>\[ \vb I=\frac{\vb L+\vb N}2,\qquad \vb K=\frac{\vb L-\vb N}2 \]</div><small>(4.32), (4.33), p. 254</small></div>
+<ol class="derive">
+<li>\[ \comm{I_1}{I_2}=\tfrac14\big(\comm{L_1}{L_2}+\comm{L_1}{N_2}+\comm{N_1}{L_2}+\comm{N_1}{N_2}\big)=\tfrac{i\hbar}4(2L_3+2N_3)=i\hbar I_3 \]<span>Use (4.29) four times. So \(\vb I\) is an angular momentum. The same with minus signs works for \(\vb K\).</span></li>
+<li>\[ \begin{aligned}\comm{I_1}{K_2}&=\tfrac14\big(\comm{L_1}{L_2}-\comm{L_1}{N_2}+\comm{N_1}{L_2}-\comm{N_1}{N_2}\big)\\&=\tfrac{i\hbar}4(L_3-N_3+N_3-L_3)=0\end{aligned} \]<span>The two do not disturb each other, (4.34c). The one symmetry has split into two separate angular momenta.</span></li>
+<li>\[ \vb I^2=i(i+1)\hbar^2,\quad\vb K^2=k(k+1)\hbar^2,\qquad i,k=0,\tfrac12,1,\tfrac32,\dots \]<span>What section 3.5 proved for anything with these commutators. (The \(i\) here is a label, not \(\sqrt{-1}\).)</span></li>
+<li>\[ \vb I^2-\vb K^2=\tfrac12(\vb L\cdot\vb N+\vb N\cdot\vb L)=0\ \Rightarrow\ i=k \]<span>Multiply out and use (4.23).</span></li>
+<li>\[ \vb I^2+\vb K^2=\tfrac12(\vb L^2+\vb N^2)=\tfrac12\Big(\vb L^2-\frac m{2E}\vb M^2\Big) \]<span>The cross terms cancel. (4.35).</span></li>
+<li>\[ -\frac m{2E}\vb M^2=-(\vb L^2+\hbar^2)-\frac m{2E}Z^2e^4 \]<span>Put in (4.24) with \(H=E\). The \(\vb L^2\) will cancel, which is why \(l\) drops out of the energy.</span></li>
+<li>\[ 2k(k+1)\hbar^2=\tfrac12\Big(-\hbar^2-\frac m{2E}Z^2e^4\Big) \]<span>(4.36).</span></li>
+<li>\[ (2k+1)^2\hbar^2=-\frac{mZ^2e^4}{2E} \]<span>Multiply by 2, move \(\hbar^2\) over, and use \(4k(k+1)+1=(2k+1)^2\).</span></li>
+</ol>
+<div class="eq"><div>\[ E=-\frac{mZ^2e^4}{2\hbar^2}\,\frac1{(2k+1)^2} \]</div><small>(4.37), p. 255</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>For ordinary hydrogen</th></tr>
+<tr><td>\(2k+1\)</td><td>the principal quantum number \(n=1,2,3,\dots\)</td><td>\(k=0\) is the ground state</td></tr>
+<tr><td>\(mZ^2e^4/2\hbar^2\)</td><td>the energy scale</td><td>13.6 eV with \(Z=1\)</td></tr>
+<tr><td>\((2i+1)(2k+1)=n^2\)</td><td>number of states with this energy</td><td>1, 4, 9, ... (doubled again by electron spin)</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>The bound energies are a fixed scale divided by the square of a whole number.</dd>
+<dt>Physically</dt><dd>The allowed energies and how many states share each one both come from symmetry. No differential equation was solved. Pauli did it this way in 1926, about when Schrödinger found his wave equation. (The footnote on p. 252 gives <em>Z. Phys.</em> 33 (1925) 879. As far as I know that is Heisenberg's first paper on quantum mechanics, and Pauli's is <em>Z. Phys.</em> 36 (1926) 336.)</dd>
+<dt>Experiment</dt><dd>The colours of hydrogen: jumps to \(n=2\) give the red line at 656 nm and the blue-green one at 486 nm.</dd>
+<dt>Everyday</dt><dd>The pink-red glow of a hydrogen discharge tube and of many nebula photographs is the \(n=3\to2\) jump. The equal-energy part has no direct everyday match.</dd>
+</dl>
+<p>The electric field of the other electrons in a larger atom is not \(1/r\). There the Lenz vector is lost, and states with different \(l\) separate. That separation is one of the reasons the periodic table has the shape it has.</p>
+
+<h3>Rotations in \(n\) dimensions, the general recipe</h3>
+<p>The section closes with a general form. Any rotation matrix in \(n\) dimensions can be written</p>
+<div class="eq"><div>\[ R=\exp\Big(i\sum_{q=1}^{n(n-1)/2}\phi^q\tau^q\Big),\qquad \comm{\tau^p}{\tau^q}=i\sum_rf^{pq}_r\tau^r \]</div><small>(4.38), (4.40), p. 255</small></div>
+<p>Each \(\tau^q\) is an \(n\times n\) matrix with purely imaginary entries that changes sign when transposed, and \(\phi^q\) is the angle. (\(q\) up high is a label, not a power.) Then \(i\tau^q\) is real, so \(R\) is real, and \(R^T=R^{-1}\), so lengths are kept. The numbers \(f^{pq}_r\) are the <strong>structure constants</strong>. They say what is left over when you do two small turns in one order and then undo them in the other. In three dimensions they are \(\varepsilon_{pqr}\). In four they are the pattern (4.29). Changing the sign convention of the \(\tau\)s changes the sign of the \(f\)s.</p>
+
+<h2>Check it in numpy</h2>
+<p>First the conservation law on the ring. Then the reverse of the hydrogen argument: start from two independent angular momenta with \(i=k=1\), build \(\vb L=\vb I+\vb K\) and \(\vb N=\vb I-\vb K\), and see which \(l\) values appear at \(n=3\).</p>
+<pre class="py">import numpy as np
+hbar = 1
+comm = lambda A, B: A @ B - B @ A
+
+m = np.arange(-12, 13)
+Lz = np.diag(m.astype(float))
+def ring(bump):                       # H = Lz^2/2 + bump * cos(phi)
+    return Lz @ Lz / 2 + bump / 2 * (np.eye(25, k=1) + np.eye(25, k=-1))
+start = np.exp(-(m - 4.0)**2 / 5); start /= np.linalg.norm(start)
+for bump in (0, 3):
+    e, v = np.linalg.eigh(ring(bump))
+    later = [v @ (np.exp(-1j * e * t) * (v.T @ start)) for t in (0, 0.5, 1.0)]
+    means = [round(float(np.vdot(s, Lz @ s).real), 3) for s in later]
+    print("bump", bump, " average Lz:", means)
+
+s = 1 / np.sqrt(2)                    # spin-1 matrices
+Jx = s * np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])
+Jy = s * np.array([[0, -1j, 0], [1j, 0, -1j], [0, 1j, 0]])
+Jz = np.diag([1, 0, -1])
+one = np.eye(3)
+I = [np.kron(J, one) for J in (Jx, Jy, Jz)]
+K = [np.kron(one, J) for J in (Jx, Jy, Jz)]
+L = [a + b for a, b in zip(I, K)]
+N = [a - b for a, b in zip(I, K)]
+print("[N1,N2] = i L3:", np.allclose(comm(N[0], N[1]), 1j * L[2]))
+print("[N1,L2] = i N3:", np.allclose(comm(N[0], L[1]), 1j * N[2]))
+print("L.N = 0:", np.allclose(sum(a @ b for a, b in zip(L, N)), 0))
+total = sum(a @ a for a in L)
+print("L^2 values l(l+1):", np.round(np.linalg.eigvalsh(total)).astype(int) + 0)</pre>
+<pre class="out">bump 0  average Lz: [4.0, 4.0, 4.0]
+bump 3  average Lz: [4.0, 4.868, 4.686]
+[N1,N2] = i L3: True
+[N1,L2] = i N3: True
+L.N = 0: True
+L^2 values l(l+1): [0 2 2 2 6 6 6 6 6]</pre>
+<p>Nine states: one with \(l(l+1)=0\), three with 2, five with 6. That is \(l=0,1,2\), exactly the hydrogen states of \(n=3\).</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>An electron moves in a uniform electric field along z. Which components of momentum and angular momentum are conserved?</summary><p>The Hamiltonian is \(H=\vb p^2/2m-q\mathcal E z\). It does not change under shifts along x and y, so \(p_x\) and \(p_y\) are conserved. It does change under a shift along z, so \(p_z\) is not. A turn about z leaves \(z\) alone, so \(L_z\) is conserved; turns about x or y mix \(z\) with the others, so \(L_x,L_y\) are not. Check one: \(\comm{p_z}{H}=-q\mathcal E\comm{p_z}{z}=i\hbar q\mathcal E\ne0\), and \(\dd p_z/\dd t=\comm{p_z}H/i\hbar=q\mathcal E\), the force.</p></details>
+<details class="ex"><summary>\(G\) is conserved and the state is <em>not</em> an eigenstate of \(G\). Does anything stay fixed?</summary><p>Yes, every chance. The chance of reading \(g'\) at time \(t\) is \(|\bra{g'}U\ket\alpha|^2\). For a common eigenstate of \(G\) and \(H\), \(\bra{g'}U=e^{-iE(t-t_0)/\hbar}\bra{g'}\), a pure phase, which the square removes. If several states share \(g'\), sum over them and the same holds. So the whole distribution is frozen, and with it the average.</p></details>
+<details class="ex"><summary>An atomic level has \(j=3/2\). How many states does it hold with no field? What symmetry is left in a magnetic field along z, and how many states does the symmetry now force together?</summary><p>\(2j+1=4\) states, \(m=\tfrac32,\tfrac12,-\tfrac12,-\tfrac32\). With the field only turns about z remain. They multiply \(\ket{j,m}\) by a phase \(e^{-im\phi}\), which is the same state, so they connect nothing. No degeneracy is forced: expect four separate levels.</p></details>
+<details class="ex"><summary>Use (4.37) to find the energy and the number of states for \(k=\tfrac12\), and say which \(l\) values these are.</summary><p>\(2k+1=2\), so \(E=-13.6/4=-3.4\) eV for hydrogen, with \(2\times2=4\) states. \(\vb L=\vb I+\vb K\) adds two spins of \(\tfrac12\), giving \(l=1\) (three states) and \(l=0\) (one). These are the 2p and 2s states.</p></details>
+<details class="ex"><summary>In the \(l=0\) ground state of hydrogen, what is \(\vb M^2\)? What does that mean for the "ellipse"?</summary><p>Put \(\vb L^2=0\) and \(E=-mZ^2e^4/2\hbar^2\) into (4.24): \(\vb M^2=\frac2mE\hbar^2+Z^2e^4=-Z^2e^4+Z^2e^4=0\). There is no preferred direction, as there cannot be in a round state. Without the \(\hbar^2\) in (4.24) this would fail, which is a good check on that term.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: why does "it does not matter which way the atom points" tell you that some of its energy levels must coincide? And what does hydrogen have that other atoms do not?</p>
+<p class="where">Book problems to try next: 4.1 and 4.2 on p. 285, and 3.31 for the Lenz vector.</p>
