@@ -1,0 +1,224 @@
+<p class="lead">Two electrons carry no serial numbers. Swapping them cannot change anything you can measure. This section turns "swap them" into an operator, \(P_{12}\), and shows that it has only two possible answers, \(+1\) and \(-1\), which never change with time. Section 7.2 says which answer nature picks.</p>
+
+<aside><p>You need: <a href="#0-4">eigenvectors</a>, <a href="#1-3">projection operators</a>, and <a href="#4-1">why an operator that commutes with \(H\) is conserved</a>. The mirror operator of <a href="#4-2">section 4.2</a> is a close relative of \(P_{12}\).</p></aside>
+
+<h2>Look-alike is weaker than identical</h2>
+<p>Two billiard balls can look the same. You can still paint one red, or film them and follow each path. So in classical physics "which one is this?" always has an answer.</p>
+<p>For two electrons it has none, for two reasons the book gives on p. 429:</p>
+<ul>
+<li>You cannot paint an electron. A <strong>complete set of commuting observables</strong> (all the questions that can be settled together, such as momentum and spin direction) is everything an electron has. There is no spare slot for a label.</li>
+<li>You cannot follow it. Watching the path means measuring position at every moment, and each measurement disturbs the state.</li>
+</ul>
+<p>So when two electrons fly into a small region and two fly out, "they passed through" and "they bounced back" are not two different events. Figure 7.1 on p. 430 draws both. No experiment can separate them, even in principle.</p>
+
+<h2>Two particles: one ket each, side by side</h2>
+<p>Write \(k'\) for everything you can know about one particle at once (say its position and its spin), and \(k''\) for another such list. The state of the pair is written as a product:</p>
+<div class="eq"><div>\[ \ket{k'}\ket{k''}\qquad\text{and}\qquad\ket{k''}\ket{k'} \]</div><small>(7.1), (7.2), p. 429</small></div>
+<p>The place in the row is the particle label: first ket for particle 1, second ket for particle 2. In code the product is <code>np.kron(a, b)</code>. If one particle has \(N\) base states, the pair has \(N^2\).</p>
+<p>The two kets are different vectors. If \(k'\ne k''\) they are even orthogonal, because each factor can be compared separately:</p>
+\[ \big(\bra{k''}\bra{k'}\big)\big(\ket{k'}\ket{k''}\big)=\braket{k''}{k'}\,\braket{k'}{k''}=0\cdot0=0 . \]
+<p>Here is the trouble. Suppose you measure and find "one particle has \(k'\), one has \(k''\)". Which vector was it? The first, the second, and every mixture fit equally well:</p>
+<div class="eq"><div>\[ c_1\ket{k'}\ket{k''}+c_2\ket{k''}\ket{k'} \]</div><small>(7.3), p. 430</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Two electrons, one left and one right</th></tr>
+<tr><td>\(k',k''\)</td><td>two complete lists of settled answers</td><td>"on the left" and "on the right"</td></tr>
+<tr><td>\(\ket{k'}\ket{k''}\)</td><td>particle 1 has the first list, particle 2 the second</td><td>1 is left, 2 is right</td></tr>
+<tr><td>\(\ket{k''}\ket{k'}\)</td><td>the lists handed out the other way round</td><td>1 is right, 2 is left</td></tr>
+<tr><td>\(c_1,c_2\)</td><td>complex amplitudes, \(|c_1|^2+|c_2|^2=1\)</td><td>how the two label choices are mixed</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Any mixture of "1 here, 2 there" and "2 here, 1 there" gives the same set of readings.</dd>
+<dt>Physically</dt><dd>The labels 1 and 2 are our bookkeeping. The mixture weights \(c_1,c_2\) are extra numbers in the maths that this measurement cannot fix. The book calls this <strong>exchange degeneracy</strong>: many states, one set of readings.</dd>
+<dt>Experiment</dt><dd>The weights do matter once the two particles meet, as the picture below shows. So a theory that leaves them open is incomplete. Nature has to choose, and does.</dd>
+<dt>Everyday</dt><dd>Money in a bank account. Two people each pay in 10 euros and one takes 10 out. "Whose 10 was it?" has no answer, because the euros in an account have no identity, only a total. The link breaks at the next step: bank balances do not interfere, and amplitudes do.</dd>
+</dl>
+
+<figure id="meeting">
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">
+<div style="flex:0 1 300px">
+<div class="map" style="position:relative;aspect-ratio:1"><canvas width="110" height="110" style="position:absolute;inset:0;width:100%;height:100%"></canvas><svg viewBox="0 0 300 300" style="position:absolute;inset:0" role="img" aria-label="Map of where particle 1 and particle 2 are, with the mirror line x1 equals x2"><rect x="1" y="1" width="298" height="298" fill="none" stroke="var(--ink)"/><path d="M0 300L300 0" stroke="var(--ink)" stroke-dasharray="5 6"/><text x="196" y="292">particle 1 →</text><text x="8" y="20">particle 2 ↑</text></svg></div>
+</div>
+<div class="gap" style="flex:1 1 320px"></div>
+</div>
+<p class="readout" aria-live="polite"></p>
+<figcaption>Two particles in a bowl, released from opposite sides, with no force between them. Left: the chance map. A point means "particle 1 is this far across, particle 2 is this far up". Swapping the particles reflects the map in the dashed line. Right: the chance of each distance \(x_1-x_2\). While they are apart, every mixture says the same thing: one left, one right. When they meet, the mixtures disagree: \(+1\) doubles the chance of finding them together compared with the unmixed case, \(-1\) makes it zero.</figcaption>
+</figure>
+<script>
+const box = K.find("#meeting"), say = box.querySelector(".readout");
+const canvas = box.querySelector("canvas"), ink = canvas.getContext("2d"), size = canvas.width;
+const start = 2.6, half = 4.2;
+const graph = K.plot(box.querySelector(".gap"), { x: [-8, 8], y: [0, 0.9], xlabel: "distance x₁ − x₂", ylabel: "chance density", height: 290 });
+const now = { t: 0, angle: 45 };
+// Coherent states in a harmonic bowl, with x in units of the ground-state width.
+const gapDensity = r => {
+  const q = -start * Math.cos(now.t), p = start * Math.sin(now.t);
+  const c1 = Math.cos(now.angle * Math.PI / 180), c2 = Math.sin(now.angle * Math.PI / 180);
+  const first = K.c.polar(c1 * Math.exp(-((r - 2 * q) ** 2) / 4), p * r);
+  const second = K.c.polar(c2 * Math.exp(-((r + 2 * q) ** 2) / 4), -p * r);
+  return K.c.abs2(K.c.add(first, second)) / Math.sqrt(2 * Math.PI);
+};
+const draw = () => {
+  const image = ink.createImageData(size, size);
+  for (let row = 0; row < size; row++) for (let column = 0; column < size; column++) {
+    const x1 = -half + 2 * half * (column + 0.5) / size, x2 = half - 2 * half * (row + 0.5) / size;
+    const density = gapDensity(x1 - x2) * Math.exp(-((x1 + x2) ** 2) / 2);
+    image.data.set([205, 45, 55, 255 * Math.min(1, density * 2.5)], 4 * (row * size + column));
+  }
+  ink.putImageData(image, 0, 0);
+  graph.clear().area(gapDensity, "var(--red)").line(gapDensity);
+  const swap = Math.sin(2 * now.angle * Math.PI / 180);
+  say.textContent = `Average answer to "swap?": ${swap.toFixed(2)} (never changes).  Chance density at zero distance: ${gapDensity(0).toFixed(2)}`;
+};
+const player = K.animate(box, seconds => { now.t = seconds * 0.9; draw(); });
+K.button(box, "Stop at the meeting", () => { player.setPlaying(false); now.t = Math.PI / 2; draw(); });
+const mix = K.slider(box, { label: "Mixing angle", min: -45, max: 90, step: 1, value: 45, format: v => v === 45 ? "45°, symmetric" : v === -45 ? "−45°, antisymmetric" : v === 0 ? "0°, particle 1 starts left" : v === 90 ? "90°, particle 1 starts right" : v + "°" }, v => { now.angle = v; draw(); });
+draw();
+</script>
+<p>In the picture \(c_1=\cos\theta\) and \(c_2=\sin\theta\), where \(\theta\) is the mixing angle. The two packets are the coherent states of the <a href="#2-3">harmonic oscillator</a>, so the motion is exact.</p>
+
+<h2>Swapping is an operator with two possible answers</h2>
+<div class="eq"><div>\[ P_{12}\ket{k'}\ket{k''}=\ket{k''}\ket{k'} \]</div><small>(7.4), p. 430</small></div>
+<div class="eq"><div>\[ P_{21}=P_{12},\qquad P_{12}^2=1 \]</div><small>(7.5), p. 430</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Concrete case</th></tr>
+<tr><td>\(P_{12}\)</td><td>the <strong>permutation operator</strong>: exchange what particles 1 and 2 are doing</td><td>on the map \(\psi(x_1,x_2)\): reflect in the line \(x_1=x_2\)</td></tr>
+<tr><td>\(P_{12}^2\)</td><td>swap twice</td><td>back where you started, so it is the identity, written 1</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Hand particle 1's description to particle 2 and the other way round. Do it twice and nothing has happened.</dd>
+<dt>Physically</dt><dd>It is a mirror. A parity mirror flips left and right in space; this one flips the two labels.</dd>
+<dt>Experiment</dt><dd>You cannot carry out "swap" and see a change. You see its eigenvalue through interference, as in the picture, or in the scattering of two identical nuclei, treated in <a href="#6-8">section 6.8</a>.</dd>
+<dt>Everyday</dt><dd>Swapping the contents of two boxes. Swap again and all is as before.</dd>
+</dl>
+
+<h3>Why the only eigenvalues are \(+1\) and \(-1\)</h3>
+<ol class="derive">
+<li>\[ P_{12}\ket\psi=\lambda\ket\psi \]<span>Suppose \(\ket\psi\) is an eigenket, with eigenvalue \(\lambda\).</span></li>
+<li>\[ P_{12}^2\ket\psi=P_{12}\,\lambda\ket\psi=\lambda^2\ket\psi \]<span>Apply \(P_{12}\) again. The number \(\lambda\) moves out in front, and step 1 is used once more.</span></li>
+<li>\[ \ket\psi=\lambda^2\ket\psi \]<span>By (7.5) two swaps do nothing.</span></li>
+<li>\[ \lambda^2=1\;\Rightarrow\;\lambda=\pm1 \]<span>\(\ket\psi\) is not zero, so the numbers must match.</span></li>
+</ol>
+<p>A state with \(P_{12}=+1\) is called <strong>symmetric</strong>: the swap leaves it alone. A state with \(P_{12}=-1\) is <strong>antisymmetric</strong>: the swap flips its sign. The matching combinations are:</p>
+<div class="eq"><div>\[ \ket{k'k''}_\pm\equiv\frac1{\sqrt2}\big(\ket{k'}\ket{k''}\pm\ket{k''}\ket{k'}\big) \]</div><small>(7.11a), (7.11b), p. 431</small></div>
+<ol class="derive">
+<li>\[ P_{12}\ket{k'k''}_\pm=\frac1{\sqrt2}\big(\ket{k''}\ket{k'}\pm\ket{k'}\ket{k''}\big) \]<span>Use (7.4) on each term.</span></li>
+<li>\[ =\pm\frac1{\sqrt2}\big(\ket{k'}\ket{k''}\pm\ket{k''}\ket{k'}\big)=\pm\ket{k'k''}_\pm \]<span>Take the sign \(\pm\) out in front. Since \((\pm1)(\pm1)=1\), the first term is left with \(\pm1\). The state came back, times \(\pm1\).</span></li>
+<li>\[ \text{squared length}=\tfrac12\,(1+1\pm0\pm0)=1 \]<span>The two product kets are orthogonal and each has length 1, so the factor \(1/\sqrt2\) normalises the sum.</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Add "1 here, 2 there" and "2 here, 1 there" with equal weight, with either a plus or a minus between them.</dd>
+<dt>Physically</dt><dd>Both ways of handing out the labels are present equally, so the labels carry no information. The sign between them is the only thing left to know.</dd>
+<dt>Experiment</dt><dd>Two photons that reach the two sides of a half-silvered mirror at the same moment always leave together on the same side (Hong, Ou and Mandel, 1987). The two "one each side" histories cancel. That is the plus sign of the photon pair at work.</dd>
+<dt>Everyday</dt><dd>There is no honest everyday match. Everyday objects can always be told apart by some detail.</dd>
+</dl>
+
+<h2>The swap relabels observables, and leaves \(H\) alone</h2>
+<p>Many observables carry a particle label: \(\vb x_1\) is the position of particle 1, \(\vb S_2\) the spin of particle 2. Take one observable \(A\) with \(A_1\ket{a'}\ket{a''}=a'\ket{a'}\ket{a''}\) and \(A_2\ket{a'}\ket{a''}=a''\ket{a'}\ket{a''}\), equations (7.6a) and (7.6b).</p>
+<ol class="derive">
+<li>\[ P_{12}A_1\ket{a'}\ket{a''}=a'\,P_{12}\ket{a'}\ket{a''} \]<span>Apply \(P_{12}\) to both sides of (7.6a). The number \(a'\) passes through.</span></li>
+<li>\[ P_{12}A_1P_{12}^{-1}\,P_{12}\ket{a'}\ket{a''}=a'\,P_{12}\ket{a'}\ket{a''} \]<span>Slip in \(P_{12}^{-1}P_{12}=1\), which changes nothing.</span></li>
+<li>\[ P_{12}A_1P_{12}^{-1}\,\ket{a''}\ket{a'}=a'\,\ket{a''}\ket{a'} \]<span>Carry out the swap on both sides. This is (7.7).</span></li>
+<li>\[ A_2\ket{a''}\ket{a'}=a'\ket{a''}\ket{a'} \]<span>\(A_2\) reads the second slot, which now holds \(a'\).</span></li>
+<li>\[ P_{12}A_1P_{12}^{-1}=A_2 \]<span>Steps 3 and 4 agree on every base ket, so the operators are equal. This is (7.8), p. 431.</span></li>
+</ol>
+<p>So wrapping an observable in \(P_{12}\dots P_{12}^{-1}\) changes its label 1 into 2, and 2 into 1. Now take the energy operator of two identical particles:</p>
+<div class="eq"><div>\[ H=\frac{\vb p_1^2}{2m}+\frac{\vb p_2^2}{2m}+V_{\text{pair}}(|\vb x_1-\vb x_2|)+V_{\text{ext}}(\vb x_1)+V_{\text{ext}}(\vb x_2) \]</div><small>(7.9), p. 431</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>In a helium atom</th></tr>
+<tr><td>\(\vb p_1^2/2m,\ \vb p_2^2/2m\)</td><td>energy of motion of each particle, with the same mass \(m\)</td><td>the two electrons moving</td></tr>
+<tr><td>\(V_{\text{pair}}\)</td><td>energy of the pair, depends only on their distance</td><td>the electrons repel each other</td></tr>
+<tr><td>\(V_{\text{ext}}\)</td><td>energy from everything outside the pair, the same function for both</td><td>the pull of the nucleus</td></tr>
+</table>
+<dl class="read">
+<dt>In words</dt><dd>Total energy is each particle's motion, plus their effect on each other, plus the effect of the surroundings on each.</dd>
+<dt>Physically</dt><dd>Identical means every constant is the same for both: mass, charge, everything. If exchanging the labels changed \(H\), you could use that change to tell them apart.</dd>
+<dt>Experiment</dt><dd>Precise atomic spectra fit this form. No difference between one electron and another has ever been found.</dd>
+<dt>Everyday</dt><dd>Two matching tennis balls on the same court: the rules of motion treat them alike even though you could still follow each one.</dd>
+</dl>
+
+<h3>The symmetry of the state never changes</h3>
+<ol class="derive">
+<li>\[ P_{12}HP_{12}^{-1}=\frac{\vb p_2^2}{2m}+\frac{\vb p_1^2}{2m}+V_{\text{pair}}(|\vb x_2-\vb x_1|)+V_{\text{ext}}(\vb x_2)+V_{\text{ext}}(\vb x_1)=H \]<span>Each label is exchanged, by (7.8). The terms only change places, and a distance is the same measured from either end. This is (7.10).</span></li>
+<li>\[ P_{12}H=HP_{12} \]<span>Multiply on the right by \(P_{12}\). So the two operators commute.</span></li>
+<li>\[ P_{12}\,e^{-iHt/\hbar}\ket\psi=e^{-iHt/\hbar}P_{12}\ket\psi \]<span>The time-evolution operator (section 2.1) is built from powers of \(H\), and \(P_{12}\) passes through each of them.</span></li>
+<li>\[ P_{12}\ket\psi=\pm\ket\psi\;\Rightarrow\;P_{12}\ket{\psi,t}=\pm\ket{\psi,t} \]<span>Put the starting symmetry into step 3. The later state has the same sign.</span></li>
+</ol>
+<p>Symmetric stays symmetric and antisymmetric stays antisymmetric, for ever, whatever the forces do. The sign is a <strong>constant of the motion</strong>. In the picture above, the first number in the readout never moves for this reason.</p>
+
+<h2>Two filters: the symmetrizer and the antisymmetrizer</h2>
+<div class="eq"><div>\[ S_{12}\equiv\tfrac12(1+P_{12}),\qquad A_{12}\equiv\tfrac12(1-P_{12}) \]</div><small>(7.12), p. 431</small></div>
+<table>
+<tr><th>Symbol</th><th>What it is</th></tr>
+<tr><td>\(S_{12}\)</td><td>average of "leave it" and "swap it": keeps only the symmetric part</td></tr>
+<tr><td>\(A_{12}\)</td><td>half the difference: keeps only the antisymmetric part</td></tr>
+</table>
+<ol class="derive">
+<li>\[ \tfrac12(1\pm P_{12})\big[c_1\ket{k'}\ket{k''}+c_2\ket{k''}\ket{k'}\big] \]<span>Start from the most general mixture (7.3).</span></li>
+<li>\[ =\tfrac12\big(c_1\ket{k'}\ket{k''}+c_2\ket{k''}\ket{k'}\big)\pm\tfrac12\big(c_1\ket{k''}\ket{k'}+c_2\ket{k'}\ket{k''}\big) \]<span>The 1 copies it. \(P_{12}\) swaps each product.</span></li>
+<li>\[ =\tfrac12(c_1\pm c_2)\ket{k'}\ket{k''}\pm\tfrac12(c_1\pm c_2)\ket{k''}\ket{k'} \]<span>Collect terms. For the second product: \(c_2\pm c_1=\pm(c_1\pm c_2)\), for either sign.</span></li>
+<li>\[ =\frac{c_1\pm c_2}2\big(\ket{k'}\ket{k''}\pm\ket{k''}\ket{k'}\big) \]<span>Take out the common factor. This is (7.13).</span></li>
+</ol>
+<dl class="read">
+<dt>In words</dt><dd>Whatever mixture goes in, one fixed state comes out. The mixture weights survive only as an overall number.</dd>
+<dt>Physically</dt><dd>Overall numbers do not change a state. So once you demand a definite symmetry, exchange degeneracy is gone: \(k'\) and \(k''\) fix the state completely.</dd>
+<dt>Experiment</dt><dd>This is the cure in practice: antisymmetrise the electrons in an atom and its predicted levels match the observed ones. See <a href="#7-4">helium</a>.</dd>
+<dt>Everyday</dt><dd>Any stereo sound splits into (left + right)/2 and (left − right)/2, "mid" and "side" in a sound studio. \(S_{12}\) and \(A_{12}\) are the same two filters, with "exchange the channels" as the swap.</dd>
+</dl>
+<p>For particles beyond two, the same idea is built up in <a href="#7-5">section 7.5</a>.</p>
+
+<h2>What a forgotten swap costs: a factor \(\sqrt2\)</h2>
+<p>Pages 431 to 433 tell a real story. In radioactive beta decay a nucleus sends out an electron or a positron. A proposal called the <strong>conserved vector current hypothesis</strong> (CVC) said that this decay and electromagnetism are closely related, so one could be predicted from the other. It was tested with mass-8 nuclei:</p>
+<table>
+<tr><th>Experiment</th><th>What happens</th></tr>
+<tr><td>McKeown and others, 1980, data</td><td>\({}^8\text{Li}\) and \({}^8\text{B}\) decay to an excited \({}^8\text{Be}\), which breaks into two alpha particles (helium nuclei), (7.14)</td></tr>
+<tr><td>Bowles and Garvey, 1978, used for the prediction</td><td>two alpha particles fuse into excited \({}^8\text{Be}\), which sends out a gamma ray, (7.15)</td></tr>
+</table>
+<p>The two alpha particles are identical, so their wave function must be symmetrised. The first analysis forgot. The prediction came out too large by \(\sqrt2\) and did not fit the data well. The corrected version, published in 1982, agreed (Figure 7.2, p. 432).</p>
+<p>The book does not show where the \(\sqrt2\) enters. You can see how such a factor arises: the overlap of the correct state \(\ket{k'k''}_+\) with the plain product \(\ket{k'}\ket{k''}\) is \(1/\sqrt2\), and with the correct state itself it is 1. Use the plain product in one place where the symmetric state belongs, and your amplitude is off by exactly that.</p>
+
+<h2>Check it in numpy</h2>
+<p>Two identical particles hop between four sites and repel when they share a site.</p>
+<pre class="py">import numpy as np
+n = 4
+one = np.eye(n)
+hop = -(np.eye(n, k=1) + np.eye(n, k=-1))        # one particle moving
+x = np.diag(np.arange(n)).astype(float)          # its position
+P = np.zeros((n*n, n*n))
+for i in range(n):
+    for j in range(n):
+        P[j*n + i, i*n + j] = 1                  # |i>|j>  goes to  |j>|i>
+
+x1, x2 = np.kron(x, one), np.kron(one, x)
+same_site = np.diag([float(i == j) for i in range(n) for j in range(n)])
+H = np.kron(hop, one) + np.kron(one, hop) + 3 * same_site
+
+print("P P = 1:", np.allclose(P @ P, np.eye(n*n)))
+print("P x1 P = x2:", np.allclose(P @ x1 @ P, x2))
+print("P H P = H:", np.allclose(P @ H @ P, H))
+signs = np.round(np.linalg.eigvalsh(P)).astype(int)
+print("answers +1:", (signs == 1).sum(), " answers -1:", (signs == -1).sum())
+
+energies, modes = np.linalg.eigh(H)
+evolve = modes @ np.diag(np.exp(-1j * energies * 7.3)) @ modes.T
+product = np.kron(one[0], one[3])                # particle 1 on site 0, particle 2 on site 3
+minus = (product - P @ product) / np.sqrt(2)
+later = evolve @ minus
+print("still antisymmetric later:", np.allclose(P @ later, -later))
+print("chance of sharing a site:", round(float(np.vdot(later, same_site @ later).real), 12))</pre>
+<pre class="out">P P = 1: True
+P x1 P = x2: True
+P H P = H: True
+answers +1: 10  answers -1: 6
+still antisymmetric later: True
+chance of sharing a site: 0.0</pre>
+<p>For \(N\) sites there are \(N(N+1)/2\) symmetric states and \(N(N-1)/2\) antisymmetric ones. Here \(10+6=16=4^2\): with two particles, those two families cover everything.</p>
+
+<h2>Exercises</h2>
+<details class="ex"><summary>In the plane spanned by \(\ket{k'}\ket{k''}\) and \(\ket{k''}\ket{k'}\), write \(P_{12}\) as a 2 × 2 matrix. Where have you seen it before?</summary><p>It sends the first base ket to the second and the second to the first, so \(P_{12}=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\). That is the spin matrix \(S_x\) in units of \(\hbar/2\), from the picture in <a href="#1-2">section 1.2</a>. Its eigenvectors at 45° and 135° are \(\ket{k'k''}_+\) and, up to an overall sign, \(\ket{k'k''}_-\).</p></details>
+<details class="ex"><summary>Show that \(S_{12}\) and \(A_{12}\) are projection operators, and that they share the work: \(S_{12}^2=S_{12}\), \(A_{12}^2=A_{12}\), \(S_{12}A_{12}=0\), \(S_{12}+A_{12}=1\).</summary><p>\(S_{12}^2=\tfrac14(1+2P_{12}+P_{12}^2)=\tfrac14(2+2P_{12})=\tfrac12(1+P_{12})=S_{12}\), using \(P_{12}^2=1\). In the same way \(A_{12}^2=\tfrac14(1-2P_{12}+1)=A_{12}\). The product is \(\tfrac14(1-P_{12}^2)=0\). The sum is \(\tfrac12(1+P_{12}+1-P_{12})=1\). So any two-particle state splits cleanly into a symmetric and an antisymmetric part.</p></details>
+<details class="ex"><summary>What does \(P_{12}\) do to \(\vb x_1-\vb x_2\) and to \(\vb x_1+\vb x_2\)? What does that say about an antisymmetric wave function of the distance?</summary><p>By (7.8) the labels swap: \(\vb x_1-\vb x_2\) changes sign and \(\vb x_1+\vb x_2\) stays. If \(\psi\) depends on \(\vb r=\vb x_1-\vb x_2\), the swap turns \(\psi(\vb r)\) into \(\psi(-\vb r)\). Antisymmetric means \(\psi(-\vb r)=-\psi(\vb r)\). Put \(\vb r=0\): \(\psi(0)=-\psi(0)\), so \(\psi(0)=0\). The two are never found at the same point.</p></details>
+<details class="ex"><summary>Is an electron and a muon (same charge, about 207 times the mass) covered by this section? What goes wrong in (7.10)?</summary><p>No. The motion terms are \(\vb p_1^2/2m_e+\vb p_2^2/2m_\mu\). The swap gives \(\vb p_2^2/2m_e+\vb p_1^2/2m_\mu\), which is a different operator. So \(P_{12}\) does not commute with \(H\), the sign is not conserved, and there is no reason to demand a symmetry. You can tell the two apart, by weighing them.</p></details>
+
+<h2>Explain it back</h2>
+<p>To a friend, without symbols: why is "which electron is which?" a question with no answer, and why does it matter that the answer to "what happens if I swap them?" can never change as time goes on?</p>
+<p class="where">The book has no problem on this section alone. Problem 7.6, page 475 (three spin 0 particles on a triangle), uses only the idea that a swap must give \(+1\).</p>
