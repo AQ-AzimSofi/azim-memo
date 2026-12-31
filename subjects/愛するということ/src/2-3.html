@@ -43,7 +43,7 @@ const { RED, BLUE, GOLD, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, 
 const split = stroke("M320 40V250", LINE, 2);
 const CROWD = [[260, 1], [350, 0.7], [420, 0.7], [490, 0.7], [560, 0.7]];
 const crowd = (lit = 1) => CROWD.map(([x, size], i) => i === 0 ? you(x) : fade(lit, person(x, FLOOR, SOFT, size))).join("");
-const beam = (share, opacity = 0.25) => `<path d="M120 120L${blend(300, 615, share)} ${blend(135, 60, share)}V232Z" fill="${RED}" opacity="${opacity}"/>`;
+const beam = (share, opacity = 0.25) => `<path d="M120 120L${blend(300, 615, share)} ${blend(135, 60, share)}V232H${blend(300, 175, share)}Z" fill="${RED}" opacity="${opacity}"/>`;
 K.story("#s0", { label: "1人とみんな", steps: [
   { say: "自分がいて、<strong>好きな相手</strong>がいて、ほかの人たちがいます。", draw: t => ground + me(110) + under(110, "自分") + crowd(ease(t)) + under(260, "相手", BLUE) },
   { say: "愛する力を、自分の持つ<strong>明かり</strong>だと考えます。相手のほうへ向けると、相手が照らされます。", secs: 3, draw: t => fade(ease(t), beam(0)) + ground + me(110) + heart(120, 120, 0.9) + under(110, "自分") + crowd() + under(260, "相手", BLUE) },
