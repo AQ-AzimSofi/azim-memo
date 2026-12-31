@@ -87,10 +87,10 @@ const thrill = time => time / PEAK * Math.exp(1 - time / PEAK);
 const spot = (time, height) => [blend(AXES.left, AXES.right - 20, time), AXES.bottom - 170 * height * thrill(time)];
 const curve = (until, height = 1) => stroke(`M${Array.from({ length: Math.max(2, Math.ceil(until * 120)) + 1 }, (_, i, all) => spot(until * i / Math.max(2, Math.ceil(until * 120)), height).map(v => v.toFixed(1)).join(" ")).join("L")}`, GREEN, 6);
 const [peakX, peakY] = spot(PEAK, 1);
-const wallPair = (x, rows, size, scale = 1) => `<g transform="translate(${x} ${FLOOR}) scale(${scale})">` + person(-75, 0) + person(75, 0, BLUE) + wall(0, 0, rows) + (size > 0 ? heart(0, -120, size, GREEN) : "") + "</g>";
+const wallPair = (x, rows, size, scale = 1, gap = 75) => `<g transform="translate(${x} ${FLOOR}) scale(${scale})">` + person(-gap, 0) + person(gap, 0, BLUE) + wall(0, 0, rows) + (size > 0 ? heart(0, -120, size, GREEN) : "") + "</g>";
 K.story("#s4", { label: "ふたりの間の壁と、ときめきの変化", steps: [
   { say: "知らない人どうしの間には、心の<strong>壁</strong>があります。", draw: () => ground + wallPair(320, 6, 0) },
-  { say: "その壁が急に崩れて、ふたりが近づきます。人生でも特に胸が高鳴る瞬間です。", secs: 3, draw: t => { const fallen = part(t, 0.2, 0.7); return ground + wallPair(320, 6 * (1 - fallen), 1.9 * fallen); } },
+  { say: "その壁が急に崩れて、ふたりが近づきます。人生でも特に胸が高鳴る瞬間です。", secs: 3, draw: t => { const fallen = part(t, 0.2, 0.7); return ground + wallPair(320, 6 * (1 - fallen), 1.9 * fallen, 1, 75 - 45 * ease(part(t, 0.5, 0.9))); } },
   { say: "この胸の高鳴りを線にします。<strong>右へ行くほど時間がたち、上へ行くほどときめきが大きい</strong>という絵です。", draw: t => axes + dot(blend(AXES.left, AXES.right - 20, ease(part(t, 0, 0.45))), AXES.bottom, INK, 8) + dot(AXES.left, blend(AXES.bottom, AXES.top + 20, ease(part(t, 0.5, 0.95))), GREEN, 8) },
   { say: "ここでクイズです。このあと、線はどうなるでしょうか。", draw: t => axes + curve(Math.max(0.01, PEAK * ease(t))) + (t > 0.9 ? question(350, 140) : "") },
   { say: "下がります。親しくなると、壁が崩れたときの驚きは消えていくからです。", secs: 4, draw: t => axes + curve(blend(PEAK, 1, t)) },
