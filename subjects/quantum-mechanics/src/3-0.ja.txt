@@ -1,0 +1,846 @@
+= Press <strong>Next</strong> and watch. When a scene asks you something, guess before you press it.
+<strong>次へ</strong>を押すと絵が動きます。途中でクイズが出てくるので、先に自分の答えを考えてから進んでみてください。
+= Before the story: who appears in this chapter?
+はじめに：この章に出てくるもの
+= One detail: the arrow of chapter 1 and the arrow here
+細かい話：1章の矢印との違い
+= In chapter 1 the arrow was the atom's magnet. From here it is the electron's spin, as in the book. An electron has negative charge, so its magnet and its spin point in opposite directions. “Up” now means that the spin points up. Nothing else changes.
+1章の矢印は「原子の磁石の向き」でした。ここからは本に合わせて「電子のスピンの向き」を矢印にします。電子はマイナスの電気を持っているので、磁石の向きとスピンの向きは逆になります。この章で「上」と言えば、スピンが上を向いているという意味です。ほかは何も変わりません。
+= 1. Turn a book twice
+1. 本を2回まわす
+= (3.9), p. 152<br>small angles \(\varepsilon\)
+(3.9), p. 152<br>角度 \(\varepsilon\) が小さいとき
+= "Swap the order of two small turns, and what is left over is a very small turn about the third axis." \(R_{\text{any}}(0)\) is a turn by zero, which means no turn.
+「小さな回転を2つ、順番を入れ替えて比べると、3本目の軸のまわりのごく小さな回転だけが残る」。\(R_{\text{any}}(0)\) は角度0の回転、つまり何も回さないことです。
+= 2. Turn an atom
+2. 原子をまわす
+= "Swap two turning tools, and the third one is left over." For example \(\comm{J_x}{J_y}=i\hbar J_z\). \(\varepsilon_{ijk}\) is only a sign: +1 in the order x, y, z, x…, −1 in the other order, 0 if a letter repeats. It is not the small angle of scene 1.
+「回す道具を2つ、順番を入れ替えて比べると、3つ目の道具が残る」。たとえば \(\comm{J_x}{J_y}=i\hbar J_z\) です。\(\varepsilon_{ijk}\) は符号を表すだけの記号で、x、y、z、x… の順なら +1、その逆なら −1、同じ文字が重なれば 0 です。1で出てきた小さな角度 \(\varepsilon\) とは別のものです。
+= 3. One full turn
+3. ぐるっと1周
+= "Turn it once all the way round, and the state comes back with a minus sign." \(2\pi\) is 360°. It is the same for every axis.
+「1周まわすと、状態はマイナスがついて返ってくる」。\(2\pi\) は360°のことです。どの軸で回しても同じになります。
+= Your turn: bring both arrows home
+試してみよう：矢印を2本とも元に戻す
+= Left: the direction in space. Right: the state. Find the first turn that brings <em>both</em> back to where they started.
+左が空間での向き、右が状態です。<strong>2本とも</strong>最初の位置に戻るのは、何度まわしたときでしょうか。
+= 4. One neutron, two roads
+4. 中性子が通る2つの道
+= "The count goes up and down with <em>half</em> the turn." \(\omega T\) is the angle the magnet turned the spin; \(\delta\) is a fixed offset between the roads. \(\mp\): minus for spin up, plus for spin down.
+「届く数は、回した角度の<strong>半分</strong>に合わせて増えたり減ったりする」。\(\omega T\) は磁石がスピンを回した角度、\(\delta\) は2つの道にもともとあるずれです。\(\mp\) は、スピンが上ならマイナス、下ならプラスという意味です。
+= 5. Atoms straight from the oven
+5. 炉から出たばかりの原子
+= "Make the table of each arrow, weigh it by its share \(w_i\) of the beam, and add."
+「矢印ごとに表を作り、全体に占める割合 \(w_i\) を掛けて、全部足す」
+= 6. How much spin is allowed?
+6. スピンの大きさは自由に選べる？
+= "The height is \(m\) steps of \(\hbar\), and \(m\) climbs one at a time from \(-j\) to \(j\)."
+「高さは \(\hbar\) の \(m\) 段分。\(m\) は \(-j\) から \(j\) まで、1段ずつ上がる」
+= See the maths behind it, four lines
+計算が気になる人はこちら（4行）
+= \[ J_+\equiv J_x+iJ_y,\qquad\comm{J_z}{J_+}=i\hbar J_y+\hbar J_x=\hbar J_+ \]<span>The rule of scene 2, used twice: \(\comm{J_z}{J_x}=i\hbar J_y\) and \(\comm{J_z}{J_y}=-i\hbar J_x\).</span>
+\[ J_+\equiv J_x+iJ_y,\qquad\comm{J_z}{J_+}=i\hbar J_y+\hbar J_x=\hbar J_+ \]<span>2で見た式を2回使います。\(\comm{J_z}{J_x}=i\hbar J_y\) と \(\comm{J_z}{J_y}=-i\hbar J_x\) です。</span>
+= \[ J_z\,J_+\ket m=(J_+J_z+\hbar J_+)\ket m=(m+1)\hbar\;J_+\ket m \]<span>So \(J_+\) makes a state whose height is exactly one step more. \(J_-\equiv J_x-iJ_y\) goes one step down in the same way.</span>
+\[ J_z\,J_+\ket m=(J_+J_z+\hbar J_+)\ket m=(m+1)\hbar\;J_+\ket m \]<span>つまり \(J_+\) を掛けると、高さがちょうど1段上の状態になります。同じように \(J_-\equiv J_x-iJ_y\) は1段下げます。</span>
+= \[ \text{size}^2=j(j+1)\hbar^2=k(k-1)\hbar^2\;\Rightarrow\;k=-j \]<span>Climbing never changes the size. The top step \(j\) and the bottom step \(k\) must give the same size, by (3.174) and (3.177). The other solution, \(k=j+1\), would put the bottom above the top.</span>
+\[ \text{大きさ}^2=j(j+1)\hbar^2=k(k-1)\hbar^2\;\Rightarrow\;k=-j \]<span>段を上り下りしても、大きさは変わりません。だから、いちばん上の段 \(j\) といちばん下の段 \(k\) から計算した大きさは同じになります（(3.174) と (3.177)）。もう1つの解 \(k=j+1\) だと、下の段が上の段より高くなってしまいます。</span>
+= \[ -j+n=j\;\Rightarrow\;j=\tfrac n2 \]<span>\(n\) whole steps lead from the bottom to the top. So \(j\) is half of a whole number.</span>
+\[ -j+n=j\;\Rightarrow\;j=\tfrac n2 \]<span>下から上までは \(n\) 段です。\(n\) は整数なので、\(j\) は整数の半分になります。</span>
+= 7. An electron that goes around
+7. まわりを回る電子
+= "How much of the state lies in each direction. That is its shape." \(\hat{\vb n}\) is a direction, named by two angles \(\theta\) and \(\phi\). \(l\) is the size of the going-around, \(m\) its height.
+「どの方向に、状態がどれくらいあるか。それが形になる」。\(\hat{\vb n}\) は方向で、2つの角度 \(\theta\) と \(\phi\) で表します。\(l\) は回る勢いの大きさ、\(m\) はその高さです。
+= 8. The colours of hydrogen
+8. 水素が出す色
+= "The energies are minus 13.6, divided by 1, 4, 9, 16..." \(n\) numbers the steps. \(Z\) is the number of protons: 1 for hydrogen. An eV is a tiny unit of energy. Here \(m\) is the mass of the electron, \(c\) the speed of light, and \(\alpha\approx1/137\) tells how strong the electric pull is.
+「エネルギーは、−13.6 を 1、4、9、16… で割った値になる」。\(n\) は段の番号、\(Z\) は陽子の数で、水素なら1です。eV はとても小さなエネルギーの単位です。この式の \(m\) は高さではなく電子の質量、\(c\) は光の速さ、\(\alpha\approx1/137\) は電気の力の強さを表す数です。
+= Your turn: find the allowed energies
+試してみよう：許されるエネルギーを探す
+= This is the simplest kind of wave, \(l=0\). Move the energy until the far end of the wave lies down flat. The slider moves in steps of 0.1 eV and snaps to the nearest exact level.
+いちばん単純な波（\(l=0\)）です。波の右端がぴたっと平らになるエネルギーを探してみてください。スライダーは 0.1 eV 刻みで、正しい値に近づくと自動でそこに合います。
+= 9. Two spins together
+9. スピンを2つ合わせる
+= "First up and second down, minus the other way round." This state is called the singlet.
+「1個目が上で2個目が下。そこから、その逆を引く」。この状態を一重項といいます。
+= 10. Was it decided in advance?
+10. 答えはいつ決まった？
+= "If the answers were written beforehand, this chance can never be larger than those two together." This is Bell's inequality. \(P(\hat{\vb a}+;\hat{\vb b}+)\): A reads + along \(a\), and B reads + along \(b\).
+「答えが最初から書いてあるなら、左の確率は、右の2つを足したものより大きくならない」。これがベルの不等式です。\(P(\hat{\vb a}+;\hat{\vb b}+)\) は、Aが \(a\) の向きで＋、Bが \(b\) の向きで＋を出す確率です。
+= 11. Checking the cards
+11. カードの答え合わせ
+= "Half the time A reads +. Then B reads + with a chance that grows with the angle between them."
+「Aが＋になるのは半分。そのときBも＋になる確率は、2つの向きの角度で決まる」
+= Your turn: break the inequality
+試してみよう：不等式を破ってみる
+= Direction \(c\) stays halfway between \(a\) and \(b\). Open the angle. Where is the inequality broken the most, and where does it hold again?
+\(c\) はいつも \(a\) と \(b\) の真ん中にあります。角度を広げていくと、不等式がいちばん大きく破れるのはどこでしょうか。また成り立つのはどこでしょうか。
+= The whole chapter in one picture
+3章の流れを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= Replay the last picture, cover the right side, and say each "so" yourself. Then tell me which arrow you could not explain.
+上の図の右側を手で隠して、「だから」の続きを自分の言葉で言ってみてください。うまく説明できないところがあれば、そこを教えてください。
+= More detail: <a href="#3-1">3.1</a> for scenes 1 and 2, <a href="#3-2">3.2</a> for 3 and 4, <a href="#3-4">3.4</a> for 5, <a href="#3-5">3.5</a> for 6, <a href="#3-6">3.6</a> for 7, <a href="#3-7">3.7</a> for 8, <a href="#3-8">3.8</a> for 9, <a href="#3-10">3.10</a> for 10 and 11. Not in this story: Euler angles (<a href="#3-3">3.3</a>), entropy and temperature (3.4), other central forces (3.7), Clebsch–Gordan coefficients in general (3.8), Schwinger's oscillators (<a href="#3-9">3.9</a>), tensor operators (<a href="#3-11">3.11</a>).
+もっと詳しく知りたいときは（英語）：1と2は <a href="#3-1">3.1</a>、3と4は <a href="#3-2">3.2</a>、5は <a href="#3-4">3.4</a>、6は <a href="#3-5">3.5</a>、7は <a href="#3-6">3.6</a>、8は <a href="#3-7">3.7</a>、9は <a href="#3-8">3.8</a>、10と11は <a href="#3-10">3.10</a>。この物語で扱わなかった話：オイラー角（<a href="#3-3">3.3</a>）、エントロピーと温度（3.4）、水素以外の中心力（3.7）、一般のクレブシュ–ゴルダン係数（3.8）、シュウィンガーの振動子（<a href="#3-9">3.9</a>）、テンソル演算子（<a href="#3-11">3.11</a>）
+= A spinning top has an amount of spin. It is called <strong>angular momentum</strong>. We draw it as an arrow along the axis: faster spin, longer arrow.
+回っているコマには「回転の勢い」があります。これを<strong>角運動量</strong>といい、軸に沿った矢印で表します。勢いがあるほど、長い矢印です。
+= slow
+ゆっくり
+= fast
+速い
+= An electron has some too, and it is always there. This is <strong>spin</strong>. A top slows down and stops. An electron never does.
+実は、電子も角運動量を持っています。これが<strong>スピン</strong>です。コマはそのうち止まりますが、電子のスピンはなくなりません。
+= top
+コマ
+= electron
+電子
+= same
+同じ
+= One warning: nobody has seen a little ball rotating. An electron has no visible size. Only the arrow is certain.
+ただし、小さな球がくるくる回っているわけではありません。電子の大きさは、今のところ誰も測れていません。確かなのは矢印だけです。
+= From chapter 1: measure up or down, and only two answers come out. So we wrote the <strong>state</strong> as an arrow on a sheet with two axes.
+1章の復習です。上下を測ると、答えは「上」か「下」の2つだけでした。そこで<strong>状態</strong>を、2本の軸を引いた紙の上の矢印で表しました。
+= up
+上
+= down
+下
+= right
+右
+= So keep two pictures apart. The <strong>ring</strong> is the direction in space. The <strong>sheet</strong> is the state.
+この章では、2つの図を分けて使います。<strong>丸</strong>の中の矢印は空間での向き、<strong>軸のある紙</strong>の上の矢印は状態です。
+= direction in space
+空間での向き
+= state
+状態
+= This chapter is about <strong>turning</strong>. A turn needs two things: an axis and an angle.
+この章の主役は<strong>回転</strong>です。どの軸で、何度まわすか。この2つで回転が決まります。
+= axis
+軸
+= angle #°
+角度 #°
+= Three guests come later. A <strong>neutron</strong> from inside a nucleus, which also has spin. A <strong>hydrogen atom</strong>: one proton, one electron. And a <strong>pair</strong> of particles.
+後半に出てくるのはこの3つです。原子核の中にいて、スピンも持つ<strong>中性子</strong>。陽子1個と電子1個でできた<strong>水素原子</strong>。そして、2個で1組の<strong>ペア</strong>です。
+= neutron
+中性子
+= hydrogen atom
+水素原子
+= a pair
+ペア
+= Take a book. Turn it 90° about the vertical axis, then 90° about the left-right axis.
+本を1冊用意します。まず縦の軸で90°、次に左右の軸で90°まわします。
+= vertical axis
+縦の軸
+= left-right axis
+左右の軸
+= Guess: the same two turns, in the other order. Will the book end up the same way?
+ここでクイズです。同じ2つの回転を、逆の順番でやります。本は同じ向きになるでしょうか。
+= <strong>No.</strong> Try it with a real book. Same turns, other order, other result.
+<strong>なりません。</strong>ぜひ手元の本で試してみてください。回し方は同じなのに、順番を変えただけで結果が変わります。
+= same axis
+同じ軸
+= different axes
+違う軸
+= Two turns about the same axis?
+同じ軸で2回まわすなら？
+= 30° then 60°, or 60° then 30°: 90° either way. The order does not matter.
+30°のあと60°でも、60°のあと30°でも、合わせて90°です。順番は関係ありません。
+= Two different axes?
+違う軸なら？
+= The first turn has already moved the book when the second one starts. So the second turn acts on a different side of it.
+1回目で、本の向きがもう変わっています。そこに2回目がかかるので、本の別の面が動くことになります。
+= So
+だから
+= Turns about different axes do not swap. That is not quantum physics yet. It is true of any book.
+違う軸の回転は、順番を入れ替えられません。これは量子の話ではなく、どんな本でも起きることです。
+= Now make both turns small, only 40°. Two results again, a little apart.
+今度は、回す角度を40°に減らしてみます。やっぱり2つの結果は少しずれます。
+= front-back axis
+前後の軸
+= Lay them on top of each other. <strong>One more turn</strong> closes the gap.
+2つを重ねてみます。ずれは、<strong>もう1回だけ回せば</strong>直せます。
+= gap #°
+ずれ #°
+= Halve the turns, and the gap falls to a <strong>quarter</strong>.
+回す角度を半分にすると、ずれは<strong>4分の1</strong>になります。
+= turn #°
+#° まわす
+= half the side, quarter the area
+辺が半分なら、面積は4分の1
+= side #
+辺 #
+= area #
+面積 #
+= gap #
+ずれ #
+= How large is the gap?
+ずれの大きさは？
+= For small turns it is the angle multiplied by itself: ε × ε. Here angles are counted in radians, where 40° is 0.70.
+角度が小さければ、同じ角度を2回掛けた ε × ε になります。角度はラジアンで測っていて、40°は0.70です。
+= Why does it shrink so fast?
+なぜそんなに早く小さくなる？
+= It is like the area of a square with side ε. Half the side gives a quarter of the area.
+1辺が ε の正方形の面積と同じだからです。辺を半分にすると、面積は4分の1になります。
+= Is that exact?
+ぴったり ε² になる？
+= No. For small turns it is better and better: 0.47 against 0.49, then 0.12 against 0.12.
+ぴったりではありませんが、角度が小さいほどよく合います。40°だと0.49に対して0.47、20°だとどちらも0.12です。
+= For small turns, the gap is a turn by ε² about the third axis. Now we have a number for how much the order matters.
+角度が小さければ、順番を入れ替えたずれは、3本目の軸のまわりの ε² の回転になります。順番でどれくらい差が出るかが、これで数字になりました。
+= Turn an atom in space from up to right. Its state must change too: a “right” atom has another arrow on the sheet.
+今度は原子を、上向きから右向きに回します。「右」の原子は紙の上では別の矢印なので、状態も一緒に変わらないといけません。
+= The tool that makes a small turn of the state is called <strong>J</strong>. There is one for each axis.
+状態を少しだけ回す道具を <strong>J</strong> と呼びます。軸は3本あるので、道具も3つあります。
+= Jx
+Jx
+= Jy
+Jy
+= Jz
+Jz
+= And here is the surprise of this chapter: this J <strong>is</strong> the angular momentum. In the book that is its definition: “what turns the state”.
+実は、この J が<strong>角運動量そのもの</strong>です。この本では、角運動量を「状態を回すもの」と定義しています。
+= amount of spin
+回転の勢い
+= what turns the state
+状態を回すもの
+= Guess: with a book, the order of the turns mattered. Does it matter for the atom too?
+ここでクイズです。本の場合は、回す順番で結果が変わりました。原子でも変わるでしょうか。
+= <strong>Yes.</strong> An atom that starts “up” ends somewhere else too. The tools J disagree exactly as the turns of the book do.
+<strong>変わります。</strong>「上」から始めた原子も、順番によって違う向きになります。道具 J のずれ方は、本のずれ方とまったく同じです。
+= if the atom ignored the order
+もし原子が順番を気にしないなら
+= what really happens
+実際は
+= Suppose the atom ignored the order.
+もし原子が順番を気にしないなら？
+= Turn the whole table, with the book and the atom on it. The book would end up in two different ways, and the atom in only one.
+本と原子を同じ机にのせて、机ごと回すところを想像してください。本は順番によって2通りの向きになるのに、原子は1通りしかないことになります。
+= What is wrong with that?
+それだと何が困る？
+= The atom would no longer point where the table was turned to. Turning would mean something different for each thing.
+原子の向きが机の向きとずれてしまいます。同じように回したのに、ものによって「回す」の意味が変わることになります。
+= What really happens?
+実際は？
+= The spin arrow turns exactly like an arrow glued to the book.
+スピンの矢印は、本に貼りつけた矢印とまったく同じように回ります。
+= The state has to follow the book. Its turning tools must disagree in the same way.
+状態は本と一緒に回ります。だから、状態を回す道具も同じだけずれます。
+= Now chapter 1 makes sense. “Up” was lost when we measured left or right, <strong>because turns do not swap.</strong>
+これで1章の謎が解けます。左右を測ると「上」が消えたのは、<strong>回転の順番を入れ替えられないから</strong>だったんです。
+= turns
+回転
+= “up” is lost
+「上」が消える
+= if the order did not matter
+もし順番が関係ないなら
+= AB = BA
+AB = BA
+= up ✓
+上 ✓
+= right ✓
+右 ✓
+= AB ≠ BA
+AB ≠ BA
+= What did chapter 1 say about two measurements that do not swap?
+順番で結果が変わる2つの測定は、1章ではどうなった？
+= They do not share their axes. No arrow can be sure of both.
+共通の軸がありませんでした。だから、1本の矢印で両方を決めることはできません。
+= And what are the two measurements here?
+ここでの2つの測定とは？
+= “Up or down” is Jz. “Left or right” is Jx. They are the tools for turning about two different axes.
+上下の測定が Jz、左右の測定が Jx です。どちらも回す道具で、軸が違います。
+= If the order of turns did not matter?
+もし順番が関係なかったら？
+= Then one atom could be surely “up” and surely “right” at once. Chapter 1 showed that this does not happen.
+1個の原子が「100%上で、しかも100%右」になれるはずです。でも1章で見たとおり、そうはなりません。
+= “Up” vanished in chapter 1 for the same reason that a book ends up differently.
+1章で「上」が消えたのも、本の向きが変わるのも、理由は同じです。
+= Turn an atom from up to down. In space that is half a turn. On the sheet, “up” and “down” are only a <strong>quarter</strong> turn apart.
+原子を上から下まで回します。空間では半回転です。でも紙の上だと、「上」と「下」は<strong>4分の1回転</strong>しか離れていません。
+= space #°
+空間 #°
+= state #°
+状態 #°
+= Guess: go on to a full turn. In space the atom is back at “up”. Where is the state arrow?
+ここでクイズです。このまま1周させると、空間では「上」に戻ります。では、状態の矢印はどこにあるでしょうか。
+= <strong>It points the opposite way.</strong> The atom is back, but its state has become −1 times what it was.
+<strong>反対を向いています。</strong>原子は元の向きに戻ったのに、状態のほうは元の −1 倍です。
+= if both turned equally
+もし同じ角度だけ回るなら
+= “up” would be
+「上」が出る確率
+= “up” is
+「上」が出る確率
+= opposite arrow
+矢印が反対
+= Why does the state turn at half speed?
+なぜ、状態は半分の速さで回る？
+= Half a turn in space takes “up” to “down”. A surely-down atom has no “up” part, so on the sheet it sits at 90°, not 180°.
+空間で半回転すると、「上」が「下」になります。100%「下」の原子には「上」の成分がないので、紙の上では180°ではなく90°のところにあります。
+= What if both turned equally?
+もし両方が同じ角度だけ回るなら？
+= Then after half a turn the arrow would lie at 180°, still on the “up” line. The atom would be measured “up” when it points down. Wrong.
+半回転したとき、矢印は180°の位置、つまり「上」の線の上にあります。下を向いているのに「上」と出ることになって、おかしいですよね。
+= And after a full turn?
+では、1周したら？
+= Half of 360° is 180°. The arrow lies on the “up” line again, but it points the opposite way.
+360°の半分で180°です。矢印は「上」の線に戻りますが、向きは逆になります。
+= One full turn multiplies the state by −1.
+1周まわすと、状態は −1 倍になります。
+= Turn it once more. Only after <strong>two full turns, 720°</strong>, is everything back.
+もう1周まわしてみます。<strong>2周、つまり720°</strong>まわして、やっと全部が元に戻ります。
+= Turn
+回す角度
+= Start: both arrows at home.
+スタートです。矢印は2本とも元の位置にあります。
+= Turned by #°. Chance of “up”: #%.
+#° まわしました。「上」が出る確率は #% です。
+= In space it is home. The state is not: it points the other way.
+空間では元どおり。でも、状態の矢印は反対を向いています。
+= Both are home. It took two full turns.
+2本とも元に戻りました。2周必要でした。
+= A problem: a chance is the arrow squared, and (−1)² = 1. So can anyone ever see the minus?
+でも、確率は矢印の2乗です。(−1)² = 1 なので、マイナスは消えてしまいます。本当に見ることはできるのでしょうか。
+= Compare it with a twin that was not turned. A crystal gives <strong>one</strong> neutron two roads at once: its state splits into an A part and a B part.
+そこで、回していないものと比べます。結晶を使うと、<strong>1個</strong>の中性子の状態を、Aの道とBの道の2つに分けられます。
+= split
+分かれる
+= meet
+合流
+= Where the roads meet, the two arrows are added. Both point the same way: many neutrons arrive.
+合流すると、2本の矢印は足し算になります。向きが同じなら長くなり、中性子がたくさん届きます。
+= magnet off
+磁石オフ
+= add them
+足すと
+= neutrons counted
+届いた中性子
+= Guess: a magnet turns the spin on road B by exactly one full turn. What does the counter say?
+ここでクイズです。Bの道にだけ磁石を置いて、スピンをちょうど1周まわします。中性子は届くでしょうか。
+= turns #°
+#° まわす
+= <strong>Nothing arrives here.</strong> The B arrow came back as −1, and the two arrows cancel.
+<strong>ここには1個も届きません。</strong>Bの矢印が −1 倍になって、Aの矢印と打ち消し合うからです。
+= if a full turn changed nothing
+もし1周で元に戻るなら
+= If a full turn really changed nothing?
+もし1周で完全に元に戻るなら？
+= Then the B part would come back unchanged at 360°, and the counter would be full again.
+360°でBの矢印も元どおりになり、届く数もまた最大になるはずです。
+= What was measured?
+実際に測ると？
+= At 360° the count is at its lowest. It is highest again at 720°. Two groups measured this in 1975, by slowly making the magnet stronger.
+360°で最小になり、720°で最大に戻りました。1975年に2つの研究グループが、磁石を少しずつ強くしながら確かめています。
+= Is it really a minus, and not just a broken beam?
+本当にマイナスのせい？中性子が減っただけでは？
+= A broken beam would stay weak. This one comes back in full at 720°.
+減っただけなら、そのまま戻らないはずです。でも720°まで回すと、また最大に戻ります。
+= The −1 is real. You see it only when a turned part meets a part that was not turned.
+マイナスは本当にあります。ただし、回したものと回していないものを合わせたときにだけ見えます。
+= Two full turns, and the counter is full again. (This is the ideal case; real machines lose some contrast.)
+2周まわすと、また全部届きます。（理想的な場合の話で、本物の装置では差がもう少し小さくなります。）
+= Can one arrow also describe atoms straight from the oven? Put them beside a beam of “right” atoms and measure up or down: both give 50/50.
+炉から出たばかりの原子も、1本の矢印で表せるでしょうか。全部「右」の列と並べて上下を測ると、どちらも半々になります。
+= after a “right” filter
+「右」だけを残した列
+= straight from the oven
+炉から出たばかりの列
+= Guess: can any measurement tell the two beams apart?
+ここでクイズです。この2つの列を、測定で見分けられるでしょうか。
+= <strong>Yes: turn the magnet.</strong> One beam is now 100% right. The oven beam is still 50/50.
+<strong>磁石を倒せば見分けられます。</strong>片方は100%「右」になり、炉のほうは半々のままです。
+= However we hold the magnet, the oven stays at 50/50. <strong>No arrow does that.</strong> A single arrow always has one direction where it is sure.
+磁石をどの向きにしても、炉のほうはずっと半々です。<strong>1本の矢印では、こうなりません。</strong>矢印なら、100%になる向きが必ずあるからです。
+= one arrow, any arrow
+矢印1本なら（どの矢印でも）
+= direction of the measuring magnet
+測る磁石の向き
+= the oven
+炉の原子
+= What does every arrow have in common?
+どの矢印にも共通することは？
+= It points somewhere. Hold the magnet in that direction and the answer is 100% sure.
+必ずどこかを向いています。磁石をその向きに合わせると、答えは100%決まります。
+= And the oven beam?
+炉の原子は？
+= It gives 50/50 whichever way the magnet is held. It has no such direction.
+磁石をどう向けても半々です。100%になる向きがありません。
+= Is each atom in it undecided, then?
+1個1個の原子の答えが決まっていないということ？
+= That is not the point. We only know the shares. The mixture is about what we know of the whole beam.
+ここで言いたいのは別のことです。分かっているのは「どんな原子が何割いるか」だけで、混ざり具合は列全体についての情報です。
+= No single arrow can describe the oven beam. We need a list: which arrows, and what share of each.
+炉の原子は、1本の矢印では表せません。どの矢印が何割いるか、という一覧が必要になります。
+= So write each arrow as a little <strong>multiplication table</strong> of its two parts. The diagonal is the chance of up and of down. The corners say how the two parts are linked.
+そこで、矢印の2つの成分で小さな<strong>掛け算の表</strong>を作ります。斜めのマスは上と下の確率、残りの2マスは上と下のつながり方を表します。
+= chances
+確率
+= For a mixture, add the tables by their share. Half “right” and half “left”: the corners <strong>vanish</strong>. That is the oven beam.
+混ざっているときは、割合を掛けて表を足します。「右」と「左」を半分ずつ足すと、<strong>つながりのマスが0になります。</strong>これが炉の原子です。
+= left
+左
+= oven
+炉
+= Why do the corners cancel?
+なぜ残りの2マスが消える？
+= “Right” and “left” have the same diagonal and opposite corners. Half of each, and the corners add to 0.
+「右」と「左」の表は、斜めのマスは同じで、残りのマスは符号が逆です。半分ずつ足すと、ちょうど0になります。
+= What does an empty corner mean?
+0になると、どういう意味？
+= Nothing links up and down any more, so no direction is special. That is the oven.
+上と下のつながりがなくなり、特別な向きもなくなります。炉の原子はまさにこれです。
+= Mixing “up” and “down” gives the same table. Is that a different beam?
+「上」と「下」を半分ずつ混ぜても同じ表になるけど、これは別の列？
+= No measurement can tell them apart. Every average comes from this table alone. Arrows pointing every way at random give the same table too.
+どんな測定をしても見分けられません。測定の平均は、すべてこの表だけで決まるからです。いろいろな向きの矢印がばらばらに混ざっていても、やはり同じ表になります。
+= The table, called ρ, holds everything that can be measured about a beam.
+この表を ρ（ロー）と呼びます。測って分かることは、全部この中に入っています。
+= How much spin may nature use? Take an arrow of fixed size. What we measure is its <strong>height</strong> along “up”.
+スピンの大きさは、どんな値でもいいのでしょうか。大きさの決まった矢印を考えます。測れるのは、上方向の<strong>高さ</strong>です。
+= height
+高さ
+= size stays the same
+大きさは変わらない
+= The rule of scene 2 contains a tool that lifts the height by <strong>exactly one step</strong> and leaves the size alone. The step is ħ, the small constant of chapter 1.
+2で見た式から、高さを<strong>ちょうど1段</strong>だけ上げる道具が作れます。大きさは変わりません。1段の高さは、1章で出てきた小さな定数 ħ です。
+= one step = ħ
+1段 = ħ
+= But the height cannot exceed the size. So there is a ceiling, and a floor equally far down.
+でも、高さは矢印の大きさを超えられません。だから天井があり、同じだけ下に床もあります。
+= ceiling
+天井
+= floor
+床
+= Guess: start on the floor and climb in steps of one. You must land <strong>exactly</strong> on the ceiling. Which ceiling heights work?
+ここでクイズです。床から1段ずつ上って、<strong>ぴったり</strong>天井に着かないといけません。うまくいくのは、どの天井でしょうか。
+= ceiling #
+天井 #
+= ceiling 1½
+天井 1½
+= Only <strong>½, 1, 1½, 2…</strong> (and 0). Steps of one half, nothing between.
+うまくいくのは <strong>½、1、1½、2…</strong>（と0）だけです。½ 刻みで、その間の値はありません。
+= too high
+高すぎる
+= Why must the ladder hit the ceiling exactly?
+なぜ、ぴったり着かないといけない？
+= The lifting tool only stops at the ceiling. If the last step is below it, the tool lifts once more, and the height goes through the ceiling.
+上げる道具が止まるのは、天井にいるときだけだからです。天井より下で終わると、もう1段上がってしまい、天井を突き抜けます。
+= Ceiling at 1.3?
+天井が1.3だと？
+= −1.3, −0.3, 0.7, and then 1.7. Too high. Not allowed.
+−1.3、−0.3、0.7 と来て、次は 1.7。天井を超えるのでだめです。
+= When does it work?
+うまくいくのはどんなとき？
+= When the distance from floor to ceiling, twice the ceiling height, is a whole number of steps.
+床から天井までの距離（天井の高さの2倍）が、ちょうど整数の段数になるときです。
+= The ceiling j can only be 0, ½, 1, 1½, 2, and so on. Nobody put that in. It comes from how turns behave.
+天井の高さ j は 0、½、1、1½、2… だけです。誰かが決めたのではなく、回転の性質からこうなります。
+= The smallest ladder has two rungs. <strong>There are the two spots of chapter 1.</strong> An electron has spin ½.
+0の次に小さいはしごは2段です。<strong>1章で原子が2か所にしか当たらなかったのは、このためです。</strong>電子のスピンは ½ です。
+= How many steps does j = ½ have?
+j = ½ だと何段ある？
+= From −½ to +½ is one step, so there are two rungs.
+−½ から +½ までがちょうど1段分なので、横木は2本です。
+= What did the silver atoms show?
+銀の原子の実験では？
+= Two spots on the plate. If j were 1 there would be three spots, and for 1½ four.
+当たった場所は2か所でした。j が1なら3か所、1½ なら4か所になるはずです。
+= The electron's spin is ½, the smallest amount above zero.
+電子のスピンは ½。0を除くと、いちばん小さい値です。
+= An electron in an atom also goes around, so it has a second kind of angular momentum. In chapter 1, motion was an arrow that <strong>turns as you walk along</strong>. Now walk in a circle.
+原子の中の電子は、まわりを回ることでも角運動量を持ちます。1章では、運動は<strong>進むにつれて回る矢印</strong>でした。今度はそれを、円に沿って進めてみます。
+= The more it goes around, the more the arrow turns in one lap. Once, twice, three times…
+回る勢いが強いほど、1周の間に矢印がたくさん回ります。1回、2回、3回…。
+= # per lap
+1周で # 回
+= Guess: the ladder also allows halves. What happens if the arrow turns only <strong>half</strong> a turn per lap?
+ここでクイズです。はしごの話では、½ も許されていました。1周で矢印が<strong>半分しか回らない</strong>と、どうなるでしょうか。
+= <strong>The ends do not meet.</strong> The same place would need two opposite arrows. So for going around, only whole numbers are allowed.
+<strong>つながりません。</strong>同じ場所なのに、反対向きの矢印が2本できてしまいます。だから、まわりを回る場合は整数だけです。
+= start
+スタート
+= after one lap
+1周したあと
+= half a turn per lap
+1周で半回転
+= lap #
+#周目
+= one turn per lap
+1周で1回転
+= What is the arrow at one place?
+ある場所の矢印とは？
+= It is the part of the state for being there. One place, one arrow.
+「そこにいる」という成分です。場所が1つなら、矢印も1本です。
+= Half a turn per lap?
+1周で半回転だと？
+= After one lap we are at the same place, but the arrow is reversed. One place would have two different arrows.
+1周して同じ場所に戻ったのに、矢印は反対を向いています。1つの場所に、違う矢印が2本あることになります。
+= But a minus after a full turn was fine in scene 3?
+3では、1周でマイナスになってもよかったのでは？
+= There the electron's own spin was turned. Spin is not an arrow attached to a place, so nothing has to match. Here you only walked back to the same spot.
+あのときに回したのは、電子のスピンそのものでした。スピンは場所ごとの矢印ではないので、つながる必要がありません。今回は、歩いて同じ場所に戻ってきただけです。
+= Going around allows only whole numbers. Halves are for spin alone.
+まわりを回る角運動量は整数だけです。半分の値があるのは、スピンだけです。
+= Now all directions, not only a circle. Each whole number l has its own <strong>shapes</strong>. One dot is one finding of the electron. l = 0: a ball.
+円だけでなく、全部の方向に広げてみます。整数 l ごとに決まった<strong>形</strong>ができます。点1つが、電子を1回見つけた場所です。l = 0 は球になります。
+= l = 1: a dumbbell or a ring. l = 2: more lobes. <strong>These are the orbitals from chemistry class.</strong>
+l = 1 はダンベルか輪、l = 2 はもっと複雑な形です。<strong>化学の授業で見た「軌道」の正体は、これなんです。</strong>
+= Which energies may this electron have? Its light will tell us. First, sunlight through a prism, a wedge of glass: every colour is there.
+では、電子のエネルギーはどんな値でもいいのでしょうか。手がかりは光です。まず太陽の光を三角のガラス（プリズム）に通すと、全部の色が並びます。
+= sun
+太陽
+= prism
+プリズム
+= Now a glass tube of hydrogen gas that glows when current flows through it. Guess: which colours come out?
+次は、電流を流すと光る水素ガスのランプです。ここでクイズです。どんな色が出てくるでしょうか。
+= hydrogen lamp
+水素ランプ
+= <strong>Only a few thin lines.</strong> The same lines from every hydrogen lamp in the world. Why just these?
+<strong>細い線が数本だけです。</strong>世界中どの水素ランプでも、同じ線が出ます。なぜこの色だけなのでしょうか。
+= The proton pulls the electron, so its wave stays near the proton. Choose an energy and see how the wave goes on. With a wrong energy, it <strong>blows up</strong> far away.
+電子は陽子に引っ張られるので、波は陽子の近くに集まるはずです。でも、エネルギーを適当に選ぶと、遠くで<strong>どこまでも大きくなってしまいます。</strong>
+= proton
+陽子
+= far away →
+遠く →
+= energy
+エネルギー
+= Only at special energies does it <strong>fade to zero</strong>. So only these energies are possible.
+遠くで<strong>きれいに消える</strong>のは、特別なエネルギーのときだけ。だから、許されるエネルギーもこれだけです。
+= −# eV
+−# eV
+= energy a little wrong
+エネルギーが少しずれると
+= farther away,
+遠くに行くほど、
+= more and more likely?
+見つかりやすくなる？
+= energy exactly right
+エネルギーがぴったりだと
+= stays near the proton
+陽子の近くにとどまる
+= Why may the wave not grow far away?
+なぜ、遠くで波が大きくなるとだめ？
+= Its square is the chance of finding the electron there. It would then be almost surely infinitely far away. That is not an atom.
+波の2乗は、電子がそこで見つかる確率です。遠くほど大きいなら、電子はほぼ確実に無限に遠くにいることになります。それでは原子になりません。
+= Why does it depend on the energy?
+なぜエネルギーで変わる？
+= The energy fixes how the wave bends at each distance. Bend a little too much or too little, and the end runs off up or down.
+エネルギーによって、それぞれの場所での波の曲がり方が決まるからです。曲がり方が少しでも合わないと、端が上か下にそれていきます。
+= Only exact values work?
+本当に、ぴったりの値だけ？
+= Yes. At −13.6, −3.4, −1.5 eV and so on, the end lies down flat. Between them it never does.
+はい。−13.6、−3.4、−1.5 eV… のときだけ、端が平らになります。その間の値では、一度も平らになりません。
+= The atom can only have these energies. Nobody chose them: the proton's pull and the wave decide.
+原子のエネルギーはこの値だけです。陽子の引っ張る力と波の性質だけで、自然に決まります。
+= When the electron falls from one step to a lower one, the difference leaves as light. <strong>Each fall is one of the lines.</strong>
+電子が上の段から下の段に落ちると、その差が光になって出ていきます。<strong>1本の線が、1つの落ち方に対応しています。</strong>
+= falls that end on n = 2
+n = 2 に落ちる場合
+= if every energy were allowed
+もし何でも許されるなら
+= only these steps
+実際はこの段だけ
+= If every energy were allowed?
+もし、どんなエネルギーでもよかったら？
+= Falls of every size would happen, and we would see a full rainbow, as from the sun.
+いろいろな大きさの落ち方ができるので、太陽の光と同じように全部の色が出るはずです。
+= What is a colour, for an atom?
+原子にとって「色」とは？
+= The energy that leaves in one fall. A big fall gives blue or violet, a small fall gives red.
+1回落ちたときに出ていくエネルギーの大きさです。大きく落ちると青や紫、小さく落ちると赤になります。
+= Do the numbers fit?
+数字も合う？
+= From 3 to 2: 13.6 × (1/4 − 1/9) = 1.89 eV. That is red light of 656 nm, exactly where the red line is.
+3から2に落ちると、13.6 × (1/4 − 1/9) = 1.89 eV です。これは波長656 nmの赤い光で、実際の赤い線とぴったり合います。
+= The lines are the differences between the allowed energies. A lamp lets us see the steps.
+線の色は、許されたエネルギーどうしの差です。ランプの光を見れば、段の並びが分かります。
+= Energy
+エネルギー
+= The far end runs away. Not allowed.
+右端がそれていきます。このエネルギーは許されません。
+= It lies down flat. This is step n = #.
+平らになりました！ n = # の段です。
+= That was one electron. Put two together: up or down for each, so four cases. Add their heights: ½ + ½ = 1, and so on.
+ここまでは電子1個の話でした。2個合わせると、上下の組み合わせは4通りです。高さも足してみます。½ + ½ = 1 という具合です。
+= Guess: scene 6 says heights come as ladders with steps of one. +1, 0, −1 make one ladder. But there is a <strong>second 0</strong>. What is that?
+ここでクイズです。高さは1段ずつのはしごになるのでした。+1、0、−1 で1つできますが、<strong>0がもう1つ余ります。</strong>これは何でしょうか。
+= A ladder with <strong>one</strong> rung: total spin 0. The two spins cancel completely.
+横木が<strong>1本だけ</strong>のはしごです。合計のスピンは0。2つのスピンが完全に打ち消し合っています。
+= 3 rungs
+横木3本
+= 1 rung
+横木1本
+= How many states are there?
+状態は全部でいくつ？
+= Two for each electron: 2 × 2 = 4. Any way of counting must give four.
+電子1個につき2つなので、2 × 2 = 4 です。どう数えても、合計は4になります。
+= How many does the ladder of size 1 use?
+大きさ1のはしごが使うのは？
+= Three: +1, 0 and −1.
++1、0、−1 の3つです。
+= What is left?
+残りは？
+= 4 − 3 = 1. One single height, 0. A ladder with only one rung is the ladder of size 0.
+4 − 3 = 1 で、高さ0が1つだけ残ります。横木が1本しかないのは、大きさ0のはしごです。
+= Two halves make 1 or 0. In the second case the total spin is nothing at all.
+½ を2つ合わせると、1か0になります。0のほうは、全体としてスピンがまったくありません。
+= Which mixture is it: “up-down” <strong>plus</strong> “down-up”, or <strong>minus</strong>? Total zero has to be zero from every side. So measure left and right too.
+「上下」と「下上」を<strong>足す</strong>のか、<strong>引く</strong>のか。合計が0なら、どこから見ても0のはずです。左右も測って確かめましょう。
+= <strong>Minus.</strong> With the minus, the two are opposite whichever way you measure. The pair as a whole has no direction at all.
+答えは<strong>引くほう</strong>です。どの向きで測っても、2つは必ず反対になります。ペア全体としては、特別な向きがまったくありません。
+= always opposite
+必ず反対
+= sum
+足すと
+= difference
+引くと
+= What does the sum do?
+足した場合は？
+= Measured up or down, the two are always opposite. But measured left or right, they are always the <em>same</em>. That is not zero in total.
+上下を測ると必ず反対です。ところが左右を測ると、必ず<strong>同じ</strong>になります。これでは合計が0になりません。
+= What does the difference do?
+引いた場合は？
+= Opposite for up or down, and opposite for left or right. The same holds for every other direction.
+上下でも左右でも、必ず反対になります。ほかのどの向きで測っても、やはり反対です。
+= How do we know, without a measurement?
+測らなくても分かる？
+= Write up and down with the arrows for right and left, as in chapter 1, and multiply out. For the sum, the opposite cases cancel. For the difference, the equal cases cancel.
+1章のように「上」と「下」を「右」と「左」の矢印で書き直して、掛け算をほどきます。足した場合は反対の組が、引いた場合は同じ組が消えます。
+= Total zero is the difference. This state is called the singlet.
+合計が0になるのは、引いたほうです。この状態を一重項といいます。
+= Let a pair with total spin zero fly apart. Far away on each side stands a magnet: A on the left, B on the right. Same direction: <strong>always opposite</strong>.
+合計0のペアを、左右に飛ばします。遠くの左にA、右にBがいて、磁石で測ります。同じ向きで測ると、結果は<strong>必ず反対</strong>です。
+= Guess: when was it decided which one is up? At the start, or only when we measured?
+ここでクイズです。どちらが上かは、いつ決まったのでしょうか。最初から？それとも測ったとき？
+= The natural guess: like a pair of gloves, one in each suitcase. Open one, it is the left; so the other is the right. <strong>Decided from the start.</strong>
+普通に考えると、手袋と同じですよね。別々のかばんに入れて、片方を開けたら左手用。もう片方は右手用だと、<strong>最初から決まっていました。</strong>
+= gloves
+手袋
+= That was the doubt of chapter 1: maybe the atom secretly holds <strong>all</strong> its answers. Then each particle carries a card with an answer for every direction.
+「原子は本当は<strong>全部の答え</strong>を持っているのでは？」という、1章で残した疑問です。もしそうなら、粒子はどの向きの答えも書いたカードを持っていることになります。
+= opposite cards
+カードは正反対
+= One more assumption, and we must say it aloud: A and B are far apart, so what A chooses to measure <strong>cannot change</strong> B's card. This is called locality.
+もう1つ、大事な仮定があります。AとBは遠く離れているので、Aが何を測っても、Bのカードは<strong>変わらない</strong>とします。これを局所性といいます。
+= A changes the magnet
+Aが磁石を回す
+= card stays
+カードはそのまま
+= Now count. A reads + along a, and B reads + along b. B's card is the opposite, so on A's card b is <strong>−</strong>. We collect the cards with a + and b −.
+では数えてみます。Aが a で＋、Bが b で＋のとき、カードは正反対なので、Aのカードの b は<strong>−</strong>です。この「a＋、b−」のカードを集めます。
+= card of A
+Aのカード
+= card of B
+Bのカード
+= opposite
+正反対
+= On each of them c is + or −, so <strong>every card fits into one of these two boxes</strong>. The group can never be larger than the two boxes together.
+どのカードも c は＋か−なので、<strong>必ずどちらかの箱に入ります。</strong>だから、集めたカードが2つの箱の合計より多くなることはありません。
+= a + and c −
+a＋、c−
+= c + and b −
+c＋、b−
+= a + and b −
+a＋、b−
+= c is…
+c は…
+= goes in “a + and c −”
+「a＋、c−」の箱へ
+= goes in “c + and b −”
+「c＋、b−」の箱へ
+= the two boxes
+2つの箱
+= never shorter
+必ず同じか、それより長い
+= What about c on those cards?
+集めたカードの c は？
+= Something is written there too: + or −. There is no third case.
+＋か−のどちらかが必ず書いてあります。3つ目はありません。
+= If c is −?
+c が−なら？
+= The card has a + and c −. It belongs in the first box.
+a が＋で c が−なので、1つ目の箱に入ります。
+= If c is +?
+c が＋なら？
+= The card has c + and b −. It belongs in the second box.
+c が＋で b が−なので、2つ目の箱に入ります。
+= Can the boxes hold other cards as well?
+箱には、ほかのカードも入る？
+= Yes, the pale ones. That only makes the boxes fuller.
+入ります。薄く描いたカードがそうです。箱の中身が増えるだけなので、結論は変わりません。
+= However the cards are written, the first group is never larger than the two boxes together.
+カードに何と書いてあっても、最初に集めた枚数が、2つの箱の合計を超えることはありません。
+= Quantum mechanics has no cards, only the state. A reads + along a: that happens half the time. Then B's particle is surely <strong>down</strong> along a.
+量子力学にカードはありません。あるのは状態だけです。Aが a で＋を出すのは半分で、そのときBの粒子は、a の向きで測れば必ず<strong>下</strong>です。
+= B measures along b, tilted by an angle. The wider the angle, the more often B also reads +.
+Bが測る b の向きは、a から傾いています。傾きが大きいほど、Bでも＋が出やすくなります。
+= A + and B +: #%
+AもBも＋：#%
+= Set c halfway: 45° from a, 45° from b. Guess: with cards, the red bar can never be longer than the other two together. Is it?
+c を真ん中に置きます。a からも b からも45°です。カードなら、赤い棒は下の2本の合計より長くなれません。では、量子力学では？
+= a and b
+a と b
+= a and c, plus c and b
+a と c、c と b の合計
+= <strong>It is longer.</strong> 25% against 14.6%. The quantum prediction does not fit any cards.
+<strong>赤い棒のほうが長くなりました。</strong>25%と14.6%です。量子力学の予想は、どんなカードでも説明できません。
+= 90° with cards
+90°（カード）
+= 2 times at most
+多くても2倍
+= 90° quantum
+90°（量子力学）
+= 3.4 times
+3.4倍
+= What do cards allow?
+カードだと、どこまで長くなれる？
+= Going from 45° to 90° can at most double the bar. That is the rule of the two boxes.
+45°から90°に広げても、多くて2倍です。2つの箱の話から、そう決まります。
+= What does the quantum formula do?
+量子力学だと？
+= It follows a squared sine. From 45° to 90° it grows 3.4 times: from 7.3% to 25%.
+サインの2乗で増えます。45°の7.3%から90°の25%まで、3.4倍になります。
+= Could cleverer cards do it?
+もっとうまいカードを作れば？
+= No. The boxes work for any cards, whatever is written on them.
+だめです。カードに何が書いてあっても、2つの箱の話は成り立ちます。
+= If the quantum numbers are right, cards that nothing far away can change do not exist.
+量子力学の数字が正しいなら、「遠くから影響を受けないカード」はなかったことになります。
+= Real experiments agree with quantum mechanics. So <strong>cards and locality cannot both be true</strong>. The 2022 Nobel Prize in Physics went to this work.
+実験の結果は、量子力学のとおりでした。つまり、<strong>カードと局所性が両方とも正しいことはありえません。</strong>2022年のノーベル物理学賞は、この研究に贈られました。
+= limit for cards
+カードの限界
+= quantum
+量子力学
+= measured
+実験
+= a sketch for 45° and 90°, not data
+45°と90°の場合の模式図（測定データではありません）
+= cards from the start
+最初からカード
+= locality
+局所性
+= must hold
+こうなるはず
+= &gt;
+&gt;
+= at least one
+少なくとも片方は
+= is wrong
+間違い
+= What did we assume to get the boxes?
+箱の話では、何を仮定した？
+= Two things: the answers were on cards from the start, and nothing A does changes B's card.
+2つあります。答えが最初からカードに書いてあること。そして、Aが何をしてもBのカードは変わらないことです。
+= What did the experiments find?
+実験の結果は？
+= The inequality is broken, by the amount quantum mechanics predicts. Most tests used pairs of light particles, where the same reasoning works.
+不等式は破れていて、破れ方も量子力学の予想どおりでした。多くの実験では、電子の代わりに光の粒のペアを使っています。考え方は同じです。
+= Which of the two is wrong?
+間違っているのはどっち？
+= The experiments do not say. They only show that both cannot be true together. (We also assume that A and B choose their directions freely.)
+実験だけでは分かりません。言えるのは、両方が正しいことはないという点だけです。（AとBが測る向きを自由に選べることも仮定しています。）
+= The simple form of the doubt in chapter 1 is ruled out. Anyone who wants to keep the cards must accept an influence faster than light between far-away places, or give up that free choice.
+1章の疑問のうち、「遠くからは影響を受けず、答えを全部持っている」という考えは成り立ちません。それでもカードを残したいなら、離れた場所に光より速く影響が届くか、測る向きを自由に選べないと認めることになります。
+= Can A send B a message with this? No. B alone sees only a coin toss, whatever A does. The pattern appears only when they compare notes.
+では、これでAからBに合図を送れるでしょうか。送れません。Bから見えるのは、いつも半々の結果だけです。2人のメモを比べて、初めて「反対だ」と分かります。
+= just 50/50
+半々にしか見えない
+= opposite!
+正反対！
+= Angle between a and c
+a と c の角度
+= All three directions are the same. Never both +.
+3つとも同じ向きです。AとBが両方＋になることはありません。
+= Broken by # points. No cards can do this.
+#ポイント分、不等式が破れています。カードでは説明できません。
+= The two sides are equal. The inequality holds here.
+両方が同じ長さです。ここでは不等式が成り立っています。
+= Each repair leaves the next problem.
+問題が1つ解決するたびに、次の問題が出てきます。3章もこのくり返しです。
+= a book cares about the order of turns
+本は回す順番で向きが変わる
+= so
+だから
+= atoms must too: Jx, Jy, Jz
+原子も同じ：Jx、Jy、Jz
+= up and down: a quarter turn apart
+上と下は4分の1回転の差
+= a full turn gives −1
+1周で −1 倍になる
+= (−1)² = 1 hides the minus
+(−1)² = 1 でマイナスが見えない
+= compare it on two roads
+2つの道を通して比べる
+= no arrow fits the oven beam
+炉の原子に合う矢印がない
+= a table of shares: ρ
+割合をまとめた表 ρ
+= how much spin is allowed?
+スピンの大きさは自由？
+= a ladder: 0, ½, 1, 1½…
+はしご：0、½、1、1½…
+= a wave around a centre must close
+1周した波はつながるはず
+= whole numbers, and shapes
+整数だけ、そして形ができる
+= hydrogen shows only a few lines
+水素の光は数本の線だけ
+= only some energies fade away
+遠くで波が消える値だけ
+= four cases for two spins
+スピン2つで4通り
+= a ladder of three, and one zero
+3段のはしごと、合計0
+= always opposite: decided before?
+必ず反対なのは最初から？
+= cards must obey Bell
+カードならベルの不等式に従う
+= experiments break Bell
+実験はベルの不等式を破る
+= no cards, or no locality
+カードか局所性をあきらめる
+= never fades
+消えない
+= #° off
+縦から #°
+= Which axis is that? The smaller the turns, the closer it comes to the <strong>third axis</strong>, the vertical one that we did not use.
+そのときの軸はどれでしょうか。回す角度が小さいほど、まだ使っていない<strong>3本目の軸</strong>、つまり縦の軸に近づいていきます。
+= Where do the neutrons go, then?
+では、中性子はどこへ行った？
+= Out of a second exit, which is not drawn here. When one exit is empty, the other is full. None of them disappear.
+図には描いていませんが、出口がもう1つあります。片方が空になるときは、全部がもう片方から出てきます。中性子が消えるわけではありません。
+= Why can the arrow not stand straight up?
+なぜ、矢印は真上を向けない？
+= Then its left-right part and its front-back part would both be exactly 0. All three directions would be sure at once, and scene 2 forbids that. Only an arrow of size 0 escapes.
+真上を向くと、左右も前後もぴったり0になります。上下、左右、前後が同時に全部決まることになり、2で見た式と合いません。例外は、大きさが0の矢印だけです。
+= So how high can it get?
+では、どこまで高くなれる？
+= As high as it can with a little sideways part left over. That is the ceiling, a bit lower than the full size.
+横向きの成分が少しだけ残るところまでです。そこが天井で、矢印の大きさよりは少し低くなります。
+= And the floor?
+床は？
+= Turn everything upside down, and the ceiling becomes the floor. So it is just as far down.
+全体を上下ひっくり返せば、天井が床になります。だから、床も同じだけ下にあります。
+= The height has a ceiling and a floor, equally far from the middle.
+高さには天井と床があり、真ん中からの距離は同じです。
+= all three sure?
+3方向とも決まる？
+= always some sideways
+横向きが必ず残る
+= from the side
+横から見た形
+= middle slice, from above
+上から見た輪切り
+= What about falls to n = 1?
+n = 1 に落ちることはない？
+= They happen too, but their light is ultraviolet. Our eyes cannot see it.
+あります。ただ、出てくるのは紫外線なので、目には見えません。
+= at the start?
+最初から？
+= when measured?
+測ったとき？
+= @ruby
+角運動量:かくうんどうりょう 中性子:ちゅうせいし 陽子:ようし 水素:すいそ 不等式:ふとうしき 局所性:きょくしょせい 横木:よこぎ 天井:てんじょう 床:ゆか 斜:なな 符号:ふごう 割合:わりあい 手袋:てぶくろ 仮定:かてい 軌道:きどう 結晶:けっしょう 合流:ごうりゅう 勢:いきお 沿:そ 波長:はちょう 縦:たて 輪:わ 傾:かたむ 薄:うす 影響:えいきょう 贈:おく 研究:けんきゅう 正体:しょうたい 混:ま 定義:ていぎ 一重項:いちじゅうこう 量子力学:りょうしりきがく 無限:むげん 限界:げんかい 紫外線:しがいせん 模式図:もしきず 輪切:わぎ
+= \(\theta_{ab}\) is the angle between the two directions. Put in 90°: \(\tfrac12\sin^2 45°\) = ½ × 0.71² = 25%. Put in 45°: \(\tfrac12\sin^2 22.5°\) = ½ × 0.38² = 7.3%, and two such bars make 14.6%.
+\(\theta_{ab}\) は2つの向きの間の角度です。90°なら \(\tfrac12\sin^2 45°\) = ½ × 0.71² = 25%。45°なら \(\tfrac12\sin^2 22.5°\) = ½ × 0.38² = 7.3%で、2本分を足すと14.6%になります。

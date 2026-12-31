@@ -1,0 +1,442 @@
+<p class="lead">In chapter 1 we took a photograph of an atom. Now we start the clock. Press <strong>Next</strong> and watch.</p>
+
+<h2>Before the story: what can move, and what is energy?</h2>
+<figure id="s0"></figure>
+<details class="ex"><summary>One detail: which way the field points</summary><p>As in chapter 1, the arrow here is the atom's magnet, which is opposite to the electron's spin in the book. I also let the big magnet's field point down, so that "up" has the higher energy. With both turned over, every sign agrees with the book's equations.</p></details>
+
+<h2>1. What may time do to the arrow?</h2>
+<figure id="s1"></figure>
+<div class="eq"><div>\[ \braket{\alpha,t_0}{\alpha,t_0}=1\;\Rightarrow\;\braket{\alpha,t_0;t}{\alpha,t_0;t}=1 \]</div><small>(2.10), p. 63</small></div>
+<p class="aloud">"If the arrow had length 1 at the start, it has length 1 at every later time."</p>
+<p class="symbols">\(\alpha\) is only the name of the state. \(t_0\) is the start, \(t\) the time that has passed. A state in a bracket with itself, \(\braket{\ }{\ }\), is its length squared.</p>
+
+<h2>2. What decides the speed?</h2>
+<figure id="s2"></figure>
+<div class="eq"><div>\[ i\hbar\,\frac{\partial}{\partial t}\ket{\alpha,t_0;t}=H\ket{\alpha,t_0;t} \]</div><small>(2.27), p. 65</small></div>
+<p class="aloud">"How the state changes right now is decided by its energy." This is the Schrödinger equation. H is the energy question, written as a matrix.</p>
+<p class="symbols">\(\frac{\partial}{\partial t}\): how fast it is changing right now. \(i\): a quarter turn. \(\hbar\): the constant from chapter 1, which converts energy into turning speed.</p>
+<details class="ex"><summary>From this equation to a turning hand, three lines</summary><ol class="derive">
+<li>\[ i\hbar\,\dv{c}{t}=E\,c \]<span>Take a state with one sure energy. Then H just gives back the number \(E\), and only its hand \(c\) is left to follow.</span></li>
+<li>\[ \dv{c}{t}=-\frac{iE}{\hbar}\,c \]<span>Divide by \(i\hbar\), using \(1/i=-i\). The push is \(-i\), a right angle, times \(E/\hbar\), times the hand itself.</span></li>
+<li>\[ c(t)=c(0)\,e^{-iEt/\hbar} \]<span>Check it: the derivative of \(e^{-iEt/\hbar}\) is \(-iE/\hbar\) times itself. It is a hand turning clockwise by \(E/\hbar\) every second.</span></li>
+</ol></details>
+
+<h2>3. The hand turns. Does anything happen?</h2>
+<figure id="s3"></figure>
+<div class="eq"><div>\[ c_{a'}(t)=c_{a'}(t=0)\,\exp\!\left(\frac{-iE_{a'}t}{\hbar}\right) \]</div><small>(2.39), p. 67</small></div>
+<p class="aloud">"Each part keeps its length and turns at the speed of its own energy."</p>
+<p class="symbols">\(c_{a'}\) is the hand of one part, and \(E_{a'}\) is the energy of that part. \(\exp(-i\times\text{angle})\) means “turn clockwise by this angle”. So the angle is \(E_{a'}t/\hbar\): speed times time.</p>
+
+<h2>4. A magnet between two big magnets</h2>
+<figure id="s4"></figure>
+<div class="eq"><div>\[ \avg{S_x}=\left(\frac\hbar2\right)\cos\omega t \]</div><small>(2.61), p. 71</small></div>
+<p class="aloud">"The average left or right reading swings back and forth, at the speed set by the difference of the two energies."</p>
+<p class="symbols">\(S_x\) is the left or right reading of the spin. One atom gives \(+\hbar/2\) or \(-\hbar/2\): chapter 1 simply wrote +1 and −1 for these. \(\avg{\ }\) is the average over many atoms. \(\omega\) is the energy difference divided by \(\hbar\).</p>
+<h3>Your turn: stop it at "front"</h3>
+<figure id="precess"><p class="readout" aria-live="polite"></p><figcaption>Move the time until "front" is 100%. Then double the field. How much time do you need now?</figcaption></figure>
+<script>
+const box = K.find("#precess"), say = box.querySelector(".readout");
+const { RED, GOLD, BLUE, LINE, INK, words, ray } = K.draw;
+const picture = K.svg(box, 640, 240, "Two turning hands, the magnet seen from above, and the chances for three questions");
+const state = { field: 1, time: 0 };
+const FOUND = { 0: "Surely right.", 90: "Surely front! The hands are a quarter turn apart.", 180: "Surely left. The hands are half a turn apart.", 270: "Surely back! Three quarters of a turn." };
+const draw = () => {
+  const turned = 90 * state.field * state.time, a = turned * Math.PI / 180;
+  const ring = (x, r) => `<circle cx="${x}" cy="130" r="${r}" fill="none" stroke="${LINE}" stroke-width="2"/>`;
+  const rows = [["up", .5, "down", RED], ["right", (1 + Math.cos(a)) / 2, "left", BLUE], ["front", (1 + Math.sin(a)) / 2, "back", "var(--green)"]];
+  picture.innerHTML = Lang.svg(words(75, 40, "two hands") + ring(75, 58) + ray(75, 130, 58, -2 * turned, RED, 5) + ray(75, 130, 58, -turned, GOLD, 5)
+    + words(235, 40, "from above") + ring(235, 58) + ray(235, 130, 58, -turned, INK, 6) + words(235, 210, "front", "var(--green)", 15)
+    + rows.map(([yes, p, no, colour], i) => { const y = 46 + i * 68; return `<text x="360" y="${y - 8}">${yes} ${Math.round(100 * p)}%</text><text x="625" y="${y - 8}" text-anchor="end">${no} ${100 - Math.round(100 * p)}%</text><rect x="360" y="${y}" width="265" height="22" fill="none" stroke="var(--ink)"/><rect x="360" y="${y}" width="${265 * p}" height="22" fill="${colour}"/>`; }).join(""));
+  say.innerHTML = Lang.both(FOUND[Math.round(turned) % 360] ?? "On the way round. Up and down stay 50% each.");
+};
+K.slider(box, { label: "Strength of the field", min: 1, max: 3, value: 1 }, v => { state.field = v; draw(); });
+K.slider(box, { label: "Time", min: 0, max: 4, step: 0.05, value: 0, format: v => v.toFixed(2) }, v => { state.time = v; draw(); });
+draw();
+</script>
+
+<h2>5. Which one is turning?</h2>
+<figure id="s5"></figure>
+<div class="eq"><div>\[ A^{(H)}(t)\equiv\mathcal U^\dagger(t)\,A^{(S)}\,\mathcal U(t) \]</div><small>(2.84), p. 77</small></div>
+<p class="aloud">"Keep the state still, and turn the question the other way." U means "let the time t pass", and U† undoes it.</p>
+<p class="symbols">\(A\) is any question, written as a matrix. The small (S) and (H) stand for Schrödinger and Heisenberg. \(\equiv\) means “we define it like this”.</p>
+
+<h2>6. Where did Newton go?</h2>
+<figure id="s6"></figure>
+<div class="eq"><div>\[ m\frac{d^2}{dt^2}\avg{\vb x}=\frac{d\avg{\vb p}}{dt}=-\avg{\nabla V(\vb x)} \]</div><small>(2.110), p. 81</small></div>
+<p class="aloud">"Mass times the acceleration of the middle is the average force." Newton's law, for averages.</p>
+<p class="symbols">\(m\): mass. \(\vb x\): place. \(\vb p\): momentum. \(V\): the energy of height. \(\nabla\) is the slope, and a force pushes down the slope, hence the minus. \(\avg{\ }\): the average over the cloud.</p>
+
+<h2>7. Can it lie still at the bottom?</h2>
+<figure id="s7"></figure>
+<div class="eq"><div>\[ E_n=\left(n+\tfrac12\right)\hbar\omega\qquad(n=0,1,2,3,\dots) \]</div><small>(2.143), p. 86</small></div>
+<p class="aloud">"Half a step at the bottom, and then whole steps up."</p>
+<p class="symbols">\(n\) is the number of the step. \(\omega\) is how fast the spring swings, and \(\hbar\omega\) is the height of one step. Where does the ½ come from? It is the cheapest mix of motion and height, as the picture above showed.</p>
+<details class="ex"><summary>Why the steps are exactly equal, five lines</summary><ol class="derive">
+<li>\[ H=\hbar\omega\left(N+\tfrac12\right),\quad N=a^\dagger a \]<span>(2.127), p. 84. The energy of the spring, rewritten. N asks "which step are you on?"</span></li>
+<li>\[ aa^\dagger-a^\dagger a=1 \]<span>(2.124), p. 84. This is chapter 1's \(\comm xp=i\hbar\) in other clothes: the order matters, and the difference is exactly 1.</span></li>
+<li>\[ Na=a^\dagger aa=(aa^\dagger-1)a=a(N-1) \]<span>Use line 2 to swap the first two. So asking N after a gives one less.</span></li>
+<li>\[ N\,a\ket n=a(N-1)\ket n=(n-1)\,a\ket n \]<span>(2.133b), p. 85. So \(a\ket n\) is a state on step \(n-1\). Exactly one down.</span></li>
+<li>\[ \text{length}^2\text{ of }a\ket n=\bra na^\dagger a\ket n=n\ge0 \]<span>(2.140), p. 85. A length squared is never negative. So the stairs must end, and they end at \(n=0\).</span></li>
+</ol></details>
+
+<h2>8. A hand at every place</h2>
+<figure id="s8"></figure>
+<div class="eq"><div>\[ i\hbar\frac{\partial}{\partial t}\psi(\vb x',t)=-\left(\frac{\hbar^2}{2m}\right)\nabla'^2\psi(\vb x',t)+V(\vb x')\,\psi(\vb x',t) \]</div><small>(2.183), p. 92</small></div>
+<p class="aloud">"How each hand turns: how much the wave bends here, plus how high it is here."</p>
+<p class="symbols">\(\psi(\vb x',t)\) is the hand at place \(\vb x'\) at time \(t\). \(\nabla'^2\) compares a place with its neighbours: that is the bending. \(m\) is the mass, \(V\) the energy of height.</p>
+<h3>Your turn: find the energies that fit</h3>
+<figure id="shoot"><p class="readout" aria-live="polite"></p><figcaption>The curve starts from nothing on the left and follows the equation. Change the energy until it also fades to nothing on the right. How many such energies can you find?</figcaption></figure>
+<script>
+const box = K.find("#shoot"), say = box.querySelector(".readout");
+const { RED, SOFT, INK, LINE, stroke, words } = K.draw;
+const picture = K.svg(box, 640, 300, "A wave in a bowl for the chosen energy");
+const EDGE = 5, STEP = 0.002;
+const wave = energy => {
+  const run = { x: -EDGE, value: 1e-4, slope: 1e-4 * Math.sqrt(EDGE * EDGE - 2 * energy), points: [] };
+  while (run.x <= EDGE) {
+    run.points.push([run.x, run.value]);
+    run.slope += STEP * (run.x * run.x - 2 * energy) * run.value;
+    run.value += STEP * run.slope;
+    run.x += STEP;
+  }
+  const inside = Math.sqrt(2 * energy + 1), tallest = Math.max(...run.points.filter(([x]) => Math.abs(x) < inside).map(([, v]) => Math.abs(v)));
+  return run.points.map(([x, v]) => [x, v / tallest]);
+};
+const px = x => 320 + 58 * x, FLOOR = 285, UNIT = 62;
+const draw = energy => {
+  const base = FLOOR - UNIT * energy, fits = Math.abs(energy - 0.5 - Math.round(energy - 0.5)) < 0.001;
+  const curve = wave(energy).filter((_, i) => i % 20 === 0).map(([x, v], i) => `${i ? "L" : "M"}${px(x).toFixed(1)} ${Math.max(-400, Math.min(700, base - 48 * v)).toFixed(1)}`).join("");
+  const bowl = Array.from({ length: 101 }, (_, i) => { const x = -3 + i * 0.06; return `${i ? "L" : "M"}${px(x)} ${FLOOR - UNIT * x * x / 2}`; }).join("");
+  picture.innerHTML = Lang.svg(stroke(bowl, SOFT, 2) + stroke(`M40 ${base}H600`, LINE, 2, "5 5") + stroke(curve, fits ? RED : INK, fits ? 5 : 3) + words(44, base - 8, energy.toFixed(2), INK, 16, "start"));
+  say.innerHTML = Lang.both(fits ? `It fades on both sides. Energy ${energy.toFixed(2)} is allowed!` : "It runs away on the right. This energy does not fit.");
+};
+K.slider(box, { label: "Energy, in units of ħω", min: 0.1, max: 3.7, step: 0.05, value: 0.8, format: v => v.toFixed(2) }, draw);
+draw(0.8);
+</script>
+
+<h2>9. Which way did it go?</h2>
+<figure id="s9"></figure>
+<div class="eq"><div>\[ \braket{x_N,t_N}{x_1,t_1}\sim\sum_{\text{all paths}}\exp\left[\frac{iS(N,1)}{\hbar}\right] \]</div><small>(2.302), p. 116</small></div>
+<p class="aloud">"To get from here to there, add one hand for every path. S tells how far each hand has turned."</p>
+<p class="symbols">The left side is the hand for “from place \(x_1\) at time \(t_1\) to place \(x_N\) at time \(t_N\)”. \(\sum\) means add them all. \(\exp[iS/\hbar]\) is a hand of length 1, turned by the angle \(S/\hbar\). \(\sim\): equal up to a constant factor.</p>
+<h3>Your turn: make it a ball</h3>
+<figure id="paths"><p class="readout" aria-live="polite"></p><figcaption>Red paths have hands within a quarter turn of the middle one. Make the particle heavier, and watch which paths are left.</figcaption></figure>
+<script>
+const box = K.find("#paths"), say = box.querySelector(".readout");
+const { RED, LINE, INK, SOFT, stroke, words, dot } = K.draw;
+const picture = K.svg(box, 640, 290, "Many paths from A to B, and their hands added tip to tail");
+const COUNT = 2001, WIDEST = 95;
+const draw = mass => {
+  const angle = d => 0.12 * mass * d * d * Math.PI / 180, strip = Math.sqrt(90 / (0.12 * mass)), size = Math.sqrt(mass) * 800 / COUNT;
+  const path = d => Array.from({ length: 41 }, (_, i) => { const s = i / 40; return `${i ? "L" : "M"}${30 + 310 * s} ${225 - 400 * s * (1 - s) - d * Math.sin(Math.PI * s)}`; }).join("");
+  const offsets = Array.from({ length: 77 }, (_, i) => (i - 38) * 2.5);
+  const hands = Array.from({ length: COUNT }, (_, i) => (i / (COUNT - 1) - 0.5) * 2 * WIDEST);
+  const sums = hands.reduce((all, d) => { const [x, y] = all.at(-1); all.push([x + size * Math.cos(angle(d)), y - size * Math.sin(angle(d))]); return all; }, [[0, 0]]);
+  const [endX, endY] = sums.at(-1), at = ([x, y]) => `${(500 + x - endX / 2).toFixed(1)} ${(150 + y - endY / 2).toFixed(1)}`;
+  const middle = sums.filter((_, i) => i < COUNT && Math.abs(hands[i]) <= strip);
+  picture.innerHTML = Lang.svg(offsets.filter(d => Math.abs(d) > strip).map(d => stroke(path(d), LINE, 1)).join("") + offsets.filter(d => Math.abs(d) <= strip).map(d => stroke(path(d), RED, 2)).join("") + dot(30, 225, INK, 7) + dot(340, 225, INK, 7) + words(30, 254, "A") + words(340, 254, "B")
+    + stroke(sums.map((p, i) => (i ? "L" : "M") + at(p)).join(""), SOFT, 1.5) + stroke(middle.map((p, i) => (i ? "L" : "M") + at(p)).join(""), RED, 5) + words(500, 280, "all the hands, added"));
+  say.innerHTML = Lang.both(`The strip of paths that count is ${Math.round(100 * strip / WIDEST)}% of the full width.`);
+};
+K.slider(box, { label: "Mass", min: 1, max: 20, value: 1 }, draw);
+draw(1);
+</script>
+
+<h2>10. Two roads, one of them higher</h2>
+<figure id="s10"></figure>
+<div class="eq"><div>\[ \phi_{ABD}-\phi_{ACD}=-\frac{(m_n^2\,g\,l_1l_2\,\bar\lambda\,\sin\delta)}{\hbar^2} \]</div><small>(2.337), p. 124</small></div>
+<p class="aloud">"How far apart the two hands end up: it grows with the size of the loop and with its tilt δ."</p>
+<p class="symbols">\(\phi\) is how far the hand has turned on each road, ABD or ACD. \(m_n\): mass of the neutron. \(g\): gravity. \(l_1\) and \(l_2\): the two sides of the loop. \(\bar\lambda\): the wavelength of the neutron divided by \(2\pi\).</p>
+
+<h2>11. No force, no effect?</h2>
+<figure id="s11"></figure>
+<div class="eq"><div>\[ \left(\frac e{\hbar c}\right)\oint\vb A\cdot d\vb s=\left(\frac e{\hbar c}\right)\Phi_B \]</div><small>(2.390), p. 134<br>right-hand side</small></div>
+<p class="aloud">"The angle between the two hands is set by the magnetism shut inside the loop."</p>
+<p class="symbols">\(\oint\) means add up once around the whole loop, in small steps \(d\vb s\). \(\vb A\) is the swirl. \(\Phi_B\) is the total magnetic field through the loop. \(e\) is the size of the electron's charge. \(c\), the speed of light, is there because of the units the book uses.</p>
+
+<h2>The whole chapter in one picture</h2>
+<figure id="s12"></figure>
+
+<h2>Explain it back</h2>
+<p>Cover the right side of the last picture, and say each "so" yourself. Which one could you not explain?</p>
+<p class="where">More detail: <a href="#2-1">2.1</a> for scenes 1 to 4 (also neutrinos, and energy and time), <a href="#2-2">2.2</a> for 5 and 6, <a href="#2-3">2.3</a> for 7 (also states that swing like a pendulum), <a href="#2-4">2.4</a> for 8 (also how chance flows), <a href="#2-5">2.5</a> for more shapes than the bowl, <a href="#2-6">2.6</a> for 9, <a href="#2-7">2.7</a> for 10 and 11 (also gauge freedom and magnetic monopoles).</p>
+
+<script>
+const { RED, BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, noise, jitter, words, dot, stroke, box, fade, many, rad, pointer, meter, cross, ring, ray, sweep, gauge, barMagnet } = K.draw;
+
+// Shared pieces of this chapter
+const circle = (x, y, r, colour = LINE, width = 2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${colour}" stroke-width="${width}"/>`;
+const dial = (x, y, r, degrees, colour, width = 5) => circle(x, y, r) + ray(x, y, r, degrees, colour, width);
+const clock = (x, y, r, turns) => circle(x, y, r, INK, 3) + many(12, i => { const a = rad(i * 30); return stroke(`M${x + r * 0.84 * Math.cos(a)} ${y + r * 0.84 * Math.sin(a)}L${x + r * 0.94 * Math.cos(a)} ${y + r * 0.94 * Math.sin(a)}`, SOFT, 2); }) + ray(x, y, r * 0.75, 90 - 360 * turns, INK, 3);
+const trace = (count, point) => Array.from({ length: count }, (_, i) => `${i ? "L" : "M"}${point(i / (count - 1)).map(v => v.toFixed(1)).join(" ")}`).join("");
+const wedge = (x, y, r, from, to, colour) => { const [a, b] = [rad(from), rad(to)], large = Math.abs(to - from) % 360 > 180 ? 1 : 0; return `<path d="M${x} ${y}L${x + r * Math.cos(a)} ${y - r * Math.sin(a)}A${r} ${r} 0 ${large} ${to > from ? 0 : 1} ${x + r * Math.cos(b)} ${y - r * Math.sin(b)}Z" fill="${colour}" opacity=".3"/>`; };
+const share = (x, y, w, p, colour, yes, no, shown = true) => words(x, y - 8, shown ? `${yes} ${Math.round(100 * p)}%` : yes, INK, 16, "start") + words(x + w, y - 8, shown ? `${no} ${100 - Math.round(100 * p)}%` : no, INK, 16, "end") + (shown ? `<rect x="${x}" y="${y}" width="${w * p}" height="22" fill="${colour}"/>` : words(x + w / 2, y + 18, "?", RED, 20)) + `<rect x="${x}" y="${y}" width="${w}" height="22" fill="none" stroke="${INK}" stroke-width="2"/>`;
+const column = (x, base, h, colour, w = 34) => `<rect x="${x - w / 2}" y="${h >= 0 ? base - h : base}" width="${w}" height="${Math.abs(h)}" fill="${colour}" opacity=".8"/>`;
+const tag = (x, y, text, colour, size = 17, anchor = "middle") => words(x, y, text, colour, size, anchor);
+const axes = (x, y, size) => stroke(`M${x} ${y}H${x + size}M${x} ${y}V${y - size}`) + words(x + size + 6, y + 5, "up", RED, 15, "start") + words(x + 8, y - size + 6, "down", GOLD, 15, "start");
+const stateArrow = (x, y, size, degrees) => { const px = x + size * Math.cos(rad(degrees)), py = y - size * Math.sin(rad(degrees)); return stroke(`M${x} ${y}H${px}`, RED, 7) + stroke(`M${x} ${y}V${py}`, GOLD, 7) + stroke(`M${px} ${y}V${py}M${x} ${py}H${px}`, SOFT, 1.5, "3 4") + K.arrow(x, y, px, py, INK, 5); };
+const total = (x, y, w, size, degrees) => { const red = (size * Math.cos(rad(degrees))) ** 2, gold = (size * Math.sin(rad(degrees))) ** 2; return `<rect x="${x}" y="${y}" width="${w * red}" height="26" fill="${RED}"/><rect x="${x + w * red}" y="${y}" width="${w * gold}" height="26" fill="${GOLD}"/>` + stroke(`M${x + w} ${y - 8}V${y + 34}`, INK, 3); };
+
+// Between the poles of the big magnet: N above, S below, the field points down
+const bigMagnet = (x, w) => box(x - w / 2, 24, w, 32, INK, "var(--sky)") + words(x, 46, "N", RED, 18) + box(x - w / 2, 226, w, 32, INK, "var(--sky)") + words(x, 248, "S", BLUE, 18);
+const field = (x, w) => many(3, i => K.arrow(x - w / 2 + w * (i + 0.5) / 3, 66, x - w / 2 + w * (i + 0.5) / 3, 216, SOFT, 2));
+// A little magnet that has gone round by the given angle; right is right, front is towards the reader
+const goingRound = (x, y, size, turned, lift = 0) => { const dx = size * Math.cos(rad(turned)), dy = size * 0.34 * Math.sin(rad(turned)) - lift; return `<ellipse cx="${x}" cy="${y - lift}" rx="${size}" ry="${size * 0.34}" fill="none" stroke="${LINE}" stroke-width="2" stroke-dasharray="5 5"/>` + stroke(`M${x} ${y}L${x - dx} ${y - dy}`, "#0b4f8a", Math.min(13, size * 0.45)) + stroke(`M${x} ${y}L${x + dx} ${y + dy}`, "#c1121f", Math.min(13, size * 0.45)) + dot(x + dx, y + dy, RED, Math.min(9, size * 0.3)); };
+
+// Opening scene
+const bowlY = (x, base, depth) => base - depth * x * x;
+const bowl = (cx, base, half, depth) => stroke(trace(41, s => { const u = 2 * s - 1; return [cx + half * u, bowlY(u, base, depth)]; }), INK, 3);
+const packet = (x, shift) => { const size = Math.exp(-((x - 0.5) ** 2) / 0.045), a = 2 * Math.PI * 2.6 * x + shift; return [size * Math.cos(a), size * Math.sin(a)]; };
+const handRow = (n, x0, width, y, reach, at) => many(n, i => { const u = (i + 0.5) / n, x = x0 + width * u, [re, im] = at(u); return Math.hypot(re, im) < 0.05 ? dot(x, y, LINE, 2) : K.arrow(x, y, x + reach * re, y - reach * im, BLUE, 3); });
+const cloudBars = (n, x0, width, base, tall, at) => many(n, i => { const u = (i + 0.5) / n, h = tall * at(u), w = width / n; return `<rect x="${x0 + i * w + w * 0.08}" y="${base - h}" width="${w * 0.84}" height="${h}" fill="${RED}" opacity=".6"/>`; });
+const inField = (x, degrees, title, colour) => bigMagnet(x, 130) + field(x, 130) + barMagnet(x, 141, degrees, 84) + words(x, 16, title, colour, 16);
+K.story("#s0", { label: "The arrows and hands of chapter 1, energy, and a clock", steps: [
+  { say: "From chapter 1: a silver atom is a tiny magnet, and its state is an arrow. The square of each shadow is a chance.", secs: 4, draw: t => { const a = 25 + 25 * ease(t); return circle(110, 140, 70) + barMagnet(110, 140, 90 - 2 * a, 96) + words(110, 240, "one silver atom") + axes(250, 220, 160) + stateArrow(250, 220, 145, a) + share(460, 120, 165, Math.cos(rad(a)) ** 2, RED, "up", "down"); } },
+  { say: "Each part of the arrow can also turn, like the hand of a clock. Hands together mean “right”. A quarter turn apart means “front”.", secs: 5, draw: t => { const a = 90 * ease(part(t, 0.25, 0.85)); return tag(110, 40, "up part", RED) + dial(110, 140, 70, 0, RED) + tag(290, 40, "down part", GOLD) + wedge(290, 140, 70, 0, a, GOLD) + dial(290, 140, 70, a, GOLD) + words(510, 40, "where the magnet points") + goingRound(510, 140, 80, a) + tag(510, 240, a < 5 ? "right" : a > 85 ? "front" : "…", INK, 20); } },
+  { say: "For “where is it?” there is <strong>one hand at every place</strong>. Where the hands are long, the particle is likely to be.", secs: 4, draw: t => handRow(25, 50, 540, 90, 36, x => packet(x, 0)) + fade(part(t, 0.4, 0.7), cloudBars(31, 50, 540, 235, 80, x => Math.hypot(...packet(x, 0)) ** 2) + words(480, 200, "chance", RED)) + stroke("M50 235H590") + words(320, 262, "place") },
+  { say: "Now a new thing: <strong>energy</strong>. High up, a ball has it as height. Rolling down, that turns into motion. The total stays the same.", secs: 8, draw: t => { const u = Math.cos(4 * Math.PI * t), high = u * u; return bowl(190, 230, 150, 150) + dot(190 + 135 * u, bowlY(0.9 * u, 218, 150), INK, 12) + words(480, 40, "energy") + column(440, 230, 150 * high, RED, 50) + column(530, 230, 150 * (1 - high), BLUE, 50) + stroke("M400 230H570") + tag(440, 254, "height", RED, 16) + tag(530, 254, "motion", BLUE, 16); } },
+  { say: "A magnet has energy too. Hold N against N and it pushes back: <strong>high energy</strong>. Turned over, it is comfortable: <strong>low energy</strong>.", secs: 4, draw: t => inField(150, 90, "points up", RED) + words(260, 136, "field", SOFT) + K.arrow(260, 146, 260, 180, SOFT, 2) + fade(part(t, 0.35, 0.6), inField(370, 270, "points down", GOLD)) + words(545, 40, "energy") + column(510, 230, 150 * ease(part(t, 0, 0.3)), RED, 40) + column(580, 230, 50 * ease(part(t, 0.4, 0.7)), GOLD, 40) + stroke("M480 230H610") },
+  { say: "Chapter 1 never had a clock. If nobody measures, <strong>what does the arrow do while time passes?</strong>", secs: 4, draw: t => clock(140, 140, 85, 1.5 * t) + axes(330, 230, 180) + stateArrow(330, 230, 160, 35) + fade(ease(part(t, 0.3, 0.7)), words(560, 160, "?", RED, 80)) },
+] });
+
+// Scene 1: only turning keeps 100%
+const trial = (x, y, size, scale, degrees) => axes(x, y, size) + stroke(trace(21, s => [x + size * 0.8 * Math.cos(s * Math.PI / 2), y - size * 0.8 * Math.sin(s * Math.PI / 2)]), LINE, 2, "4 5") + stateArrow(x, y, size * 0.8 * scale, degrees);
+const wave = t => 0.5 - 0.5 * Math.cos(2 * Math.PI * t);
+const atomsAfter = (x, shares, title, t) => words(x, 26, title, INK, 17) + many(10, i => { const col = i % 5, row = Math.floor(i / 5); return dot(x - 48 + col * 24, 52 + row * 22, BLUE, 7); }) + K.arrow(x, 98, x, 128, SOFT, 4)
+  + many(Math.floor(shares * ease(t) + 0.001), i => { const col = i % 5, row = Math.floor(i / 5); return pointer(x - 48 + col * 24, 156 + row * 32, i % 2 ? -90 : 90); });
+const whyTurn = t => atomsAfter(110, 5, "shrink", part(t, 0, 0.22)) + fade(part(t, 0.24, 0.28), words(110, 262, "10 in, 5 out", INK, 17) + cross(42, 136, 136, 92))
+  + (t > 0.32 ? atomsAfter(320, 14, "grow", part(t, 0.32, 0.54)) : "") + fade(part(t, 0.56, 0.6), words(320, 262, "10 in, 14 out", INK, 17) + cross(252, 136, 136, 104))
+  + (t > 0.66 ? atomsAfter(530, 10, "turn", part(t, 0.66, 0.86)) : "") + fade(part(t, 0.9, 0.96), words(530, 262, "10 in, 10 out", INK, 17) + ring(530, 172, 70));
+K.story("#s1", { label: "Shrinking, growing and turning, tested against the 100 percent rule", steps: [
+  { say: "Here is an arrow, and the clock starts. What kinds of change can we imagine?", secs: 3, draw: t => clock(110, 140, 75, t) + trial(280, 230, 190, 1, 35) },
+  { say: "Guess: it could shrink, grow, or turn. Which of these can really happen?", secs: 4, draw: t => [["shrink", 1 - 0.4 * wave(t), 40], ["grow", 1 + 0.25 * wave(t), 40], ["turn", 1, 40 + 35 * Math.sin(2 * Math.PI * t)]].map(([name, scale, a], i) => trial(40 + i * 210, 210, 130, scale, a) + words(100 + i * 210, 256, name, INK, 19)).join("") },
+  { say: "Say the length drops to 0.7. The chances add up to 0.7² = <strong>49%</strong>. At 1.2 they make <strong>144%</strong>. But every atom is up or down: always 100%.", secs: 4, draw: t => { const p = ease(part(t, 0.1, 0.7)), low = 1 - 0.3 * p, high = 1 + 0.2 * p; return trial(50, 160, 130, low, 40) + total(50, 205, 170, low, 40) + words(220, 192, "100%", SOFT, 14) + words(135, 262, `${low.toFixed(1)}² = ${Math.round(100 * low * low)}%`, INK, 20) + trial(350, 160, 130, high, 40) + total(350, 205, 170, high, 40) + words(520, 192, "100%", SOFT, 14) + words(435, 262, `${high.toFixed(1)}² = ${Math.round(100 * high * high)}%`, INK, 20); } },
+  { why: [["What must be true at every moment?", "Each atom comes out as up or down. Nothing else can happen, so the chances add up to 100%."], ["What if the arrow became shorter?", "10 atoms go in and only 5 come out. Atoms would vanish."], ["And longer?", "10 go in and 14 come out. Atoms would appear from nowhere."], ["Does this hold even while nobody measures?", "We could measure at any moment, and each time the total must be 100%. So the length has to be right at all times."], ["So", "Time may not change the length. The only thing left is to turn the arrow."]],
+    whyPicture: { height: 290, secs: 10, draw: whyTurn },
+    say: "So time can do only one thing: <strong>turn the arrow</strong>. Its length stays 1.", secs: 5, draw: t => { const a = 45 + 40 * Math.sin(2 * Math.PI * t); return trial(80, 230, 190, 1, a) + total(380, 120, 190, 1, a) + words(570, 184, "100%", INK, 20); } },
+  { say: "The two hands may turn as well. Their lengths stay the same, so the chances stay the same too.", secs: 5, draw: t => tag(110, 40, "up part", RED) + dial(110, 140, 70, -200 * t, RED) + tag(290, 40, "down part", GOLD) + dial(290, 140, 70, 260 * t, GOLD) + share(410, 130, 210, 0.5, RED, "up", "down") },
+] });
+
+// Scene 2: pushes at a right angle, and energy
+const pushed = (degrees, r = 95) => [200 + r * Math.cos(rad(degrees)), 145 - r * Math.sin(rad(degrees))];
+const light = (y, colour, waves, turns, t) => stroke(trace(161, s => [150 + 230 * s, y - 26 * Math.sin(2 * Math.PI * (waves * s - turns * t))]), colour, 4) + dial(450, y, 40, -360 * turns * t, colour, 4);
+const speeds = [1, 2, 3];
+const whyEnergy = t => tag(105, 28, "push along the hand", GOLD, 16) + circle(105, 130, 60) + K.arrow(105, 130, 105 + 60 + 28 * ease(part(t, 0.02, 0.16)), 130, INK, 5) + K.arrow(105 + 60, 118, 105 + 60 + 34, 118, GOLD, 5) + fade(part(t, 0.2, 0.25), words(105, 226, "too long", INK, 17) + cross(60, 92, 90, 76))
+  + (t > 0.28 ? tag(320, 28, "push sideways", GOLD, 16) + dial(320, 130, 60, -300 * ease(part(t, 0.3, 0.52)), INK) + (() => { const a = -300 * ease(part(t, 0.3, 0.52)), x = 320 + 60 * Math.cos(rad(a)), y = 130 - 60 * Math.sin(rad(a)); return ray(x, y, 34, a - 90, GOLD, 5); })() + fade(part(t, 0.5, 0.55), words(320, 226, "only turns", INK, 17)) : "")
+  + (t > 0.58 ? tag(535, 28, "measured with light", INK, 16) + [[90, RED, 2], [170, BLUE, 3]].map(([y, colour, size]) => `<rect x="440" y="${y - 12}" width="${size * 32}" height="24" fill="${colour}"/>` + dial(588, y, 32, -405 * size * part(t, 0.6, 0.86), colour, 4)).join("") + words(475, 238, "energy", INK, 16) + words(588, 238, "speed", INK, 16) : "") + fade(part(t, 0.9, 0.96), ring(588, 170, 42));
+K.story("#s2", { label: "Small sideways pushes turn a hand, and energy sets their size", steps: [
+  { say: "Take one hand. In every instant, time gives it a tiny push. Push along the hand, and it gets longer. Not allowed.", secs: 3, draw: t => circle(200, 145, 95) + K.arrow(200, 145, 295 + 40 * ease(t), 145, INK, 6) + K.arrow(295, 125, 340, 125, GOLD, 6) + tag(320, 105, "push", GOLD) + words(480, 110, "length²", INK, 17) + words(480, 150, `${Math.round((1 + 40 * ease(t) / 95) ** 2 * 100)}%`, RED, 34) },
+  { say: "Push at a right angle, and it only turns. Remember chapter 1: a quarter turn is <em>i</em>. Clockwise is −<em>i</em>.", secs: 6, draw: t => { const now = Math.min(23, Math.floor(t * 24)), a = -15 * now; return circle(200, 145, 95) + many(now + 1, i => { const [x, y] = pushed(-15 * i); return fade(i === now ? 1 : 0.35, ray(x, y, 34, -15 * i - 90, GOLD, i === now ? 6 : 3)); }) + ray(200, 145, 95, a, INK, 6) + tag(450, 80, "push = −i × hand", GOLD, 22) + words(450, 150, "length²", INK, 17) + words(450, 190, "100%", INK, 34); } },
+  { say: "Guess: with bigger pushes it turns faster. So what decides the size of the push?", secs: 4, draw: t => [[150, 14, 90], [340, 40, 260]].map(([x, push, angle]) => { const a = -angle * t; return dial(x, 140, 75, a, INK) + ray(x + 75 * Math.cos(rad(a)), 140 - 75 * Math.sin(rad(a)), push, a - 90, GOLD, 5); }).join("") + words(540, 165, "?", RED, 80) },
+  { say: "Light gives the hint. A grain of blue light has about 1.5 times the energy of a red one, and it vibrates 1.5 times as fast.", secs: 6, draw: t => [[85, RED, 2, "red light"], [195, BLUE, 3, "blue light"]].map(([y, colour, size, name]) => tag(74, y + 6, name, colour, 17) + light(y, colour, size, size * 1.125, t) + `<rect x="520" y="${y - 13}" width="${size * 32}" height="26" fill="${colour}"/>`).join("") + words(450, 268, "speed", INK, 16) + words(568, 268, "energy", INK, 16) },
+  { why: [["Why sideways?", "A push along the hand changes its length, and scene 1 forbids that. A push at a right angle only turns it."], ["Why should energy set the size?", "For light it was measured: energy = ħ × turning speed. ħ is the number that converts one into the other."], ["Light is not a silver atom. Is this proved?", "No. The book carries the idea over from light and from classical mechanics. We accept it because its predictions fit the experiments, starting with scene 4."], ["So", "Push = −i × (energy ÷ ħ) × the hand. More energy, faster turning."]],
+    whyPicture: { height: 245, secs: 11, draw: whyEnergy },
+    say: "So <strong>energy is the turning speed.</strong> Twice the energy, twice as fast.", secs: 6, draw: t => speeds.map((energy, i) => dial(130 + i * 190, 105, 65, -420 * energy * t, INK) + `<rect x="${130 + i * 190 - 24 * energy}" y="205" width="${48 * energy}" height="24" fill="${RED}"/>` + words(130 + i * 190, 256, `energy ${energy}`, INK, 17)).join("") },
+] });
+
+// Scene 3: one energy, two energies
+const oneEnergy = t => bigMagnet(110, 130) + field(110, 130) + barMagnet(110, 141, 90, 84) + dial(290, 141, 70, -680 * t, RED) + tag(290, 48, "up part", RED);
+const threeBars = shown => share(410, 60, 215, 1, RED, "up", "down", shown) + share(410, 135, 215, 0.5, BLUE, "right", "left", shown) + share(410, 210, 215, 0.5, "var(--green)", "front", "back", shown);
+const whyStill = t => { const a = -640 * t; return words(120, 28, "if the turning showed", INK, 16) + dial(120, 115, 60, a, RED) + share(30, 215, 180, (1 + Math.cos(rad(a))) / 2, BLUE, "right", "left") + fade(part(t, 0.42, 0.5), cross(38, 206, 164, 40))
+  + (t > 0.5 ? words(450, 28, "what really happens", INK, 16) + dial(330, 115, 60, a, RED) + K.arrow(405, 115, 450, 115, SOFT, 4) + `<rect x="475" y="60" width="110" height="110" fill="${RED}" opacity=".45"/>` + stroke("M475 170H585", RED, 6) + words(530, 122, "length²", INK, 18) + share(380, 215, 180, 0.5, BLUE, "right", "left") + fade(part(t, 0.88, 0.96), ring(530, 115, 74)) : ""); };
+const pairOfHands = (y, high, low, t, name) => { const a = -140 * high * t, b = -140 * low * t; return dial(170, y, 50, a, RED) + dial(310, y, 50, b, GOLD) + wedge(490, y, 50, b, a, BLUE) + dial(490, y, 50, a, RED) + ray(490, y, 50, b, GOLD, 5) + words(20, y + 6, name, INK, 16, "start"); };
+K.story("#s3", { label: "One hand turns and nothing changes, two hands at different speeds open an angle", steps: [
+  { say: "Put an “up” magnet between the big ones. It has one single energy, so there is one hand, turning at one speed.", secs: 5, draw: t => oneEnergy(t) },
+  { say: "Guess: the hand keeps turning. Which of these chances will change?", secs: 5, draw: t => oneEnergy(t) + threeBars(false) },
+  { why: [["The hand clearly turns. Why do we see nothing?", "A chance is a length squared. Turning does not change a length."], ["And for “right”? There we combine two parts.", "This state has only an up part. The down part is zero, so there is no second hand to compare with. The chance stays 50%."], ["Is the turning real, then?", "On its own it can never be seen. It counts only against another hand, as the next step shows."], ["So", "A state with one single energy looks frozen, whatever we measure. It is called a stationary state."]],
+    whyPicture: { height: 260, secs: 10, draw: whyStill },
+    say: "<strong>None of them.</strong> With one single energy, everything we can measure stands still.", secs: 5, draw: t => oneEnergy(t) + threeBars(true) },
+  { say: "Now mix a high and a low energy. The hands turn at different speeds, so <strong>the angle between them opens</strong>. That can be seen.", secs: 5, draw: t => tag(170, 50, "high energy", RED) + tag(310, 50, "low energy", GOLD) + tag(490, 50, "put together", BLUE) + pairOfHands(140, 2, 1, t, "") },
+  { say: "Give both the same extra energy: both turn faster, but the angle is unchanged. <strong>Only the difference counts.</strong>", secs: 6, draw: t => pairOfHands(75, 2, 1, t, "before") + pairOfHands(205, 4, 3, t, "with extra") + fade(part(t, 0.8, 1), words(590, 146, "same", BLUE, 19)) },
+] });
+
+// Scene 4: precession
+const twoHands = (x, y, r, turned) => wedge(x, y, r, -2 * turned, -2 * turned + turned % 360, BLUE) + dial(x, y, r, -2 * turned, RED) + ray(x, y, r, -turned, GOLD, 5);
+const DIRECTIONS = ["right", "front", "left", "back"];
+const between = (x, turned) => bigMagnet(x, 210) + field(x, 210) + goingRound(x, 141, 85, turned);
+const swing = (x, y, degrees) => bigMagnet(x, 150) + barMagnet(x, y, degrees, 90);
+const topShape = (x, y, lean, turned) => { const dx = lean * Math.cos(rad(turned)), dy = lean * 0.3 * Math.sin(rad(turned)); return `<ellipse cx="${x}" cy="${y - 120}" rx="${lean}" ry="${lean * 0.3}" fill="none" stroke="${LINE}" stroke-width="2" stroke-dasharray="5 5"/>` + stroke(`M${x} ${y}L${x + dx} ${y - 120 + dy}`, INK, 6) + `<g transform="translate(${x + dx * 0.5} ${y - 60 + dy * 0.5}) rotate(${Math.atan2(dx, 120) * 180 / Math.PI})"><path d="M-46 -12H46L0 50Z" fill="${GOLD}"/></g>`; };
+const whyRound = t => { const fall = 90 * ease(part(t, 0.03, 0.25)), turned = 450 * part(t, 0.45, 0.88); return words(140, 14, "if it swung like a compass", INK, 15) + swing(90, 141, -fall) + column(215, 230, 60 * (1 - Math.sin(rad(fall))), RED, 26) + column(255, 230, 60 * (1 + Math.sin(rad(fall))), GOLD, 26) + stroke("M195 230H275") + words(212, 250, "up", RED, 14) + words(258, 250, "down", GOLD, 14) + fade(part(t, 0.28, 0.34), cross(195, 104, 80, 130))
+  + (t > 0.4 ? words(470, 14, "what really happens", INK, 15) + twoHands(360, 141, 52, turned) + column(445, 230, 60, RED, 26) + column(485, 230, 60, GOLD, 26) + stroke("M425 230H505") + words(442, 250, "up", RED, 14) + words(488, 250, "down", GOLD, 14) + goingRound(575, 141, 52, turned) + fade(part(t, 0.9, 0.97), ring(575, 141, 60)) : "") ; };
+K.story("#s4", { label: "A sideways magnet in a field goes round instead of falling", steps: [
+  { say: "Start with a sideways magnet, “right”. That is up and down in equal parts: <strong>two energies</strong>.", secs: 3, draw: t => between(160, 0) + fade(part(t, 0.3, 0.7), tag(400, 50, "high energy", RED) + dial(400, 140, 60, 0, RED) + tag(560, 50, "low energy", GOLD) + dial(560, 140, 60, 0, GOLD)) },
+  { say: "Guess: a compass needle would swing round until it points along the field. What will this little magnet do?", secs: 3, draw: t => between(160, 0) + fade(ease(t), stroke("M255 150Q262 200 200 210", SOFT, 3, "6 6") + words(430, 170, "?", RED, 90)) },
+  { why: [["Why does it not swing down to the S pole?", "Then the up part would have to become shorter. But each hand only turns and keeps its length, so up and down stay 50% each."], ["Why does it go round?", "The high energy hand turns ahead of the low one. In chapter 1, that angle was the direction: 0 is right, a quarter turn is front, half a turn is left."], ["But a real compass does settle.", "A compass rubs against its pin and the air and loses energy. Here nothing takes energy away."], ["So", "It goes round and round, at the speed of the energy difference. This is called spin precession."]],
+    whyPicture: { height: 275, secs: 12, draw: whyRound },
+    say: "It <strong>goes round</strong>: right, front, left, back. It never falls. Up and down stay 50% each.", secs: 9, draw: t => { const turned = 810 * t, near = Math.round(turned / 90) % 4; return between(140, turned) + twoHands(340, 140, 60, turned) + tag(340, 240, DIRECTIONS[near], BLUE, 20) + share(430, 95, 195, 0.5, RED, "up", "down") + share(430, 180, 195, (1 + Math.cos(rad(turned))) / 2, BLUE, "right", "left"); } },
+  { say: "You know this motion. A leaning top does not fall over while it spins. It goes round.", secs: 6, draw: t => stroke("M200 240H440", INK, 3) + topShape(320, 238, 62, 720 * t) },
+  { say: "It happens in a hospital. In a common MRI scanner, tiny magnets in the water of your body go round 64 million times a second, and the machine listens.", secs: 7, draw: t => circle(170, 140, 118, INK, 3) + circle(170, 140, 78, INK, 3) + many(6, i => goingRound(125 + (i % 3) * 45, 120 + Math.floor(i / 3) * 42, 15, 1120 * t)) + words(170, 14, "MRI scanner", INK, 16) + stroke(trace(201, s => [330 + 280 * s, 140 - 50 * Math.sin(2 * Math.PI * (5 * s - 3 * t))]), BLUE, 3) + words(470, 226, "the signal it hears", BLUE, 17) },
+] });
+
+// Scene 5: two pictures
+const turnedAxes = (x, y, size, tilt, arrow) => { const reach = size * Math.cos(rad(arrow - tilt)); return ray(x, y, size + 14, tilt, RED, 2) + ray(x, y, size + 14, tilt + 90, GOLD, 2) + stroke(`M${x} ${y}L${x + reach * Math.cos(rad(tilt))} ${y - reach * Math.sin(rad(tilt))}`, RED, 8) + stroke(`M${x + size * Math.cos(rad(arrow))} ${y - size * Math.sin(rad(arrow))}L${x + reach * Math.cos(rad(tilt))} ${y - reach * Math.sin(rad(tilt))}`, SOFT, 1.5, "3 4") + ray(x, y, size, arrow, INK, 6); };
+const viewA = (x, t) => turnedAxes(x, 132, 98, 0, 15 + 55 * t), viewB = (x, t) => turnedAxes(x, 132, 98, -55 * t, 15);
+const chanceUp = t => Math.cos(rad(15 + 55 * t)) ** 2;
+const upBar = (x, p) => words(x - 8, 262, "up", RED, 16, "end") + `<rect x="${x}" y="246" width="${150 * p}" height="20" fill="${RED}"/><rect x="${x}" y="246" width="150" height="20" fill="none" stroke="${INK}" stroke-width="2"/>` + words(x + 158, 262, `${Math.round(100 * p)}%`, INK, 16, "start");
+const train = (x, y) => box(x, y, 110, 46, INK, "var(--sky)") + many(3, i => `<rect x="${x + 12 + i * 32}" y="${y + 9}" width="22" height="16" fill="${BLUE}"/>`) + dot(x + 26, y + 50, INK, 7) + dot(x + 84, y + 50, INK, 7);
+const tree = (x, y) => stroke(`M${x} ${y}V${y - 34}`, GOLD, 7) + dot(x, y - 48, SOFT, 21);
+const whySame = t => { const p = ease(part(t, 0.05, 0.42)); return words(135, 24, "the arrow turns", INK, 16) + wedge(75, 150, 60, 0, 15 + 55 * p, BLUE) + turnedAxes(75, 150, 100, 0, 15 + 55 * p) + words(365, 24, "the axes turn", INK, 16) + wedge(320, 150, 60, -55 * p, 15, BLUE) + turnedAxes(320, 150, 100, -55 * p, 15)
+  + fade(part(t, 0.5, 0.58), tag(545, 92, "same angle", BLUE, 17) + wedge(522, 156, 50, 0, 70, BLUE)) + fade(part(t, 0.68, 0.76), tag(545, 188, "same shadow", RED, 17) + stroke("M528 206H562", RED, 8)) + fade(part(t, 0.88, 0.96), ring(545, 145, 88)); };
+K.story("#s5", { label: "Turning the state or turning the axes the other way gives the same shadow", steps: [
+  { say: "From a train window, the trees run backwards. From the ground, the train runs forwards. <strong>Same journey, two ways to tell it.</strong>", secs: 5, draw: t => words(160, 40, "seen from the ground", INK, 16) + stroke("M20 200H300") + tree(240, 200) + train(30 + 70 * t, 143) + words(480, 40, "seen from the train", INK, 16) + stroke("M340 200H620") + tree(560 - 70 * t, 200) + train(350, 143) },
+  { say: "So far the <strong>state</strong> turned, and the axes of the question stood still. The chance of “up” changes.", secs: 4, draw: t => viewA(200, ease(t)) + upBar(180, chanceUp(ease(t))) },
+  { say: "Guess: now hold the state still, and turn the <strong>axes</strong> the other way. How will the chance change?", secs: 4, draw: t => viewA(60, 1) + upBar(60, chanceUp(1)) + viewB(380, ease(t)) + words(560, 160, "?", RED, 80) },
+  { why: [["What decides a chance?", "Only the length of the shadow."], ["What decides the shadow?", "Only the angle between the arrow and the axis."], ["Does it matter which of the two moved?", "No. Turn one forwards or the other backwards, and the angle is the same."], ["So", "No experiment can tell the two stories apart. We may use whichever is easier."]],
+    whyPicture: { height: 250, secs: 9, draw: whySame },
+    say: "<strong>Exactly the same.</strong> The first story is called the Schrödinger picture, the second the Heisenberg picture.", secs: 5, draw: t => { const p = ease(t); return viewA(60, p) + upBar(60, chanceUp(p)) + viewB(380, p) + upBar(380, chanceUp(p)) + words(300, 150, "=", RED, 50); } },
+  { say: "Why bother? In the second story, “where?” itself moves with time: x(t). That is how school physics talks.", secs: 4, draw: t => stroke("M120 230H520M120 230V40") + words(320, 260, "time") + words(108, 50, "place", INK, 16, "end") + stroke(`M120 200L${120 + 360 * t} ${200 - 130 * t}`, RED, 4) + dot(120 + 360 * t, 200 - 130 * t, RED, 9) + words(400, 80, "x(t)", RED, 26, "end") },
+] });
+
+// Scene 6: Ehrenfest
+const fallY = t => 60 + 150 * t * t;
+const spread = t => 14 * Math.sqrt(1 + (1.7 * t) ** 2);
+const mist = `<defs><radialGradient id="mist">${many(11, i => `<stop offset="${i * 10}%" stop-color="${RED}" stop-opacity="${Math.exp(-((i * 0.26) ** 2) / 2).toFixed(3)}"/>`)}<stop offset="100%" stop-color="${RED}" stop-opacity="0"/></radialGradient></defs>`;
+const cloud = (x, centre, width, flat = 0) => `${mist}<ellipse cx="${x}" cy="${centre}" rx="${2.6 * width}" ry="${flat || 2.6 * width}" fill="url(#mist)" opacity="${Math.max(0.35, 14 / width).toFixed(2)}"/>`;
+const ground = stroke("M60 268H580", INK, 3);
+const whyNewton = t => { const p = ease(part(t, 0.38, 0.72)); return words(120, 26, "if the cloud floated", INK, 16) + dot(75, 70 + 140 * ease(part(t, 0.03, 0.22)) ** 2, INK, 12) + `${cloud(165, 80, 14)}` + fade(part(t, 0.26, 0.32), cross(115, 45, 100, 72))
+  + (t > 0.36 ? words(430, 26, "what really happens", INK, 16) + dot(330, 70 + 140 * p, INK, 12) + K.arrow(330, 90 + 140 * p, 330, 126 + 140 * p, GOLD, 6) + cloud(440, 70 + 140 * p, 14 + 6 * p) + [-28, 0, 28].map(dx => K.arrow(440 + dx, 90 + 140 * p, 440 + dx, 126 + 140 * p, GOLD, 5)).join("") + tag(500, 116 + 140 * p, "same pull", GOLD, 16, "start") + stroke(`M345 ${70 + 140 * p}H440`, INK, 2, "5 5") : "") + fade(part(t, 0.88, 0.96), ring(440, 210, 30)); };
+K.story("#s6", { label: "A ball and a quantum cloud fall side by side", steps: [
+  { say: "Drop a ball. Newton tells us where it is at each moment: <strong>one place</strong>.", secs: 4, draw: t => ground + stroke(`M170 60V${fallY(t)}`, SOFT, 2, "4 5") + dot(170, fallY(t), INK, 13) },
+  { say: "A quantum particle is a <strong>cloud of chances</strong> instead. Guess: let go of it. What will its middle do?", secs: 2, draw: t => ground + dot(170, 60, INK, 13) + cloud(400, 60, 14) + fade(ease(t), words(520, 160, "?", RED, 80)) },
+  { why: [["What does a force do in the quantum equation?", "In scene 5's second story, momentum changes at the rate of the force, and place changes at the rate of momentum ÷ mass."], ["Those are Newton's two rules. Is it only a likeness?", "Take the average over the cloud, and Newton's law is there. Even ħ has dropped out."], ["Is it exact?", "Yes, for the average force over the cloud. If the force differs a lot across the cloud, that is not the force at its middle. Near the ground gravity is the same everywhere, so the middle falls just like the ball."], ["So", "Newton is not wrong. He describes the middle of the cloud."]],
+    whyPicture: { height: 285, secs: 9, draw: whyNewton },
+    say: "<strong>It falls exactly like the ball.</strong> Meanwhile the cloud slowly spreads out.", secs: 5, draw: t => ground + dot(170, fallY(t), INK, 13) + cloud(400, fallY(t), spread(t)) + stroke(`M184 ${fallY(t)}H400`, INK, 2, "5 5") + words(290, fallY(t) - 10, "same height", INK, 16) },
+  { say: "Then why do balls not blur? <strong>They are heavy.</strong> Let both start as narrow as one atom.", secs: 5, draw: t => tag(92, 76, "electron", INK, 17) + cloud(350, 70, 14 * Math.sqrt(1 + (4 * t) ** 2), 34) + words(350, 126, "twice as wide after 0.0000000000000003 seconds", INK, 16) + tag(92, 196, "1 gram ball", INK, 17) + cloud(350, 190, 14, 34) + words(350, 248, "twice as wide after 10,000 years", INK, 16) },
+] });
+
+// Scene 7: the oscillator. Energies in units of ħω, widths in units of the lowest state's width
+const spring = (from, to, y) => stroke(trace(25, s => [blend(from, to, s), y + (s < 0.08 || s > 0.92 ? 0 : 14 * (Math.round(s * 24) % 2 ? 1 : -1))]), SOFT, 3);
+const inBowl = (width, tall = 90) => stroke(trace(81, s => { const x = -140 + 280 * s; return [190 + x, 232 - tall / width * Math.exp(-(x * x) / (2 * (34 * width) ** 2))]; }), RED, 4) + `<path d="${trace(81, s => { const x = -140 + 280 * s; return [190 + x, 232 - tall / width * Math.exp(-(x * x) / (2 * (34 * width) ** 2))]; })}Z" fill="${RED}" opacity=".25"/>`;
+const energyStack = (width, x = 440, w = 60) => { const h = 150, high = width * width / 4, motion = 1 / (4 * width * width); return column(x, 236, h * high, RED, w) + column(x, 236 - h * high, h * motion, BLUE, w) + stroke(`M${x - 50} 236H${x + 50}`) + stroke(`M${x - 50} ${236 - h / 2}H${x + 50}`, INK, 2, "5 5") + words(x + 56, 241, "0", INK, 17, "start") + words(x + 56, 241 - h / 2, "½ ħω", INK, 17, "start"); };
+const squeeze = t => t < 0.45 ? blend(1, 0.52, Math.sin(Math.PI * t / 0.45)) : t < 0.5 ? 1 : blend(1, 1.85, Math.sin(Math.PI * (t - 0.5) / 0.5));
+const energyCurve = w => 0.25 * (w * w + 1 / (w * w));
+const curveAt = w => [90 + 200 * w, 220 - 150 * energyCurve(w)];
+const whyHalf = t => { const p = ease(part(t, 0.05, 0.6)), end = blend(0.47, 2.0, p); return stroke("M90 220H530M90 220V20") + words(310, 250, "how wide the cloud is", INK, 16) + words(78, 32, "energy", INK, 16, "end") + stroke(trace(80, s => curveAt(blend(0.47, end, s))), INK, 5)
+  + fade(part(t, 0.12, 0.2), tag(200, 34, "motion", BLUE, 17, "start")) + fade(part(t, 0.55, 0.62), tag(505, 46, "height", RED, 17, "start")) + fade(part(t, 0.66, 0.72), dot(100, 220, INK, 9) + words(128, 206, "at rest", INK, 16, "start") + cross(80, 200, 40, 40)) + fade(part(t, 0.8, 0.86), stroke("M90 145H530", INK, 2, "5 5") + words(540, 151, "½ ħω", INK, 18, "start")) + fade(part(t, 0.88, 0.96), ring(...curveAt(1), 24)); };
+const LEVEL = 46, levelY = n => 252 - LEVEL * (n + 0.5), levelHalf = n => 40 * Math.sqrt(2 * n + 1);
+const stairs = shown => stroke(trace(61, s => { const x = 3.1 * (2 * s - 1); return [220 + 40 * x, 252 - LEVEL * x * x / 2]; }), INK, 2) + many(shown, n => stroke(`M${220 - levelHalf(n)} ${levelY(n)}H${220 + levelHalf(n)}`, RED, 5) + words(360, levelY(n) + 6, ["½ ħω", "1½ ħω", "2½ ħω", "3½ ħω"][n], INK, 17, "start"));
+const steps = (x0, start, title, t) => { const values = Array.from({ length: Math.floor(start) + 2 }, (_, i) => start - i).filter(v => start % 1 !== 0 || v >= 0); return words(x0 + 105, 26, title, INK, 17) + stroke(`M${x0} 190H${x0 + 230}`) + values.map((v, i) => { const shown = part(t, i * 0.24, i * 0.24 + 0.14), x = x0 + 28 + i * 58; return fade(shown, column(x, 190, 48 * v, v < 0 ? SOFT : RED, 34) + words(x, v < 0 ? 180 : 212, (v % 1 ? v.toFixed(1) : String(v)).replace("-", "−"), INK, 17) + (i ? K.arrow(x - 44, 226, x - 14, 226, SOFT, 3) : "")); }).join(""); };
+const whyWhole = t => words(320, 256, "length² of the arrow, one step down at a time", INK, 16) + steps(40, 2.3, "start at n = 2.3", part(t, 0, 0.45)) + fade(part(t, 0.46, 0.52), cross(215, 170, 54, 54)) + (t > 0.54 ? steps(370, 2, "start at n = 2", part(t, 0.54, 0.86)) : "") + fade(part(t, 0.9, 0.97), ring(514, 200, 26));
+K.story("#s7", { label: "The lowest energy and the equal steps of a quantum spring", steps: [
+  { say: "Two atoms in a molecule sit as if joined by a <strong>spring</strong>. A spring behaves just like a ball in a bowl.", secs: 6, draw: t => { const u = Math.cos(4 * Math.PI * t), stretch = 26 * u; return spring(90 - stretch, 230 + stretch, 130) + dot(75 - stretch, 130, INK, 22) + dot(245 + stretch, 130, INK, 22) + words(160, 210, "a molecule") + bowl(470, 210, 120, 130) + dot(470 + 100 * u, bowlY(100 * u / 120, 198, 130), INK, 12); } },
+  { say: "Take energy away and the swing gets smaller. In the end an ordinary ball lies still at the bottom: energy 0.", secs: 7, draw: t => { const size = 1 - ease(part(t, 0.05, 0.9)), u = size * Math.cos(8 * Math.PI * t); return bowl(190, 232, 140, 150) + dot(190 + 124 * u, bowlY(124 * u / 140, 220, 150), INK, 12) + column(440, 236, 150 * size * size, INK, 60) + stroke("M390 236H490") + words(496, 241, "0", INK, 17, "start") + words(440, 266, "energy", INK, 16); } },
+  { say: "Newton was right about falling. Guess: can a quantum particle also lie still at the bottom, with energy 0?", secs: 2, draw: t => bowl(190, 232, 140, 150) + dot(190, 220, INK, 12) + fade(ease(t), words(440, 180, "?", RED, 90)) },
+  { say: "Squeeze the cloud to the bottom: its momentum spreads (chapter 1), so <strong>motion</strong> costs energy. Let it widen: now <strong>height</strong> costs energy.", secs: 10, draw: t => bowl(190, 232, 140, 150) + inBowl(squeeze(t)) + energyStack(squeeze(t)) + (() => { const w = squeeze(t), high = 150 * w * w / 4, motion = 150 / (4 * w * w); return tag(384, 240 - high / 2, "height", RED, 17, "end") + tag(384, 240 - high - motion / 2, "motion", BLUE, 17, "end"); })() },
+  { why: [["What does “lying still at the bottom” mean?", "Surely at one place, and surely with momentum 0. Both at once."], ["Why is that not allowed?", "Chapter 1: place and momentum are never both sure. Sharpen one and the other spreads."], ["So which is the cheapest?", "A narrow cloud pays for motion, a wide one pays for height. In between there is a lowest point, and it is ½ ħω. (ω is how fast the spring swings.)"], ["So", "The energy never reaches 0. Even in the lowest state, place and momentum keep a spread."]],
+    whyPicture: { height: 265, secs: 9, draw: whyHalf },
+    say: "<strong>No. The lowest energy is ½ ħω.</strong> It can never lie completely still.", secs: 3, draw: t => bowl(190, 232, 140, 150) + inBowl(blend(1.6, 1, ease(t))) + energyStack(blend(1.6, 1, ease(t))) },
+  { say: "And going up? The energies form <strong>stairs with equal steps</strong>. The tool a† climbs one step, and a goes one down.", secs: 7, draw: t => { const at = 7 * t, n = at < 1 ? 0 : at < 2 ? 1 : at < 3 ? 2 : at < 4 ? 3 : at < 5 ? 2 : at < 6 ? 1 : 0; return stairs(4) + dot(220, levelY(n) - 11, INK, 10) + (at < 4 ? K.arrow(500, 200, 500, 70, RED, 6) + words(530, 145, "a†", RED, 28, "start") : K.arrow(500, 70, 500, 200, BLUE, 6) + words(530, 145, "a", BLUE, 28, "start")); } },
+  { why: [["What happens each time we use a?", "The energy drops by exactly one ħω, and the new arrow's length² equals the step number n. The five lines below show why."], ["What if the step number n could lie between steps, at 2.3?", "We would go 2.3, 1.3, 0.3, and then −0.7. A length² below zero is impossible."], ["And starting from n = 2?", "2, 1, 0. At 0 the arrow has length 0: nothing is left, and the stairs end."], ["So", "n is always a whole number: 0, 1, 2, 3 and so on. There is nothing in between."]],
+    whyPicture: { height: 270, secs: 11, draw: whyWhole },
+    say: "Between the steps there is <strong>nothing</strong>. A quantum spring takes or gives energy only in whole steps.", secs: 5, draw: t => { const y = 252 - LEVEL * blend(0.5, 2.15, ease(part(t, 0.1, 0.8))), snapped = blend(0.5, 2.15, ease(part(t, 0.1, 0.8))) >= 1.5 ? 1 : 0; return stairs(4) + stroke(`M90 ${y}H350`, GOLD, 2, "5 5") + dot(220, levelY(snapped) - 11, INK, 10) + tag(520, y + 6, "energy we offer", GOLD, 17) + fade(part(t, 0.84, 0.92), cross(50, y - 15, 30, 30)); } },
+] });
+
+// Scene 8: the wave equation, units ħ = m = ω = 1
+const coherent = (x, time) => { const q = 2 * Math.cos(time), p = -2 * Math.sin(time), size = Math.exp(-((x - q) ** 2) / 2), a = p * x - q * p / 2 - time / 2 + Math.PI / 2; return [size * Math.cos(a), size * Math.sin(a)]; };
+const shoot = energy => {
+  const run = { value: 1e-4, slope: 1e-4 * Math.sqrt(20.25 - 2 * energy), points: [] };
+  Array.from({ length: 901 }, (_, i) => -4.5 + i * 0.01).forEach(x => { run.points.push([x, run.value]); run.slope += 0.01 * (x * x - 2 * energy) * run.value; run.value += 0.01 * run.slope; });
+  const tallest = Math.max(...run.points.filter(([x]) => Math.abs(x) < Math.sqrt(2 * energy + 1)).map(([, v]) => Math.abs(v)));
+  return run.points.filter((_, i) => i % 5 === 0).map(([x, v]) => [x, v / tallest]);
+};
+const shot = (cx, base, xScale, tall, energy, limit = [-60, 340]) => { const points = shoot(energy); return points.map(([x, v], i) => `${i ? "L" : "M"}${(cx + xScale * x).toFixed(1)} ${Math.max(limit[0], Math.min(limit[1], base - tall * v)).toFixed(1)}`).join(""); };
+const guess = (x, energy, title, t) => words(x, 26, title, INK, 17) + stroke(`M${x - 95} 150H${x + 95}`, LINE, 2) + `<clipPath id="fit${x}"><rect x="${x - 96}" y="36" width="${192 * t}" height="190"/></clipPath><g clip-path="url(#fit${x})">` + stroke(shot(x, 150, 21, 62, energy), INK, 4) + `</g>`;
+const whyFit = t => guess(110, 0.4, "energy 0.4", ease(part(t, 0.02, 0.24))) + fade(part(t, 0.27, 0.32), cross(140, 50, 60, 100)) + (t > 0.34 ? guess(320, 0.5, "energy 0.5", ease(part(t, 0.34, 0.56))) : "") + (t > 0.62 ? guess(530, 0.6, "energy 0.6", ease(part(t, 0.62, 0.82))) : "") + fade(part(t, 0.84, 0.88), cross(562, 146, 60, 78)) + fade(part(t, 0.91, 0.97), ring(388, 150, 24)) + fade(part(t, 0.27, 0.32), words(110, 254, "runs away", INK, 16)) + fade(part(t, 0.56, 0.6), words(320, 254, "fades out", RED, 16)) + fade(part(t, 0.84, 0.88), words(530, 254, "runs away", INK, 16));
+const bend = (cx, waves, name, t) => { const y = x => 150 - 62 * Math.cos(waves * x), gap = 0.42, middle = (y(gap) + y(-gap)) / 2; return stroke(trace(81, s => { const x = 2.6 * s - 1.3; return [cx + 90 * x, y(x)]; }), INK, 4) + dot(cx - 90 * gap, y(gap), BLUE, 8) + dot(cx + 90 * gap, y(gap), BLUE, 8) + dot(cx, y(0), RED, 9) + fade(part(t, 0.3, 0.45), stroke(`M${cx - 90 * gap} ${middle}H${cx + 90 * gap}`, BLUE, 2, "4 4")) + (t > 0.5 ? stroke(`M${cx} ${y(0)}V${blend(y(0), middle, ease(part(t, 0.5, 0.75)))}`, GOLD, 7) : "") + words(cx, 256, name, INK, 17); };
+const ramp = u => 1 + 5 * u;
+K.story("#s8", { label: "How the hand at each place turns, and which waves fit in a bowl", steps: [
+  { say: "Back to one hand at every place. Energy turns hands. So what is the energy <strong>here</strong>, at this one place?", secs: 5, draw: t => { const pick = Math.floor(blend(0.36, 0.6, t) * 25); return handRow(25, 50, 540, 120, 36, x => packet(x, 0)) + stroke("M50 220H590") + words(320, 252, "place") + ring(50 + 540 * (pick + 0.5) / 25, 120, 40) + tag(50 + 540 * (pick + 0.5) / 25, 62, "here", RED); } },
+  { say: "One part is <strong>height</strong>. Where the ground is higher, the hand turns faster.", secs: 6, draw: t => many(8, i => { const turned = 54 * ramp(i / 7) * t; return wedge(92 + i * 65, 85, 26, 90, 90 - turned, BLUE) + dial(92 + i * 65, 85, 26, 90 - turned, BLUE, 4); }) + `<path d="M60 250L60 232L580 150V250Z" fill="${RED}" opacity=".3"/>` + stroke("M60 232L580 150", RED, 4) + tag(500, 215, "height", RED, 18) },
+  { say: "The other part is <strong>motion</strong>. It shows in how much the wave bends: compare a place with the average of its two neighbours.", secs: 5, draw: t => bend(170, 1.3, "gentle: little motion", t) + bend(470, 3, "tight: much motion", t) },
+  { say: "Height plus bending turns each hand. Do that everywhere at once, and <strong>the whole wave moves</strong>.", secs: 10, draw: t => { const time = 2 * Math.PI * t, x = u => 9 * (u - 0.5); return handRow(27, 40, 560, 75, 38, u => coherent(x(u), time)) + stroke(trace(61, s => { const v = 7 * (s - 0.5); return [320 + 62.2 * v, 250 - 9.5 * v * v]; }), INK, 2) + cloudBars(74, 40, 560, 250, 80, u => Math.hypot(...coherent(x(u), time)) ** 2); } },
+  { say: "Scene 3 said: with one single energy, the shape stands still. Guess: does <strong>every</strong> energy have such a shape in the bowl?", secs: 3, draw: t => stroke(trace(61, s => { const v = 5.4 * (s - 0.5); return [240 + 62 * v, 250 - 28 * v * v]; }), INK, 3) + [0.7, 1.3, 2.1, 2.8].map((e, i) => fade(part(t, i * 0.15, i * 0.15 + 0.2), stroke(`M80 ${250 - 56 * e}H400`, GOLD, 3, "6 6"))).join("") + fade(ease(t), words(530, 170, "?", RED, 90)) },
+  { why: [["What must the wave do far away?", "The particle is held by the bowl, so the chance far outside must fade to nothing."], ["What if the energy is a little too low?", "The wave bends too little, does not come back down, and runs away upwards. The chance would then be largest infinitely far away."], ["And a little too high?", "It bends too much, crosses zero, and runs away downwards."], ["Have we seen these numbers before?", "Yes: ½, 1½, 2½. The stairs of scene 7, found by a completely different road."], ["So", "Only certain energies give a wave that fits. That is where energy steps come from, as with the notes of a guitar string."]],
+    whyPicture: { height: 270, secs: 11, draw: whyFit },
+    say: "<strong>No.</strong> For most energies the wave runs away on one side. It fades on both sides only at ½, 1½, 2½ …", secs: 11, draw: t => { const energy = 0.25 + 0.25 * ease(part(t, 0.03, 0.15)) + ease(part(t, 0.27, 0.52)) + ease(part(t, 0.64, 0.88)), fits = [0.5, 1.5, 2.5].some(e => Math.abs(e - energy) < 0.002), y = e => 250 - 72 * e; return `<clipPath id="wavebox"><rect x="40" y="10" width="420" height="262"/></clipPath><g clip-path="url(#wavebox)">` + stroke(shot(250, 140, 44, 62, energy), fits ? RED : INK, fits ? 6 : 3) + `</g>` + stroke("M520 250V30", INK, 3) + [0.5, 1.5, 2.5].map((e, i) => energy >= e - 0.001 ? stroke(`M505 ${y(e)}H560`, RED, 6) + words(570, y(e) + 6, ["½", "1½", "2½"][i], RED, 20, "start") : "").join("") + dot(520, y(energy), INK, 8) + words(520, 272, "energy", INK, 16); } },
+] });
+
+// Scene 9: sum over paths. A thrown ball; a bump of size d adds k d² to the angle.
+const H = 100, K_TURN = 0.12;
+const pathPoint = (s, d, x0 = 60, w = 330) => [x0 + w * s, 235 - 4 * H * s * (1 - s) - d * Math.sin(Math.PI * s)];
+const pathLine = (d, until = 1, x0 = 60, w = 330) => trace(41, s => pathPoint(s * until, d, x0, w));
+const ends = (x0 = 60, w = 330) => dot(x0, 235, INK, 8) + dot(x0 + w, 235, INK, 8) + words(x0, 264, "A", INK, 18) + words(x0 + w, 264, "B", INK, 18);
+const angleSoFar = (d, until) => { const n = 80, c = 4 * K_TURN / Math.PI ** 2; return c * Array.from({ length: n }, (_, i) => { const s = (i + 0.5) / n * until, rise = 4 * H * (1 - 2 * s) + d * Math.PI * Math.cos(Math.PI * s), y = 4 * H * s * (1 - s) + d * Math.sin(Math.PI * s); return (rise * rise / 2 - 8 * H * y) * until / n; }).reduce((a, b) => a + b, 0); };
+const tipToTail = (mass, count = 601) => { const size = Math.sqrt(mass) * 800 / count; return Array.from({ length: count }, (_, i) => (i / (count - 1) - 0.5) * 190).reduce((all, d) => { const last = all.at(-1), a = rad(K_TURN * mass * d * d); all.push({ d, x: last.x + size * Math.cos(a), y: last.y - size * Math.sin(a) }); return all; }, [{ d: -95, x: 0, y: 0 }]); };
+const SPIRAL = { 1: tipToTail(1) };
+const spiral = (mass, cx, cy, t) => { const all = SPIRAL[mass], end = all.at(-1), shown = all.slice(0, Math.max(2, Math.round(all.length * t))), strip = Math.sqrt(90 / (K_TURN * mass)), line = list => list.map((p, i) => `${i ? "L" : "M"}${(cx + p.x - end.x / 2).toFixed(1)} ${(cy + p.y - end.y / 2).toFixed(1)}`).join(""); return stroke(line(shown), SOFT, 2) + stroke(line(shown.filter(p => Math.abs(p.d) <= strip)), RED, 6); };
+const bundle = (mass, x0, w, t = 1) => { const strip = Math.sqrt(90 / (K_TURN * mass)), offsets = Array.from({ length: 39 }, (_, i) => (i - 19) * 5), line = d => stroke(pathLine(d, 1, x0, w), Math.abs(d) <= strip ? RED : LINE, Math.abs(d) <= strip ? 3 : 1.5); return offsets.filter(d => Math.abs(d) > strip && (d + 95) / 190 <= t).map(line).join("") + offsets.filter(d => Math.abs(d) <= strip && (d + 95) / 190 <= t).map(line).join(""); };
+const parabola = d => [190 + 1.5 * d, 215 - 0.0165 * d * d];
+const whyStrip = t => stroke("M45 230H335") + words(190, 268, "path", INK, 16) + tag(190, 24, "how far the hand turns", INK, 16) + stroke(trace(61, s => parabola((2 * s - 1) * 95)), INK, 3)
+  + fade(part(t, 0.08, 0.14), [70, 80, 90].map(d => dot(...parabola(d), SOFT, 7)).join("") + [70, 80, 90].map((d, i) => dial(420 + i * 75, 85, 31, K_TURN * 1.6 * d * d, SOFT, 4)).join("") + words(495, 34, "far out: they disagree", INK, 16)) + fade(part(t, 0.38, 0.44), cross(392, 50, 206, 70))
+  + fade(part(t, 0.52, 0.58), [-10, 0, 10].map(d => dot(...parabola(d), RED, 7)).join("") + [-10, 0, 10].map((d, i) => dial(420 + i * 75, 200, 31, K_TURN * 1.6 * d * d, RED, 4)).join("") + words(495, 154, "middle: they agree", INK, 16)) + fade(part(t, 0.86, 0.95), ring(190, 212, 30));
+K.story("#s9", { label: "Every path from A to B carries a hand, and only neighbours of one path agree", steps: [
+  { say: "Throw a ball from A to B. It takes <strong>one</strong> path.", secs: 4, draw: t => stroke(pathLine(0, t), INK, 3) + ends() + dot(...pathPoint(t, 0), INK, 11) },
+  { say: "Guess: nobody watches a quantum particle on its way. Which path does it take from A to B?", secs: 3, draw: t => ends() + [-70, -35, 0, 40, 80].map(d => stroke(pathLine(d, ease(t)), SOFT, 2, "6 6")).join("") + fade(ease(t), words(520, 170, "?", RED, 90)) },
+  { say: "The surprising answer: count <strong>every path</strong>, even the silly ones. Nobody saw it, so none can be crossed out.", secs: 5, draw: t => many(26, i => { const until = ease(part(t, noise(i) * 0.5, noise(i) * 0.5 + 0.45)), d = jitter(i + 5, 150), second = jitter(i + 40, i % 2 ? 110 : 20), third = jitter(i + 80, i % 3 ? 20 : 90); return stroke(trace(61, q => { const s = q * until, [x, y] = pathPoint(s, d); return [x, y - second * Math.sin(2 * Math.PI * s) - third * Math.sin(3 * Math.PI * s)]; }), BLUE, 2); }) + ends() },
+  { say: "Each path carries a hand that turns on the way. How far it turns is set by the <strong>action</strong> S: motion minus height, added up along the path.", secs: 6, draw: t => [-45, 0, 65].map((d, i) => { const colour = [GOLD, RED, BLUE][i]; return stroke(pathLine(d, t), colour, 3) + dot(...pathPoint(t, d), colour, 8) + dial(530, 230 - i * 90, 38, angleSoFar(d, t), colour, 5); }).join("") + ends() },
+  { say: "Now add all the hands, tip to tail. Those far out curl up and cancel. Only the ones near <strong>the middle path</strong> add up.", secs: 8, draw: t => bundle(1, 40, 300, ease(t)) + ends(40, 300) + spiral(1, 500, 140, ease(t)) },
+  { why: [["Why do the outer paths cancel?", "Go one path further out and the hand turns a lot more. Neighbours point in all directions, so together they give nothing."], ["Why not in the middle?", "That is the bottom of the curve, where it is flat. Going one path over changes almost nothing, so the hands agree."], ["Which path is the flat one?", "The path where S does not change for small shifts. In classical physics that is exactly the path a ball takes."], ["Why does a ball seem to have just one path?", "A heavy thing turns its hands far more, so the strip that agrees becomes extremely thin."], ["So", "The ball does not choose its path. The other paths cancel each other out."]],
+    whyPicture: { height: 275, secs: 11, draw: whyStrip },
+    say: "Make it heavier and the hands turn faster. The strip gets thin, and <strong>one path is left: the path of a ball.</strong>", secs: 4, draw: t => bundle(1, 30, 250) + ends(30, 250) + words(155, 26, "light", INK, 18) + fade(part(t, 0.3, 0.6), bundle(8, 360, 250) + ends(360, 250) + words(485, 26, "heavy", INK, 18)) },
+] });
+
+// Scene 10: neutrons and gravity, with the book's 55.6 radians at 90 degrees
+const loop = (tilt, cx = 0) => { const lift = 100 * Math.sin(rad(tilt)), low = 205, top = low - 26 - lift; return stroke(`M${40 + cx} ${low}L${80 + cx} ${top}H${290 + cx}`, RED, 5) + stroke(`M${40 + cx} ${low}H${250 + cx}L${290 + cx} ${top}`, BLUE, 5) + words(26 + cx, low + 6, "A") + words(66 + cx, top - 6, "B") + words(256 + cx, low + 22, "C") + words(306 + cx, top + 5, "D"); };
+const onRoad = (tilt, p, upper) => { const top = 205 - 26 - 100 * Math.sin(rad(tilt)), corners = upper ? [[40, 205], [80, top], [290, top]] : [[40, 205], [250, 205], [290, top]], cut = upper ? 0.16 : 0.84, [from, to, q] = p < cut ? [corners[0], corners[1], p / cut] : [corners[1], corners[2], (p - cut) / (1 - cut)]; return [blend(from[0], to[0], q), blend(from[1], to[1], q)]; };
+const gravityTurns = tilt => 55.6 * Math.sin(rad(tilt)) * 180 / Math.PI;
+const arrive = tilt => Math.cos(rad(gravityTurns(tilt) / 2)) ** 2;
+const meeting = (tilt, x = 420, y = 90) => dial(x, y, 46, -gravityTurns(tilt), RED) + ray(x, y, 46, 0, BLUE, 5);
+const whyHeight = t => { const p = part(t, 0.32, 0.85), a = 0, b = -900 * p; return words(110, 26, "if height did not matter", INK, 16) + dial(110, 120, 52, 0, RED) + ray(110, 120, 40, 0, BLUE, 5) + words(110, 210, "always together", INK, 16) + fade(part(t, 0.22, 0.28), cross(52, 64, 116, 112))
+  + (t > 0.3 ? words(440, 26, "what really happens", INK, 16) + stroke("M270 85H470", RED, 4) + stroke("M270 190H470", BLUE, 4) + dot(270 + 200 * p, 85, RED, 8) + dot(270 + 200 * p, 190, BLUE, 8) + dial(560, 85, 40, b, RED) + dial(560, 190, 40, a, BLUE) + tag(370, 66, "high up: extra turns", RED, 16) + tag(370, 216, "low down", BLUE, 16) : "") + fade(part(t, 0.9, 0.97), ring(560, 85, 50)); };
+K.story("#s10", { label: "A neutron takes two roads at once, one higher than the other", steps: [
+  { say: "Does every path really count? Test it with only <strong>two roads</strong>. Crystals split the way of a neutron, a grain from the middle of an atom, and the roads meet again at D.", secs: 5, draw: t => loop(0) + [true, false].map(upper => dot(...onRoad(0, t, upper), upper ? RED : BLUE, 9)).join("") + words(450, 200, "both roads at the same height", INK, 16) },
+  { say: "At D the two hands are added. Pointing the same way: many neutrons arrive. Opposite ways: <strong>none</strong>.", secs: 6, draw: t => { const show = (x, a, title) => dial(x, 100, 52, a, RED) + ray(x, 100, 52, 0, BLUE, 5) + words(x, 30, title, INK, 17) + column(x, 250, 80 * Math.cos(rad(a / 2)) ** 2, INK, 60) + stroke(`M${x - 50} 250H${x + 50}`); return words(108, 215, "count at D", INK, 16, "end") + show(170, 0, "same way") + show(320, -90 * ease(part(t, 0.1, 0.5)), "in between") + fade(part(t, 0.5, 0.6), show(490, -90 - 90 * ease(part(t, 0.6, 0.95)), "opposite")); } },
+  { say: "Guess: now tilt the loop, so that the red road runs 1 or 2 centimetres higher. Will the count at D notice?", secs: 4, draw: t => loop(40 * ease(t)) + words(500, 170, "?", RED, 90) },
+  { why: [["A neutron flies past in an instant and hardly falls. How can gravity matter?", "The fall does not matter here. What counts is energy: on the high road, height costs energy."], ["What does energy do?", "It turns hands. So along the high road the hand gets extra turns, and the two no longer agree at D."], ["Is it a big effect?", "At 90 degrees, about 9 whole turns. By luck, just right for an experiment on a table."], ["So", "The neutron feels the height itself, through the turning of its hand. Colella, Overhauser and Werner saw it in 1975."]],
+    whyPicture: { height: 245, secs: 9, draw: whyHeight },
+    say: "<strong>Yes!</strong> The count goes up and down, about 9 times by 90 degrees. The height turned one hand further.", secs: 14, draw: t => { const tilt = 90 * t, x = d => 385 + 230 * d / 90; return loop(tilt) + meeting(tilt, 480, 65) + stroke("M385 240H620") + words(385, 134, "count at D", INK, 15, "start") + stroke(trace(Math.max(2, Math.floor(700 * t)), s => [x(tilt * s), 240 - 95 * arrive(tilt * s)]), INK, 2.5) + dot(x(tilt), 240 - 95 * arrive(tilt), INK, 6) + words(500, 266, "tilt", INK, 16) + words(150, 260, `tilt ${Math.round(tilt)}°`, INK, 18); } },
+] });
+
+// Scene 11: Aharonov-Bohm
+const MID = 140, PLATE = 470, BAND = 44;
+const bright = (y, flux) => Math.cos(Math.PI * (y / BAND + flux)) ** 2;
+const stripes = (flux, x = PLATE, w = 46) => many(120, i => { const y = i * 2 - 119; return `<rect x="${x}" y="${MID + y - 1}" width="${w}" height="2.4" fill="${BLUE}" opacity="${(0.9 * bright(y, flux)).toFixed(3)}"/>`; }) + stroke(`M${x} 18V262`, INK, 4);
+const upperRoad = spot => `M40 ${MID}Q200 ${MID - 130} ${PLATE} ${MID + spot}`, lowerRoad = spot => `M40 ${MID}Q200 ${MID + 130} ${PLATE} ${MID + spot}`;
+const roadPoint = (p, side, spot) => [(1 - p) ** 2 * 40 + 2 * p * (1 - p) * 200 + p * p * PLATE, (1 - p) ** 2 * MID + 2 * p * (1 - p) * (MID + 130 * side) + p * p * (MID + spot)];
+const tube = (on, x = 220) => `<circle cx="${x}" cy="${MID}" r="24" fill="var(--sky)" stroke="${INK}" stroke-width="4"/>` + fade(on, [[-8, -8], [8, -8], [-8, 8], [8, 8]].map(([a, b]) => dot(x + a, MID + b, GOLD, 4)).join(""));
+const roads = (spot = 0) => stroke(upperRoad(spot), RED, 3) + stroke(lowerRoad(spot), GOLD, 3);
+const gun = dot(40, MID, INK, 9);
+const swirl = (x, r, on) => fade(on, many(8, i => { const a = i * 45; return ray(x + r * Math.cos(rad(a)), MID - r * Math.sin(rad(a)), 24, a + 90, SOFT, 3); }));
+const whySwirl = t => { const p = part(t, 0.4, 0.75); return words(90, 24, "by force", INK, 16) + `<g transform="translate(-120 0)">${tube(1)}</g>` + words(100, 200, "force 0", INK, 17) + `<g transform="translate(-300 0)">${stripes(0, PLATE, 30)}</g>` + fade(part(t, 0.26, 0.32), cross(158, 60, 54, 150))
+  + (t > 0.36 ? words(440, 24, "what really happens", INK, 17) + `<g transform="translate(130 0)">${tube(1)}</g>` + swirl(350, 48, 1) + stroke(`M270 ${MID}Q350 20 430 ${MID}`, RED, 3) + stroke(`M270 ${MID}Q350 260 430 ${MID}`, GOLD, 3) + dial(505, 80, 34, 135 * p, RED) + dial(505, 200, 34, -135 * p, GOLD) + `<g transform="translate(105 0)">${stripes(0.75 * p, PLATE, 30)}</g>` : "") + fade(part(t, 0.86, 0.94), `<rect x="564" y="12" width="52" height="256" rx="20" fill="none" stroke="${RED}" stroke-width="5"/>`); };
+K.story("#s11", { label: "Electrons pass a sealed magnet on two sides and land in stripes", steps: [
+  { say: "Fire electrons one at a time past a sealed tube. Each has two roads: above it, or below it.", secs: 5, draw: t => roads() + tube(0) + gun + stroke(`M${PLATE} 18V262`, INK, 4) + many(5, i => { const p = part(t, i * 0.15, i * 0.15 + 0.4); const spot = [2, -47, 40, 85, -5][i]; return p === 1 ? dot(PLATE + 8, MID + spot, BLUE, 5) : p > 0 ? dot(...roadPoint(p, -1, spot), BLUE, 5) + dot(...roadPoint(p, 1, spot), BLUE, 5) : ""; }) + words(220, 262, "tube") + words(500, 24, "plate", INK, 16, "start") },
+  { say: "They land in <strong>stripes</strong>. Where the hands of both roads agree, many land. Where they are opposite, none.", secs: 8, draw: t => { const spot = 88 * Math.sin(2 * Math.PI * t), a = 180 * spot / BAND; return roads(spot) + tube(0) + gun + stripes(0) + dot(PLATE, MID + spot, INK, 7) + dial(580, 140, 42, a, RED) + ray(580, 140, 42, -a, GOLD, 5); } },
+  { say: "Now switch on a magnet <strong>inside</strong> the tube. The field is shut in, and electrons cannot enter. Outside, the field is zero: no force.", secs: 4, draw: t => roads() + tube(part(t, 0.2, 0.5)) + gun + stripes(0) + fade(part(t, 0.5, 0.8), tag(220, 262, "the field stays in here", GOLD, 16)) },
+  { say: "Guess: the electrons never touch the magnetic field. Will the stripes move?", secs: 2, draw: t => roads() + tube(1) + gun + stripes(0) + fade(ease(t), words(580, 165, "?", RED, 80)) },
+  { why: [["What does classical physics say?", "No field where the electron is, so no force, so the stripes stay."], ["What really happens?", "The stripes slide. So force is not the whole story."], ["What reaches the electron, then?", "Around the tube there is something like a swirl, called the vector potential A. One road goes with the swirl, the other against it, so the two hands turn differently."], ["Maybe a little field leaked out?", "People suspected that. In 1986 Tonomura's team wrapped the magnet in a superconductor, which keeps the field in. The shift was still there."], ["Is A more real than the field, then?", "That is still debated. The size of the shift depends only on the field shut inside the loop."], ["So", "The hands follow potentials, even where the force is zero. The height energy of scene 10 was one potential, and A is another. This is the Aharonov–Bohm effect."]],
+    whyPicture: { height: 280, secs: 11, draw: whySwirl },
+    say: "<strong>They move!</strong> There is no force, and still the two hands no longer agree as before.", secs: 8, draw: t => { const flux = 1.5 * ease(part(t, 0.1, 0.9)); return roads() + swirl(220, 46, Math.min(1, flux)) + tube(1) + gun + stripes(flux) + dial(580, 140, 42, 180 * flux, RED) + ray(580, 140, 42, -180 * flux, GOLD, 5); } },
+] });
+
+// The chain
+const icons = [
+  (x, y) => stroke(`M${x + 14} ${y + 12}A 26 26 0 0 0 ${x - 2} ${y - 12}`, SOFT, 2) + K.arrow(x - 14, y + 13, x + 9, y - 9, INK, 4),
+  (x, y) => dial(x, y, 15, 50, INK, 3),
+  (x, y) => wedge(x, y, 17, -20, 70, BLUE) + dial(x, y, 17, 70, GOLD, 3) + ray(x, y, 17, -20, RED, 3),
+  (x, y) => `<ellipse cx="${x}" cy="${y}" rx="22" ry="9" fill="none" stroke="${LINE}" stroke-width="2"/>` + stroke(`M${x} ${y}L${x - 17} ${y - 5}`, "#0b4f8a", 6) + stroke(`M${x} ${y}L${x + 17} ${y + 5}`, "#c1121f", 6),
+  (x, y) => ray(x - 10, y + 10, 26, 0, RED, 3) + ray(x - 10, y + 10, 26, 90, GOLD, 3) + ray(x - 10, y + 10, 24, 40, INK, 3),
+  (x, y) => dot(x - 12, y, INK, 6) + `<ellipse cx="${x + 12}" cy="${y}" rx="11" ry="15" fill="${RED}" opacity=".4"/>` + stroke(`M${x - 6} ${y}H${x + 12}`, INK, 1.5, "3 3"),
+  (x, y) => many(4, i => stroke(`M${x - 16} ${y + 14 - i * 9}H${x + 16}`, RED, 3)),
+  (x, y) => stroke(trace(41, s => [x - 22 + 44 * s, y - 14 * Math.exp(-((s - 0.5) ** 2) / 0.03) * Math.cos(20 * (s - 0.5))]), BLUE, 3),
+  (x, y) => [-9, 0, 9].map(d => stroke(`M${x - 20} ${y + 12}Q${x} ${y - 24 - d} ${x + 20} ${y + 12}`, d ? SOFT : RED, d ? 1.5 : 4)).join(""),
+  (x, y) => stroke(`M${x - 18} ${y + 10}L${x - 8} ${y - 10}H${x + 18}`, RED, 3) + stroke(`M${x - 18} ${y + 10}H${x + 8}L${x + 18} ${y - 10}`, BLUE, 3),
+  (x, y) => circle(x, y, 7, GOLD, 5) + stroke(`M${x - 22} ${y}Q${x} ${y - 28} ${x + 22} ${y}`, RED, 2) + stroke(`M${x - 22} ${y}Q${x} ${y + 28} ${x + 22} ${y}`, GOLD, 2),
+];
+const links = [["the total must stay 100%", "time can only turn the arrow"], ["how fast?", "energy is the turning speed"], ["one energy: nothing to see", "only differences show"], ["up and down mixed in a field", "the magnet goes round"], ["who is turning?", "state or question, same result"], ["where is Newton?", "in the middle of the cloud"], ["lying still is forbidden", "½ ħω, then equal steps"], ["a hand at every place", "height and bending turn it"], ["nobody saw the path", "add a hand for every path"], ["a higher road", "height turns the hand"], ["no force at all", "potentials turn it too"]];
+const COLOURS = [RED, GOLD, BLUE];
+const chain = shown => links.map(([problem, repair], i) => { const y = 26 + i * 45, colour = COLOURS[i % 3]; return fade(i < shown ? 1 : i === Math.floor(shown) ? shown % 1 : 0, words(252, y + 6, problem, INK, 16, "end") + K.arrow(264, y, 306, y, colour, 4) + icons[i](342, y) + words(382, y + 6, repair, INK, 16, "start") + (i < 10 ? stroke(`M20 ${y + 22}H620`, LINE, 1) : "")); }).join("");
+K.story("#s12", { height: 505, label: "Eleven problems and the repair for each", steps: [
+  { say: "It all comes from one idea: <strong>energy turns the hands</strong>.", secs: 12, draw: t => chain(11 * t) },
+] });
+</script>

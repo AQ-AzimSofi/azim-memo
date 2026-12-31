@@ -52,7 +52,7 @@ It is written with Claude (an AI) for one learner, and it has mistakes that nobo
 | --- | --- |
 | Foundations, chapters 1 to 4 | Written. The build checks the maths rendering and the numpy output, not the physics |
 | Story of chapter 1 | Being revised while it is read |
-| Stories of chapters 2 to 4 | Being written |
+| Stories of chapters 2 to 4 | Written and checked by a second AI pass. Not read by the learner yet |
 | Chapters 5 to 8 | Unchecked drafts, some lessons missing |
 
 KaTeX (MIT) and the Literata font (OFL) are included. Their licences are in `engine/vendor/`.

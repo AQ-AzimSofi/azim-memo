@@ -1,0 +1,708 @@
+= @ruby
+針:はり 写真:しゃしん 回転:かいてん 電子:でんし 中性子:ちゅうせいし 歳差運動:さいさうんどう 定常状態:ていじょうじょうたい 作用:さよう 原子:げんし 分子:ぶんし 磁場:じば 階段:かいだん 雲:くも 筒:つつ 縞:しま 超伝導体:ちょうでんどうたい 渦:うず 傾:かたむ 押:お 平均:へいきん 方位磁石:ほういじしゃく 振動:しんどう 古典力学:こてんりきがく 重力:じゅうりょく 結晶:けっしょう 加速度:かそくど 病院:びょういん 装置:そうち 信号:しんごう 倒:たお 伸:の 縮:ちぢ 摩擦:まさつ 隣:となり 粒子:りゅうし 底:そこ 無限:むげん 弦:げん 電車:でんしゃ 仮定:かてい 反発:はんぱつ 漏:も 包:つつ 曲:ま 偶然:ぐうぜん 影響:えいきょう 議論:ぎろん 合計:ごうけい 両隣:りょうどなり 揺:ゆ 椀:わん 描像:びょうぞう 描:えが 量子:りょうし 外村彰:とのむらあきら 模様:もよう 奪:うば 疑:うたが 符号:ふごう 転:ころ 抜:ぬ 絞:しぼ 混:ま 触:ふ 驚:おどろ 離:はな 磁気単極子:じきたんきょくし 証明:しょうめい 半端:はんぱ 仲間:なかま 番号:ばんごう 比例:ひれい
+= In chapter 1 we took a photograph of an atom. Now we start the clock. Press <strong>Next</strong> and watch.
+1章では、時間が止まった写真のように原子を見てきました。2章では、いよいよ時計を動かします。<strong>次へ</strong>を押して進んでください。
+= Before the story: what can move, and what is energy?
+はじめに：1章のおさらいと、エネルギーの話
+= One detail: which way the field points
+細かい話：磁場の向きについて
+= As in chapter 1, the arrow here is the atom's magnet, which is opposite to the electron's spin in the book. I also let the big magnet's field point down, so that "up" has the higher energy. With both turned over, every sign agrees with the book's equations.
+1章と同じで、このページの矢印は「原子の磁石の向き」です。本の矢印は「電子のスピンの向き」なので、逆向きになります。そこで、このページでは大きな磁石の磁場も下向きにして、「上」のほうがエネルギーが高くなるようにしました。両方をひっくり返してあるので、式の符号は本とぴったり合います。
+= 1. What may time do to the arrow?
+1. 時間がたつと、矢印はどうなる？
+= "If the arrow had length 1 at the start, it has length 1 at every later time."
+「最初に長さが1だった矢印は、いつまでたっても長さ1のまま」
+= 2. What decides the speed?
+2. 回る速さを決めるもの
+= "How the state changes right now is decided by its energy." This is the Schrödinger equation. H is the energy question, written as a matrix.
+「状態がこの瞬間にどう変わるかは、エネルギーで決まる」。これが有名なシュレーディンガー方程式です。H は、「エネルギーを測ること」を表す行列です。
+= From this equation to a turning hand, three lines
+この式から「回る針」が出てくるまで（3行）
+= \[ i\hbar\,\dv{c}{t}=E\,c \]<span>Take a state with one sure energy. Then H just gives back the number \(E\), and only its hand \(c\) is left to follow.</span>
+\[ i\hbar\,\dv{c}{t}=E\,c \]<span>エネルギーが1つに決まっている状態を考えます。このとき H を掛けることは、数 \(E\) を掛けることと同じです。あとは針 \(c\) の動きだけを追えば済みます。</span>
+= \[ \dv{c}{t}=-\frac{iE}{\hbar}\,c \]<span>Divide by \(i\hbar\), using \(1/i=-i\). The push is \(-i\), a right angle, times \(E/\hbar\), times the hand itself.</span>
+\[ \dv{c}{t}=-\frac{iE}{\hbar}\,c \]<span>両辺を \(i\hbar\) で割ります。\(1/i=-i\) を使いました。針を押す向きは \(-i\)、つまり直角で、押す大きさは \(E/\hbar\) に比例します。</span>
+= \[ c(t)=c(0)\,e^{-iEt/\hbar} \]<span>Check it: the derivative of \(e^{-iEt/\hbar}\) is \(-iE/\hbar\) times itself. It is a hand turning clockwise by \(E/\hbar\) every second.</span>
+\[ c(t)=c(0)\,e^{-iEt/\hbar} \]<span>確かめてみましょう。\(e^{-iEt/\hbar}\) を微分すると、自分自身の \(-iE/\hbar\) 倍になります。これは、1秒ごとに \(E/\hbar\) ずつ、時計回りに回る針です。</span>
+= 3. The hand turns. Does anything happen?
+3. 針が回ると、何が変わる？
+= "Each part keeps its length and turns at the speed of its own energy."
+「どの成分も長さはそのままで、それぞれのエネルギーに合った速さで回る」
+= 4. A magnet between two big magnets
+4. 横向きの磁石を磁場に置くと
+= "The average left or right reading swings back and forth, at the speed set by the difference of the two energies."
+「左右を測った値の平均は、行ったり来たりをくり返す。その速さは、2つのエネルギーの差で決まる」
+= Your turn: stop it at "front"
+試してみよう：「前」で止められる？
+= Move the time until "front" is 100%. Then double the field. How much time do you need now?
+時間を動かして、「前」が100%になるところを探してください。見つかったら、磁場を2倍にします。今度は、どれくらいの時間で「前」になるでしょうか。
+= 5. Which one is turning?
+5. 回っているのはどっち？
+= "Keep the state still, and turn the question the other way." U means "let the time t pass", and U† undoes it.
+「状態は止めたまま、測るほうを逆に回す」。U は「時間を t だけ進める」、U† は「それを元に戻す」という意味です。
+= 6. Where did Newton go?
+6. ニュートンの法則はどこへ？
+= "Mass times the acceleration of the middle is the average force." Newton's law, for averages.
+「質量 × 真ん中の加速度 = 力の平均」。つまり、平均で見たニュートンの法則です。
+= 7. Can it lie still at the bottom?
+7. いちばん下で止まれる？
+= "Half a step at the bottom, and then whole steps up."
+「いちばん下は半段。そこから上は、1段ずつ」
+= Why the steps are exactly equal, five lines
+なぜ段の高さがそろうのか（5行）
+= \[ H=\hbar\omega\left(N+\tfrac12\right),\quad N=a^\dagger a \]<span>(2.127), p. 84. The energy of the spring, rewritten. N asks "which step are you on?"</span>
+\[ H=\hbar\omega\left(N+\tfrac12\right),\quad N=a^\dagger a \]<span>(2.127), p. 84。ばねのエネルギーを書き直した式です。N は「いま何段目？」を測るものだと思ってください。</span>
+= \[ aa^\dagger-a^\dagger a=1 \]<span>(2.124), p. 84. This is chapter 1's \(\comm xp=i\hbar\) in other clothes: the order matters, and the difference is exactly 1.</span>
+\[ aa^\dagger-a^\dagger a=1 \]<span>(2.124), p. 84。1章の \(\comm xp=i\hbar\) を書き換えたものです。順番を入れ替えると、ちょうど1だけ差が出ます。</span>
+= \[ Na=a^\dagger aa=(aa^\dagger-1)a=a(N-1) \]<span>Use line 2 to swap the first two. So asking N after a gives one less.</span>
+\[ Na=a^\dagger aa=(aa^\dagger-1)a=a(N-1) \]<span>2行目を使って、はじめの2つを入れ替えました。a を使ったあとに段を測ると、1だけ小さくなります。</span>
+= \[ N\,a\ket n=a(N-1)\ket n=(n-1)\,a\ket n \]<span>(2.133b), p. 85. So \(a\ket n\) is a state on step \(n-1\). Exactly one down.</span>
+\[ N\,a\ket n=a(N-1)\ket n=(n-1)\,a\ket n \]<span>(2.133b), p. 85。だから \(a\ket n\) は、\(n-1\) 段目の状態です。ちょうど1段下がりました。</span>
+= \[ \text{length}^2\text{ of }a\ket n=\bra na^\dagger a\ket n=n\ge0 \]<span>(2.140), p. 85. A length squared is never negative. So the stairs must end, and they end at \(n=0\).</span>
+\[ a\ket n\text{ の長さ}^2=\bra na^\dagger a\ket n=n\ge0 \]<span>(2.140), p. 85。長さの2乗は、マイナスになりません。だから階段はどこかで終わります。その終わりが \(n=0\) です。</span>
+= 8. A hand at every place
+8. 場所ごとの針は、どう回る？
+= "How each hand turns: how much the wave bends here, plus how high it is here."
+「針の回り方は、その場所での波の曲がり具合と、その場所の高さで決まる」
+= Your turn: find the energies that fit
+試してみよう：ぴったり合うエネルギーを探す
+= The curve starts from nothing on the left and follows the equation. Change the energy until it also fades to nothing on the right. How many such energies can you find?
+曲線は左端のほぼ0から始まって、式のとおりに進みます。右側でも0に消えていくように、エネルギーを調整してみてください。そういうエネルギーは、いくつ見つかりますか。
+= 9. Which way did it go?
+9. どの道を通ってきた？
+= \[ \braket{x_N,t_N}{x_1,t_1}\sim\sum_{\text{all paths}}\exp\left[\frac{iS(N,1)}{\hbar}\right] \]
+\[ \braket{x_N,t_N}{x_1,t_1}\sim\sum_{\text{すべての道}}\exp\left[\frac{iS(N,1)}{\hbar}\right] \]
+= "To get from here to there, add one hand for every path. S tells how far each hand has turned."
+「ここからあそこへ行くには、すべての道の針を足し合わせる。それぞれの針がどれだけ回ったかは、S で決まる」
+= Your turn: make it a ball
+試してみよう：重くするとボールになる？
+= Red paths have hands within a quarter turn of the middle one. Make the particle heavier, and watch which paths are left.
+赤い道は、真ん中の道と比べて、針のずれが4分の1回転以内のものです。粒子を重くすると、どの道が残るでしょうか。
+= 10. Two roads, one of them higher
+10. 高い道と低い道
+= "How far apart the two hands end up: it grows with the size of the loop and with its tilt δ."
+「2本の針がどれだけずれるか。道で囲んだ面積が広いほど、傾き δ が大きいほど、ずれも大きくなる」
+= 11. No force, no effect?
+11. 力がなければ、何も起きない？
+= (2.390), p. 134<br>right-hand side
+(2.390), p. 134<br>右辺
+= "The angle between the two hands is set by the magnetism shut inside the loop."
+「2本の針のずれは、2つの道の内側に閉じ込めた磁場の量で決まる」
+= The whole chapter in one picture
+2章の流れを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= Cover the right side of the last picture, and say each "so" yourself. Which one could you not explain?
+上の図の右側を手で隠して、矢印の続きを自分の言葉で言ってみてください。うまく言えないところがあれば、そこを教えてください。
+= More detail: <a href="#2-1">2.1</a> for scenes 1 to 4 (also neutrinos, and energy and time), <a href="#2-2">2.2</a> for 5 and 6, <a href="#2-3">2.3</a> for 7 (also states that swing like a pendulum), <a href="#2-4">2.4</a> for 8 (also how chance flows), <a href="#2-5">2.5</a> for more shapes than the bowl, <a href="#2-6">2.6</a> for 9, <a href="#2-7">2.7</a> for 10 and 11 (also gauge freedom and magnetic monopoles).
+もっと詳しく知りたいときは（英語）：1〜4は <a href="#2-1">2.1</a>（ニュートリノ、エネルギーと時間の関係も）、5と6は <a href="#2-2">2.2</a>、7は <a href="#2-3">2.3</a>（振り子のように揺れる状態も）、8は <a href="#2-4">2.4</a>（確率の流れも）、お椀以外の形は <a href="#2-5">2.5</a>、9は <a href="#2-6">2.6</a>、10と11は <a href="#2-7">2.7</a>（ゲージ変換と磁気単極子も）
+= Strength of the field
+磁場の強さ
+= two hands
+2本の針
+= from above
+上から見ると
+= front
+前
+= up #%
+上 #%
+= down #%
+下 #%
+= right #%
+右 #%
+= left #%
+左 #%
+= front #%
+前 #%
+= back #%
+後ろ #%
+= Surely right.
+右が100%です。
+= Time
+時間
+= On the way round. Up and down stay #% each.
+回っている途中です。上下はずっと #% ずつです。
+= Surely back! Three quarters of a turn.
+後ろが100%です！針のずれは4分の3回転。
+= Surely left. The hands are half a turn apart.
+左が100%です。針のずれは半回転。
+= Surely front! The hands are a quarter turn apart.
+前が100%です！針のずれは4分の1回転。
+= Energy, in units of ħω
+エネルギー（単位は ħω）
+= It runs away on the right. This energy does not fit.
+右側で0に戻れず、どこまでも離れていきます。このエネルギーは合いません。
+= It fades on both sides. Energy # is allowed!
+両側で0に消えました。エネルギー # は、ぴったり合っています！
+= Mass
+質量
+= all the hands, added
+全部の針を足すと
+= The strip of paths that count is #% of the full width.
+残っている道の幅は、全体の #% です。
+= From chapter 1: a silver atom is a tiny magnet, and its state is an arrow. The square of each shadow is a chance.
+まず1章のおさらいです。銀の原子は小さな磁石で、その状態を矢印で表しました。影の長さを2乗すると、確率になります。
+= one silver atom
+銀の原子1個
+= up
+上
+= down
+下
+= Each part of the arrow can also turn, like the hand of a clock. Hands together mean “right”. A quarter turn apart means “front”.
+上と下の成分は、時計の針のように回ることもできます。2本の針がそろっていれば「右」、4分の1回転ずれていれば「前」でしたね。
+= up part
+上の成分
+= down part
+下の成分
+= where the magnet points
+磁石の向き
+= right
+右
+= For “where is it?” there is <strong>one hand at every place</strong>. Where the hands are long, the particle is likely to be.
+「どこにいるか」を考えるときは、<strong>場所ごとに針が1本ずつ</strong>あります。針が長い場所ほど、粒子がそこにいる確率が高くなります。
+= chance
+確率
+= place
+場所
+= Now a new thing: <strong>energy</strong>. High up, a ball has it as height. Rolling down, that turns into motion. The total stays the same.
+ここで新しく、<strong>エネルギー</strong>が登場します。高いところにあるボールは「高さ」の分を持っていて、転がり落ちるとそれが「動き」に変わります。合計はいつも同じです。
+= energy
+エネルギー
+= height
+高さ
+= motion
+動き
+= A magnet has energy too. Hold N against N and it pushes back: <strong>high energy</strong>. Turned over, it is comfortable: <strong>low energy</strong>.
+磁石にもエネルギーがあります。N極にN極を向けると、反発して落ち着きません。これが<strong>エネルギーの高い向き</strong>です。ひっくり返すと落ち着いて、<strong>エネルギーは低く</strong>なります。
+= points up
+上向き
+= points down
+下向き
+= Chapter 1 never had a clock. If nobody measures, <strong>what does the arrow do while time passes?</strong>
+1章には、時計が一度も出てきませんでした。誰も測らずに待っていたら、<strong>矢印はどうなっていくのでしょうか。</strong>
+= Here is an arrow, and the clock starts. What kinds of change can we imagine?
+矢印が1本あって、時計が動き出しました。このあと、矢印はどう変わりそうですか。
+= Guess: it could shrink, grow, or turn. Which of these can really happen?
+ここでクイズです。縮む、伸びる、回る。この3つのうち、本当に起きてもいいのはどれでしょう。
+= shrink
+縮む
+= grow
+伸びる
+= turn
+回る
+= Say the length drops to 0.7. The chances add up to 0.7² = <strong>49%</strong>. At 1.2 they make <strong>144%</strong>. But every atom is up or down: always 100%.
+長さが0.7に縮むと、確率の合計は0.7² = <strong>49%</strong>。1.2に伸びると<strong>144%</strong>です。でも原子は必ず上か下のどちらかなので、合計は100%のはずです。
+= So time can do only one thing: <strong>turn the arrow</strong>. Its length stays 1.
+つまり、時間がたっても、できるのは<strong>矢印を回すこと</strong>だけです。長さは1のまま変わりません。
+= What must be true at every moment?
+いつでも必ず成り立つことは？
+= Each atom comes out as up or down. Nothing else can happen, so the chances add up to 100%.
+原子を測れば、必ず上か下のどちらかになります。それ以外の結果はないので、合計は100%です。
+= What if the arrow became shorter?
+もし矢印が縮んだら？
+= 10 atoms go in and only 5 come out. Atoms would vanish.
+10個入れたのに、5個しか出てきません。原子が消えたことになってしまいます。
+= And longer?
+伸びたら？
+= 10 go in and 14 come out. Atoms would appear from nowhere.
+10個入れたら14個出てきます。何もないところから原子が増えたことになります。
+= Does this hold even while nobody measures?
+誰も測っていない間も？
+= We could measure at any moment, and each time the total must be 100%. So the length has to be right at all times.
+いつ測ってもいいわけですから、どの瞬間でも合計は100%でないと困ります。だから、長さはずっと1です。
+= So
+だから
+= Time may not change the length. The only thing left is to turn the arrow.
+時間がたっても長さは変えられません。残る変化は「回る」だけです。
+= # in, # out
+#個 → #個
+= The two hands may turn as well. Their lengths stay the same, so the chances stay the same too.
+2本の針が回るのも大丈夫です。針の長さが変わらなければ、上下の確率も変わりません。
+= Take one hand. In every instant, time gives it a tiny push. Push along the hand, and it gets longer. Not allowed.
+針を1本だけ見てみましょう。時間がたつと、針の先は少しずつ押されて動きます。針と同じ方向に押すと、伸びてしまうのでだめです。
+= push
+押す
+= Push at a right angle, and it only turns. Remember chapter 1: a quarter turn is <em>i</em>. Clockwise is −<em>i</em>.
+直角に押せば、回るだけです。1章で、4分の1回転は <em>i</em> でしたね。時計回りなら −<em>i</em> です。
+= push = −i × hand
+押す向き = −i × 針
+= Guess: with bigger pushes it turns faster. So what decides the size of the push?
+強く押すほど、速く回ります。では、押す強さは何で決まるのでしょうか。
+= Light gives the hint. A grain of blue light has about 1.5 times the energy of a red one, and it vibrates 1.5 times as fast.
+ヒントは光にあります。光の粒1個で比べると、青い光のエネルギーは赤い光のおよそ1.5倍です。そして、振動の速さも1.5倍なんです。
+= red light
+赤い光
+= blue light
+青い光
+= speed
+回る速さ
+= So <strong>energy is the turning speed.</strong> Twice the energy, twice as fast.
+つまり、<strong>エネルギーが高いほど、針は速く回ります。</strong>エネルギーが2倍なら、速さも2倍です。
+= Why sideways?
+なぜ直角に押す？
+= A push along the hand changes its length, and scene 1 forbids that. A push at a right angle only turns it.
+針と同じ方向に押すと、長さが変わってしまうからです。それは1で「だめ」と分かりました。直角なら、回るだけです。
+= Why should energy set the size?
+なぜエネルギーで決まると言える？
+= For light it was measured: energy = ħ × turning speed. ħ is the number that converts one into the other.
+光では、エネルギー = ħ × 回る速さ だと、実験で分かっています。ħ は、エネルギーと速さをつなぐ数です。
+= Light is not a silver atom. Is this proved?
+光と銀の原子は別物では？これで証明になっている？
+= No. The book carries the idea over from light and from classical mechanics. We accept it because its predictions fit the experiments, starting with scene 4.
+証明ではありません。本でも、光の話と古典力学を手がかりに「そうだとしよう」と仮定しています。それでも受け入れられているのは、4のように、予想が実験と合うからです。
+= Push = −i × (energy ÷ ħ) × the hand. More energy, faster turning.
+押し方 = −i ×（エネルギー ÷ ħ）× 針。エネルギーが高いほど、速く回ります。
+= energy #
+エネルギー #
+= push along the hand
+針の方向に押す
+= too long
+伸びてしまう
+= push sideways
+直角に押す
+= only turns
+回るだけ
+= measured with light
+光で測ると
+= Put an “up” magnet between the big ones. It has one single energy, so there is one hand, turning at one speed.
+上向きの磁石を、大きな磁石の間に置きます。エネルギーは1つに決まっているので、針も1本だけです。その針が一定の速さで回ります。
+= Guess: the hand keeps turning. Which of these chances will change?
+ここでクイズです。針はずっと回っています。では、右の3つの確率のうち、変わるのはどれでしょう。
+= left
+左
+= back
+後ろ
+= <strong>None of them.</strong> With one single energy, everything we can measure stands still.
+実は、<strong>どれも変わりません。</strong>エネルギーが1つに決まっていると、何を測っても結果はずっと同じです。
+= The hand clearly turns. Why do we see nothing?
+針は回っているのに、なぜ何も変わらない？
+= A chance is a length squared. Turning does not change a length.
+確率は「長さの2乗」だからです。回っても長さは同じです。
+= And for “right”? There we combine two parts.
+「右」の確率は、上と下の2つの成分を足して出すのでは？
+= This state has only an up part. The down part is zero, so there is no second hand to compare with. The chance stays 50%.
+この状態には「上」の成分しかありません。「下」は0なので、比べる相手の針がないんです。だから50%のままです。
+= Is the turning real, then?
+では、本当に回っていると言える？
+= On its own it can never be seen. It counts only against another hand, as the next step shows.
+1本だけでは、絶対に見えません。もう1本の針と比べて、はじめて意味を持ちます。それが次の絵です。
+= A state with one single energy looks frozen, whatever we measure. It is called a stationary state.
+エネルギーが1つだけの状態は、何を測っても止まって見えます。これを「定常状態」といいます。
+= if the turning showed
+回転が見えるなら
+= what really happens
+実際は
+= length²
+長さ²
+= Now mix a high and a low energy. The hands turn at different speeds, so <strong>the angle between them opens</strong>. That can be seen.
+では、高いエネルギーと低いエネルギーを混ぜてみます。針の速さが違うので、<strong>2本の間の角度が開いていきます。</strong>これなら、測って分かります。
+= high energy
+高いほう
+= low energy
+低いほう
+= put together
+重ねると
+= Give both the same extra energy: both turn faster, but the angle is unchanged. <strong>Only the difference counts.</strong>
+両方に同じだけエネルギーを足すと、どちらも速く回ります。でも、間の角度は同じです。<strong>大事なのは、エネルギーの差だけなんです。</strong>
+= before
+元のまま
+= with extra
+足した後
+= same
+同じ
+= Start with a sideways magnet, “right”. That is up and down in equal parts: <strong>two energies</strong>.
+今度は、磁石を横向き（右）に置きます。右は、上と下が半分ずつでした。つまり、<strong>2つのエネルギーが混ざっています。</strong>
+= Guess: a compass needle would swing round until it points along the field. What will this little magnet do?
+方位磁石なら、磁場の向きにくるっとそろいますよね。では、この小さな磁石はどう動くでしょうか。
+= It <strong>goes round</strong>: right, front, left, back. It never falls. Up and down stay 50% each.
+なんと、右、前、左、後ろと<strong>ぐるぐる回り続けます。</strong>下を向くことはなく、上下はずっと50%ずつです。
+= Why does it not swing down to the S pole?
+なぜS極のほうに倒れない？
+= Then the up part would have to become shorter. But each hand only turns and keeps its length, so up and down stay 50% each.
+倒れるなら、「上」の成分が短くなるはずです。でも、針は回るだけで、長さは変わりません。だから上下は50%ずつのままです。
+= Why does it go round?
+では、なぜ横に回る？
+= The high energy hand turns ahead of the low one. In chapter 1, that angle was the direction: 0 is right, a quarter turn is front, half a turn is left.
+2本の針の速さが違うので、間の角度が開いていくからです。1章で見たように、角度が0なら右、4分の1回転なら前、半回転なら左です。
+= But a real compass does settle.
+でも、本物の方位磁石は止まるのでは？
+= A compass rubs against its pin and the air and loses energy. Here nothing takes energy away.
+方位磁石は、軸や空気との摩擦でエネルギーを失うから止まります。ここには、エネルギーを奪うものがありません。
+= It goes round and round, at the speed of the energy difference. This is called spin precession.
+2つのエネルギーの差で決まる速さで、回り続けます。これを「スピンの歳差運動」といいます。
+= if it swung like a compass
+方位磁石と同じなら
+= You know this motion. A leaning top does not fall over while it spins. It goes round.
+この動き、どこかで見たことがありませんか。傾いたコマです。回っている間は倒れずに、軸がぐるっと円を描きます。
+= It happens in a hospital. In a common MRI scanner, tiny magnets in the water of your body go round 64 million times a second, and the machine listens.
+病院のMRIも、これを使っています。よくある装置では、体の中の水にある小さな磁石が1秒に約6400万回も回っていて、機械はその信号を聞いているんです。
+= MRI scanner
+MRIの装置
+= the signal it hears
+聞こえてくる信号
+= From a train window, the trees run backwards. From the ground, the train runs forwards. <strong>Same journey, two ways to tell it.</strong>
+電車の窓から見ると、木のほうが後ろに流れていきます。外から見れば、動いているのは電車です。<strong>同じ出来事でも、2通りの見方があります。</strong>
+= seen from the ground
+外から見ると
+= seen from the train
+電車から見ると
+= So far the <strong>state</strong> turned, and the axes of the question stood still. The chance of “up” changes.
+ここまでは、測る軸を止めて、<strong>状態の矢印</strong>が回ると考えてきました。すると、「上」の確率が変わっていきます。
+= Guess: now hold the state still, and turn the <strong>axes</strong> the other way. How will the chance change?
+では、矢印のほうを止めて、<strong>軸</strong>を逆向きに回したらどうでしょう。確率の変わり方は同じでしょうか、違うでしょうか。
+= <strong>Exactly the same.</strong> The first story is called the Schrödinger picture, the second the Heisenberg picture.
+<strong>まったく同じです。</strong>状態が回る見方をシュレーディンガー描像、軸が回る見方をハイゼンベルク描像といいます。
+= What decides a chance?
+確率は何で決まる？
+= Only the length of the shadow.
+影の長さだけです。
+= What decides the shadow?
+影の長さは何で決まる？
+= Only the angle between the arrow and the axis.
+矢印と軸の間の角度だけです。
+= Does it matter which of the two moved?
+どちらが動いたかは関係ある？
+= No. Turn one forwards or the other backwards, and the angle is the same.
+ありません。矢印を前に回しても、軸を後ろに回しても、間の角度は同じです。
+= No experiment can tell the two stories apart. We may use whichever is easier.
+どんな実験をしても、2つの見方は区別できません。考えやすいほうを使えばいいわけです。
+= the arrow turns
+矢印が回る
+= the axes turn
+軸が回る
+= same angle
+角度が同じ
+= same shadow
+影も同じ
+= Why bother? In the second story, “where?” itself moves with time: x(t). That is how school physics talks.
+なぜ2通りも必要なのでしょう。2つ目の見方だと、「位置」そのものが時間とともに変わる x(t) になります。学校の物理とそっくりですね。
+= time
+時間
+= Drop a ball. Newton tells us where it is at each moment: <strong>one place</strong>.
+ボールを落とします。ニュートンの法則を使えば、いつどこにあるかが<strong>1か所に決まります。</strong>
+= A quantum particle is a <strong>cloud of chances</strong> instead. Guess: let go of it. What will its middle do?
+量子の粒子は、1か所ではなく<strong>確率の雲</strong>です。この雲を落としたら、真ん中はどう動くでしょうか。
+= <strong>It falls exactly like the ball.</strong> Meanwhile the cloud slowly spreads out.
+真ん中は、<strong>ボールとまったく同じように落ちます。</strong>ただし、雲は落ちながら少しずつ広がっていきます。
+= What does a force do in the quantum equation?
+量子の世界で、力は何をする？
+= In scene 5's second story, momentum changes at the rate of the force, and place changes at the rate of momentum ÷ mass.
+5の「軸が回る」見方で計算すると、運動量は力の分だけ変わり、位置は「運動量 ÷ 質量」の速さで変わります。
+= Those are Newton's two rules. Is it only a likeness?
+それってニュートンの法則では？形が似ているだけ？
+= Take the average over the cloud, and Newton's law is there. Even ħ has dropped out.
+雲全体で平均すると、本当にニュートンの法則になります。量子の世界の数 ħ も、式から消えてしまいます。
+= Is it exact?
+ぴったり正しい？
+= Yes, for the average force over the cloud. If the force differs a lot across the cloud, that is not the force at its middle. Near the ground gravity is the same everywhere, so the middle falls just like the ball.
+「雲全体で平均した力」で考えれば、ぴったりです。場所によって力が大きく違うときは、「真ん中での力」とは一致しません。地面の近くの重力はどこでも同じなので、雲の真ん中はボールと同じように落ちます。
+= Newton is not wrong. He describes the middle of the cloud.
+ニュートンは間違っていませんでした。あの法則は、雲の真ん中の動きを表しています。
+= same height
+同じ高さ
+= if the cloud floated
+雲が落ちないなら
+= same pull
+同じ力
+= Then why do balls not blur? <strong>They are heavy.</strong> Let both start as narrow as one atom.
+では、本物のボールはなぜぼやけないのでしょう。答えは<strong>重いから</strong>です。どちらも、原子1個くらいの幅から始めて比べてみます。
+= twice as wide after # seconds
+2倍に広がるまで #秒
+= twice as wide after 10,000 years
+2倍に広がるまで 1万年
+= here
+ここ
+= in between
+中間
+= electron
+電子
+= # gram ball
+#グラムのボール
+= Two atoms in a molecule sit as if joined by a <strong>spring</strong>. A spring behaves just like a ball in a bowl.
+分子の中の2つの原子は、<strong>ばね</strong>でつながっているように揺れます。ばねの動きは、お椀の中を転がるボールと同じです。
+= a molecule
+分子
+= Take energy away and the swing gets smaller. In the end an ordinary ball lies still at the bottom: energy 0.
+エネルギーを少しずつ抜くと、揺れは小さくなります。普通のボールなら、最後は底で止まって、エネルギーは0です。
+= Newton was right about falling. Guess: can a quantum particle also lie still at the bottom, with energy 0?
+落ち方はニュートンの言うとおりでした。では、止まるほうはどうでしょう。量子の粒子も、底でじっと止まって、エネルギー0になれるでしょうか。
+= Squeeze the cloud to the bottom: its momentum spreads (chapter 1), so <strong>motion</strong> costs energy. Let it widen: now <strong>height</strong> costs energy.
+雲を底にぎゅっと集めると、1章で見たとおり運動量がばらついて、<strong>動き</strong>のエネルギーが増えます。逆に広げると、今度は<strong>高さ</strong>のエネルギーが増えます。
+= <strong>No. The lowest energy is ½ ħω.</strong> It can never lie completely still.
+答えは「なれない」です。<strong>いちばん低くても ½ ħω</strong> が残ります。完全に止まることはできません。
+= What does “lying still at the bottom” mean?
+「底で止まっている」とは、どういうこと？
+= Surely at one place, and surely with momentum 0. Both at once.
+位置が1か所に決まっていて、運動量も0に決まっている。両方が同時に決まっている状態です。
+= Why is that not allowed?
+なぜそれができない？
+= Chapter 1: place and momentum are never both sure. Sharpen one and the other spreads.
+1章の不確定性原理です。位置と運動量は、両方同時には決まりません。片方を絞ると、もう片方がばらつきます。
+= So which is the cheapest?
+では、いちばんエネルギーが低いのは？
+= A narrow cloud pays for motion, a wide one pays for height. In between there is a lowest point, and it is ½ ħω. (ω is how fast the spring swings.)
+狭い雲は「動き」の分が高く、広い雲は「高さ」の分が高くなります。その間に、いちばん低いところがあります。計算すると、それが ½ ħω です（ω はばねが揺れる速さ）。
+= The energy never reaches 0. Even in the lowest state, place and momentum keep a spread.
+エネルギーは0になりません。いちばん下の状態でも、位置と運動量のばらつきは必ず残ります。
+= how wide the cloud is
+雲の幅
+= at rest
+止まったまま
+= And going up? The energies form <strong>stairs with equal steps</strong>. The tool a† climbs one step, and a goes one down.
+では、上のほうはどうでしょう。実は、エネルギーは<strong>段の高さがそろった階段</strong>になっています。a† を使うと1段上がり、a を使うと1段下がります。
+= Between the steps there is <strong>nothing</strong>. A quantum spring takes or gives energy only in whole steps.
+段と段の間には、<strong>何もありません。</strong>量子のばねが受け取ったり渡したりするエネルギーは、いつも1段、2段と、段の高さちょうどの分だけなんです。
+= What happens each time we use a?
+a を1回使うと、どうなる？
+= The energy drops by exactly one ħω, and the new arrow's length² equals the step number n. The five lines below show why.
+エネルギーがちょうど ħω だけ下がります。そして、新しくできた矢印の長さの2乗は、元の段の番号 n と同じになります。理由は、下の5行の計算を見てください。
+= What if the step number n could lie between steps, at 2.3?
+もし段の番号 n が、2.3のような半端な数だったら？
+= We would go 2.3, 1.3, 0.3, and then −0.7. A length² below zero is impossible.
+2.3、1.3、0.3 と下がって、次は −0.7 です。長さの2乗がマイナスになることはありえません。
+= And starting from n = 2?
+n = 2 から始めたら？
+= 2, 1, 0. At 0 the arrow has length 0: nothing is left, and the stairs end.
+2、1、0 と下がります。0になると矢印の長さも0で、もう何も残りません。階段はここで終わりです。
+= n is always a whole number: 0, 1, 2, 3 and so on. There is nothing in between.
+n は 0、1、2、3… という整数だけです。その間はありません。
+= energy we offer
+渡そうとした量
+= length² of the arrow, one step down at a time
+1段下がるごとの、矢印の長さ²
+= start at n = #
+n = # から始めると
+= Back to one hand at every place. Energy turns hands. So what is the energy <strong>here</strong>, at this one place?
+場所ごとに針が並んだ図に戻りましょう。針を回すのはエネルギーでした。では、<strong>この場所</strong>のエネルギーは、どう決まるのでしょうか。
+= One part is <strong>height</strong>. Where the ground is higher, the hand turns faster.
+1つ目は<strong>高さ</strong>です。高い場所にある針ほど、速く回ります。
+= The other part is <strong>motion</strong>. It shows in how much the wave bends: compare a place with the average of its two neighbours.
+2つ目は<strong>動き</strong>です。これは波の曲がり具合で分かります。ある場所の値を、両隣の平均と比べてみてください。差が大きいほど、動きのエネルギーも大きくなります。
+= gentle: little motion
+ゆるやか：動きは小さい
+= tight: much motion
+急カーブ：動きは大きい
+= Height plus bending turns each hand. Do that everywhere at once, and <strong>the whole wave moves</strong>.
+どの場所の針も、「高さ」と「曲がり具合」に従って回ります。全部の針が同時に回ると、<strong>波全体が動き出します。</strong>
+= Scene 3 said: with one single energy, the shape stands still. Guess: does <strong>every</strong> energy have such a shape in the bowl?
+3で見たように、エネルギーが1つに決まった波は、形が変わりません。では、お椀の中の波は、<strong>どんなエネルギーでも</strong>そういう形になれるでしょうか。
+= <strong>No.</strong> For most energies the wave runs away on one side. It fades on both sides only at ½, 1½, 2½ …
+<strong>なれません。</strong>たいていは、波が片側でどこまでも離れていってしまいます。両側できれいに消えるのは、½、1½、2½ … のときだけです。
+= What must the wave do far away?
+お椀のずっと外側では、波はどうなっているべき？
+= The particle is held by the bowl, so the chance far outside must fade to nothing.
+粒子はお椀の中に閉じ込められています。だから、遠くにいる確率は0に近づかないといけません。
+= What if the energy is a little too low?
+エネルギーが少し低いと？
+= The wave bends too little, does not come back down, and runs away upwards. The chance would then be largest infinitely far away.
+曲がり方が足りないので、0まで下りてこられず、上に離れていきます。これでは、無限に遠いところにいる確率がいちばん高くなってしまいます。
+= And a little too high?
+少し高いと？
+= It bends too much, crosses zero, and runs away downwards.
+今度は曲がりすぎて、0を通り越して下に離れていきます。
+= Have we seen these numbers before?
+この数、前にも見たような？
+= Yes: ½, 1½, 2½. The stairs of scene 7, found by a completely different road.
+そうです。½、1½、2½ は、7の階段と同じ数です。まったく別の考え方なのに、同じ答えにたどり着きました。
+= Only certain energies give a wave that fits. That is where energy steps come from, as with the notes of a guitar string.
+お椀にぴったり合う波は、決まったエネルギーのときにしかできません。エネルギーがとびとびになるのは、このためです。ギターの弦が決まった高さの音しか出さないのと同じです。
+= runs away
+離れていく
+= fades out
+消えていく
+= Throw a ball from A to B. It takes <strong>one</strong> path.
+AからBへボールを投げます。通る道は<strong>1本</strong>です。
+= Guess: nobody watches a quantum particle on its way. Which path does it take from A to B?
+量子の粒子だとどうでしょう。途中は誰も見ていません。AからBまで、どの道を通るでしょうか。
+= The surprising answer: count <strong>every path</strong>, even the silly ones. Nobody saw it, so none can be crossed out.
+驚くかもしれませんが、<strong>全部の道</strong>を考えに入れます。変な遠回りも含めて全部です。誰も見ていないので、「この道ではない」とは言えないからです。
+= Each path carries a hand that turns on the way. How far it turns is set by the <strong>action</strong> S: motion minus height, added up along the path.
+それぞれの道に、針が1本ずつあります。どれだけ回るかを決めるのが<strong>作用</strong> S です。「動き − 高さ」のエネルギーを、出発から到着まで足し合わせたものです。
+= Now add all the hands, tip to tail. Those far out curl up and cancel. Only the ones near <strong>the middle path</strong> add up.
+全部の針を、順番につないで足してみます。外側の道の針は、くるくる巻いて打ち消し合います。残るのは、<strong>真ん中の道</strong>の近くだけです。
+= Make it heavier and the hands turn faster. The strip gets thin, and <strong>one path is left: the path of a ball.</strong>
+粒子を重くすると、針はもっとたくさん回ります。すると残る道の幅が狭くなって、<strong>最後はほとんど1本になります。それが、ボールの通る道です。</strong>
+= Why do the outer paths cancel?
+外側の道は、なぜ消える？
+= Go one path further out and the hand turns a lot more. Neighbours point in all directions, so together they give nothing.
+隣の道に移るだけで、針の角度が大きく変わるからです。向きがばらばらなので、足すとほとんど0になります。
+= Why not in the middle?
+真ん中は、なぜ残る？
+= That is the bottom of the curve, where it is flat. Going one path over changes almost nothing, so the hands agree.
+グラフのいちばん低いところで、平らになっているからです。隣の道に移っても角度がほとんど変わらないので、針の向きがそろいます。
+= Which path is the flat one?
+その「平らな道」とは？
+= The path where S does not change for small shifts. In classical physics that is exactly the path a ball takes.
+少しずらしても S が変わらない道です。古典力学では、ボールが通る道がまさにこれなんです。
+= Why does a ball seem to have just one path?
+ボールの道は、なぜ1本に見える？
+= A heavy thing turns its hands far more, so the strip that agrees becomes extremely thin.
+重いものほど針がたくさん回るので、向きのそろう道の幅がとても狭くなるからです。
+= The ball does not choose its path. The other paths cancel each other out.
+ボールが道を選んでいるわけではありません。ほかの道が、互いに打ち消し合って消えているんです。
+= light
+軽い
+= heavy
+重い
+= path
+道
+= how far the hand turns
+針が回る角度
+= far out: they disagree
+外側：ばらばら
+= middle: they agree
+真ん中：そろう
+= Does every path really count? Test it with only <strong>two roads</strong>. Crystals split the way of a neutron, a grain from the middle of an atom, and the roads meet again at D.
+本当に全部の道が関係するのか、道を<strong>2つだけ</strong>にして試してみましょう。使うのは、原子の真ん中にある小さな粒、中性子です。結晶で2つの道に分けて、Dでもう一度合わせます。
+= both roads at the same height
+どちらの道も同じ高さ
+= At D the two hands are added. Pointing the same way: many neutrons arrive. Opposite ways: <strong>none</strong>.
+Dでは、2つの道の針を足します。同じ向きなら中性子がたくさん届きます。反対向きだと打ち消し合って、<strong>1個も届きません。</strong>
+= same way
+同じ向き
+= opposite
+反対向き
+= Guess: now tilt the loop, so that the red road runs 1 or 2 centimetres higher. Will the count at D notice?
+では、全体を傾けて、赤い道を1〜2センチだけ高くしてみます。Dに届く数は変わるでしょうか。
+= <strong>Yes!</strong> The count goes up and down, about 9 times by 90 degrees. The height turned one hand further.
+<strong>変わります！</strong>90度まで傾ける間に、9回くらい増えたり減ったりします。高い道を通ったほうの針が、余分に回ったからです。
+= A neutron flies past in an instant and hardly falls. How can gravity matter?
+中性子は一瞬で通り抜けるので、ほとんど落ちない。なのに、なぜ重力が関係する？
+= The fall does not matter here. What counts is energy: on the high road, height costs energy.
+落ちる量は関係ありません。大事なのはエネルギーです。高い道では、「高さ」のエネルギーが加わります。
+= What does energy do?
+エネルギーがあると、どうなる？
+= It turns hands. So along the high road the hand gets extra turns, and the two no longer agree at D.
+針が回ります。高い道を通った針だけが余分に回るので、Dで合わせると向きがずれています。
+= Is it a big effect?
+どれくらい大きな差になる？
+= At 90 degrees, about 9 whole turns. By luck, just right for an experiment on a table.
+90度まで傾けると、およそ9回転分です。机の上の実験で見るのに、偶然ちょうどいい大きさでした。
+= The neutron feels the height itself, through the turning of its hand. Colella, Overhauser and Werner saw it in 1975.
+高さの違いが、針の回り方の違いになって表れます。1975年に、コレッラ、オーバーハウザー、ワーナーの3人が実験で確かめました。
+= tilt
+傾き
+= tilt #°
+傾き #°
+= if height did not matter
+高さが関係ないなら
+= always together
+いつもそろう
+= high up: extra turns
+高い道：余分に回る
+= low down
+低い道
+= Fire electrons one at a time past a sealed tube. Each has two roads: above it, or below it.
+今度は、電子を1個ずつ飛ばします。途中に、中に入れない筒があります。道は、筒の上と下の2つです。
+= tube
+筒
+= plate
+板
+= They land in <strong>stripes</strong>. Where the hands of both roads agree, many land. Where they are opposite, none.
+電子が当たった跡は、<strong>縞模様</strong>になります。2本の針がそろう場所にはたくさん当たり、反対になる場所には当たりません。
+= Now switch on a magnet <strong>inside</strong> the tube. The field is shut in, and electrons cannot enter. Outside, the field is zero: no force.
+ここで、筒の<strong>中だけ</strong>に磁場を作ります。磁場は外に出ず、電子は中に入れません。電子が通る場所の磁場は0なので、力もかかりません。
+= the field stays in here
+磁場はこの中だけ
+= Guess: the electrons never touch the magnetic field. Will the stripes move?
+ここでクイズです。電子は一度も磁場に触れていません。縞模様は動くでしょうか。
+= <strong>They move!</strong> There is no force, and still the two hands no longer agree as before.
+なんと、<strong>動くんです！</strong>力はまったくかかっていないのに、2本の針の向きがずれました。
+= What does classical physics say?
+古典力学で考えると？
+= No field where the electron is, so no force, so the stripes stay.
+電子のいる場所に磁場がないので、力もかかりません。縞は動かないはずです。
+= What really happens?
+実際は？
+= The stripes slide. So force is not the whole story.
+縞がずれます。つまり、力だけでは説明できません。
+= What reaches the electron, then?
+では、何が電子に影響している？
+= Around the tube there is something like a swirl, called the vector potential A. One road goes with the swirl, the other against it, so the two hands turn differently.
+筒のまわりには、渦のようなものがあります。「ベクトルポテンシャル」A といいます。片方の道は渦と同じ向き、もう片方は逆向きに進むので、針の回り方に差が出ます。
+= Maybe a little field leaked out?
+磁場が少し外に漏れていただけでは？
+= People suspected that. In 1986 Tonomura's team wrapped the magnet in a superconductor, which keeps the field in. The shift was still there.
+実際に、そう疑う人もいました。そこで1986年、外村彰さんたちは、磁石を超伝導体で包んで磁場を閉じ込めました。それでも、縞はずれていました。
+= Is A more real than the field, then?
+では、磁場より A のほうが「本物」なの？
+= That is still debated. The size of the shift depends only on the field shut inside the loop.
+それは今も議論があります。縞がどれだけずれるかは、内側に閉じ込めた磁場の量だけで決まります。
+= The hands follow potentials, even where the force is zero. The height energy of scene 10 was one potential, and A is another. This is the Aharonov–Bohm effect.
+力が0の場所でも、ポテンシャルがあれば針は回ります。10の「高さのエネルギー」もポテンシャルの一種で、A はその仲間です。これを「アハラノフ・ボーム効果」といいます。
+= by force
+力だけで考えると
+= force #
+力は #
+= It all comes from one idea: <strong>energy turns the hands</strong>.
+2章の話は、全部「<strong>エネルギーが針を回す</strong>」という1つの考えから出てきます。
+= the total must stay #%
+合計はいつも#%
+= time can only turn the arrow
+時間は矢印を回すだけ
+= how fast?
+回る速さは？
+= energy is the turning speed
+エネルギーで決まる
+= one energy: nothing to see
+1つだけだと何も変わらない
+= only differences show
+差だけが見える
+= up and down mixed in a field
+磁場の中で上と下を混ぜる
+= the magnet goes round
+磁石がぐるぐる回る
+= who is turning?
+回っているのはどっち？
+= state or question, same result
+状態でも軸でも結果は同じ
+= where is Newton?
+ニュートンはどこへ？
+= in the middle of the cloud
+雲の真ん中で成り立つ
+= lying still is forbidden
+底で止まれない
+= ½ ħω, then equal steps
+½ ħω から1段ずつ上がる
+= a hand at every place
+場所ごとに針がある
+= height and bending turn it
+高さと曲がり具合で回る
+= nobody saw the path
+途中の道は誰も見ていない
+= add a hand for every path
+全部の道の針を足す
+= a higher road
+片方の道だけ高い
+= height turns the hand
+高さの分だけ余分に回る
+= no force at all
+力はまったくない
+= potentials turn it too
+ポテンシャルでも回る
+= field
+磁場
+= count at D
+Dに届く数
+= \(\alpha\) is only the name of the state. \(t_0\) is the start, \(t\) the time that has passed. A state in a bracket with itself, \(\braket{\ }{\ }\), is its length squared.
+\(\alpha\) は状態に付けた名前、\(t_0\) は始めの時刻、\(t\) はたった時間です。同じ状態を2つ並べた \(\braket{\ }{\ }\) は、矢印の長さの2乗を表します。
+= \(\frac{\partial}{\partial t}\): how fast it is changing right now. \(i\): a quarter turn. \(\hbar\): the constant from chapter 1, which converts energy into turning speed.
+\(\frac{\partial}{\partial t}\) は「今、どれくらいの速さで変わっているか」、\(i\) は4分の1回転です。\(\hbar\) は1章で出てきた定数で、エネルギーを回る速さに直します。
+= \(c_{a'}\) is the hand of one part, and \(E_{a'}\) is the energy of that part. \(\exp(-i\times\text{angle})\) means “turn clockwise by this angle”. So the angle is \(E_{a'}t/\hbar\): speed times time.
+\(c_{a'}\) は成分ごとの針、\(E_{a'}\) はその成分のエネルギーです。\(\exp(-i\times\text{角度})\) は「その角度だけ時計回りに回す」という意味です。つまり、角度は \(E_{a'}t/\hbar\)、速さ × 時間になっています。
+= \(S_x\) is the left or right reading of the spin. One atom gives \(+\hbar/2\) or \(-\hbar/2\): chapter 1 simply wrote +1 and −1 for these. \(\avg{\ }\) is the average over many atoms. \(\omega\) is the energy difference divided by \(\hbar\).
+\(S_x\) はスピンの左右を測った値です。原子1個なら \(+\hbar/2\) か \(-\hbar/2\) で、1章ではこれを+1と−1と書いていました。\(\avg{\ }\) はたくさんの原子の平均、\(\omega\) はエネルギーの差を \(\hbar\) で割ったものです。
+= \(A\) is any question, written as a matrix. The small (S) and (H) stand for Schrödinger and Heisenberg. \(\equiv\) means “we define it like this”.
+\(A\) は「何を測るか」を表す行列です。小さな (S) と (H) は、シュレーディンガーとハイゼンベルクの頭文字です。\(\equiv\) は「こう決める」という意味です。
+= \(m\): mass. \(\vb x\): place. \(\vb p\): momentum. \(V\): the energy of height. \(\nabla\) is the slope, and a force pushes down the slope, hence the minus. \(\avg{\ }\): the average over the cloud.
+\(m\) は質量、\(\vb x\) は位置、\(\vb p\) は運動量、\(V\) は高さのエネルギーです。\(\nabla\) は坂の傾きを表します。力は坂を下る向きに働くので、マイナスが付きます。\(\avg{\ }\) は雲全体の平均です。
+= \(n\) is the number of the step. \(\omega\) is how fast the spring swings, and \(\hbar\omega\) is the height of one step. Where does the ½ come from? It is the cheapest mix of motion and height, as the picture above showed.
+\(n\) は段の番号です。\(\omega\) はばねが揺れる速さ、\(\hbar\omega\) は1段の高さです。½は、動きと高さのエネルギーの合計をいちばん小さくしたときに残る分です。
+= \(\psi(\vb x',t)\) is the hand at place \(\vb x'\) at time \(t\). \(\nabla'^2\) compares a place with its neighbours: that is the bending. \(m\) is the mass, \(V\) the energy of height.
+\(\psi(\vb x',t)\) は、時刻 \(t\) に場所 \(\vb x'\) にある針です。\(\nabla'^2\) はその場所を両隣と比べる記号で、波の曲がり具合を表します。\(m\) は質量、\(V\) は高さのエネルギーです。
+= The left side is the hand for “from place \(x_1\) at time \(t_1\) to place \(x_N\) at time \(t_N\)”. \(\sum\) means add them all. \(\exp[iS/\hbar]\) is a hand of length 1, turned by the angle \(S/\hbar\). \(\sim\): equal up to a constant factor.
+左側は「時刻 \(t_1\) に \(x_1\) を出て、時刻 \(t_N\) に \(x_N\) に着く」ことを表す針です。\(\sum\) は全部足すという意味です。\(\exp[iS/\hbar]\) は、角度 \(S/\hbar\) だけ回した長さ1の針です。\(\sim\) は「定数倍を除いて同じ」という意味です。
+= \(\phi\) is how far the hand has turned on each road, ABD or ACD. \(m_n\): mass of the neutron. \(g\): gravity. \(l_1\) and \(l_2\): the two sides of the loop. \(\bar\lambda\): the wavelength of the neutron divided by \(2\pi\).
+\(\phi\) は、ABDとACDの道でそれぞれ針が回った角度です。\(m_n\) は中性子の質量、\(g\) は重力の強さ、\(l_1\) と \(l_2\) は道で囲んだ形の2辺の長さです。\(\bar\lambda\) は中性子の波長を \(2\pi\) で割ったものです。
+= \(\oint\) means add up once around the whole loop, in small steps \(d\vb s\). \(\vb A\) is the swirl. \(\Phi_B\) is the total magnetic field through the loop. \(e\) is the size of the electron's charge. \(c\), the speed of light, is there because of the units the book uses.
+\(\oint\) は、小さな一歩 \(d\vb s\) ごとの値を、ぐるっと1周足すという意味です。\(\vb A\) は渦、\(\Phi_B\) は輪の中を通る磁場の合計、\(e\) は電子の電気の量です。\(c\) は光の速さで、この本の単位の決め方のために入っています。

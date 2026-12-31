@@ -5,7 +5,9 @@ window.SUBJECT = {
   homeHeading: "The whole book, one equation at a time",
   homeLead: "Each chapter starts with a story told in pictures. The lessons behind it read the key equations symbol by symbol, derive them, and say what they mean in the physical world. The foundations cover the maths and physics that the book assumes.",
   // Furigana, used on every page of the subject: word, then reading.
+  // A longer word wins, so words where a kanji is read differently are listed too.
   ruby: {
+    影響: "えいきょう", 撮影: "さつえい", 限界: "げんかい", 無限: "むげん", 逆さ: "さかさ", 逆ら: "さから",
     磁石: "じしゃく", 銀: "ぎん", 炉: "ろ", 板: "いた", 跡: "あと", 帯: "おび", 捨: "す", 謎: "なぞ", 影: "かげ", 軸: "じく", 矢印: "やじるし",
     状態: "じょうたい", 確率: "かくりつ", 確実: "かくじつ", 成分: "せいぶん", 行列: "ぎょうれつ", 粒子: "りゅうし", 運動量: "うんどうりょう",
     質量: "しつりょう", 位置: "いち", 面積: "めんせき", 正方形: "せいほうけい", 三平方: "さんへいほう", 定理: "ていり", 曲線: "きょくせん",
