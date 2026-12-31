@@ -62,7 +62,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # One upload at a time. A running one is never cut short.
-    concurrency: production
+    concurrency:
+      group: production
+      queue: max
     permissions:
       contents: read
       id-token: write
