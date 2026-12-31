@@ -24,7 +24,6 @@
 
 <h2>4. 「だから」の向き</h2>
 <figure id="s4"></figure>
-<p class="aloud">幼い愛は「愛されているから、愛する」。成熟した愛は「愛するから、愛される」。</p>
 
 <h2>5. お父さんの愛は、どう違う？</h2>
 <figure id="s5"></figure>
@@ -38,6 +37,7 @@
 
 <h2>このページを1枚で</h2>
 <figure id="all"></figure>
+<p class="aloud">幼い愛は「愛されているから、愛する」。成熟した愛は「愛するから、愛される」。</p>
 
 <h2>本に書いてあることと、足したこと</h2>
 <table>
@@ -59,7 +59,7 @@ const fromMother = (grown = 1, width = 6) => loved(grown, width, MOTHER + 35, CH
 const fromFather = (grown = 1, width = 6) => loved(grown, width, FATHER - 35, CHILD + 35, 185);
 K.story("#s0", { label: "子どもと母と父", steps: [
   { say: "このページの「自分」は、<strong>子ども</strong>です。左にお母さん、右にお父さんがいます。", draw: t => ground + child() + under(CHILD, "自分（子ども）") + fade(part(t, 0.3, 0.6), mother) + fade(part(t, 0.5, 0.8), father) },
-  { say: "親から届く愛は、子どもから見ると<strong>愛される</strong>ことです。", draw: t => ground + child() + under(CHILD, "自分（子ども）") + mother + father + fromMother(ease(t)) + fromFather(ease(t)) + words(320, 110, "愛される", GOLD, 18) },
+  { say: "親から届く愛は、子どもから見ると<strong>愛される</strong>ことです。これから見る母と父はフロムが考えた<strong>型</strong>で、本物の親がみなこうだという話ではありません。", draw: t => ground + child() + under(CHILD, "自分（子ども）") + mother + father + fromMother(ease(t)) + fromFather(ease(t)) + words(320, 110, "愛される", GOLD, 18) },
 ] });
 
 const baby = person(320, FLOOR, INK, 0.45);
@@ -103,7 +103,7 @@ const star = (x, y, colour = INK) => words(x, y, "★", colour, 24);
 const TABLE = [["", "母の愛", "父の愛"], ["いい面", "いつもある", "がんばれば届く"], ["困る面", "作り出せない", "なくすことがある"]];
 K.story("#s5", { label: "母の愛と父の愛", steps: [
   { say: "お父さんの愛には、<strong>条件</strong>があります。期待に応えたら届きます。", secs: 4, draw: t => ground + child(0.75) + father + fade(part(t, 0.1, 0.35), star(CHILD, 145)) + gate(part(t, 0.4, 0.6)) + (t > 0.6 ? fromFather(ease(part(t, 0.6, 1)), 8) : "") },
-  { say: "期待に応えなければ、<strong>なくなる</strong>かもしれません。いちばんの罪は、言うことを聞かないことです。", secs: 3, draw: t => ground + child(0.75) + father + gate(1 - ease(part(t, 0.1, 0.5))) + fade(1 - part(t, 0, 0.4), fromFather(1, 8)) },
+  { say: "期待に応えなければ、<strong>なくなります</strong>。この愛では、いちばんの罪は言うことを聞かないことだ、とフロムは言います。", secs: 3, draw: t => ground + child(0.75) + father + gate(1 - ease(part(t, 0.1, 0.5))) + fade(1 - part(t, 0, 0.4), fromFather(1, 8)) },
   { say: "ここでクイズです。お父さんの愛には、悪いところしかないのでしょうか。", draw: () => ground + child(0.75) + father + gate(0) + ask(210, 160) },
   { say: "いいえ。条件があるから、<strong>自分の力で手に入れられます</strong>。2つの愛は、いい面と困る面がちょうど反対です。", secs: 5, draw: t => TABLE.map((row, i) => fade(part(t, i * 0.28, i * 0.28 + 0.3), row.map((text, j) => words([110, 290, 500][j], 70 + i * 68, text, i && j ? INK : SOFT, 20)).join("") + (i ? stroke(`M50 ${28 + i * 68}H600`, LINE, 2) : ""))).join(""),
     why: [["なぜ、両方いる？", "小さいうちは、無条件に守られる安心が必要です。6歳をすぎると、世界への出方を教えてくれる人も必要になります。"], ["父の愛だけだと？", "ありのままの自分が愛されているのか、いつも疑いが残ります。"], ["So", "子どもの育つ順番に、2つの愛が合っています。"]] },

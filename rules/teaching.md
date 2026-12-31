@@ -10,7 +10,7 @@ Understand everything through pictures and animations. The ideal is 100% picture
 1. Ask first: can this be seen? Draw the object, the motion, the comparison or the failure, not boxes with sentences in them.
 2. Split a hard step into more animated steps, not into a longer caption.
 3. Keep only the words a picture cannot carry: names, numbers, the question to guess, the claim. Labels are one to three words, a
-   caption is one sentence, two at most.
+   caption is one sentence, two at most. The short answer to a quiz ("No.") may stand in front of them.
 4. The same thing has the same colour, shape and place in every picture.
 5. Fuller wording sits behind a click.
 6. Test: cover the caption. If the picture alone does not give the idea, fix the picture.

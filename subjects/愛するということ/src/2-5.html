@@ -29,7 +29,6 @@
 
 <h2>6. 「永遠に愛します」と言えるのは、なぜ？</h2>
 <figure id="s6"></figure>
-<p class="aloud">愛はただの激しい感情ではない。決意であり、決断であり、約束である。</p>
 
 <h2>7. では、相手はだれでもいい？</h2>
 <figure id="s7"></figure>
@@ -37,6 +36,7 @@
 
 <h2>このページを1枚で</h2>
 <figure id="all"></figure>
+<p class="aloud">愛はただの激しい感情ではない。決意であり、決断であり、約束である。</p>
 
 <h2>本に書いてあることと、足したこと</h2>
 <table>
@@ -53,13 +53,13 @@ const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box,
 const split = stroke("M320 40V250", LINE, 2);
 const third = (i, title, others, sizes, t) => { const x = 110 + i * 210; return words(x, 45, title, INK, 19) + person(x - 62, 200, INK, 0.75) + others.map(([dx, dy, colour], j) => person(x + dx, dy, colour, sizes) + fade(part(t, 0.1, 0.8), arrow(x - 40, 170, x + dx - 20, dy - 40 * sizes, RED, 4))).join(""); };
 K.story("#s0", { label: "友愛と母性愛と恋愛", steps: [
-  { say: "友愛は、すべての人に向かいます。母性愛は、助けがいる子どもみんなに向かいます。恋愛は、<strong>1人だけ</strong>です。", secs: 3, draw: t => third(0, "友愛", [[60, 125, SOFT], [68, 190, SOFT], [60, 250, SOFT]], 0.6, t) + third(1, "母性愛", [[60, 145, BLUE], [66, 225, BLUE]], 0.45, t) + third(2, "恋愛", [[62, 200, BLUE]], 0.75, t) },
+  { say: "友愛はすべての人に、母性愛は助けがいる子どもみんなに向かいます。恋愛は、<strong>1人だけ</strong>です。", secs: 3, draw: t => third(0, "友愛", [[60, 125, SOFT], [68, 190, SOFT], [60, 250, SOFT]], 0.6, t) + third(1, "母性愛", [[60, 145, BLUE], [66, 225, BLUE]], 0.45, t) + third(2, "恋愛", [[62, 200, BLUE]], 0.75, t) },
   { say: "恋愛は、この1人と<strong>完全に1つになりたい</strong>という願いです。", secs: 3, draw: t => [[blend(-150, -38, ease(t)), INK], [blend(150, 38, ease(t)), BLUE]].map(([dx, colour]) => `<circle cx="${320 + dx}" cy="140" r="66" fill="${colour}" opacity=".35"/><circle cx="${320 + dx}" cy="140" r="66" fill="none" stroke="${colour}" stroke-width="4"/>`).join("") },
 ] });
 
 const sparks = (x, y, share) => many(10, i => { const angle = i * Math.PI / 5; return stroke(`M${x + 22 * Math.cos(angle)} ${y + 22 * Math.sin(angle)}L${x + (22 + 34 * share) * Math.cos(angle)} ${y + (22 + 34 * share) * Math.sin(angle)}`, GREEN, 4); });
 K.story("#s1", { label: "壁がくずれる体験", steps: [
-  { say: "他人だったふたりの間で、壁が急にくずれます。緑は<strong>ときめき</strong>です。これが、恋に「落ちる」体験です。", secs: 3, draw: t => ground + me(blend(170, 270, ease(part(t, 0.5, 1)))) + you(blend(470, 370, ease(part(t, 0.5, 1)))) + wall(320, FLOOR, 7 * (1 - ease(part(t, 0.1, 0.5)))) + (t > 0.5 ? sparks(320, 100, part(t, 0.5, 1)) : "") },
+  { say: "他人だったふたりの間で壁が急にくずれるのが、恋に「落ちる」体験です。緑は<strong>ときめき</strong>です。", secs: 3, draw: t => ground + me(blend(170, 270, ease(part(t, 0.5, 1)))) + you(blend(470, 370, ease(part(t, 0.5, 1)))) + wall(320, FLOOR, 7 * (1 - ease(part(t, 0.1, 0.5)))) + (t > 0.5 ? sparks(320, 100, part(t, 0.5, 1)) : "") },
   { say: "ここでクイズです。次の日も、同じときめきは起こるでしょうか。", draw: () => ground + me(270) + you(370) + ask(320, 110) },
   { say: "起こりません。<strong>くずれる壁が、もうない</strong>からです。", secs: 3, draw: t => ground + me(270) + you(370) + fade(1 - ease(t), sparks(320, 100, 1)),
     why: [["ときめきは、どこから来た？", "壁がくずれる、その瞬間からです。"], ["壁がなくなったら？", "同じ瞬間は、もう来ません。ふたりの仲が悪くなったからではありません。"], ["So", "ときめきが消えたことは、愛が消えた証拠にはなりません。第一章の「落ちる」と「落ちている」の違いと、同じ話です。"]] },
@@ -79,7 +79,7 @@ K.story("#s3", { label: "急いで親しくなる方法", steps: [
   { say: "孤立を消すために、人はいろいろなことをします。どれも、<strong>近くなった感じ</strong>がします。", secs: 4, draw: t => ground + me(270) + you(370) + TRIES.map((text, i) => fade(part(t, i * 0.28, i * 0.28 + 0.28), card(130 + i * 190, 60, 160, text, SOFT, 44, 18))).join("") },
   { say: "ここでクイズです。その親しさは、長くつづくでしょうか。", draw: () => ground + me(270) + you(370) + TRIES.map((text, i) => card(130 + i * 190, 60, 160, text, SOFT, 44, 18)).join("") + ask(500, 175) },
   { say: "だんだん薄れます。すると、<strong>新しい人</strong>を探します。「今度の恋は、前と違う」と思いながら。", secs: 5, draw: t => { const turn = Math.min(2, Math.floor(t * 3)), p = t * 3 - turn, high = Math.sin(Math.PI * Math.min(1, p)); return ground + me(200) + you(blend(470, 270, ease(part(p, 0, 0.4)))) + fade(high, sparks(235, 90, 1)) + words(540, 70, `${turn + 1}人目`, INK, 20); },
-    why: [["なぜ、くり返す？", "うれしかったのは「壁がくずれる瞬間」で、相手その人ではなかったからです。"], ["だれとなら、終わらない？", "相手を替えても同じです。どの壁も、1回しかくずれません。"], ["So", "問題は相手選びではなく、壁がくずれたあとに何をするかです。"]] },
+    why: [["なぜ、くり返す？", "「今度は違う」という思いこみがあるからです。体を求める気持ちは愛とまちがえやすいので、その思いこみが続く、とフロムは言います。"], ["相手を替えれば、終わる？", "終わりません。新しい人も、やがて「よく知っている人」になるからです。"], ["So", "相手を替えるだけでは、孤立は消えません。2の絵のように、同じ人をもっと深く知る道もあります。"]] },
 ] });
 
 const SOURCES = [["孤独", SOFT], ["征服", SOFT], ["虚栄心", SOFT], ["愛", RED]];
@@ -94,7 +94,7 @@ const CROWD = [380, 440, 500, 560];
 K.story("#s5", { label: "1人だけの2つの意味", steps: [
   { say: "ふたりだけの世界に入って、ほかの人を見ないカップルがいます。フロムはこれを<strong>「利己主義が2倍」</strong>になっただけだと言います。", secs: 3, draw: t => ground + me(130) + you(230) + CROWD.map(x => fade(blend(1, 0.25, ease(t)), person(x, FLOOR, SOFT, 0.7))).join("") + stroke("M80 232V105H285V232", SOFT, 6) },
   { say: "ここでクイズです。それでも恋愛は1人だけを選びます。では、<strong>何が</strong>1人だけなのでしょうか。", draw: () => ground + me(130) + you(230) + CROWD.map(x => person(x, FLOOR, SOFT, 0.7)).join("") + ask(320, 100) },
-  { say: "<strong>人生の全部でかかわること</strong>です。それは1人としかできません。でも、ほかの人への友愛は消えません。", secs: 4, draw: t => ground + me(130) + you(230) + CROWD.map(x => person(x, FLOOR, SOFT, 0.7)).join("") + loving(ease(part(t, 0, 0.4)), 12, 152, 212, 178) + CROWD.map((x, i) => { const p = ease(part(t, 0.4 + i * 0.1, 0.7 + i * 0.1)); return p > 0 ? `<path d="M140 125Q${(140 + x) / 2} ${40 - i * 6} ${x} 160" fill="none" stroke="${RED}" stroke-width="3" pathLength="1" stroke-dasharray="${p} 1"/>` : ""; }).join(""),
+  { say: "<strong>人生の全部でかかわること</strong>で、それは1人としかできません。でも、ほかの人への友愛は消えません。", secs: 4, draw: t => ground + me(130) + you(230) + CROWD.map(x => person(x, FLOOR, SOFT, 0.7)).join("") + loving(ease(part(t, 0, 0.4)), 12, 152, 212, 178) + CROWD.map((x, i) => { const p = ease(part(t, 0.4 + i * 0.1, 0.7 + i * 0.1)); return p > 0 ? `<path d="M140 125Q${(140 + x) / 2} ${40 - i * 6} ${x} 160" fill="none" stroke="${RED}" stroke-width="3" pathLength="1" stroke-dasharray="${p} 1"/>` : ""; }).join(""),
     why: [["ふたりだけの世界の、何が問題？", "ほかのすべての人から離れているので、孤立は消えていません。1人分の部屋が、2人分になっただけです。"], ["1人を深く愛すると？", "その人を通して、人類全体を愛することになる、とフロムは言います。"], ["So", "「1人だけ」は、かかわりの深さのことです。ほかの人をきらうことではありません。"]] },
 ] });
 

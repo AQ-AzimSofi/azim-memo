@@ -16,7 +16,6 @@
 
 <h2>1. 人間は、動物とどこが違う？</h2>
 <figure id="s1"></figure>
-<p class="aloud">人間は、自分を知っている生き物だ。だから、ひとりだということも知っている。</p>
 
 <h2>2. アダムとイヴは、何が恥ずかしかった？</h2>
 <figure id="s2"></figure>
@@ -39,11 +38,12 @@
 
 <h2>このページを1枚で</h2>
 <figure id="all"></figure>
+<p class="aloud">人間は、自分を知っている生き物だ。だから、ひとりだということも知っている。</p>
 
 <h2>本に書いてあることと、足したこと</h2>
 <table>
 <tr><th>本にある</th><td>自然から離れた人間、アダムとイヴの読み方、孤立が不安・恥・罪悪感を生むこと、3つの答えとその弱点、愛が完全な答えだという結論。</td></tr>
-<tr><th>このページで足した</th><td>壁の絵、柵と動物の絵、つながりのグラフ。グラフは考え方を表した絵で、測ったデータではありません。</td></tr>
+<tr><th>このページで足した</th><td>壁の絵、柵と動物の絵、扉の絵、つながりのグラフ、○と×の表。グラフと表は考え方を表した絵で、測ったデータではありません。表の空いているところは、本に書いていない点です。</td></tr>
 <tr><th>省いたこと</th><td>祝祭の話には、性や麻薬の例もくわしく出てきます。考え方は同じなので、ここでは短くしました。</td></tr>
 <tr><th>時代の違い</th><td>「九時五時」の働き方や、みんなが同じテレビを見る生活は、1950年代のアメリカを見て書いたものです。</td></tr>
 </table>
@@ -91,7 +91,7 @@ const door = (x, y, w, h, text = "", colour = INK) => box(x - w / 2, y, w, h, co
 K.story("#s3", { label: "どの時代の人も同じ問いに答えてきた", steps: [
   { say: "原始人も、サムライも、今の会社員も、<strong>同じ壁</strong>の前に立っています。", secs: 4, draw: t => ground + PEOPLE.map((text, i) => fade(part(t, i * 0.17, i * 0.17 + 0.2), me(75 + i * 122, 0.9) + wall(75 + i * 122 + 42, FLOOR, 6) + under(75 + i * 122, text, INK, 15))).join("") },
   { say: "ここでクイズです。人類は、壁を消す方法をいくつくらい思いついたでしょうか。", draw: () => ground + me(100) + wall(180, FLOOR, 7) + ask(400, 180, 90) },
-  { say: "細かい違いを除くと、<strong>数は限られています</strong>。ここでは大きく4つの扉にします。1つずつ開けてみましょう。", secs: 3, draw: t => ground + me(70) + many(4, i => fade(part(t, i * 0.2, i * 0.2 + 0.25), door(200 + i * 120, 110, 80, 120, String(i + 1)))) },
+  { say: "細かい違いを除くと、<strong>数は限られています</strong>。ここでは大きく4つの扉にして、1つずつ開けます。", secs: 3, draw: t => ground + me(70) + many(4, i => fade(part(t, i * 0.2, i * 0.2 + 0.25), door(200 + i * 120, 110, 80, 120, String(i + 1)))) },
 ] });
 
 const AXES = { left: 90, right: 600, bottom: 225, top: 50 };
@@ -105,7 +105,7 @@ K.story("#s4", { label: "お祭りの熱気でつながる", steps: [
   { say: "扉1は<strong>祝祭</strong>です。みんなで踊って夢中になると、自分と世界の境目が消えます。", secs: 5, draw: t => ground + dance(t) },
   { say: "これを線にします。<strong>右へ行くほど時間がたち、上へ行くほど強くつながっている</strong>という絵です。", draw: t => axes + dot(blend(AXES.left, AXES.right, ease(part(t, 0, 0.45))), AXES.bottom, INK, 8) + dot(AXES.left, blend(AXES.bottom, AXES.top, ease(part(t, 0.5, 0.95))), INK, 8) },
   { say: "ここでクイズです。お祭りが終わったら、線はどうなるでしょうか。", draw: t => axes + graph(heat, 0.12 * ease(t) + 0.001, INK) + (t > 0.9 ? ask(300, 150) : "") },
-  { say: "すぐに下がります。そこで人は、また次のお祭りをします。<strong>強いけれど、続かない</strong>のです。", secs: 5, draw: t => axes + graph(heat, blend(0.12, 1, t), INK) + FESTIVALS.map((at, i) => fade(part(t, i * 0.35, i * 0.35 + 0.15), words(blend(AXES.left, AXES.right, at) + 34, 80, "祭り", SOFT, 15, "start"))).join("") },
+  { say: "すぐに下がるので、人はまた次のお祭りをします。<strong>強いけれど、続かない</strong>のです。", secs: 5, draw: t => axes + graph(heat, blend(0.12, 1, t), INK) + FESTIVALS.map((at, i) => fade(part(t, i * 0.35, i * 0.35 + 0.15), words(blend(AXES.left, AXES.right, at) + 34, 80, "祭り", SOFT, 15, "start"))).join("") },
   { say: "お祭りをなくした社会では、ひとりで<strong>酒や麻薬</strong>に頼る人が出ます。さめたあと、壁は前より高くなります。", secs: 5, draw: t => ground + me(200) + others + wall(320, FLOOR, t < 0.2 ? 5 : t < 0.5 ? 5 * (1 - part(t, 0.2, 0.4)) : 9 * part(t, 0.55, 0.9)) + box(136, 196, 16, 34, INK, "var(--sky)") + stroke("M144 196V182", INK, 7),
     why: [["同じ「夢中」なのに、何が違う？", "部族のお祭りは、全員が正しいことだと認めて、いっしょにしていました。だから、うしろめたさがありません。"], ["ひとりで酒に逃げると？", "罪悪感が残ります。さめたとき、まわりとの距離は縮まっていません。"], ["So", "ひとりでいる感じが前より強くなり、また酒がほしくなります。"]] },
 ] });

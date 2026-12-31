@@ -20,11 +20,10 @@
 
 <h2>3. 何もしないで、すわっていられる？</h2>
 <figure id="s3"></figure>
-<p class="aloud">ひとりでいられる力こそ、愛する力の前提である。</p>
 
 <h2>4. 朝と夜の20分</h2>
 <figure id="s4"></figure>
-<details class="ex"><summary>これをしないと、愛せない？</summary><p>フロムは「いくつかの簡単な練習をしてみるといい」とすすめているだけです。この20分で愛せるようになる、とも書いていません。つらくなるときは、無理に続けるものではありません（最後の一文は、このページで足しました）。</p></details>
+<details class="ex"><summary>これをしないと、愛せない？</summary><p>フロムは「いくつかの簡単な練習をしてみるといい」とすすめているだけです。この20分で愛せるようになる、とも書いていません。はじめは落ち着かず、やめる理由を探したくなるものだ、とも書いています。</p></details>
 
 <h2>5. パンの話と、政治の話</h2>
 <figure id="s5"></figure>
@@ -39,6 +38,7 @@
 
 <h2>このページを1枚で</h2>
 <figure id="all"></figure>
+<p class="aloud">ひとりでいられる力こそ、愛する力の前提である。</p>
 
 <h2>本に書いてあることと、足したこと</h2>
 <table>
@@ -90,7 +90,7 @@ const breath = t => 0.5 - 0.5 * Math.cos(t * 2 * Math.PI * 2);
 K.story("#s4", { label: "呼吸を感じる練習", steps: [
   { say: "フロムは、簡単な練習を1つすすめています。楽にすわって、<strong>目を閉じます</strong>。", draw: t => ground + sitting(200) + fade(ease(t), words(450, 130, "力を抜く", INK, 20) + words(450, 175, "目を閉じる", INK, 20)) },
   { say: "頭の中に、<strong>白い画面</strong>を思いうかべます。飛びこんでくる考えは、そっと外へ出します。", secs: 4, draw: t => ground + sitting(150) + box(290, 50, 240, 140, INK, "var(--bg)") + THOUGHTS.slice(0, 3).map(([text], i) => { const p = part(t, i * 0.25, i * 0.25 + 0.45); return p > 0 && p < 1 ? fade(Math.min(1, 2 - 2 * p), card(blend(410, 590, p), 75 + i * 32, 84, text, SOFT, 30, 15)) : ""; }).join("") },
-  { say: "呼吸を変えようとせず、ただ<strong>感じます</strong>。円といっしょに、1回やってみてください。", secs: 9, draw: t => `<circle cx="320" cy="140" r="${blend(42, 104, breath(t))}" fill="${RED}" opacity=".18"/><circle cx="320" cy="140" r="${blend(42, 104, breath(t))}" fill="none" stroke="${RED}" stroke-width="4"/>` + words(320, 147, Math.sin(t * 4 * Math.PI) >= 0 && t < 1 ? "吸う" : "吐く", INK, 22) },
+  { say: "呼吸を変えようとせず、ただ<strong>感じます</strong>。円は息が出入りするようすの絵で、合わせる必要はありません。", secs: 9, draw: t => `<circle cx="320" cy="140" r="${blend(42, 104, breath(t))}" fill="${RED}" opacity=".18"/><circle cx="320" cy="140" r="${blend(42, 104, breath(t))}" fill="none" stroke="${RED}" stroke-width="4"/>` + words(320, 147, Math.sin(t * 4 * Math.PI) >= 0 && t < 1 ? "吸う" : "吐く", INK, 22) },
   { say: "これを、<strong>朝20分、寝る前にも</strong>。そのあとは、1日の中で、していること1つだけに心を向けます。", secs: 4, draw: t => { const x = blend(70, 570, t); return arrow(60, 170, 590, 170, INK, 3) + box(80, 150, 70, 40, RED, "var(--sky)") + box(490, 150, 70, 40, RED, "var(--sky)") + words(115, 220, "朝", INK, 19) + words(525, 220, "寝る前", INK, 19) + ["食べる", "聞く", "見る"].map((text, i) => words(230 + i * 95, 220, text, SOFT, 18)).join("") + dot(x, 170, RED, 9); } },
 ] });
 
@@ -100,7 +100,7 @@ K.story("#s5", { label: "2つの会話", steps: [
   { say: "2組の人が話しています。左は<strong>パン</strong>の話、右は<strong>政治</strong>の話です。", draw: () => split + ground + TALKS.map(([text, x]) => person(x - 45, FLOOR, INK, 0.95) + person(x + 45, FLOOR, BLUE, 0.95) + card(x, 88, 230, text, INK, 44, 17)).join("") },
   { say: "ここでクイズです。フロムが「<strong>くだらない会話</strong>」と呼ぶのは、どちらでしょうか。", draw: () => split + ground + TALKS.map(([text, x]) => person(x - 45, FLOOR, INK, 0.95) + person(x + 45, FLOOR, BLUE, 0.95) + card(x, 88, 230, text, INK, 44, 17)).join("") + ask(320, 60, 44) },
   { say: "話題では決まりません。ふたりが同じパンを味わっていれば本物です。どこかで聞いたことばを並べるだけなら、心は<strong>るす</strong>です。", secs: 2, draw: t => split + ground + TALKS.map(([text, x], i) => talkers(x, i === 0) + card(x, 88, 230, text, i ? SOFT : INK, 44, 17)).join("") },
-  { say: "集中は、まず<strong>聞くこと</strong>です。聞くふりをしたり、すぐに助言したりせず、相手の話を最後まで受けとります。", secs: 4, draw: t => ground + me(170) + you(470) + many(3, i => { const p = (t * 2 + i / 3) % 1; return `<path d="M${blend(430, 225, p)} 135Q${blend(430, 225, p) - 14} 155 ${blend(430, 225, p)} 175" fill="none" stroke="${BLUE}" stroke-width="4" opacity="${1 - p * 0.4}"/>`; }) + bubble(470, 88, 130, "実はね…", BLUE),
+  { say: "人といるときの集中は、まず<strong>聞くこと</strong>です。聞くふりをしたり、すぐに助言したりせず、相手の話を真剣に受けとります。", secs: 4, draw: t => ground + me(170) + you(470) + many(3, i => { const p = (t * 2 + i / 3) % 1; return `<path d="M${blend(430, 225, p)} 135Q${blend(430, 225, p) - 14} 155 ${blend(430, 225, p)} 175" fill="none" stroke="${BLUE}" stroke-width="4" opacity="${1 - p * 0.4}"/>`; }) + bubble(470, 88, 130, "実はね…", BLUE),
     why: [["真剣に聞くと、疲れない？", "逆だとフロムは言います。集中すると目がさめ、そのあとに気持ちのいい疲れが来ます。"], ["上の空で聞くと？", "どちらも疲れて、眠くなります。"], ["So", "「集中する」とは、今ここを、体全部で生きることです。"]] },
 ] });
 
@@ -124,10 +124,10 @@ K.story("#s7", { label: "眠っている母と2つの音", steps: [
     why: [["一日じゅう、自分のことを考えるの？", "いいえ。運転している人は、車のことをずっと考えてはいません。でも、変な音がすればすぐ気づきます。"], ["聞いたら、答えは出る？", "心の声は、たいていすぐに教えてくれる、とフロムは言います。"], ["So", "自分の変化に気づけることが、集中を続ける力になります。"]] },
 ] });
 
-const ROWS = [["愛し方の答えがほしい", "階段は、自分で上る", INK], ["気分が乗ったら練習する", "規律は、自分の中から", INK], ["1人でいるのは、さびしい人", "1人でいられる人が、愛せる", RED], ["深い話題が、いい会話", "そこに、心がいるかどうか", INK], ["早く結果を出したい", "ころんで、また立つ", INK]];
+const ROWS = [["愛し方の答えがほしい", "階段は、自分で上る", INK], ["気分が乗ったら練習する", "規律は、自分の中から", INK], ["1人でいるのは、さびしい人", "1人でいられることが、愛の前提", RED], ["深い話題が、いい会話", "そこに、心がいるかどうか", INK], ["早く結果を出したい", "ころんで、また立つ", INK]];
 const HEADS = ["よくある考え", "フロムの答え"];
 K.story("#all", { label: "左はよくある考え、右はフロムの答え", height: 344, steps: [
   { say: "左が<strong>よくある考え</strong>、右が<strong>フロムの答え</strong>です。", secs: 7, draw: t => K.draw.views(ROWS, 5 * t, HEADS) },
-  { say: "ここまでは、どんな技術にも必要なことでした。最後のページは、<strong>愛だけ</strong>に必要なことです。", draw: t => fade(blend(1, 0.15, t), K.draw.views(ROWS, 5, HEADS)) + fade(part(t, 0.4, 0.9), box(160, 125, 320, 90, RED, "var(--bg)") + words(320, 179, "愛だけに必要なこと？", RED, 24)) },
+  { say: "ここまでは、どんな技術にも必要なことでした。最後のページは、<strong>愛のために特に</strong>大切なことです。", draw: t => fade(blend(1, 0.15, t), K.draw.views(ROWS, 5, HEADS)) + fade(part(t, 0.4, 0.9), box(160, 125, 320, 90, RED, "var(--bg)") + words(320, 179, "愛に特に大切なこと？", RED, 24)) },
 ] });
 </script>

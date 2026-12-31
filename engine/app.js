@@ -71,9 +71,12 @@ const scrollToHeading = number => {
 
 const show = async () => {
   const [id, heading] = (location.hash.slice(1) || "home").split("/");
-  if (heading && document.documentElement.dataset.ready === id) { scrollToHeading(heading); return; }
-  leaveTasks.splice(0).forEach(task => task());
   const index = flat.findIndex(lesson => lesson.id === id);
+  const alreadyOpen = index >= 0 && document.documentElement.dataset.ready === id;
+  if (alreadyOpen && heading) { scrollToHeading(heading); return; }
+  if (alreadyOpen) { paintNav(id); scrollTo(0, 0); return; }
+  document.documentElement.dataset.ready = "";
+  leaveTasks.splice(0).forEach(task => task());
   paintNav(id);
   Lang.use(null);
   scrollTo(0, 0);

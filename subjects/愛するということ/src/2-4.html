@@ -19,15 +19,15 @@
 <figure id="s2"></figure>
 <details class="ex"><summary>男の人は物を作る、という話</summary><p>フロムは、女の人は子どもを産んで「作る人」になれるが、男の人にはそれができないので、物や思想を作るのだと書いています。これは1956年の見方です。女の人が物や思想を作ることも、母になりたくないことも、ここでは考えられていません。</p></details>
 
-<h2>3. 恋愛とは、逆の動き</h2>
+<h2>3. 恋愛と母の愛は、同じ動き？</h2>
 <figure id="s3"></figure>
 
 <h2>4. いちばんむずかしい日</h2>
 <figure id="s4"></figure>
-<p class="aloud">母の愛がためされるのは、子どもが離れていくとき。</p>
 
 <h2>このページを1枚で</h2>
 <figure id="all"></figure>
+<p class="aloud">母の愛がためされるのは、子どもが離れていくとき。</p>
 
 <h2>本に書いてあることと、足したこと</h2>
 <table>
@@ -45,7 +45,7 @@ const split = stroke("M320 40V250", LINE, 2);
 const kid = (x, size = 0.5) => you(x, size);
 const home = ground + me(200) + under(200, "母") + kid(420) + under(420, "子", BLUE);
 K.story("#s0", { label: "母から見た絵", steps: [
-  { say: "このページでは、「自分」が<strong>お母さん</strong>です。相手は、小さな子ども。前のページとは、立場が逆になります。", draw: t => ground + me(200) + under(200, "母") + fade(ease(t), kid(420) + under(420, "子", BLUE)) },
+  { say: "このページでは、「自分」が<strong>お母さん</strong>で、相手は小さな子どもです。「親子の愛」のページ（2.2）とは、立場が逆になります。", draw: t => ground + me(200) + under(200, "母") + fade(ease(t), kid(420) + under(420, "子", BLUE)) },
   { say: "愛は、ほとんど<strong>一方通行</strong>です。子どもから返ってくるのは、笑顔くらいです。", secs: 3, draw: t => home + loving(ease(part(t, 0, 0.6)), 9, 235, 390, 185) + fade(part(t, 0.7, 1), stroke("M405 158Q420 172 435 158", GOLD, 4) + words(420, 145, "笑顔", GOLD, 17)) },
 ] });
 
@@ -62,8 +62,8 @@ const REASONS = [["本能", 86], ["自分の一部だから", 242], ["思いど�
 K.story("#s2", { label: "小さい子どもを愛しやすい理由", steps: [
   { say: "赤ちゃんは夜中に泣き、お返しもくれません。それでも、多くのお母さんは深く愛します。ここでクイズです。なぜでしょうか。", draw: () => home + loving(1, 9, 235, 390, 185) + ask(530, 170) },
   { say: "フロムは、愛のほかにも理由があると考えます。どれも、赤ちゃんが<strong>小さいあいだ</strong>の理由です。", secs: 5, draw: t => REASONS.map(([text, x], i) => fade(part(t, i * 0.22, i * 0.22 + 0.22), card(x, 90, 144, text, i === 3 ? INK : SOFT, 60, 16))).join("") + kid(320, 0.6) },
-  { say: "いちばん大事だと見るのは、最後の1つです。人は、ただ作られただけの存在で終わらず、<strong>作る側</strong>になりたがります。", secs: 3, draw: t => ground + me(250) + under(250, "母") + kid(390, blend(0.05, 0.55, ease(t))) + fade(part(t, 0.4, 0.8), bubble(250, 88, 150, "私が生み出した")),
-    why: [["なぜ、作る側になりたい？", "人は自分を知っています。たまたま生まれて、いつか消えるだけの存在だと思うと、たえられません。"], ["子どもを育てると？", "自分をこえて、先につづくものを生み出したと感じられます。"], ["So", "子どもへの愛は、お母さんの人生にも意味をくれます。フロムはここも「おそらく」と書いています。"]] },
+  { say: "フロムが<strong>おそらく</strong>いちばん大事だと見るのは、最後の1つです。人は、ただ作られただけの存在で終わらず、<strong>作る側</strong>になりたがります。", secs: 3, draw: t => ground + me(250) + under(250, "母") + kid(390, blend(0.05, 0.55, ease(t))) + fade(part(t, 0.4, 0.8), bubble(250, 88, 150, "私が生み出した")),
+    why: [["なぜ、作る側になりたい？", "人は自分を知っています。たまたま生まれて、いつか消えるだけの存在だと思うと、たえられません。"], ["子どもを育てると？", "自分をこえて、先につづくものを生み出したと感じられます。"], ["So", "子どもへの愛は、お母さんの人生にも意味をくれる、とフロムは考えます。"]] },
 ] });
 
 const pairOfDiscs = (gap, y) => [[-gap, INK], [gap, BLUE]].map(([dx, colour]) => `<circle cx="${320 + dx}" cy="${y}" r="42" fill="${colour}" opacity=".35"/><circle cx="${320 + dx}" cy="${y}" r="42" fill="none" stroke="${colour}" stroke-width="4"/>`).join("");
