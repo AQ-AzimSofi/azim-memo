@@ -15,6 +15,8 @@ const browser = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const PAUSE_SECONDS = { heading: 0.8, quiz: 3, other: 0.5 };
 // Below this, the recording probably skipped or repeated something.
 const MIN_SCORE = 0.85;
+// The speech model needs some context: it mishears a word that stands alone.
+const MIN_JUDGED_CHARS = 10;
 const ENCODERS = 8;
 
 const { values: options, positionals: [subject, ...named] } = parseArgs({ allowPositionals: true, options: { check: { type: "boolean" } } });
@@ -97,7 +99,9 @@ const record = async entries => {
   const results = alignPacks(clips.map(({ file }, i) => ({ file, rate: RATE, texts: packs[i].map(({ text }) => text) })));
   const cuts = results.flatMap(({ score, heard, unsure, cues }, i) => {
     unsure.forEach(text_i => console.log(`check by ear: ${packs[i][text_i].text.slice(0, 60)}`));
-    if (score < MIN_SCORE) {
+    const isJudged = clips[i].text.length >= MIN_JUDGED_CHARS;
+    if (score < MIN_SCORE && !isJudged) console.log(`check by ear: ${clips[i].text} (heard as ${heard})`);
+    if (score < MIN_SCORE && isJudged) {
       console.log(`Recording ${clips[i].file} does not match its text (${score}).\n  text:  ${clips[i].text.replaceAll("\n", " / ")}\n  heard: ${heard}`);
       return [];
     }
