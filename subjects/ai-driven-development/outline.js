@@ -40,6 +40,14 @@ window.OUTLINE = [
     ],
   },
   {
+    title: "6. Who may say yes",
+    about: "AI review, scores, risk, fresh eyes, several agents, and limits outside the model.",
+    lessons: [
+      { id: "6-0", number: "6", title: "Review is not permission", japanese: "レビューは許可ではない", where: "Chapter 6 of a study note", source: "学習ノートの第6章" },
+      { id: "6-0b", number: "6b", title: "More eyes, and limits", japanese: "目を増やす、そして制限", where: "Chapter 6 of a study note", source: "学習ノートの第6章" },
+    ],
+  },
+  {
     title: "8. Quotation library",
     about: "Every saved quotation, grouped by idea, with a link to the original.",
     lessons: [{ id: "8-0", number: "8", title: "Quotation library", japanese: "引用の本棚", where: "Chapter 8 of a study note", source: "学習ノートの第8章" }],

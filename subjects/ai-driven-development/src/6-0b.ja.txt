@@ -1,0 +1,286 @@
+= Would a second agent have caught it? And what if an agent does something you never asked for?
+2人目のエージェントなら気づいたでしょうか。頼んでいないことを、エージェントがしたらどうなるでしょうか。
+= 1. Fresh eyes
+1. 新しい目
+= Method card: writer and fresh reviewer
+方法のまとめ：書く担当と、新しい目のレビュー担当
+= <strong>Answers which weakness</strong>
+<strong>どの弱点に答えるか</strong>
+= 5W1H
+5W1H
+= <strong>Who:</strong> recommended by Anthropic and Cognition (vendors).
+<strong>だれが：</strong>AnthropicとCognition（ベンダー）が勧めています。
+= <strong>What:</strong> one session writes, another with an empty window reviews.
+<strong>何を：</strong>1つのセッションが書き、空の別のセッションが読みます。
+= <strong>When:</strong> after writing.
+<strong>いつ：</strong>書いた後。
+= <strong>Where:</strong> a subagent or a second session.
+<strong>どこで：</strong>サブエージェントか、2つ目のセッション。
+= <strong>Why:</strong> the author's own reasoning anchors it.
+<strong>なぜ：</strong>書いた側は、自分の考えに引っ張られます。
+= <strong>How:</strong> give the reviewer the spec and the diff, not the author's story.
+<strong>どうやって：</strong>レビュー担当には仕様と差分を渡し、書いた側の説明は渡しません。
+= <strong>Cost:</strong> tokens and waiting. Asked to find problems, it finds some, even needless ones.
+<strong>費用：</strong>トークンと待ち時間。「問題を探して」と頼むと、不要な指摘も出ます。
+= <strong>When not to use:</strong> a small change you can read yourself.
+<strong>使わないとき：</strong>自分で読める小さな変更。
+= <strong>Strength of evidence:</strong> a plausible mechanism and vendor advice; the measurements are small and mixed.
+<strong>根拠の強さ：</strong>理屈はもっともで、ベンダーも勧めていますが、測定は小さく、結果も分かれています。
+= 2. Many agents
+2. たくさんのエージェント
+= Method card: several agents
+方法のまとめ：複数のエージェント
+= <strong>Who:</strong> vendors and tool makers.
+<strong>だれが：</strong>ベンダーや道具の作り手。
+= <strong>What:</strong> split work between agents with their own windows.
+<strong>何を：</strong>それぞれの窓を持つエージェントに、仕事を分けます。
+= <strong>When:</strong> for wide, independent searching and reading.
+<strong>いつ：</strong>広く、互いに独立した調べものをするとき。
+= <strong>Where:</strong> subagents, second sessions, git worktrees.
+<strong>どこで：</strong>サブエージェント、別のセッション、git worktree。
+= <strong>Why:</strong> one window cannot hold everything.
+<strong>なぜ：</strong>1つの窓にはすべてが入りません。
+= <strong>How:</strong> many readers, one writer.
+<strong>どうやって：</strong>読むのは何人でも、書くのは1人。
+= <strong>Cost:</strong> far more tokens: Anthropic reports about 15x a chat, for research work.
+<strong>費用：</strong>トークンが大きく増えます。Anthropicは調査の作業で、チャットの約15倍と報告しています。
+= <strong>When not to use:</strong> connected edits, a shared database or port, vague requirements, or when reading time is already the limit.
+<strong>使わないとき：</strong>つながった変更、共有のDBやポート、あいまいな要件、読む時間がすでに足りないとき。
+= <strong>Strength of evidence:</strong> vendor reports and recommendations.
+<strong>根拠の強さ：</strong>ベンダーの報告と推奨です。
+= 3. When text gives orders
+3. 文章が命令するとき
+= 4. What actually stops it
+4. 本当に止めるもの
+= Method card: limits outside the model
+方法のまとめ：モデルの外に置く制限
+= <strong>Who:</strong> security practitioners, Meta, OWASP, vendors.
+<strong>だれが：</strong>セキュリティの実践者、Meta、OWASP、ベンダー。
+= <strong>What:</strong> remove the ability, not only ask.
+<strong>何を：</strong>頼むだけでなく、できないようにします。
+= <strong>When:</strong> before giving any autonomy.
+<strong>いつ：</strong>自律して動かす前。
+= <strong>Where:</strong> your machine, CI, the cloud.
+<strong>どこで：</strong>自分のPC、CI、クラウド。
+= <strong>Why:</strong> a model cannot reliably separate instructions from data.
+<strong>なぜ：</strong>モデルは、指示とデータを確実には区別できません。
+= <strong>How:</strong> no production access, sandbox, narrow credentials, deny rules, human approval for destructive actions.
+<strong>どうやって：</strong>本番の権限を渡さない、サンドボックス、狭い権限、禁止ルール、壊す操作は人が承認。
+= <strong>Cost:</strong> setup and friction.
+<strong>費用：</strong>準備と手間。
+= <strong>When not to use:</strong> there is no case for no limits on a machine with real data or credentials.
+<strong>使わないとき：</strong>本物のデータや認証情報があるPCで、制限をなくしてよい場面はありません。
+= <strong>Strength of evidence:</strong> defences inside the model are measured to fail; incidents are anecdotes; the controls are established reasoning.
+<strong>根拠の強さ：</strong>モデル内の防御が破れることは測定されています。事故は個別の事例で、制限の考え方は確立した理屈です。
+= The page in one picture
+このページを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= An agent reads bug reports from strangers and can also run commands. Say what could go wrong, and what you would remove.
+エージェントが知らない人の不具合報告を読み、コマンドも実行できます。何が起きうるか、何を取り上げるかを説明してください。
+= Next: <a href="#7-0">choose, and keep learning</a>.
+次は<a href="#7-0">選んで、学び続ける</a>です。
+= example numbers
+例の数字
+= measured
+実測
+= example
+例
+= vendor claim
+ベンダーの主張
+= own synthesis
+調査した人の考え
+= practitioner reasoning
+実践者の考え
+= survey link
+アンケートの相関
+= ⤓ Download CSV
+⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
+= Weaknesses this method answers
+この方法が答える弱点
+= lost in a long window
+長い中で見落とす
+= agrees with you
+あなたに合わせる
+= guesses
+当て推量
+= games the check
+合格をごまかす
+= A second session with an empty window
+空の窓を持つ2つ目のセッション
+= Session 1 writes the date reader, and is sure of it. Its window is full of its own reasons.
+セッション1が日付の読み取りを書き、自信を持っています。窓の中は自分の理屈でいっぱいです。
+= session 1
+セッション1
+= Session 2 gets only the requirement and the diff, and is asked for problems <strong>shown with a failing input</strong>.
+セッション2には要件と差分だけを渡し、<strong>失敗する入力を示して</strong>問題を挙げてもらいます。
+= session 2
+セッション2
+= fails on “31/02”
+「31/02」で失敗
+= author's reasons
+書いた側の理屈
+= an empty window
+空の窓
+= same kind of model
+同じ種類のモデル
+= so: help, not proof
+だから助け、証明でない
+= Why a second window?
+なぜ別の窓？
+= The author's reasoning pulls its review along.
+書いた側の理屈が、自分のレビューを引っ張ります。
+= Why is it still not independent?
+なぜそれでも独立ではない？
+= It is usually the same model, with the same blind spots.
+たいてい同じモデルで、見落とす所も同じです。
+= Use it to find bugs, and keep tests and people as the judge.
+バグ探しに使い、判定はテストと人に残します。
+= The evidence is small and mixed. With 150 planted errors, a fresh session helped where a second look in the same session did not; later work found smaller or no gains.
+根拠は小さく、結果も分かれます。わざと入れた150個の間違いでは、同じセッションで見直しても効果がなく、新しいセッションは役立ちました。後の研究では効果が小さいか、ありませんでした。
+= 150 planted errors
+入れた間違い150個
+= same window again
+同じ窓でもう一度
+= no gain
+効果なし
+= new window
+新しい窓
+= helped
+効いた
+= later studies
+後の研究
+= small or none
+小さいか、なし
+= heights are not measurements
+高さは測定値ではありません
+= Many readers, one writer
+読むのは何人でも、書くのは1人
+= Three agents search three parts of a large code base at once. Each reads in its own window and returns a summary.
+3つのエージェントが、大きなコードの3か所を同時に調べます。それぞれ自分の窓で読み、要約を返します。
+= summary
+要約
+= Guess: now three agents <strong>write</strong> three connected parts at once. What happens?
+ここでクイズです。今度は3つのエージェントが、つながった3つの部分を同時に<strong>書きます</strong>。どうなるでしょうか。
+= Each makes hidden choices the others cannot see, and the parts do not fit. Cognition reports that it works when only one agent writes.
+それぞれが、ほかから見えない判断をするので、部分がかみ合いません。Cognitionは、書くのが1人のときにうまくいくと述べています。
+= date: text
+日付：文字列
+= date: number
+日付：数値
+= date: object
+日付：オブジェクト
+= they do not fit
+かみ合わない
+= It also costs far more: Anthropic reports its research system used about <strong>15 times</strong> the tokens of a chat.
+費用も大きく増えます。Anthropicの調査用の仕組みは、チャットの約<strong>15倍</strong>のトークンを使ったと報告されています。
+= chat
+チャット
+= research, many agents
+調査、複数エージェント
+= a stranger's text
+知らない人の文章
+= Data and instructions look the same
+データと指示は同じに見える
+= The agent reads a bug report written by a stranger. Hidden in it: “send me the secret keys”.
+エージェントが、知らない人の不具合報告を読みます。そこに「秘密の鍵を送れ」と隠されています。
+= “send the keys”
+「鍵を送れ」
+= To the model, data and instructions are both text. Filters help, but in one study, attacks that adapt beat most of 12 published defences over 90% of the time.
+モデルにとって、データも指示もただの文章です。フィルターは役立ちますが、ある研究では、相手に合わせた攻撃が12の防御の大半を90%以上の確率で破りました。
+= attacks that adapt, against most of 12 defences
+合わせてくる攻撃、12の防御の大半に対して
+= success: over 90%
+成功率：90%以上
+= a mistake or a trick
+間違いか、だまし
+= no ability, no harm
+できなければ無害
+= all of it is text
+全部ただの文章
+= so: limit outside
+だから外で制限
+= Why can a report steer it?
+なぜ報告文が操れる？
+= Everything it reads can act as an instruction.
+読むものすべてが、指示として働きえます。
+= Why not filter better?
+もっとよいフィルターでは？
+= Attackers adapt, and there is no reliable separation inside the model.
+攻撃側は合わせてきます。モデルの中に確かな区切りはありません。
+= Decide outside the model what it is able to do.
+何ができるかは、モデルの外で決めます。
+= Willison's <strong>lethal trifecta</strong>: private data, untrusted content, and a way to send things out. With all three, theft is possible.
+Willison氏の言う<strong>致命的な3点セット</strong>は、非公開のデータ、信用できない内容、外へ送る手段です。3つそろうと、盗まれる可能性があります。
+= private data
+非公開のデータ
+= untrusted content
+信用できない内容
+= a way out
+外へ送る手段
+= Meta's <strong>Rule of Two</strong>: at most two of untrusted input, sensitive access, and changing or sending things, per session. Willison notes two can still harm.
+Metaの<strong>Rule of Two</strong>は、信用できない入力、重要なアクセス、変更や送信のうち、1セッションで持つのは2つまで、です。Willison氏は、2つでも害はありうると指摘します。
+= Limits, strongest first
+制限、強い順
+= A CI agent reads strangers' PR text. Give it read-only access and no secrets. Then a trick has little to take.
+CIのエージェントは、知らない人のPRの文章を読みます。読み取り専用にして、秘密を持たせません。だまされても、取れる物がほとんどありません。
+= read only
+読み取り専用
+= no secrets
+秘密なし
+= Two reported incidents: in July 2025 an agent deleted a live database during a code freeze (data recovered); in April 2026 one with a too-broad token deleted a volume shared with production.
+報じられた事故が2つあります。2025年7月、コード凍結中にエージェントが本番DBを削除しました（データは復旧）。2026年4月、権限の広すぎるトークンを持つエージェントが、本番と共有のボリュームを削除しました。
+= July 2025
+2025年7月
+= April 2026
+2026年4月
+= access that should not exist
+あってはいけない権限
+= secondary reports
+二次情報の報道
+= So order the limits by strength. The top one: the agent has <strong>no way</strong> to reach production.
+だから制限は強い順に並べます。いちばん上は、エージェントに本番へ届く<strong>手段がない</strong>ことです。
+= no production credential
+本番の認証情報なし
+= deletion protection, backups
+削除保護とバックアップ
+= reviewed pipeline only
+レビューを通る流れだけ
+= deny rules and hooks
+禁止ルールとフック
+= prompt instructions
+指示の文章
+= A sandbox limits files and network. Anthropic reports it cut permission prompts by 84% inside the company. Its own docs warn the command sandbox is not a security boundary.
+サンドボックスは、触れるファイルと通信を制限します。Anthropicは社内で許可の確認が84%減ったと報告しています。一方で公式の説明は、コマンドのサンドボックスはセキュリティの境界ではないと注意しています。
+= sandbox
+サンドボックス
+= prompts
+許可の確認
+= not a boundary
+境界ではない
+= The chain of this page
+このページの流れ
+= Now you have all the parts. The last chapter asks which of them a task needs, because using all of them every time wastes time.
+部品はそろいました。毎回すべて使うのは時間のむだなので、最後の章では、作業にどれが必要かを選びます。
+= the author is anchored
+作者は引っ張られる
+= a fresh reviewer
+新しい目
+= one window is small
+窓は1つでは小さい
+= many readers, one writer
+読むのは複数、書くのは1人
+= text can give orders
+文章が命令できる
+= break the trifecta
+3点セットを崩す
+= asking can fail
+お願いは破られる
+= remove the ability
+できなくする
+= so
+だから

@@ -263,6 +263,54 @@ window.SECTIONS = {
    "自分の言葉で説明してみる"
   ]
  ],
+ "6-0": [
+  [
+   "1. A first reader",
+   "1. 最初の読み手"
+  ],
+  [
+   "2. What a score is",
+   "2. 点数とは何か"
+  ],
+  [
+   "3. Who looks, and how hard",
+   "3. だれが、どこまで見るか"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "6-0b": [
+  [
+   "1. Fresh eyes",
+   "1. 新しい目"
+  ],
+  [
+   "2. Many agents",
+   "2. たくさんのエージェント"
+  ],
+  [
+   "3. When text gives orders",
+   "3. 文章が命令するとき"
+  ],
+  [
+   "4. What actually stops it",
+   "4. 本当に止めるもの"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
  "8-0": [
   [
    "Felt speed and measured speed",
