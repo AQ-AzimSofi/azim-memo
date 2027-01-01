@@ -108,7 +108,8 @@ Put both versions in one block, TypeScript first, with the one output that both 
 </div>
 ```
 
-The page shows TypeScript, with a button for Python that switches every block and is remembered. The build runs both versions. Comments in code are not translated,
+The page shows TypeScript, with a button for Python that switches every block and is remembered. `engine/highlight.js` colours the code as VS Code does, so write plain text
+without markup. Format TypeScript as Prettier does (`npx prettier --check`, default settings). A `pre.py` outside `.code` gets the same editor frame. The build runs both versions. Comments in code are not translated,
 so leave them out. Check that an idea holds in both languages: dividing by 0 stops Python, but gives `NaN` or `Infinity` in TypeScript.
 
 ## Subjects in Japanese only
