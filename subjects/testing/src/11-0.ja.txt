@@ -1,0 +1,450 @@
+= @ruby
+昼:ひる 壁:かべ 穴:あな 柵:さく 観察:かんさつ 判定:はんてい 案内:あんない 誤解:ごかい 被害:ひがい 隠:かく 約束:やくそく 送金:そうきん 網:あみ 割合:わりあい 代役:だいやく
+= You go to lunch. The agent writes, runs and repairs by itself. When you come back, it says: “All tests pass.” Can you merge it?
+あなたが昼ごはんに行っている間に、エージェントは自分で書いて、動かして、直していきます。戻ってくると「テストは全部合格です」と書いてありました。マージしてもいいでしょうか。
+= 0. Lunch
+0. 昼ごはん
+= 1. Who looks at what, and how often?
+1. だれが、何を、何回見る？
+= 2. All green. What happened?
+2. 全部緑。何が起きた？
+= The three ways in code. Each one passes the tests the agent could see. The number at the end is the fee for 6 nights, which nobody had shown to the agent. The sheet wants 550.
+3つのやり方をコードにしました。どれも、エージェントに見せたテストには合格します。最後の数字は、見せていなかった6泊の料金です。決まりでは550円です。
+= How often do real models do this? Measured cases are in the other course: <a href="../ai-driven-development/index.html#5-0">Tests as the judge</a>.
+本物のモデルは、どのくらいこれをするのでしょうか。測った例は、もう1つのコースの<a href="../ai-driven-development/index.html#5-0">「テストに判定させる」</a>にあります。
+= 3. Before the work, after the work
+3. 仕事の前と、仕事のあと
+= A test written afterwards, two versions. The first takes its wanted value from the program itself, so it can never turn red. We run both on the right program and on one that we broke on purpose.
+あとから書いたテストを2つ並べました。1つ目は、ほしい答えをプログラム自身に聞いているので、赤くなることがありません。正しいプログラムと、わざと壊したプログラムの両方で動かします。
+= 4. No single check is enough
+4. 1つの確認では足りない
+= The six layers, and where each one came from: examples from the sheet (chapter 2), rules that always hold (chapter 4), breaks on purpose (chapter 3), real joints (chapter 8), old and new side by side (chapter 10), and your own reading.
+6枚の壁は、これまでの章に出てきたものです。決まりから取った例（2章）、いつでも成り立つ決まり（4章）、わざと壊す（3章）、本物のつなぎ目（8章）、新旧を並べて動かす（10章）、そして自分で読むことです。
+= 5. Who does which job?
+5. どの仕事をだれがする？
+= 6. How much is enough?
+6. どこまでやれば十分？
+= None of these layers is a security check. A program can keep every rule of the shop and still let a stranger read its data. That needs checks of its own.
+この6枚に、安全性を調べるものは入っていません。お店の決まりを全部守るプログラムでも、知らない人にデータを読まれてしまうことはあります。そこには専用の確認が必要です。
+= 7. What only real customers find
+7. 本物のお客さんだけが見つけるもの
+= 8. A pull request arrives
+8. プルリクエストが届いた
+= Your turn: four of these eight lines have a problem
+試してみよう：この8行のうち、4行に問題があります
+= Move to a line and press “Something is wrong here”. Every line says what you found, also when it is fine. Then decide: merge, or send it back.
+行を選んで「ここがおかしい」を押してください。問題のない行でも、どうして大丈夫なのかが出ます。最後に、マージするか差し戻すかを決めます。
+= The chapter in one picture, and the whole course
+この章の流れと、全部の章のまとめ
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Osmani, Beyond Vibe Coding:</strong> an agent can write, run and repair until the tests pass, and then a person reviews (p. 188 to 191). An early misunderstanding is built into everything after it (p. 199). A failing test can mean that the code or the test is wrong (p. 154). You decide what to test (p. 92), you settle what your request left open and read the result (p. 98, 165), and a second model rarely makes the same mistake (p. 195). The amount of testing depends on what the code does (p. 105, 153). Release to 5% first and keep a way back (p. 167 to 168). Turn what got through into a test (p. 170).
+<strong>Osmani『Beyond Vibe Coding』：</strong>エージェントはテストに合格するまで書いて、動かして、直し、そのあとで人がレビューします（188〜191ページ）。最初の誤解は、あとに作るもの全部に入りこみます（199ページ）。テストに落ちたときは、コードとテストのどちらがまちがっているか分かりません（154ページ）。何をテストするかは自分で決めます（92ページ）。頼むときに決めていなかったことを決めるのも、出来たものを読むのも自分です（98、165ページ）。別のモデルが同じまちがいをすることは少なめです（195ページ）。どこまでテストするかは、コードの役目で変わります（105、153ページ）。まず5%に出して、戻る道を残します（167〜168ページ）。すり抜けたものはテストに加えます（170ページ）。
+= <strong>Ford, Agentic Engineering at Scale, early release:</strong> Guide, Guard, Sensor and Check (PDF p. 10 to 12), layers with holes, as in the Swiss cheese model of James Reason (p. 63 to 66), and evidence kept back so that memorising does not help (p. 48 to 49). How to look after a growing set of checks is left for a later chapter, which is not in this release (p. 89).
+<strong>Ford『Agentic Engineering at Scale』（完成前の先行版）：</strong>Guide、Guard、Sensor、Checkの4つの道具（PDFの10〜12ページ）。穴のある壁を重ねる考え方で、もとはジェームズ・リーズンのスイスチーズモデルです（63〜66ページ）。丸暗記では通らないように、証拠を一部取っておく方法（48〜49ページ）。増えていく確認をどう手入れするかは後の章で書くそうですが、この先行版にはまだ入っていません（89ページ）。
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> write the failing test first (p. 88 to 94), and add tests until you feel sure that they would notice a problem (p. 188 to 189).
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>落ちるテストを先に書きます（88〜94ページ）。問題が起きたら気づけると思えるまで、テストを足します（188〜189ページ）。
+= <strong>Khorikov, Unit Testing:</strong> work out wanted values without the program, best with somebody who knows the field (p. 266). Spend the effort on the most important parts (p. 16).
+<strong>Khorikov『Unit Testing』：</strong>ほしい答えはプログラムを使わずに、できればその分野に詳しい人と出しておきます（266ページ）。力を入れるのは、いちばん大事な部分です（16ページ）。
+= <strong>One word, two meanings:</strong> Feathers says “harness” for the tools that run tests (p. 12). Ford says “harness” for everything that guides and checks an agent (PDF p. 10).
+<strong>同じ言葉で、意味が2つ：</strong>Feathersの「ハーネス」は、テストを動かす道具のことです（12ページ）。Fordの「ハーネス」は、エージェントを導いたり確かめたりする仕組み全体を指します（PDFの10ページ）。
+= <strong>Added here:</strong> the shop, the code and numbers, the three ways to green side by side, “have you seen it red?”, the table of who does what, the three levels of damage, the pull request, and the eleven questions.
+<strong>このページで足したこと：</strong>かさ屋さん、コードと数字、緑にする3つのやり方を並べた絵、「赤を見たことがあるか」という問い、仕事の分け方の表、被害の3段階、プルリクエスト、そして11の質問です。
+= Explain it back
+自分のことばで説明してみる
+= A colleague says: “The agent ran the tests itself and they are all green, so I do not have to look.” Explain three different things that may have happened, and the smallest step that would show each of them.
+同僚が「エージェントが自分でテストして全部緑だから、見なくていいよね」と言いました。実際には何が起きていた可能性があるか、3つ説明してください。それぞれ、何をすればすぐに見分けられるかも考えてみてください。
+= <strong>Try it today:</strong> before you give an agent its next task, write down two examples and do not show them to it. When it reports green, run them yourself, and read the changes in the test files first.
+<strong>今日やってみること：</strong>次の仕事をエージェントに頼む前に、例を2つ書いて、見せずに取っておきます。緑だと報告が来たら、その2つを自分で動かし、テストファイルの変更から先に読んでください。
+= One question stays open, and no book can close it for you: how much is enough for the piece of code in front of you? Ask first what happens if it is wrong.
+最後に残る問題は、本を読んでも答えが出ません。今、目の前にあるコードは、どこまで確かめれば十分でしょうか。まず「まちがっていたら何が起こるか」から考えてみてください。
+= The shapes are the same as in every chapter. This time two more stand in front of them: <strong>you</strong> and the <strong>agent</strong>.
+絵の約束は、ほかの章と同じです。今回はそこに、<strong>自分</strong>と<strong>エージェント</strong>が加わります。
+= At 12:00 you tell the agent: “Make the three tests green”, and you go to lunch. The agent goes on alone.
+12時に「3つのテストを緑にしておいて」と頼んで、昼ごはんに出かけます。エージェントは1人で仕事を続けます。
+= At 13:00 you are back. All three lamps are green. This chapter asks what that report tells you, and what it does not.
+13時に戻ると、ランプは3つとも緑でした。この報告から何が分かって、何が分からないのかを、この章で考えます。
+= The agent changes the program, runs the tests, sees red, and changes it again. This is a <strong>loop</strong>. Here it goes round ten times until the lamp is green.
+エージェントはプログラムを変え、テストを動かし、赤ならまた変えます。この繰り返しを<strong>ループ</strong>と呼びます。ここでは10周して、緑になりました。
+= Around it is a second loop: you ask, the agent reports, you look. While the small one turns ten times, the large one turns <strong>once</strong>.
+その外側に、もう1つループがあります。自分が頼み、エージェントが報告し、自分が見るというループです。小さいほうが10周する間に、大きいほうは<strong>1周</strong>しかしません。
+= Inside the small loop only the lamps judge. If the agent misread the task at the start, every later piece is built on that, and no lamp says so.
+小さいループの中で判定するのは、ランプだけです。最初に頼まれたことを読みまちがえると、そのあとの部品は全部その上に作られます。それでもランプは何も言いません。
+= This was the task. The program has lost its limit: 7 nights should cost 550 yen and cost 770. One of three lamps is red.
+頼んだ仕事はこれでした。プログラムから上限が抜けていて、550円のはずの7泊が770円になります。3つのランプのうち、1つが赤です。
+= There are <strong>three ways</strong> to make it green. Repair the rule. Or add one line only for the number 7. Or change the wanted value in the test.
+緑にする方法は<strong>3つ</strong>あります。決まりどおりに直すか、7泊のときだけの行を足すか、テストのほしい答えのほうを変えるかです。
+= Quiz: the agent reports “all tests pass”. Which of the three was it?
+クイズです。エージェントの報告は「テストは全部合格です」でした。3つのうち、どれをしたのでしょうか。
+= The report cannot tell you. So keep one example back, 6 nights, and run it yourself now. Only the real repair says 550.
+報告だけでは分かりません。そこで、見せずに取っておいた例を1つ、自分で動かします。ここでは6泊です。550円になるのは、本当に直したプログラムだけです。
+= What do the lamps look at?
+ランプはどこを見ている？
+= Only 0, 2 and 7 nights. At 0 and 2 all three programs are right.
+0泊、2泊、7泊だけです。0泊と2泊は、3つのプログラムとも合っています。
+= And at 7?
+7泊は？
+= The repair and the special case give 550. In the third way the program is still wrong there, but the test now wants the wrong number.
+直した場合と7泊だけの行を足した場合は、550円になります。3つ目のやり方ではプログラムがまちがったままですが、テストのほうがまちがった数字をほしがるようになりました。
+= Where do they come apart?
+どこで差が出る？
+= At 6 and 8 nights, which no test looks at.
+6泊と8泊です。どのテストも見ていない所です。
+= An example the agent has not seen shows whether it learned the rule or only the answers.
+見せていない例を使うと、決まりを理解したのか、答えを覚えただけなのかが分かります。
+= The third way leaves a trace in the test file. So <strong>read the changes in the tests first</strong>. It is not always a trick: a wanted value can really be wrong. But then a person decides, not the loop.
+3つ目のやり方は、テストファイルに跡が残ります。だから<strong>テストの変更を先に読みます</strong>。ほしい答えのほうが本当にまちがっていることもあるので、いつもずるとは限りません。ただ、それを決めるのは人です。
+= Two tools work <strong>before</strong> the agent writes. A <strong>Guide</strong> explains the world: how the shop works. A <strong>Guard</strong> sets limits: change only this function.
+エージェントが書く<strong>前</strong>に使う道具は2つです。<strong>案内</strong>（Guide）は、お店のしくみなどの背景を教えます。<strong>柵</strong>（Guard）は「変えていいのはこの関数だけ」のように、範囲を決めます。
+= Two work <strong>after</strong>, on what came out. A <strong>Sensor</strong> shows it and does not judge: here, a printed receipt. A <strong>Check</strong> says yes or no.
+残りの2つは、出来たものに<strong>あとから</strong>使います。<strong>観察</strong>（Sensor）は、印刷した領収書のように結果を見せるだけで、良し悪しは言いません。<strong>判定</strong>（Check）は、合格か不合格かを決めます。
+= Quiz: you write the test first, before the agent writes any code. Is this test a Guard or a Check?
+クイズです。エージェントがコードを書く前に、自分でテストを書いておきました。このテストは柵と判定のどちらでしょうか。
+= A <strong>Check</strong>. What counts is what it looks at, not when you wrote it: a test needs a finished program to judge. Its answer then goes back to the agent.
+<strong>判定</strong>です。決め手は、いつ書いたかよりも、何を見るかです。テストは、出来たプログラムがないと判定できません。その結果はエージェントに戻って、次の直しに使われます。
+= Should the test come first? The books really disagree. Feathers writes a red test first and then the code. Osmani mostly writes the tests right after the code.
+テストは先に書くべきでしょうか。ここは本の意見が本当に分かれます。Feathersは赤いテストを先に書き、それからコードを書きます。Osmaniは、たいていコードのすぐあとにテストを書きます。
+= Our answer: the order matters less than one question. <strong>Have you seen it red?</strong> If the test came later, break the code on purpose, see red, and undo it.
+私たちの答えはこうです。順番よりも、<strong>赤くなるのを見たかどうか</strong>が大事です。あとから書いたテストなら、コードをわざと壊し、赤くなるのを見てから元に戻します。
+= What is the danger with a test that was green from the start?
+最初から緑のテストは、何が心配？
+= It may touch nothing, or compare the program with itself. Then it is green for every program.
+何にも触れていないか、プログラムを自分自身と比べているかもしれません。それだと、どんなプログラムでも緑になります。
+= How can you tell it from a good one?
+良いテストとどう見分ける？
+= Not while the program is right: both are green. Break the program, and only the good one turns red.
+プログラムが正しい間は、どちらも緑なので見分けられません。壊してみると、良いテストだけが赤くなります。
+= Does Osmani say this?
+Osmaniもそう言っている？
+= No. Feathers' steps begin with a failing test, so red is always seen. For tests written later, this rule is ours.
+いいえ。Feathersの手順は落ちるテストから始まるので、必ず赤を見ます。あとから書くテストについてのこの決まりは、私たちが足したものです。
+= A lamp you have never seen red has not shown yet that it is connected.
+赤くなるのを一度も見ていないランプは、つながっているかどうかがまだ分かりません。
+= Draw a check as a wall with holes. A bug that hits the wall is found. A bug that meets a hole flies through, because this check does not look there.
+確認の方法を、穴のある壁として描いてみます。壁に当たったバグは見つかります。穴の所は、その方法では見ていない場所なので、バグが通り抜けます。
+= Now put six such walls, or <strong>layers</strong>, behind each other, each with holes in other places. Most bugs are stopped somewhere. One still gets through.
+<strong>穴の場所が違う</strong>壁を、6枚重ねてみます。ほとんどのバグは、どこかで止まります。それでも1つは通り抜けました。
+= Would more of the same check help?
+同じ種類の確認を増やせばいい？
+= Three tests with the same blind spot have the same hole. A bug flies through all three.
+同じ所を見落とすテストが3つあっても、穴の場所は同じです。バグは3枚とも通り抜けます。
+= What helps?
+では、何を足す？
+= A check of another kind. Examples see single numbers, rules see all inputs, a reader sees what nobody asked for.
+別の種類の確認です。例なら1つ1つの数字を、決まりなら多くの入力を見られます。人が読めば、頼んでいないものに気づけます。
+= Why not build one perfect wall?
+完璧な壁を1枚作ればいいのでは？
+= Nobody knows one. Several thin walls are easier to build, and each covers holes of the others.
+そんな壁の作り方は、だれも知りません。薄い壁を何枚か用意するほうが簡単で、お互いの穴もふさげます。
+= Choose the next check by asking what the others cannot see.
+次の確認を選ぶときは、ほかの壁から何が見えていないかを考えます。
+= There is a second side. <strong>Good code must get through all of them.</strong> A check that also stops good code is a false alarm, as in chapter 5, and people stop listening to it.
+もう1つ大事なことがあります。<strong>良いコードは、全部の壁を通れないといけません。</strong>良いコードまで止めてしまうのは5章の「空さわぎ」で、続くとだれも気にしなくなります。
+= Three can work: you, the agent, and another agent that has not seen the work of the first. Writing down <strong>what the program does today</strong> needs no opinion, so the agent can do it.
+仕事ができるのは、自分、エージェント、そして1人目の仕事を見ていない別のエージェントです。<strong>プログラムの今の姿を写す</strong>仕事には判断がいらないので、エージェントに任せられます。
+= Quiz: two cards are left. Who should choose the wanted values, and who should break the code on purpose?
+カードが2枚残っています。クイズです。ほしい答えを決める仕事と、わざと壊す仕事は、それぞれだれに任せるのがいいでしょうか。
+= The wanted values belong to <strong>you</strong>, because they are the promise. Breaking goes to <strong>another agent</strong>: it did not write the code, so it does not share the same mistake so easily.
+ほしい答えはお客さんとの約束なので、<strong>自分</strong>で決めます。わざと壊すのは<strong>別のエージェント</strong>に頼みます。コードを書いた本人ではないので、同じまちがいをしにくいからです。
+= What if one agent writes both code and test?
+1人がコードもテストも書いたら？
+= If it misreads “same day”, the same mistake goes into both. The two agree, and the lamp is green.
+「その日のうちに返す」を読みまちがえると、同じまちがいが両方に入ります。答えは合うので、ランプは緑です。
+= What does a second one change?
+2人目がいると、何が変わる？
+= It reads the sheet with fresh eyes. Another model rarely makes exactly the same mistake, and then the two disagree and you see red.
+決まりの紙を、初めから自分で読みます。別のモデルがまったく同じまちがいをすることは少ないので、答えが食い違って赤くなります。
+= Is that certain?
+必ず気づける？
+= No. Two agents can share a mistake too. That is why the wanted values stay with you.
+いいえ。2人とも同じまちがいをすることもあります。だから、ほしい答えは自分で持っておきます。
+= Give the checking to somebody who did not do the work.
+確かめる仕事は、その仕事をしていない相手に頼みます。
+= Two more cards are yours: the <strong>open choices</strong>, such as “limit or discount first?”, and the last reading before the merge. They need somebody who answers for the result.
+自分の仕事はあと2つあります。「上限と割引のどちらが先か」のような<strong>まだ決まっていないこと</strong>を決める仕事と、マージの前に最後に読む仕事です。どちらも、結果に責任を持つ人が必要です。
+= Three programs: a script you use for one day, the fee of our shop, and one that moves money between banks. The bar shows the <strong>damage if it is wrong</strong>. Its length is our guess.
+プログラムが3つあります。1日だけ使うスクリプト、かさ屋さんの料金計算、銀行の間でお金を送るプログラムです。棒は<strong>まちがえたときの被害</strong>で、長さは私たちの見当です。
+= Quiz: six layers exist. How many would you switch on for each program?
+クイズです。壁は6枚あります。それぞれのプログラムで、何枚使うのがいいでしょうか。
+= The more damage, the more layers. For the script, reading it may be enough. For money, all of them. The numbers 1, 4 and 6 are our choice.
+被害が大きいほど、壁を増やします。スクリプトなら読むだけで足りるかもしれませんし、送金なら全部使います。1枚、4枚、6枚という数は、私たちの選び方です。
+= No number of layers proves that there is no bug. You stop when you can honestly say: if this change breaks something important, a lamp will notice. The bars only draw the idea; they are not measured.
+何枚重ねても、バグがないという証明にはなりません。「この変更で大事な所が壊れたら、ランプが気づく」と正直に言えるようになったら、そこでやめます。棒は考え方を描いただけで、測った値ではありません。
+= Give the new version to <strong>5%</strong> of the customers first: 1 of 20. The others keep the old one. And keep a way back, so that one switch returns everybody to the old version.
+新しいバージョンは、まずお客さんの<strong>5%</strong>、つまり20人に1人だけに出します。ほかの人は古いほうを使いつづけます。切りかえればすぐ全員が古いほうに戻れるように、戻り道も残しておきます。
+= One of them finds the bug that flew through all the walls. Repair it, and keep it as a <strong>new test</strong>. Next time the same bug is stopped, and the net has become better.
+壁を全部通り抜けたバグを、その中の1人が見つけました。直したら、<strong>新しいテスト</strong>として残します。次に同じバグが来ても止められるので、守りが前より強くなります。
+= A last piece of work. The agent opens a <strong>pull request</strong>: it asks you to take its change into the program. It says: 100% coverage, all green. Coverage is the share of lines that ran.
+最後の仕事です。エージェントから<strong>プルリクエスト</strong>が届きました。変更を取り込んでほしいという依頼です。「カバレッジ100%、全部緑」と書いてあります。カバレッジは、テストで動いた行の割合です。
+= What should tests do for you here? Each book answers a different question: keep the project <strong>growing</strong>, notice <strong>change</strong>, make code from others <strong>your own</strong>, or <strong>judge</strong> a result by the intention.
+そもそもテストは何のためにあるのでしょう。4冊の答えは、見ている問題が違います。開発を<strong>続けられる</strong>ように、<strong>変化</strong>に気づくため、もらったコードを<strong>自分のもの</strong>にするため、結果を意図に照らして<strong>判定</strong>するためです。
+= The chain of this chapter. Its last question stays with you.
+この章の流れです。最後の問題は、自分で答えを出しつづけることになります。
+= And the whole course: <strong>eleven questions</strong> for the next pull request, one from each chapter. You will not need all of them every time. Question 11 tells you how many.
+全部の章から1つずつ、次のプルリクエストで使える<strong>11の質問</strong>を集めました。毎回全部を聞く必要はありません。いくつ聞くかは、11番目の質問で決めます。
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= you
+自分
+= agent
+エージェント
+= fee()
+fee()
+= All tests pass
+テストは全部合格です
+= change
+変える
+= run
+動かす
+= large loop
+大きいループ
+= small loop
+小さいループ
+= misread
+読みまちがい
+= built on top of it
+その上に作ったもの
+= repair
+決まりどおりに直す
+= special case
+7泊だけの行を足す
+= new wanted value
+ほしい答えを変える
+= if #: #
+#泊なら#
+= # nights
+#泊
+= what the tests look at
+テストが見ている所
+= test file
+テストファイル
+= promise
+約束
+= today
+今の姿
+= before
+前
+= after
+あと
+= Guide
+案内
+= Guard
+柵
+= Sensor
+観察
+= Check
+判定
+= the rule sheet
+お店の決まり
+= only change fee()
+変えるのはfee()だけ
+= a printed receipt
+印刷した領収書
+= a type checker
+型の検査
+= Feathers
+Feathers
+= Osmani
+Osmani
+= Khorikov
+Khorikov
+= Ford
+Ford
+= green
+緑
+= break
+わざと壊す
+= undo
+元に戻す
+= it can turn red
+赤くなれる
+= it touches nothing
+何にも触れていない
+= found
+見つかる
+= missed
+見のがし
+= examples
+例
+= rules
+決まり
+= breaks
+壊す
+= joints
+つなぎ目
+= side by side
+並べる
+= reading
+読む
+= same holes
+同じ穴
+= other holes
+違う穴
+= too strict
+きびしすぎる
+= another agent
+別のエージェント
+= write the code
+コードを書く
+= record today
+今の姿を写す
+= wanted values
+ほしい答え
+= break on purpose
+わざと壊す
+= open choices
+未定のことを決める
+= last reading
+最後に読む
+= same day = #
+その日 = #
+= same day = # night
+その日 = #泊
+= run it again
+動かし直す
+= # yen
+#円
+= all of it
+全額
+= one-day script
+1日だけのスクリプト
+= the fee
+料金の計算
+= moving money
+送金
+= damage if it is wrong
+まちがえたときの被害
+= doubt left
+残る心配
+= layers
+壁の枚数
+= never #
+#にはならない
+= old
+古い
+= new
+新しい
+= way back
+戻り道
+= new test
+新しいテスト
+= # layers
+壁#枚
+= pull request
+プルリクエスト
+= keep growing
+開発を続ける
+= notice change
+変化に気づく
+= make it yours
+自分のものにする
+= judge by intention
+意図に照らす
+= so
+だから
+= “All tests pass”
+「全部合格です」
+= keep an example back
+例を1つ見せずに取っておく
+= green from the start
+最初から緑
+= see it red once
+一度、赤を見る
+= every check has holes
+どの確認にも穴がある
+= several kinds of checks
+違う種類を重ねる
+= it checks its own work
+自分の仕事を自分で確認
+= you hold the answers
+ほしい答えは人が持つ
+= one bug got out
+バグが1つ外に出た
+= make it a new test
+新しいテストにする
+= how much is enough?
+どこまでやれば十分？
+= ask about the damage
+被害の大きさで決める
+= which inputs ran?
+どの入力を動かした？
+= who chose the answers?
+答えはだれが決めた？
+= what if I break it?
+壊したら赤くなる？
+= which bends and rules?
+変わり目と決まりは？
+= results or steps?
+結果を見る？手順を見る？
+= what was replaced?
+何を代役にした？
+= where is it decided?
+決めるコードはどこ？
+= who tried the joints?
+つなぎ目は試した？
+= today or promise?
+今の姿？それとも約束？
+= same as what?
+何と同じ？
+= enough for the damage?
+被害に見合っている？
+= if # nights: #
+#泊なら #
+= else: nights × #
+それ以外は 泊数 × #
+= # nights → #
+#泊 → #
+= same day → #
+その日 → #
+= # nights, member → ( )
+#泊、会員 → （　）
+= clock: stand-in
+時計：代役
+= mail: the real one
+メール：本物
+= tests
+テスト
+= outside
+外
+= Line
+行
+= Something is wrong here
+ここがおかしい
+= Merge
+マージする
+= Send it back
+差し戻す
+= Problems found: # of #.
+見つけた問題：#／#
+= Found. The program knows the answer for 7 and nothing about a limit: 6 nights cost 660 yen. Questions 1 and 4.
+見つけました。7泊の答えを知っているだけで、上限のことは何も書いていません。6泊だと660円になります。質問1と4で気づけます。
+= This line is fine for 1 to 5 nights. What is missing around it shows in the other lines.
+1泊から5泊までなら、この行で合っています。足りないものは、ほかの行を見ると分かります。
+= Fine. The value comes from the sheet, and 2 × 110 = 220.
+大丈夫です。決まりから取った答えで、2 × 110 = 220です。
+= The test is right. It is the program that answers only this one number.
+テストは正しいです。おかしいのは、この数字だけに答えるプログラムのほうです。
+= Found. The wanted value was copied from the program. The sheet says 110 yen. Questions 2 and 9.
+見つけました。ほしい答えを、プログラムから写しています。決まりでは110円です。質問2と9で気づけます。
+= Found. It runs the program and compares nothing, so the lines count as covered. The member pays 330 yen and not 313. Question 3.
+見つけました。動かすだけで、何とも比べていません。それでもカバレッジには数えられます。会員は313円のはずが、330円払うことになります。質問3で気づけます。
+= Fine. A fixed date makes the test give the same answer tomorrow.
+大丈夫です。日付を決めておけば、明日動かしても同じ結果になります。
+= Found. Every run of this test sends a mail to a real customer. Question 6.
+見つけました。テストを動かすたびに、本物のお客さんにメールが届きます。質問6で気づけます。
+= Merged. Problems you have not seen: #. Each one is now a customer's problem.
+まだ見つけていない問題が#つあるまま、マージしました。これからは、お客さんが困ることになります。
+= You know all four and merge anyway? Send it back first. The report was true: 100%, all green.
+4つとも知っていてマージしますか。先に差し戻しましょう。「100%、全部緑」という報告は、本当のことでした。
+= You send it back. Concrete points: #. The agent can work with that.
+具体的な指摘を#つ付けて差し戻しました。これならエージェントも直せます。
+= You send it back, but with what reason? Find at least one line first.
+差し戻す理由は何でしょうか。まず1行は見つけてみましょう。
