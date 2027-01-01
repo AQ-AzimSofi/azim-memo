@@ -17,12 +17,12 @@ window.Narration = (() => {
     const spoken = shownNodes(element).map(node => node.data).join("").replace(/\s+/g, " ").trim();
     return { text: spoken.replaceAll(" ", ""), spoken };
   };
-  const rangesOf = (element, from, to) => Map.groupBy(lettersOf(element).slice(from, to), ({ node }) => node).entries().map(([node, letters]) => {
+  const rangesOf = (element, from, to) => [...Map.groupBy(lettersOf(element).slice(from, to), ({ node }) => node)].map(([node, letters]) => {
     const range = document.createRange(), last = letters.at(-1);
     range.setStart(node, letters[0].index);
     range.setEnd(node, last.index + last.letter.length);
     return range;
-  }).toArray();
+  });
   const mark = (name, ranges) => {
     if (!CSS.highlights) return;
     if (ranges.length) CSS.highlights.set(name, new Highlight(...ranges));
