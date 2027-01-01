@@ -153,14 +153,17 @@ def align(job):
     def sound_at(place):
         return min(int(np.searchsorted(places, place - 1e-6)), len(times) - 1)
 
-    def pause_before(place):
-        """The longest silence between the last kana before a place and the kana after it."""
+    def pause_before(place, after=-1.0):
+        """The longest silence between the last kana before a place and the kana after it, later than the second given."""
         first = sound_at(place)
         low, high = times[max(first - 1, 0)] - SEARCH_MARGIN_SECS, times[min(first + 1, len(times) - 1)] + SEARCH_MARGIN_SECS
-        near = [(begin, end) for begin, end in silences if end > low and begin < high]
+        near = [(begin, end) for begin, end in silences if end > low and after < begin < high]
         return max(near, key=lambda span: span[1] - span[0], default=None)
 
-    gaps = [pause_before(base) for base in bases[1:-1]]
+    # A short word must not get the same pause on both sides.
+    gaps = []
+    for base in bases[1:-1]:
+        gaps.append(pause_before(base, max((gap[1] for gap in gaps if gap), default=-1.0)))
     guesses = [float(times[sound_at(base)]) for base in bases[1:-1]]
     starts = [0.0] + [gap[1] - LEAD_IN_SECS if gap else guess for gap, guess in zip(gaps, guesses)]
     ends = [gap[0] + LEAD_IN_SECS if gap else guess for gap, guess in zip(gaps, guesses)] + [length]
