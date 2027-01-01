@@ -219,6 +219,29 @@ window.makeKit = (root, onLeave) => {
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) panels.forEach(({ canvas }) => seen.observe(canvas));
     onLeave(() => { seen.disconnect(); waiting.length = 0; stopAll(); });
   };
+  // Where an idea comes from: one card per source, with the saved quotation and a link to the exact page.
+  // SUBJECT.sources[id] = { quote?, gistEn?, gistJa?, author, title, date, url, kind, reread: [English, Japanese], note?: [English, Japanese] }.
+  // The quotation stays in its own language, so the gist for the other language is marked as one.
+  const escaped = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const sourceCard = id => {
+    const source = SUBJECT.sources[id];
+    if (!source) throw new Error(`no source: ${id}`);
+    const { quote, gistEn, gistJa, author, title, date, url, kind, reread, note } = source;
+    const [name, japaneseName, meaning, japaneseMeaning] = SUBJECT.sourceKinds[kind];
+    const saved = quote
+      ? `<blockquote lang="${gistEn ? "ja-JP" : "en-US"}">${escaped(quote)}</blockquote><p class="gist">${Lang.pair(gistEn ? `Gist, not a quotation: ${escaped(gistEn)}` : "", gistJa ? `要旨（引用ではありません）：${escaped(gistJa)}` : "")}</p>`
+      : `<p class="gist">${Lang.pair("No quotation saved. Open the page.", "引用文は保存していません。ページを開いて読んでください。")}</p>`;
+    return `<article class="source" data-kind="${kind}" data-source="${id}"><p class="kind">${Lang.pair(name, japaneseName)}</p>${saved}`
+      + `<p class="by">${escaped(author)}${date && ` · ${escaped(date)}`}<br><a href="${escaped(url)}" target="_blank" rel="noopener">${escaped(title)} ↗</a></p>`
+      + `<details class="ex"><summary>${Lang.pair("Why reread it, and how strong", "読み返すポイントと、根拠の強さ")}</summary>`
+      + `<p>${Lang.pair(`Reread for: ${escaped(reread[0])}`, `読み返すポイント：${escaped(reread[1])}`)}</p>`
+      + `<p>${Lang.pair(`${meaning}${note ? ` ${escaped(note[0])}` : ""}`, `${japaneseMeaning}${note ? escaped(note[1]) : ""}`)}</p></details></article>`;
+  };
+  const sources = (parent, ids) => {
+    const host = find(parent);
+    host.classList.add("sources");
+    host.insertAdjacentHTML("beforeend", ids.map(sourceCard).join(""));
+  };
   // Every pack in engine/visuals adds its shapes to K.draw. See them all in engine/gallery.html.
   const draw = VISUALS.reduce((made, pack) => ({ ...made, ...pack.make(made) }), { arrow });
   // Complex numbers are [real, imaginary].
@@ -232,5 +255,5 @@ window.makeKit = (root, onLeave) => {
     abs2: a => a[0] ** 2 + a[1] ** 2,
   };
   const tex = (target, source, display = false) => katex.render(source, find(target), { displayMode: display, macros: { ...TEX_MACROS } });
-  return { root, find, append, slider, button, arrow, svg, plot, animate, story, draw, c, tex };
+  return { root, find, append, slider, button, arrow, svg, plot, animate, story, sources, draw, c, tex };
 };
