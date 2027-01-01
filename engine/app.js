@@ -167,6 +167,7 @@ const show = async () => {
   try { await load(id); } catch {
     if (location.hash !== requestedHash) return;
     main.innerHTML = `<h1>${Lang.native(lesson.title)}</h1><p>${Lang.native("This lesson is not written yet.")}</p>`;
+    memo.hidden = true;
     report("missing lesson " + id);
     return;
   }
