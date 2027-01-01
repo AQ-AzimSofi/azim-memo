@@ -244,7 +244,7 @@ TDDなし
 TDD
 = very small sample
 ごく少ない例
-= A preprint: telling agents <strong>which tests a change affects</strong> cut regressions from 6.08% to 1.82%. TDD instructions without that: 9.94%.
+= A preprint (a paper not yet peer-reviewed): telling agents <strong>which tests a change affects</strong> cut regressions (old features breaking) from 6.08% to 1.82%. TDD instructions without that: 9.94%.
 ある査読前論文では、<strong>変更の影響を受けるテスト</strong>を教えると、退行（前は動いた機能が壊れること）が6.08%から1.82%に減りました。それなしのTDD指示は9.94%でした。
 = before
 元

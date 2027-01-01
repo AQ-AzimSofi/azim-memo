@@ -172,7 +172,7 @@ K.story("#s4", { label: "Does the order matter?", height: 260, steps: [
     draw: t => note(190, 80, 140, "test", GOLD) + arrow(270, 100, 360, 100, SOFT, 4) + note(440, 80, 140, "code") + fade(ease(t), words(320, 200, "？", INK, 50)) },
   { say: "One small trial saw <strong>no clear difference</strong>, with about 3 to 8.5 times the tokens for TDD.", secs: 5,
     draw: t => REASONING() + words(190, 40, "no TDD", SOFT, 16) + words(450, 40, "TDD", GOLD, 16) + mark(190, 80, true) + mark(450, 80, true) + coin(190, 200, 2) + coin(450, 200, 2 + Math.round(8 * ease(t))) + words(320, 240, "very small sample", SOFT, 14) },
-  { say: "A preprint: telling agents <strong>which tests a change affects</strong> cut regressions from 6.08% to 1.82%. TDD instructions without that: 9.94%.", secs: 5,
+  { say: "A preprint (a paper not yet peer-reviewed): telling agents <strong>which tests a change affects</strong> cut regressions (old features breaking) from 6.08% to 1.82%. TDD instructions without that: 9.94%.", secs: 5,
     draw: t => MEASURED() + [["before", 6.08, SOFT], ["which tests", 1.82, GREEN], ["TDD words only", 9.94, RED]].map(([name, share, colour], i) => box(100 + i * 180, 200 - share * 15 * ease(t), 80, share * 15 * ease(t), colour, "var(--sky)") + words(140 + i * 180, 190 - share * 15, `${share}%`, colour, 16) + words(140 + i * 180, 222, name, colour, 13)).join("") + words(320, 250, "small models, not repeated", SOFT, 14) },
   { say: "What the notes conclude: the value is in a <strong>check you can trust</strong>. The order is not shown to matter.", secs: 5,
     draw: t => SYNTHESIS() + note(190, 90, 180, "order?", SOFT) + words(190, 175, "weak evidence", SOFT, 15) + fade(ease(t), note(450, 90, 180, "trusted check", GREEN) + mark(450, 170, true)) },

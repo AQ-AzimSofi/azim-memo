@@ -86,8 +86,8 @@ AIレビューが指摘します。「注文の持ち主を確かめていませ
 だからAIが先に読む
 = Why let AI read first?
 なぜAIに先に読ませる？
-= It is cheap and does not get tired.
-安くて、疲れません。
+= It is cheap, and human attention is scarce.
+安く、人の注意力には限りがあるからです。
 = Why not replace the person?
 なぜ人の代わりにしない？
 = It can miss things, and the author's text can steer it.

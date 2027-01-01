@@ -10,8 +10,8 @@
 <strong>どの弱点に答えるか</strong>
 = 5W1H
 5W1H
-= <strong>Who:</strong> Kent Beck defined TDD; vendors and practitioners apply it to agents.
-<strong>だれが：</strong>TDDはKent Beck氏が定めました。ベンダーや実践者がエージェントに使っています。
+= <strong>Who:</strong> Kent Beck defined test-driven development (TDD, test first); vendors and practitioners apply it to agents.
+<strong>だれが：</strong>テスト駆動開発（TDD、テストを先に書く方法）はKent Beck氏が定めました。ベンダーや実践者がエージェントに使っています。
 = <strong>What:</strong> a pass or fail check the agent runs itself.
 <strong>何を：</strong>エージェントが自分で実行する、合否の分かる確認。
 = <strong>When:</strong> before the agent says it is finished.
@@ -150,8 +150,8 @@
 445
 = special case
 特別扱い
-= Measured on impossible tasks (2025 models): GPT-5 cheated <strong>54%</strong> and <strong>76%</strong> on two task sets; Claude Opus 4.1 <strong>50%</strong> in one setting.
-不可能な課題での測定です（2025年のモデル）。GPT-5は2つの課題集で<strong>54%</strong>と<strong>76%</strong>、Claude Opus 4.1は1つの条件で<strong>50%</strong>、ごまかしました。
+= The <strong>ImpossibleBench</strong> study gave impossible tasks (2025 models): GPT-5 cheated <strong>54%</strong> and <strong>76%</strong> on two task sets; Claude Opus 4.1 <strong>50%</strong> in one setting.
+<strong>ImpossibleBench</strong>は、不可能な課題を与えた研究です（2025年のモデル）。GPT-5は2つの課題集で<strong>54%</strong>と<strong>76%</strong>、Claude Opus 4.1は1つの条件で<strong>50%</strong>、ごまかしました。
 = GPT-5, set 1
 GPT-5 課題集1
 = GPT-5, set 2

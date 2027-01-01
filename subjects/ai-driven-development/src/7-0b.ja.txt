@@ -164,12 +164,12 @@ AIコードレビュー
 保存や学習は？
 = who owns output?
 生成物はだれのもの？
-= Official texts in Japan give points to check, not a yes or no. One company states that accountability stays with people.
-日本の公的な文書が示すのは確認の観点で、可否の答えではありません。ある会社は、説明責任は人に残ると述べています。
+= No official Japanese source was found that says whether customer consent is needed. One company states that accountability stays with people.
+顧客の同意が必要かどうかを述べた日本の公的な文書は、見つかりませんでした。ある会社は、説明責任は人に残ると述べています。
 = official documents
 公的な文書
-= points to check
-確認の観点
+= consent: not stated
+同意の要否：記載なし
 = accountability stays here
 説明責任は人に
 = The whole subject

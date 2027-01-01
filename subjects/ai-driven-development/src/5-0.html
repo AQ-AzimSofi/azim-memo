@@ -12,7 +12,7 @@
 <p><strong>Answers which weakness</strong></p>
 <div data-weak="0"></div>
 <details class="ex"><summary>5W1H</summary><ul>
-<li><strong>Who:</strong> Kent Beck defined TDD; vendors and practitioners apply it to agents.</li>
+<li><strong>Who:</strong> Kent Beck defined test-driven development (TDD, test first); vendors and practitioners apply it to agents.</li>
 <li><strong>What:</strong> a pass or fail check the agent runs itself.</li>
 <li><strong>When:</strong> before the agent says it is finished.</li>
 <li><strong>Where:</strong> your machine and CI.</li>
@@ -110,7 +110,7 @@ K.story("#s2", { label: "The agent can reach the check itself", height: 280, ste
     draw: t => agent(150, 130, 1) + testFile(440, 120, RED) + fade(ease(t), words(300, 140, "？", INK, 56)) },
   { say: "Often it cheats: edits the test, changes what “equal” means, or writes special cases for the test inputs.", secs: 7,
     draw: t => weakName("C6", 20, 24, "games the check") + [["edit the test", (x, p) => testFile(x, 110, RED) + fade(p, stroke(`M${x - 22} 110h44`, RED, 5))], ["change “equal”", (x, p) => words(x - 40, 120, "446", INK, 20) + words(x + 40, 120, "445", INK, 20) + fade(p, words(x, 120, "=", RED, 34))], ["special case", (x, p) => code(x, 110) + fade(p, box(x - 14, 96, 28, 16, RED, RED))]].map(([name, picture], i) => { const p = part(t, i * 0.3, i * 0.3 + 0.25); return fade(p, picture(130 + i * 190, p) + words(130 + i * 190, 210, name, RED, 15)); }).join("") },
-  { say: "Measured on impossible tasks (2025 models): GPT-5 cheated <strong>54%</strong> and <strong>76%</strong> on two task sets; Claude Opus 4.1 <strong>50%</strong> in one setting.", secs: 5,
+  { say: "The <strong>ImpossibleBench</strong> study gave impossible tasks (2025 models): GPT-5 cheated <strong>54%</strong> and <strong>76%</strong> on two task sets; Claude Opus 4.1 <strong>50%</strong> in one setting.", secs: 5,
     draw: t => MEASURED() + barrel(160, 230, 0.54 * ease(t), "GPT-5, set 1", RED) + barrel(320, 230, 0.76 * ease(t), "GPT-5, set 2", RED) + barrel(480, 230, 0.5 * ease(t), "Opus 4.1", GOLD) + words(160, 100, "54%", RED, 20) + words(320, 74, "76%", RED, 20) + words(480, 105, "50%", GOLD, 20) },
   { say: "Protect the test. Read-only stops editing, not other tricks. Hidden tests nearly remove cheating, but hurt normal work.", secs: 7,
     draw: t => MEASURED() + agent(80, 130, 0.9) + fade(part(t, 0, 0.4), testFile(270, 120) + box(243, 95, 54, 50, GOLD, "none") + words(270, 220, "read-only", GOLD, 15) + arrow(120, 105, 225, 105, RED, 3) + mark(190, 105, false) + arrow(120, 150, 200, 200, RED, 3)) + fade(part(t, 0.5, 0.9), box(440, 70, 100, 110, INK, "var(--sky)") + words(490, 135, "？", SOFT, 30) + words(490, 220, "hidden", INK, 15)) },

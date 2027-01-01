@@ -110,7 +110,7 @@ K.story("#s2", { label: "A written rule against a program that blocks", height: 
       ["it wants green", (x, y, p) => agent(x - 28, y + 4, 0.65) + arrow(x - 4, y, x + 22, y, WEAK.C6, 4) + dot(x + 40, y, p > 0.5 ? GREEN : RED, 16)],
       ["so: block in code", (x, y, p) => doc(x - 36, y, [SOFT, SOFT, SOFT]) + arrow(x - 8, y, x + 12, y, SOFT, 4) + box(x + 20, y - 34, 40, 68, GREEN, "var(--sky)") + fade(p, mark(x + 40, y, true))]], ["C6", "C3"]) },
     why: [["Why is text not enough?", "It is one more request competing for attention, and output varies."], ["Why is a program different?", "It runs the same way whatever the model does."], ["So", "Put must-rules in programs; put preferences in text."]] },
-  { say: "A local hook can be edited by an agent with write access. A check on the server plus branch protection is the strongest.", secs: 5,
+  { say: "A local hook can be edited by an agent with write access. A check on the server (<strong>CI</strong>, run on every change) plus branch protection (the main branch refuses unchecked changes) is the strongest.", secs: 5,
     draw: t => REASONING() + box(80, 80, 180, 110, SOFT, "var(--bg)") + words(170, 70, "your machine", INK, 15) + box(140, 110, 60, 50, GOLD, "var(--sky)") + words(170, 140, "hook", GOLD, 14) + fade(part(t, 0.1, 0.5), agent(60, 220, 0.6) + arrow(90, 205, 140, 165, RED, 4)) + fade(part(t, 0.5, 0.9), box(380, 80, 180, 110, GREEN, "var(--bg)") + words(470, 70, "server (CI)", GREEN, 15) + stroke("M440 135L462 158L502 112", GREEN, 8)) },
 ] });
 

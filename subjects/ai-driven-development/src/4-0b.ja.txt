@@ -140,8 +140,8 @@ lint
 モデルが何をしても、同じように動きます。
 = Put must-rules in programs; put preferences in text.
 必ず守る決まりはプログラムに、好みは文章に書きます。
-= A local hook can be edited by an agent with write access. A check on the server plus branch protection is the strongest.
-手元のフックは、書き込み権限のあるエージェントが変えられます。サーバー側の確認とブランチ保護がいちばん強いです。
+= A local hook can be edited by an agent with write access. A check on the server (<strong>CI</strong>, run on every change) plus branch protection (the main branch refuses unchecked changes) is the strongest.
+手元のフックは、書き込み権限のあるエージェントが変えられます。サーバーで変更のたびに動く確認（<strong>CI</strong>）と、確認なしの変更を本流に入れないブランチ保護が、いちばん強いです。
 = your machine
 自分のPC
 = hook

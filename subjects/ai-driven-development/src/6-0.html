@@ -74,7 +74,7 @@ K.story("#s1", { label: "An AI reviewer reads first", height: 260, steps: [
       ["a cheap first pass", (x, y, p) => code(x - 30, y) + agent(x + 32, y, 0.55) + fade(p, mark(x + 32, y - 46, false))],
       ["people cannot keep up", (x, y, p) => person(x, y + 50, INK, 0.9) + many(6, i => fade(part(p, i * 0.1, i * 0.1 + 0.3), box(x - 60 + (i % 2) * 96, y - 50 + Math.floor(i / 2) * 30, 24, 20, WEAK.T, "var(--bg)")))],
       ["so: AI reads first", (x, y, p) => agent(x - 30, y, 0.6) + arrow(x - 4, y, x + 12, y, SOFT, 4) + fade(p, person(x + 40, y + 34, BLUE, 0.8))]], ["T"]) },
-    why: [["Why let AI read first?", "It is cheap and does not get tired."], ["Why not replace the person?", "It can miss things, and the author's text can steer it."], ["So", "Use it to find problems, not to give permission."]] },
+    why: [["Why let AI read first?", "It is cheap, and human attention is scarce."], ["Why not replace the person?", "It can miss things, and the author's text can steer it."], ["So", "Use it to find problems, not to give permission."]] },
   { say: "What it does not ask: <strong>should this page exist at all?</strong> That question came from a person.", secs: 4,
     draw: t => CASE() + person(200, 170, BLUE, 1.1) + fade(ease(t), comment(420, 100, "do we need this page?", BLUE)) },
   { say: "Guess: in a public benchmark, how much of the known issues did the best AI reviewer find?", secs: 3,

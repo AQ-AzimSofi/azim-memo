@@ -105,8 +105,8 @@ K.story("#s3", { label: "Four questions for a new method", height: 270, steps: [
 K.story("#s4", { label: "Who may see the code, and who answers", height: 250, steps: [
   { say: "Before sending code to an AI service, ask the people who own the contract: is it confidential, may it go to a third party, what is kept or trained on, who owns the output?", secs: 7,
     draw: t => SYNTHESIS() + code(90, 110) + ["confidential?", "third party?", "kept, trained on?", "who owns output?"].map((text, i) => fade(part(t, i * 0.2, i * 0.2 + 0.2), note(340, 25 + i * 55, 250, text))).join("") + arrow(485, 110, 530, 110, SOFT, 4) + agent(575, 115, 0.9) },
-  { say: "Official texts in Japan give points to check, not a yes or no. One company states that accountability stays with people.", secs: 5,
-    draw: t => VENDOR() + doc(170, 110, [SOFT, SOFT, SOFT]) + words(170, 180, "official documents", INK, 15) + words(170, 215, "points to check", SOFT, 15) + fade(ease(t), person(460, 160, BLUE, 1.1) + words(460, 215, "accountability stays here", BLUE, 17)) },
+  { say: "No official Japanese source was found that says whether customer consent is needed. One company states that accountability stays with people.", secs: 5,
+    draw: t => VENDOR() + doc(170, 110, [SOFT, SOFT, SOFT]) + words(170, 180, "official documents", INK, 15) + words(170, 215, "consent: not stated", SOFT, 15) + fade(ease(t), person(460, 160, BLUE, 1.1) + words(460, 215, "accountability stays here", BLUE, 17)) },
 ] });
 K.sources("#q4", ["bunka-copyright", "meti-contract", "ntt-accountability"]);
 
