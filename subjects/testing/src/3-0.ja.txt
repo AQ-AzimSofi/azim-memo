@@ -1,0 +1,308 @@
+= The expected values come from the rule sheet now, and every lamp is green. What does that green tell you?
+ほしい答えはお店の決まりから出し、ランプは全部緑になりました。この緑で、何が分かったと言えるのでしょうか。
+= 0. One test, one line
+0. テストが1つ、コードが1行
+= 1. The number 100%
+1. 100%という数字
+= The same test as code. It runs the only line that calculates, and it agrees with the sheet.
+同じテストをコードで書きました。計算をする行は1行だけです。テストはその行を動かし、答えも決まりと合っています。
+= 2. Another test at 100%
+2. 100%のテストをもう1つ
+= 3. Asking for a number
+3. 数字を目標にすると
+= 4. Break it yourself
+4. 自分で壊してみる
+= 5. Eight breaks
+5. 8つの壊し方
+= 6. Which test is missing?
+6. 足りないテストはどれ？
+= One of the eight breaks as code. The limit is gone from the program, and the four tests run with the answers from the sheet.
+8つのうちの1つをコードで書きました。プログラムから上限を外し、決まりから出した答えで4つのテストを動かしています。
+= Your turn: choose the tests, and watch both numbers
+試してみよう：テストを選んで、2つの数字を見比べる
+= Press a test to switch it on or off. The bar is the share of lines that ran. The lamps show which of the eight breaks the tests notice.
+テストを押すと、入れたり外したりできます。下の棒は通った行の割合です。ランプは、8つの壊し方のどれに気づいたかを表します。
+= 7. One more edit
+7. もう1か所だけ書きかえる
+= 8. Four boxes
+8. 4つの箱
+= The chapter in one picture
+この章の流れを1枚で
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Khorikov, Unit Testing:</strong> what coverage measures (p. 9 to 11), and why it cannot judge a set of tests: a test may not check every result, and paths inside library code are not counted (p. 12 to 15). Low coverage is a warning, and a required number does harm (p. 15). A test and a program can meet in four ways (p. 76 to 77).
+<strong>Khorikov『Unit Testing』：</strong>カバレッジが何を測っているか（9〜11ページ）、それだけではテストの良し悪しが決められない理由（12〜15ページ）。テストが全部の結果を確かめているとは限らず、ライブラリの中の道も数えられていません。低い数字は注意の合図になりますが、数字を義務にすると害があります（15ページ）。テストとプログラムの組み合わせは4通りです（76〜77ページ）。
+= <strong>Osmani, Beyond Vibe Coding:</strong> raising coverage to 80% is a good task for an agent (p. 202). He also warns that generated tests can be trivial (p. 136).
+<strong>Osmani『Beyond Vibe Coding』：</strong>カバレッジを80%まで上げる仕事は、エージェントに向いています（202ページ）。AIの書いたテストには、あまり意味のないものがあるとも注意しています（136ページ）。
+= <strong>Ford, Agentic Engineering at Scale, early release:</strong> coverage shows which lines ran, and mutation testing shows whether the tests would reject a changed program (PDF p. 49). He uses it to lead into checking a specification.
+<strong>Ford『Agentic Engineering at Scale』（完成前の先行版）：</strong>カバレッジで分かるのは、どの行が動いたかです。ミューテーションテストをすると、変えたプログラムをテストが止めるかどうかが分かります（PDFの49ページ）。本では、仕様を確かめる話につなげるために出てきます。
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> change the code a little and see if a distant test fails (p. 178).
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>コードを少し変えてみて、離れた所のテストが失敗するかどうかを見ます（178ページ）。
+= <strong>Added here:</strong> the shop, all the code and numbers, the step counter, the eight breaks and their table, the search for the smallest set of tests, and the edit that changes nothing. Khorikov does not discuss mutation testing in the pages we use.
+<strong>このページで足したこと：</strong>かさ屋さん、コードと数字のすべて、歩数計、8つの壊し方とその表、いちばん少ないテストの組み合わせ、そして何も変わらない書きかえです。このページで使ったKhorikovの本の範囲に、ミューテーションテストの話は出てきません。
+= Explain it back
+自分のことばで説明してみる
+= A friend says: “Our coverage is 100%, so nothing can break without us noticing.” Explain what the 100% means, and how you would find out whether the tests notice a break.
+友だちが「カバレッジが100%だから、どこが壊れてもすぐ気づけるよ」と言いました。100%の意味と、壊れたことにテストが気づくかどうかを調べる方法を説明してください。
+= <strong>Try it today:</strong> choose one line an agent wrote, and change one number or one comparison in it. Run the tests. If all of them stay green, ask which input would notice, and then put the line back.
+<strong>今日やってみること：</strong>エージェントが書いた行を1つ選び、数字か比べる記号を1つだけ変えて、テストを動かします。全部緑のままなら、どんな入力なら気づけたのかを考えてみてください。終わったら、行を元に戻します。
+= One question is left. We planted eight breaks and tried a few inputs. Many more wrong programs are possible. How many tests are enough?
+問題が1つ残りました。試したのは8つの壊し方と、いくつかの入力だけです。まちがったプログラムは、ほかにもたくさん考えられます。テストはいくつあれば足りるのでしょうか。
+= The shapes from chapter 1. In this chapter we look at what a green lamp really knows about the blue block.
+1章で使った形です。この章では、緑のランプが青い箱のことをどこまで知っているのかを調べます。
+= An agent writes the fee program again from the start. You write one test: 2 nights, 220 yen. The 220 comes from the sheet, and the lamp is green.
+エージェントが、料金のプログラムをはじめから書き直しました。あなたはテストを1つ書きます。2泊なら220円です。この220は決まりから出した数字で、ランプは緑になりました。
+= Now open the block and look inside. All the calculation is in <strong>one line</strong>: nights × 110, and never more than 550.
+箱を開けて、中を見てみます。計算は全部<strong>1行</strong>に入っていて、泊数 × 110を出し、550を超えないようにしています。
+= While the tests run, a tool can watch which lines are used. Take a program with four lines as an example. A line that ran gets a <strong>pale band</strong>.
+テストを動かしている間、どの行が使われたかを見張ってくれる道具があります。例として、4行のプログラムを見てみます。動いた行には<strong>うすい色の帯</strong>が付きます。
+= <strong>Coverage</strong> is the lines that ran, divided by all the lines. Here 3 ÷ 4 = 0.75, which is 75%.
+動いた行の数を、全部の行の数で割ったものを<strong>カバレッジ（通った割合）</strong>といいます。この例では3 ÷ 4 = 0.75なので、75%です。
+= Your one test runs the one line of our program. 1 ÷ 1 = 1, so the coverage is <strong>100%</strong>.
+さっきのプログラムは1行だけで、テストはその1行を動かします。1 ÷ 1 = 1なので、カバレッジは<strong>100%</strong>です。
+= Quiz: 100% of the lines ran, and the lamp is green. Can there still be a bug?
+クイズです。全部の行が動いて、ランプも緑です。それでもバグが残っていることはあるでしょうか。
+= Yes. A return on the same day still costs <strong>0 yen</strong>. The line ran, but only with a 2 in it.
+あります。その日のうちに返すと、まだ<strong>0円</strong>のままです。この行が動いたのは、2を入れたときだけでした。
+= What does the band show?
+帯が付いていると、何が分かる？
+= That the line ran at least once. It does not show which number was in it.
+その行が1回は動いたことです。どんな数字が入っていたのかまでは分かりません。
+= Would the band look different with 0 nights?
+0泊で動かすと、帯は変わる？
+= No. It is the same line, so the coverage is 100% both times. Only the answer is wrong.
+変わりません。同じ行を通るので、どちらもカバレッジは100%です。まちがっているのは答えだけです。
+= Some tools count branches, the places where the code can go two ways. Is that enough?
+コードの分かれ道（ブランチ）を数える道具もある。それなら足りる？
+= Khorikov calls it better, but still not enough. Our line has no “if” of its own. The choice happens inside min, and the tool does not look in there.
+Khorikovは、行を数えるより良いけれど、まだ足りないと書いています。この行には自分のifがありません。どちらを選ぶかはminの中で決まり、道具はその中まで見ないのです。
+= Coverage tells you which code ran. It does not tell you that the code is right.
+カバレッジで分かるのは、どのコードが動いたかです。そのコードが正しいかどうかは分かりません。
+= A test prepares the input, runs the program, and compares. Here is a test that <strong>stops before the last part</strong>.
+テストは、入力を準備し、プログラムを動かして、答えを比べるものでした。ところが、ここに<strong>最後の部分がない</strong>テストがあります。
+= We break the program so that it always answers 999. Quiz: what does the lamp of this test show?
+プログラムを壊して、いつでも999と答えるようにしました。クイズです。このテストのランプは何色になるでしょうか。
+= <strong>Green.</strong> No comparison can fail, so the lamp is green for every answer, and the coverage is 100%. Only a program that stops with an error would turn it red.
+<strong>緑です。</strong>比べていないので、どんな答えが出ても緑になり、カバレッジも100%です。赤くなるのは、プログラムがエラーで止まったときだけです。
+= Where does a red lamp come from?
+ランプが赤くなるのは、どんなとき？
+= From a comparison that does not agree, or from a program that stops with an error.
+比べた答えが合わないときと、プログラムがエラーで止まったときです。
+= What is left without the comparison?
+比べるのをやめると、何が残る？
+= Only the error. A wrong fee is not an error, so 0 and 999 pass too.
+エラーだけです。料金がまちがっていてもエラーにはならないので、0も999も合格します。
+= Running a line is not the same as checking it. Coverage counts the first one only.
+行を動かすことと、確かめることは別です。カバレッジが数えているのは、動かしたことだけです。
+= You want a friend to walk more, so you ask for a number, say 10,000 steps a day. Walking gets the step counter there. So does <strong>shaking it</strong> while sitting at home.
+友だちにもっと歩いてほしいので、たとえば「歩数計で1日10,000歩」とお願いします。歩けば、この数字になります。ところが、家で座ったまま<strong>歩数計を振っても</strong>、同じ数字になります。
+= Here two books disagree. Osmani: “reach 80% coverage” is a <strong>good task</strong> for an agent. Khorikov: once the number is required, people write tests that check nothing.
+ここで2冊の本の意見が分かれます。Osmaniは、カバレッジを80%まで上げるのはエージェントに<strong>向いた仕事</strong>だと書いています。Khorikovは、数字を義務にすると、何も確かめないテストが増えると言います。
+= Our answer: a low number is a useful <strong>warning</strong>, because code that never ran was never checked. Khorikov puts the line at about 60%. A high number is not evidence.
+この教材では、低い数字を<strong>注意の合図</strong>として使います。動いていないコードは、確かめられてもいないからです。Khorikovの目安は60%です。高い数字のほうは、証拠になりません。
+= From here on we use the <strong>correct program</strong>, with the member rule. Read its parts from left to right: at least 1 night, × 110, at most 550, and then, for members, −5% and dropping the part below 1 yen.
+ここからは、会員の決まりも入った<strong>正しいプログラム</strong>を使います。部品を左から読むと、最低1泊、× 110、上限550です。会員なら、そこから5%引いて、1円より小さい部分を切り捨てます。
+= Now <strong>break it on purpose</strong>: 110 becomes 111. The flag says that we did it. Run the test: 222 is not 220, so the lamp is red. Somebody is watching this part.
+ここで、110を111に変えて<strong>わざと壊します</strong>。旗は、自分で壊したという印です。テストを動かすと、222は220と合わないので赤くなりました。この部品は、ちゃんと見張られています。
+= Put the 110 back. Next we take the limit away. Quiz: what does the test for 2 nights show now?
+110を元に戻して、今度は上限を外してみます。クイズです。2泊のテストは何色になるでしょうか。
+= <strong>Green.</strong> The limit is gone and nothing happened. No test is watching that part.
+<strong>緑です。</strong>上限がなくなったのに、何も起きません。この部品を見張っているテストは、1つもないのです。
+= What does the test see at 2 nights?
+2泊のテストには何が見える？
+= 2 × 110 = 220, with the limit or without it. The limit has nothing to do there.
+上限があってもなくても、2 × 110 = 220です。2泊では、上限の出番がありません。
+= Where does the limit change the answer?
+上限で答えが変わるのは、どこ？
+= Only above five nights. For 7 nights the sheet wants 550, and this program gives 770.
+5泊より長いときだけです。7泊なら、決まりでは550円、このプログラムでは770円になります。
+= A break that stays green shows a place where no test is looking.
+壊しても緑のままなら、そこはどのテストも見ていない場所です。
+= This is called <strong>mutation testing</strong>. Coverage says which lines ran. A planted break says whether the tests would turn a wrong program away.
+これを<strong>ミューテーションテスト（わざと壊すテスト）</strong>といいます。カバレッジで分かるのは、動いた行です。わざと壊してみると、まちがったプログラムをテストが止めてくれるかどうかが分かります。
+= Try more breaks, one at a time. Five of them touch the first three parts: a wrong number, or a part that is gone. The 660 is the price of six nights.
+1つずつ、いろいろな壊し方を試します。はじめの3つの部品には、5つの壊し方を用意しました。数字を変えたり、部品を外したりします。660は6泊分の料金です。
+= Three more touch the member rule: no discount, rounding 313.5 up to 314 instead of dropping the half, and the limit moved to the end.
+会員の決まりには3つです。割引をなくす、313.5を切り捨てずに314へ四捨五入する、上限を最後に動かす、の3つです。
+= We write the results in a table. A <strong>row</strong> is one break, and a <strong>column</strong> is one test. Here red is the good colour: the test noticed the break.
+結果を表にします。<strong>横の1行</strong>が1つの壊し方、<strong>縦の1列</strong>が1つのテストです。この表では赤が良い色で、壊れたことにテストが気づいたという意味です。
+= Quiz: we have only the test for 2 nights. How many of the eight breaks does it notice?
+クイズです。今あるのは2泊のテストだけです。8つのうち、いくつに気づけるでしょうか。
+= <strong># of #.</strong> The coverage was #%, and seven wrong programs still pass.
+<strong>#つだけです（#つのうち）。</strong>カバレッジは#%だったのに、まちがったプログラムが7つも合格してしまいます。
+= A green row is a question: <strong>which input would notice this?</strong> Without the minimum, a return on the same day costs 0. So we add a test for the same day.
+緑の行を見つけたら、<strong>どんな入力なら気づけるか</strong>を考えます。「最低1泊」を外すと、その日のうちに返したときに0円になります。そこで、「その日」のテストを足します。
+= The discount needs a member. For 3 nights, 330 × 0.95 = 313.5, and the sheet wants 313. Two more breaks turn red.
+割引に気づくには、会員のテストがいります。3泊なら330 × 0.95 = 313.5で、決まりでは313円です。新しく2つの行が赤くなりました。
+= The limit needs a long stay. A member with 7 nights pays 522. Now <strong>every row</strong> has at least one red lamp.
+上限に気づくには、長く借りる必要があります。会員が7泊すると522円です。これで、<strong>どの行にも</strong>赤いランプが1つ以上付きました。
+= Quiz: four tests notice all eight breaks. What is the smallest number of tests that can do it?
+クイズです。4つのテストで、8つ全部に気づけました。いちばん少なくて、いくつのテストがあればいいでしょうか。
+= <strong>Two.</strong> The same day and the member with 7 nights notice all eight together.
+<strong>2つです。</strong>「その日」と「7泊の会員」を合わせると、8つ全部に気づけます。
+= Could one test be enough?
+1つでは足りない？
+= No. We counted every stay from # to # nights, with and without membership. The best single test notices # of #.
+足りません。#泊から#泊まで、会員とそうでない人の両方で数えました。いちばん良いテストでも、気づけるのは#つまでです（全部で#つ）。
+= Why do these two fit together?
+この2つの組み合わせが良いのは、なぜ？
+= The same day sees the price and the minimum. The 7 nights of a member see the limit, the discount, the rounding and the order.
+「その日」は、料金と最低1泊を見ています。「7泊の会員」は、上限、割引、切り捨て、順番を見ています。
+= What counts is where the tests stand. Two tests in the right places notice as many breaks as four.
+いくつ気づけるかは、テストを置く場所で決まります。良い場所に置けば、2つでも4つのときと同じ数に気づけます。
+= “3 nights, member” finds nothing new, but it helps you <strong>search</strong>. Rounding turns both member lamps red. The limit breaks turn only the 7 nights red.
+「3泊の会員」は、新しい壊し方を見つけてはくれませんが、<strong>場所を探す</strong>ときに役立ちます。四捨五入なら会員のランプが2つとも赤くなり、上限がおかしければ7泊だけが赤くなります。
+= One warning: these are the eight breaks <strong>we thought of</strong>. They are not all the bugs there can be.
+1つ注意があります。この8つは、<strong>私たちが思いついた</strong>壊し方です。ありえるバグの全部ではありません。
+= A ninth edit. “Over 550 becomes 550” is rewritten as “550 or over becomes 550”. Quiz: which of the four tests turns red?
+9つ目の書きかえです。「550を超えたら550にする」を、「550以上なら550にする」に変えました。クイズです。4つのテストのうち、赤くなるのはどれでしょうか。
+= <strong>None.</strong> The ring is the fee the sheet wants, and the dot is what the edited program gives. They are equal for every stay, so no test can turn red.
+<strong>1つもありません。</strong>輪は決まりの料金、点は書きかえたプログラムの料金です。どの泊数でも同じなので、どんなテストを書いても赤くなりません。
+= Where do the two sentences differ?
+2つの文は、どこが違う？
+= Only at exactly 550. The first one leaves it alone, and the second one turns it into 550.
+ちょうど550のときだけです。前の文は何もせず、後の文は550に変えます。
+= What comes out at 550?
+550のとき、何が出てくる？
+= 550 both times. Below and above it the two do the same thing.
+どちらも550です。それより小さいときも大きいときも、2つは同じことをします。
+= This edit changes the words of the program and nothing else. There is no bug for a test to notice.
+変わったのはプログラムの書き方だけです。気づくべきバグが、はじめからないのです。
+= So “notice 100% of the breaks” is not a good goal either. For each break that stays green, ask: <strong>is a test missing, or did nothing change?</strong>
+そのため、「壊し方の100%に気づく」を目標にするのも良くありません。緑のまま残ったら、<strong>テストが足りないのか、何も変わっていないのか</strong>を1つずつ考えます。
+= A block is whole or cracked, and a lamp is green or red. Put the two together and there are <strong>four boxes</strong>.
+箱には、ひびがないときとあるときがあります。ランプは緑か赤です。組み合わせると、<strong>4つの箱</strong>に分かれます。
+= In two boxes the lamp is right. In the other two it is wrong: a <strong>missed bug</strong> (green, but cracked) and a <strong>false alarm</strong> (red, but whole).
+2つの箱では、ランプが合っています。残りの2つはまちがいです。ひびがあるのに緑なら<strong>見のがし</strong>、ひびがないのに赤なら<strong>空さわぎ</strong>と呼びます。
+= Put in what we met in this chapter. The missed bugs fill up: 0 yen on the same day, the test without a comparison, the lost limit. We have met <strong>no false alarm</strong> yet.
+この章で出てきたものを入れてみます。見のがしの箱には、その日の0円、比べないテスト、抜けた上限の3つが入りました。<strong>空さわぎ</strong>には、まだ1つも出会っていません。
+= Each repair leaves the next problem. The last one is for chapter 4.
+1つ解決するたびに、次の問題が残ります。最後の問題は4章で考えます。
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= fee()
+fee()
+= promise
+約束
+= min(nights × #, #)
+min(泊数 × #, #)
+= coverage
+カバレッジ
+= ran
+動いた
+= not run
+動いていない
+= Rule sheet
+お店の決まり
+= → # yen
+→ #円
+= prepare
+準備
+= run
+実行
+= compare
+確認
+= with a comparison
+比べるテスト
+= without one
+比べないテスト
+= steps
+歩
+= Osmani
+Osmani
+= Khorikov
+Khorikov
+= warning
+注意
+= nights
+泊数
+= at least #
+最低 #
+= max #
+上限 #
+= drop
+切り捨て
+= round
+四捨五入
+= member
+会員
+= not a member
+会員でない人
+= yen
+円
+= sheet
+決まり
+= noticed
+気づいた
+= nobody looks
+だれも見ていない
+= no limit
+上限なし
+= no minimum
+最低1泊なし
+= minimum #
+最低#泊
+= no discount
+割引なし
+= round half up
+四捨五入
+= limit last
+上限が最後
+= # nights
+#泊
+= same day
+その日
+= break
+壊し方
+= noticed, of #
+気づいた数（全部で#つ）
+= over #
+#を超えたら
+= # or over
+#以上なら
+= add a test
+テストを足す
+= nothing changed
+何も変わっていない
+= missed bug
+見のがし
+= false alarm
+空さわぎ
+= # yen
+#円
+= empty
+まだない
+= # nights, member
+#泊、会員
+= # nights, member, no comparison
+#泊、会員、比べない
+= Coverage #%. The tests notice # of # breaks.
+カバレッジは#%です。気づいた壊し方は#つです（全部で#つ）。
+= every line ran, a bug stayed
+全部動いたのにバグが残った
+= running is not checking
+動かすことと確かめることは別
+= is anybody looking?
+見張っているテストはある？
+= break it on purpose
+わざと壊してみる
+= some breaks stay green
+壊しても緑のものがある
+= find the missing test
+足りないテストを探す
+= are a few inputs enough?
+入力はこれだけで足りる？
+= chapter #
+#章
+= so
+だから
+= @ruby
+帯:おび 割:わ 歩数計:ほすうけい 振:ふ 義務:ぎむ 旗:はた 印:しるし 見張:みは 壊:こわ 割引:わりびき 切り捨:きりす 四捨五入:ししゃごにゅう 超:こ 離:はな 害:がい 証拠:しょうこ 縦:たて 抜:ぬ 良し悪:よしあ 部品:ぶひん 楽:らく
