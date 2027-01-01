@@ -13,11 +13,11 @@ const CELLS_PER_SHEET = 12;
 
 const movementTest = () => addEventListener("load", () => setTimeout(() => {
   const html = document.documentElement, main = document.getElementById("main"), language = document.getElementById("lang");
-  const places = () => [scrollY, html.scrollHeight, html.scrollWidth, ...[...document.querySelectorAll("main h1,main h2,main h3,main p,main figure,main svg,main button,main label,main input,main .eq,main summary,main li,#nav a,header *")].flatMap(element => {
+  const places = () => [scrollY, html.scrollHeight, html.scrollWidth, ...[...document.querySelectorAll("main h1,main h2,main h3,main p,main figure,main svg,main button,main label,main input,main .eq,main summary,main li,#nav a,#memo,header *")].flatMap(element => {
     const { x, y, width, height } = element.getBoundingClientRect();
     return [x, y, width, height].map(value => value.toFixed(2));
   })].join();
-  const found = { switches: 0, steps: 0, reasons: 0, moved: [], cells: 0 };
+  const found = { switches: 0, steps: 0, answers: 0, reasons: 0, moved: [], cells: 0 };
   const check = where => {
     const before = places();
     language.click();
@@ -29,24 +29,26 @@ const movementTest = () => addEventListener("load", () => setTimeout(() => {
   main.querySelectorAll("details").forEach(details => { details.open = true; });
   [0, 900, 2500, 5000, 8000].forEach(y => { scrollTo(0, y); check(`scroll ${y}`); });
   const pageHeight = html.scrollHeight;
-  main.querySelectorAll("figure").forEach(figure => {
-    const next = figure.querySelector("button.main"), ask = figure.querySelector(".ask");
-    if (!next) return;
-    for (let step = 1; ; step++) {
-      found.cells++;
-      if (!ask.classList.contains("absent")) {
-        ask.click();
-        found.cells += figure.querySelector(".reasons > svg") ? 2 : 0;
-        found.reasons++;
-        check(`${figure.id} step ${step} reasons`);
-        ask.click();
-      }
-      if (next.disabled) break;
-      next.click();
+  main.querySelectorAll(".story").forEach(figure => {
+    figure.querySelectorAll(".cover>button").forEach((button, i) => {
+      if (!button.parentElement.closest(".panel").matches(".covered.first")) return;
+      button.click();
+      found.answers++;
+      check(`${figure.id} answer ${i + 1}`);
+      if (html.scrollHeight !== pageHeight) found.moved.push(`page height at ${figure.id} answer ${i + 1}`);
+    });
+    if (figure.querySelector(".covered")) found.moved.push(`${figure.id} keeps an answer covered`);
+    figure.querySelectorAll(".panel").forEach((panel, i) => {
       found.steps++;
-      check(`${figure.id} step ${step + 1}`);
-      if (html.scrollHeight !== pageHeight) found.moved.push(`page height at ${figure.id} step ${step + 1}`);
-    }
+      found.cells++;
+      const ask = panel.querySelector(".ask");
+      if (!ask) return;
+      ask.click();
+      found.cells += panel.querySelector(".reasons > svg") ? 2 : 0;
+      found.reasons++;
+      check(`${figure.id} step ${i + 1} reasons`);
+      ask.click();
+    });
   });
   main.querySelectorAll("input[type=range]").forEach(input => [0, 0.25, 0.5, 0.75, 1].forEach(share => {
     input.value = +input.min + (input.max - input.min) * share;
@@ -97,7 +99,7 @@ const chrome = (url, options) => new Promise(resolve => {
 
 try {
   const movementUrl = `${pathToFileURL(pages.movement)}#${id}`, sheetUrl = pathToFileURL(pages.sheet);
-  const widths = [1280, 820, 520];
+  const widths = [1900, 1280, 820, 520];
   const results = await Promise.all(widths.map(width => chrome(movementUrl, [`--window-size=${width},900`, "--dump-dom"])));
   results.forEach((result, i) => console.log(`width ${widths[i]}:`, result ? JSON.stringify({ ...result, moved: result.moved.slice(0, 8) }) : "NO RESULT, the page crashed"));
   const sheets = Array.from({ length: Math.ceil((results[0]?.cells ?? 0) / CELLS_PER_SHEET) }, (_, i) => i);
