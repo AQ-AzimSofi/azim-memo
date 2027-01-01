@@ -19,18 +19,15 @@
 
 <h2>Explain it to a colleague</h2>
 <p>A colleague asks: “why not just let the AI write it and merge?” Answer in one minute: name one weakness, show one example, name the method that answers it, and say what it costs.</p>
-<details class="ex"><summary>One possible answer</summary><p>The model can make a check pass without solving the task. With tests at 5 and 20 items, a wrong rule for 10 items stays green. So test the edge, plant a fault to see that a test fails, and let a person approve. The cost is time to write and read tests.</p></details>
+<details class="ex"><summary>One possible answer</summary><p data-invented data-own>The model can make a check pass without solving the task. With tests at 5 and 20 items, a wrong rule for 10 items stays green. So test the edge, plant a fault to see that a test fails, and let a person approve. The cost is time to write and read tests.</p></details>
 <p class="where">All quotations: <a href="#8-0">the library</a>.</p>
 
 <script>
 
 const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK, ladder } = K.draw;
 const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
-const EXAMPLE = () => tag("example numbers", SOFT);
 const MEASURED = () => tag("measured", GREEN);
-const CASE = () => tag("example", SOFT);
 const VENDOR = () => tag("vendor claim", GOLD);
-const SYNTHESIS = () => tag("own synthesis", BLUE);
 const REASONING = () => tag("practitioner reasoning", BLUE);
 const SURVEY = () => tag("survey link", SOFT);
 const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
@@ -65,27 +62,27 @@ const grid = lit => WEAKS.map((id, column_i) => weak(id, 280 + column_i * 40, 20
   return words(8, y + 5, name, on ? INK : SOFT, 13, "start") + stroke(`M8 ${y + 11}H628`, LINE, 1) + ids.map(id => dot(280 + WEAKS.indexOf(id) * 40, y, on && (!lit || id === lit) ? WEAK[id] : LINE, 8)).join("");
 }).join("");
 K.story("#s1", { label: "Which method answers which weakness", height: 470, steps: [
-  { say: "Each dot: the method answers that weakness. <strong>Answers, not removes.</strong> The icons are the ones from chapter 2.", secs: 5,
+  { own: true, say: "Each dot: the method answers that weakness. <strong>Answers, not removes.</strong> The icons are the ones from chapter 2.", secs: 5,
     draw: t => fade(ease(t), grid()) },
-  { say: "Guess: which methods answer “games the check”?", secs: 2,
+  { own: true, say: "Guess: which methods answer “games the check”?", secs: 2,
     draw: t => weakName("C6", 60, 90, "games the check") + fade(ease(t), words(320, 260, "？", INK, 60)) },
-  { say: "These: a check the agent can run (if you protect it), harness work, and limits outside the model.", secs: 4,
+  { own: true, say: "These: a check the agent can run (if you protect it), harness work, and limits outside the model.", secs: 4,
     draw: t => grid("C6") },
 ] });
 
 const pile = (x, y, count, colour) => many(count, i => box(x - 30, y - i * 16, 60, 13, colour, "var(--sky)"));
 const head = (x, y, filled, colour) => `<circle cx="${x}" cy="${y}" r="34" fill="var(--bg)" stroke="${colour}" stroke-width="4"/>` + box(x - 20, y + 20 - filled * 40, 40, filled * 40, colour, colour);
 K.story("#s2", { label: "What you gain and what you lose", height: 260, steps: [
-  { say: "In a small trial, developers who <strong>handed over</strong> code or debugging scored low on a later test. Those who <strong>asked until they understood</strong> kept much more.", secs: 7,
+  { from: ["shen-skill"], say: "In a small trial, developers who <strong>handed over</strong> code or debugging scored low on a later test. Those who <strong>asked until they understood</strong> kept much more.", secs: 7,
     draw: t => MEASURED() + person(120, 150, INK, 1) + head(210, 90, 0.2 * ease(t), RED) + words(160, 215, "handed over", RED, 16) + person(410, 150, INK, 1) + head(500, 90, 0.85 * ease(t), GREEN) + words(450, 215, "asked why", GREEN, 16) + words(320, 250, "tiny, self-chosen groups; a chat tool, not an agent", SOFT, 13) },
-  { say: "Some field data shows juniors gaining <em>more</em> output than seniors. Output and learning are different things.", secs: 5,
+  { from: ["field-rct"], say: "Some field data shows juniors gaining <em>more</em> output than seniors. Output and learning are different things.", secs: 5,
     draw: t => MEASURED() + pile(190, 190, Math.round(9 * ease(t)), BLUE) + words(190, 240, "output", BLUE, 17) + head(450, 120, 0.25, RED) + words(450, 240, "skill: ？", RED, 17) + words(320, 40, "not statistically firm", SOFT, 14) },
-  { say: "Habits for a new topic: try first, or ask for the concept. After generated code, explain it back.", secs: 5,
-    draw: t => SYNTHESIS() + [["1. try first", x => person(x - 20, 130, INK, 0.9) + code(x + 30, 100)], ["2. ask the concept", x => person(x - 30, 130, INK, 0.9) + agent(x + 30, 110, 0.7) + words(x, 60, "？", BLUE, 30)], ["3. explain it back", x => person(x - 30, 130, GREEN, 0.9) + arrow(x - 10, 100, x + 10, 100, GREEN, 4) + agent(x + 35, 110, 0.7)]].map(([name, picture], i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), picture(120 + i * 200) + words(120 + i * 200, 200, name, INK, 16))).join("") },
-  { say: "For a bug: make your own guess and test it <strong>before</strong> pasting the error. And ask for evidence against your theory.", secs: 5,
-    draw: t => SYNTHESIS() + note(120, 90, 150, "error", RED) + arrow(200, 110, 240, 110, SOFT, 3) + person(290, 150, INK, 1) + words(290, 55, "my guess", BLUE, 16) + fade(part(t, 0.4, 0.8), arrow(320, 110, 420, 110, SOFT, 3) + agent(470, 120, 0.9) + note(470, 170, 240, "“show me why I am wrong”", BLUE, 15)) },
-  { say: "Read the test diff before the code. Once a week, do one small task without AI. Turn a repeated mistake into a check.", secs: 6,
-    draw: t => SYNTHESIS() + [["test diff first", x => doc(x - 20, 100, [GOLD, GOLD], GOLD) + glass(x + 10, 100)], ["1 task, no AI", x => person(x - 30, 140, INK, 0.9) + code(x + 30, 100) + agent(x, 50, 0.4) + cross(x - 20, 32, 40, 36)], ["mistake → check", x => box(x - 45, 85, 30, 30, RED, "var(--rose)") + arrow(x - 8, 100, x + 12, 100, SOFT, 4) + box(x + 22, 65, 12, 70, GREEN, GREEN)]].map(([name, picture], i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), picture(120 + i * 200) + words(120 + i * 200, 200, name, INK, 16))).join("") },
+  { own: true, say: "Habits for a new topic: try first, or ask for the concept. After generated code, explain it back.", secs: 5,
+    draw: t => [["1. try first", x => person(x - 20, 130, INK, 0.9) + code(x + 30, 100)], ["2. ask the concept", x => person(x - 30, 130, INK, 0.9) + agent(x + 30, 110, 0.7) + words(x, 60, "？", BLUE, 30)], ["3. explain it back", x => person(x - 30, 130, GREEN, 0.9) + arrow(x - 10, 100, x + 10, 100, GREEN, 4) + agent(x + 35, 110, 0.7)]].map(([name, picture], i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), picture(120 + i * 200) + words(120 + i * 200, 200, name, INK, 16))).join("") },
+  { own: true, say: "For a bug: make your own guess and test it <strong>before</strong> pasting the error. And ask for evidence against your theory.", secs: 5,
+    draw: t => note(120, 90, 150, "error", RED) + arrow(200, 110, 240, 110, SOFT, 3) + person(290, 150, INK, 1) + words(290, 55, "my guess", BLUE, 16) + fade(part(t, 0.4, 0.8), arrow(320, 110, 420, 110, SOFT, 3) + agent(470, 120, 0.9) + note(470, 170, 240, "“show me why I am wrong”", BLUE, 15)) },
+  { own: true, say: "Read the test diff before the code. Once a week, do one small task without AI. Turn a repeated mistake into a check.", secs: 6,
+    draw: t => [["test diff first", x => doc(x - 20, 100, [GOLD, GOLD], GOLD) + glass(x + 10, 100)], ["1 task, no AI", x => person(x - 30, 140, INK, 0.9) + code(x + 30, 100) + agent(x, 50, 0.4) + cross(x - 20, 32, 40, 36)], ["mistake → check", x => box(x - 45, 85, 30, 30, RED, "var(--rose)") + arrow(x - 8, 100, x + 12, 100, SOFT, 4) + box(x + 22, 65, 12, 70, GREEN, GREEN)]].map(([name, picture], i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), picture(120 + i * 200) + words(120 + i * 200, 200, name, INK, 16))).join("") },
 ] });
 K.sources("#q2", ["shen-skill", "google-teach", "metr-felt"]);
 
@@ -94,24 +91,25 @@ const answer = (i, text) => note(500, 20 + i * 58, 250, text, SOFT, 13);
 const QUESTIONS = [["1. Which weakness does it answer?", WEAK.C5], ["2. What does it cost?", GOLD], ["3. When should I not use it?", RED], ["4. How strong is the evidence?", BLUE]];
 const asked = t => QUESTIONS.map(([text, colour], i) => fade(part(t, i * 0.2, i * 0.2 + 0.2), question(i, text, colour))).join("");
 K.story("#s3", { label: "Four questions for a new method", height: 270, steps: [
-  { say: "Ask any new method these four. If it answers no weakness you actually have, you do not need it yet.", secs: 6,
-    draw: t => SYNTHESIS().replace("y=\"22\"", "y=\"262\"") + asked(t) },
-  { say: "Try it. An imagined tool: “five copies of one model vote on your pull request”. Guess its answers first.", secs: 3,
+  { own: true, say: "Ask any new method these four. If it answers no weakness you actually have, you do not need it yet.", secs: 6,
+    draw: t => asked(t) },
+  { invented: true, say: "Try it. An imagined tool: “five copies of one model vote on your pull request”. Guess its answers first.", secs: 3,
     draw: t => asked(1) + fade(ease(t), words(500, 150, "？", INK, 70)) },
-  { say: "A sketch: it may catch slips, it costs many tokens, it is not for small changes, and you have no measurement. Same model, same blind spots.", secs: 6,
-    draw: t => CASE().replace("y=\"22\"", "y=\"262\"") + asked(1) + ["slips, not blind spots", "about five runs of tokens", "small changes", "none: ask for it"].map((text, i) => fade(part(t, i * 0.2, i * 0.2 + 0.2), answer(i, text))).join("") },
+  { invented: true, own: true, say: "A sketch: it may catch slips, it costs many tokens, it is not for small changes, and you have no measurement. Same model, same blind spots.", secs: 6,
+    draw: t => asked(1) + ["slips, not blind spots", "about five runs of tokens", "small changes", "none: ask for it"].map((text, i) => fade(part(t, i * 0.2, i * 0.2 + 0.2), answer(i, text))).join("") },
 ] });
 
 K.story("#s4", { label: "Who may see the code, and who answers", height: 250, steps: [
-  { say: "Before sending code to an AI service, ask the people who own the contract: is it confidential, may it go to a third party, what is kept or trained on, who owns the output?", secs: 7,
-    draw: t => SYNTHESIS() + code(90, 110) + ["confidential?", "third party?", "kept, trained on?", "who owns output?"].map((text, i) => fade(part(t, i * 0.2, i * 0.2 + 0.2), note(340, 25 + i * 55, 250, text))).join("") + arrow(485, 110, 530, 110, SOFT, 4) + agent(575, 115, 0.9) },
-  { say: "No official Japanese source was found that says whether customer consent is needed. One company states that accountability stays with people.", secs: 5,
+  { own: true, say: "Before sending code to an AI service, ask the people who own the contract: is it confidential, may it go to a third party, what is kept or trained on, who owns the output?", secs: 7,
+    draw: t => code(90, 110) + ["confidential?", "third party?", "kept, trained on?", "who owns output?"].map((text, i) => fade(part(t, i * 0.2, i * 0.2 + 0.2), note(340, 25 + i * 55, 250, text))).join("") + arrow(485, 110, 530, 110, SOFT, 4) + agent(575, 115, 0.9) },
+  { from: ["ntt-accountability", "meti-contract", "bunka-copyright"], own: true, say: "No official Japanese source was found that says whether customer consent is needed. One company states that accountability stays with people.", secs: 5,
     draw: t => VENDOR() + doc(170, 110, [SOFT, SOFT, SOFT]) + words(170, 180, "official documents", INK, 15) + words(170, 215, "consent: not stated", SOFT, 15) + fade(ease(t), person(460, 160, BLUE, 1.1) + words(460, 215, "accountability stays here", BLUE, 17)) },
 ] });
 K.sources("#q4", ["bunka-copyright", "meti-contract", "ntt-accountability"]);
 
 K.story("#s5", { label: "The whole subject", height: 395, steps: [
-  { say: "<strong>A spec</strong> says what you want. <strong>Context</strong> makes the model see it. <strong>Tests</strong> say whether it happened. <strong>Review</strong> asks if it was right. <strong>Limits</strong> decide how bad a miss can be.", secs: 8,
-    draw: t => SYNTHESIS().replace("y=\"22\"", "y=\"385\"") + chain([["what do I want?", "plan or spec", WEAK.C7], ["does it see it?", "context and files", WEAK.C1], ["did it happen?", "tests and programs", WEAK.C6], ["was it right?", "review by a person", BLUE], ["if we miss it?", "limits outside", RED]], 5 * t) },
+  { own: true, say: "<strong>A spec</strong> says what you want. <strong>Context</strong> makes the model see it. <strong>Tests</strong> say whether it happened. <strong>Review</strong> asks if it was right. <strong>Limits</strong> decide how bad a miss can be.", secs: 8,
+    draw: t => chain([["what do I want?", "plan or spec", WEAK.C7], ["does it see it?", "context and files", WEAK.C1], ["did it happen?", "tests and programs", WEAK.C6], ["was it right?", "review by a person", BLUE], ["if we miss it?", "limits outside", RED]], 5 * t) },
 ] });
+K.origins();
 </script>

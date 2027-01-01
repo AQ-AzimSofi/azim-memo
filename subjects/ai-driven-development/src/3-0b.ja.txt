@@ -140,20 +140,20 @@ as-source
 変更が起きると、<strong>spec-first</strong>は仕様が置き去り、<strong>anchored</strong>は仕様も更新、<strong>as-source</strong>は仕様を直してコードを作り直します。
 = Four ways a spec goes wrong
 仕様がうまくいかない4つの形
-= <strong>Too much to read.</strong> One small date display became 8 files, about 1,300 lines of text.
-<strong>読むものが多すぎる。</strong>日付を表示するだけの小さな機能が、8ファイル・約1,300行の文章になりました。
+= <strong>Too much to read.</strong> In one author's real experiment, a small date display became 8 files, about 1,300 lines of text.
+<strong>読むものが多すぎる。</strong>ある筆者が実際に試すと、日付を表示するだけの小さな機能が、8ファイル・約1,300行の文章になりました。
 = one date display
 日付の表示1つ
 = one author's experiment
 筆者1人の実験
-= <strong>One size for all.</strong> A one-line fix walks through the same five gates as a big feature, and waits just as often.
-<strong>大きさを問わず同じ手順。</strong>1行の修正も、大きな機能と同じ5つの関門を通り、同じだけ待ちます。
-= 1-line fix
-1行の修正
-= big feature
-大きな機能
-= same 5 gates
-同じ5つの関門
+= <strong>One size for all.</strong> In one author's trial, a small bug became 4 user stories with 16 acceptance criteria.
+<strong>大きさを問わず同じ手順。</strong>ある筆者が試すと、小さなバグ1件が、ユーザーストーリー4件と受け入れ条件16個になりました。
+= 1 small bug
+小さなバグ1件
+= 4 user stories
+ストーリー4件
+= 16 acceptance criteria
+受け入れ条件16個
 = <strong>Ignored, or followed too literally.</strong> “End after start” may be skipped, or may also block a one-day leave from the 3rd to the 3rd.
 <strong>無視されるか、字面どおりすぎる。</strong>「終了は開始より後」は、飛ばされることも、3日から3日の1日休暇まで断ることもあります。
 = 5th to 3rd

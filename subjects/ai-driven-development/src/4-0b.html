@@ -1,4 +1,4 @@
-<p class="lead">You wrote “never import server code into the browser app”. It did it again. Why, and what now?</p>
+<p class="lead" data-invented>You wrote “never import server code into the browser app”. It did it again. Why, and what now?</p>
 
 <h2>1. Before or after</h2>
 <figure id="s1"></figure>
@@ -10,7 +10,7 @@
 <h2>3. The harness</h2>
 <figure id="s3"></figure>
 <div class="sources" id="q3"></div>
-<div class="method">
+<div class="method" data-from="hashimoto-engineer bockeler-harness openai-steer" data-own>
 <h3>Method card: harness engineering</h3>
 <p><strong>Answers which weakness</strong></p>
 <div data-weak="0"></div>
@@ -32,7 +32,7 @@
 <h2>4. When not to add a part</h2>
 <figure id="s4"></figure>
 <div class="sources" id="q4"></div>
-<div class="method">
+<div class="method" data-from="features-hook" data-own>
 <h3>Method card: blocking checks and hooks</h3>
 <p><strong>Answers which weakness</strong></p>
 <div data-weak="1"></div>
@@ -62,11 +62,8 @@
 
 const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK, ladder } = K.draw;
 const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
-const EXAMPLE = () => tag("example numbers", SOFT);
 const MEASURED = () => tag("measured", GREEN);
-const CASE = () => tag("example", SOFT);
 const VENDOR = () => tag("vendor claim", GOLD);
-const SYNTHESIS = () => tag("own synthesis", BLUE);
 const REASONING = () => tag("practitioner reasoning", BLUE);
 const SURVEY = () => tag("survey link", SOFT);
 const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
@@ -89,35 +86,35 @@ const road = () => arrow(40, 130, 600, 130, LINE, 5) + agent(320, 130, 0.9);
 // ten tries: the dots look the same whether good or not
 const tries = (i, shown) => dot(70 + (i % 5) * 46, 110 + Math.floor(i / 5) * 46, shown > i / 10 ? SOFT : LINE, 14) + words(70 + (i % 5) * 46, 117 + Math.floor(i / 5) * 46, "?", "var(--bg)", 18);
 K.story("#s1", { label: "Steering before and checking after", height: 260, steps: [
-  { say: "<strong>Feedforward</strong>: steer before it acts (prompt, spec, instruction file). <strong>Feedback</strong>: check after (tests, types, review).", secs: 5,
+  { from: ["bockeler-harness"], say: "<strong>Feedforward</strong>: steer before it acts (prompt, spec, instruction file). <strong>Feedback</strong>: check after (tests, types, review).", secs: 5,
     draw: t => road() + fade(part(t, 0, 0.4), note(130, 30, 200, "before: steer", BLUE) + arrow(230, 70, 275, 105, BLUE, 4)) + fade(part(t, 0.5, 0.9), note(510, 180, 200, "after: check", GOLD) + arrow(410, 195, 370, 160, GOLD, 4)) },
-  { say: "A better prompt raises the chance of a good try. <strong>It never tells you whether this try was good.</strong>", secs: 5,
-    draw: t => SYNTHESIS() + many(10, i => tries(i, ease(t))) + words(162, 60, "better prompt", BLUE, 17) + fade(part(t, 0.6, 1), glass(470, 110) + words(470, 190, "only a check can say", GOLD, 16)) },
+  { own: true, say: "A better prompt raises the chance of a good try. <strong>It never tells you whether this try was good.</strong>", secs: 5,
+    draw: t => many(10, i => tries(i, ease(t))) + words(162, 60, "better prompt", BLUE, 17) + fade(part(t, 0.6, 1), glass(470, 110) + words(470, 190, "only a check can say", GOLD, 16)) },
 ] });
 
 const stop = (x, y) => box(x - 8, y - 45, 16, 90, RED, RED);
 const importing = x => note(x, 110, 150, "server import", RED, 14);
 K.story("#s2", { label: "A written rule against a program that blocks", height: 270, steps: [
-  { say: "The rule is text. The agent imports server code into the browser app <strong>twice</strong> anyway.", secs: 4,
-    draw: t => EXAMPLE() + doc(90, 60, [GOLD, SOFT, SOFT], GOLD) + words(90, 125, "rule", GOLD, 14) + agent(90, 190, 0.8) + importing(blend(220, 520, ease(t))) + words(560, 200, "×2", RED, 30) },
-  { say: "Guess: will a louder sentence fix it?", secs: 2,
+  { invented: true, say: "The rule is text. The agent imports server code into the browser app <strong>twice</strong> anyway.", secs: 4,
+    draw: t => doc(90, 60, [GOLD, SOFT, SOFT], GOLD) + words(90, 125, "rule", GOLD, 14) + agent(90, 190, 0.8) + importing(blend(220, 520, ease(t))) + words(560, 200, "×2", RED, 30) },
+  { invented: true, say: "Guess: will a louder sentence fix it?", secs: 2,
     draw: t => doc(320, 110, [RED, RED, RED], RED) + words(320, 190, "NEVER!!", RED, 22) + fade(ease(t), words(450, 130, "？", INK, 50)) },
-  { say: "No guarantee. A <strong>lint rule</strong> (a program that reads code) or a <strong>hook</strong> (runs at a fixed moment) blocks it whenever it runs, and its message says what to use.", secs: 6,
+  { from: ["features-hook", "lint-message"], invented: true, say: "No guarantee. A <strong>lint rule</strong> (a program that reads code) or a <strong>hook</strong> (runs at a fixed moment) blocks it whenever it runs, and its message says what to use.", secs: 6,
     draw: t => weakName("C3", 30, 24, "answers vary") + agent(90, 140, 0.8) + importing(blend(210, 300, ease(part(t, 0, 0.4)))) + stop(400, 130) + words(400, 200, "lint", RED, 18) + fade(part(t, 0.5, 0.9), note(530, 105, 190, "“use the API client”", GREEN, 14)),
     whyPicture: { height: 230, secs: 9, draw: t => ladder(t, [
       ["the rule is passed", (x, y, p) => doc(x - 30, y - 16, [GOLD, GOLD], GOLD) + agent(x - 50 + 90 * p, y + 46, 0.5)],
       ["a program runs", (x, y, p) => box(x + 14, y - 46, 12, 92, GREEN, GREEN) + many(3, i => box(x - 56 + 40 * part(p, i * 0.2, i * 0.2 + 0.4), y - 38 + i * 30, 24, 18, RED, "var(--rose)"))],
       ["it wants green", (x, y, p) => agent(x - 28, y + 4, 0.65) + arrow(x - 4, y, x + 22, y, WEAK.C6, 4) + dot(x + 40, y, p > 0.5 ? GREEN : RED, 16)],
       ["so: block in code", (x, y, p) => doc(x - 36, y, [SOFT, SOFT, SOFT]) + arrow(x - 8, y, x + 12, y, SOFT, 4) + box(x + 20, y - 34, 40, 68, GREEN, "var(--sky)") + fade(p, mark(x + 40, y, true))]], ["C6", "C3"]) },
-    why: [["Why is text not enough?", "It is one more request competing for attention, and output varies."], ["Why is a program different?", "It runs the same way whatever the model does."], ["So", "Put must-rules in programs; put preferences in text."]] },
-  { say: "A local hook can be edited by an agent with write access. A check on the server (<strong>CI</strong>, run on every change) plus branch protection (the main branch refuses unchecked changes) is the strongest.", secs: 5,
+    whyOrigin: { from: ["claude-memory", "features-hook", "nondeterminism"], own: true }, why: [["Why is text not enough?", "It is one more request competing for attention, and output varies."], ["Why is a program different?", "It runs the same way whatever the model does."], ["So", "Put must-rules in programs; put preferences in text."]] },
+  { own: true, say: "A local hook can be edited by an agent with write access. A check on the server (<strong>CI</strong>, run on every change) plus branch protection (the main branch refuses unchecked changes) is the strongest.", secs: 5,
     draw: t => REASONING() + box(80, 80, 180, 110, SOFT, "var(--bg)") + words(170, 70, "your machine", INK, 15) + box(140, 110, 60, 50, GOLD, "var(--sky)") + words(170, 140, "hook", GOLD, 14) + fade(part(t, 0.1, 0.5), agent(60, 220, 0.6) + arrow(90, 205, 140, 165, RED, 4)) + fade(part(t, 0.5, 0.9), box(380, 80, 180, 110, GREEN, "var(--bg)") + words(470, 70, "server (CI)", GREEN, 15) + stroke("M440 135L462 158L502 112", GREEN, 8)) },
 ] });
 
 const cell = (x, y, name, about, colour) => box(x, y, 210, 80, colour, "var(--bg)") + words(x + 105, y + 34, name, colour, 15) + words(x + 105, y + 60, about, INK, 13);
 const token = (x, y, colour) => box(x - 14, y - 12, 28, 24, colour, colour === RED ? "var(--rose)" : "var(--sky)");
 K.story("#s3", { label: "The harness: everything around the model", height: 260, steps: [
-  { say: "All of this is the <strong>harness</strong>: everything around the model. A <strong>guide</strong> steers, a <strong>check</strong> catches and sends back, a <strong>limit</strong> stops.", secs: 9,
+  { from: ["harness-def"], say: "All of this is the <strong>harness</strong>: everything around the model. A <strong>guide</strong> steers, a <strong>check</strong> catches and sends back, a <strong>limit</strong> stops.", secs: 9,
     draw: t => {
       const go = part(t, 0, 0.35), back = part(t, 0.4, 0.55), again = part(t, 0.55, 0.8), danger = part(t, 0.8, 0.95);
       const x = again > 0 ? blend(120, 590, again) : back > 0 ? blend(390, 120, back) : blend(120, 390, go);
@@ -126,13 +123,13 @@ K.story("#s3", { label: "The harness: everything around the model", height: 260,
         + token(x, back > 0 && again === 0 ? 125 : 105, again > 0 ? GREEN : go > 0.5 && back === 0 ? GOLD : RED) + fade(go > 0.95 && again === 0 ? 1 : 0, mark(390, 60, false)) + fade(again > 0.8 ? 1 : 0, mark(590, 70, true))
         + agent(60, 220, 0.6) + token(blend(120, 370, danger), 222, RED) + words(220, 252, "“delete the database”", RED, 14) + box(405, 190, 12, 66, RED, RED) + words(470, 228, "limit", RED, 15);
     } },
-  { say: "Two questions sort the parts: before or after? A program (<strong>computational</strong>) or a model's judgment (<strong>inferential</strong>)?", secs: 7,
+  { from: ["computational"], say: "Two questions sort the parts: before or after? A program (<strong>computational</strong>) or a model's judgment (<strong>inferential</strong>)?", secs: 7,
     draw: t => words(255, 22, "before", BLUE, 17) + words(495, 22, "after", GOLD, 17) + words(118, 90, "program", INK, 15, "end") + words(118, 200, "model", INK, 15, "end")
       + fade(part(t, 0, 0.25), pane(140, 34, 230, 104, BLUE) + box(175, 62, 34, 34, BLUE, "var(--sky)") + `<circle cx="275" cy="79" r="18" fill="none" stroke="${RED}" stroke-width="4"/>` + mark(320, 79, false) + words(255, 126, "types reject it", BLUE, 13))
       + fade(part(t, 0.25, 0.5), pane(380, 34, 230, 104, GOLD) + mark(430, 78, true) + mark(470, 78, true) + mark(510, 78, false) + words(495, 126, "tests run: one fails", GOLD, 13))
       + fade(part(t, 0.5, 0.75), pane(140, 148, 230, 104, BLUE) + doc(190, 188, [BLUE, BLUE], BLUE).replace("<g", "<g") + agent(315, 188, 0.6) + arrow(345, 188, 362, 188, SOFT, 3) + words(255, 244, "a file can be ignored", BLUE, 13))
       + fade(part(t, 0.75, 1), pane(380, 148, 230, 104, GOLD) + agent(430, 196, 0.55) + glass(505, 188) + words(575, 198, "？", GOLD, 26) + words(495, 244, "AI review can be wrong", GOLD, 13)) },
-  { say: "The loop that builds it: see a failure, add the <strong>smallest</strong> thing that prevents it, and the same failure bounces off.", secs: 7,
+  { from: ["hashimoto-engineer"], say: "The loop that builds it: see a failure, add the <strong>smallest</strong> thing that prevents it, and the same failure bounces off.", secs: 7,
     draw: t => fade(part(t, 0, 0.3), agent(70, 100, 0.7) + token(160, 105, RED) + mark(160, 60, false) + words(110, 200, "1. see a failure", INK, 15))
       + fade(part(t, 0.3, 0.6), box(315, 70, 12, 70, GREEN, GREEN) + person(270, 150, INK, 0.8) + arrow(284, 105, 308, 105, SOFT, 3) + words(320, 200, "2. add a small part", GREEN, 15))
       + fade(part(t, 0.6, 0.8), agent(450, 100, 0.7) + box(575, 70, 12, 70, GREEN, GREEN) + token(blend(500, 558, part(t, 0.65, 0.85)) - 30 * part(t, 0.85, 1), 105, RED) + words(520, 200, "3. it bounces", INK, 15)),
@@ -141,7 +138,7 @@ K.story("#s3", { label: "The harness: everything around the model", height: 260,
       ["a part stops it", (x, y, p) => box(x - 56 + 40 * p, y - 12, 30, 24, RED, "var(--rose)") + box(x + 6, y - 44, 12, 88, GREEN, GREEN) + fade(part(p, 0.6, 1), mark(x + 44, y, true))],
       ["output varies", (x, y, p) => agent(x - 38, y, 0.55) + arrow(x - 14, y, x + 30, y - 40, INK, 3) + arrow(x - 14, y, x + 38, y, INK, 3) + arrow(x - 14, y, x + 30, y + 40, INK, 3) + mark(x + 46, y - 44, true) + fade(p, mark(x + 46, y + 44, false))],
       ["so: add one part", (x, y, p) => agent(x, y - 4, 0.7) + pane(x - 44, y - 44, 88, 88, LINE).replace("var(--bg)", "none") + fade(p, box(x + 30, y + 26, 34, 34, GREEN, GREEN))]], ["C3"]) },
-    why: [["Why wait for a failure?", "Parts built for imagined failures cost upkeep and may never fire."], ["So", "Add a part for a failure you have seen."]] },
+    whyOrigin: { own: true }, why: [["Why wait for a failure?", "Parts built for imagined failures cost upkeep and may never fire."], ["So", "Add a part for a failure you have seen."]] },
 ] });
 
 const turn = (x, y) => `<path d="M${x + 24} ${y}A24 24 0 1 1 ${x} ${y - 24}" fill="none" stroke="${SOFT}" stroke-width="6"/>` + arrow(x, y - 24, x + 22, y - 24, SOFT, 6);
@@ -149,16 +146,17 @@ const bin = (x, y) => box(x - 26, y - 14, 52, 50, SOFT, "var(--sky)") + stroke(`
 const costs = [["upkeep", SOFT, x => turn(x, 140)], ["false alarm", GOLD, x => code(x, 140) + stop(x + 55, 140) + words(x - 55, 148, "✓", GREEN, 30)], ["old errors", RED, x => many(3, i => doc(x - 12 + i * 12, 130 + i * 10, [RED, SOFT, RED]))]];
 const skips = [["throwaway", x => doc(x, 80, [SOFT, SOFT]) + arrow(x, 128, x, 145, SOFT, 4) + bin(x, 178)], ["has exceptions", x => many(9, i => dot(x - 35 + (i % 3) * 35, 105 + Math.floor(i / 3) * 35, i === 5 ? GOLD : SOFT, 11))], ["no longer needed", x => stop(x - 40, 140) + agent(x + 25, 140, 0.7) + cross(x - 62, 110, 44, 60)]];
 K.story("#s4", { label: "Parts have a cost", height: 250, steps: [
-  { say: "Every part needs upkeep, misfires sometimes, and an old codebase may fail the new rule on day one.", secs: 5,
+  { own: true, say: "Every part needs upkeep, misfires sometimes, and an old codebase may fail the new rule on day one.", secs: 5,
     draw: t => costs.map(([name, colour, picture], i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), picture(120 + i * 200) + words(120 + i * 200, 225, name, colour, 17))).join("") },
-  { say: "Skip it for a throwaway prototype, for a preference with exceptions, and remove parts a newer model no longer needs.", secs: 5,
+  { from: ["harness-expire"], own: true, say: "Skip it for a throwaway prototype, for a preference with exceptions, and remove parts a newer model no longer needs.", secs: 5,
     draw: t => skips.map(([name, picture], i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), picture(120 + i * 200) + words(120 + i * 200, 235, name, INK, 17))).join("") },
 ] });
 K.story("#s5", { label: "The chain of this page", height: 290, steps: [
-  { say: "A check that blocks is only as good as what it checks. That is the next chapter: tests.", secs: 5,
+  { plain: true, say: "A check that blocks is only as good as what it checks. That is the next chapter: tests.", secs: 5,
     draw: t => chain([["a text rule is ignored", "make a program check", WEAK.C3], ["agent edits the check", "move it to the server", WEAK.C6], ["errors pile up", "check after each step", WEAK.C8], ["too many parts", "add only after a failure", SOFT]], 4 * t) },
 ] });
 K.sources("#q2", ["features-hook", "claude-memory"]);
 K.sources("#q3", ["harness-def", "computational", "openai-map"]);
 K.sources("#q4", ["lint-message"]);
+K.origins();
 </script>

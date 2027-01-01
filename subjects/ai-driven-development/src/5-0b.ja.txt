@@ -8,8 +8,8 @@
 <strong>どの弱点に答えるか</strong>
 = 5W1H
 5W1H
-= <strong>Who:</strong> an idea from the 1970s; Meta has applied it with LLMs.
-<strong>だれが：</strong>1970年代からある考えです。MetaはLLMと組み合わせました。
+= <strong>Who:</strong> an idea from the 1970s (original not checked); Meta has applied it with LLMs.
+<strong>だれが：</strong>1970年代からある考えです（原典は未確認です）。MetaはLLMと組み合わせました。
 = <strong>What:</strong> plant a small fault and see whether any test fails.
 <strong>何を：</strong>小さな故障を入れて、どれかのテストが失敗するかを見ます。
 = <strong>When:</strong> on important modules, and to judge AI-written tests.
