@@ -18,8 +18,8 @@
 説明のページ：<a href="#1-0b/3">コードの質</a>
 = Learning and understanding
 学びと理解
-= Explained in: <a href="#1-0b/4">what happens to you</a>
-説明のページ：<a href="#1-0b/4">自分の力</a>
+= Explained in: <a href="#1-0b/4">what happens to you</a>, <a href="#7-0b/2">output is not learning</a>
+説明のページ：<a href="#1-0b/4">自分の力</a>、<a href="#7-0b/2">成果と学び</a>
 = Measuring your own result
 自分の結果を測る
 = Explained in: <a href="#1-0b/5">how do you know</a>
@@ -54,19 +54,33 @@ AI-DLC
 説明のページ：<a href="#4-0b/2">お願いと強制</a>、<a href="#4-0b/3">ハーネス</a>
 = Tests as the control
 テストで確かめる
-= Explanation not written yet.
-説明のページは、まだ書いていません。
+= Explained in: <a href="#5-0/1">a check it can run</a>, <a href="#5-0/2">the check is a target</a>, <a href="#5-0b/4">the order of tests</a>
+説明のページ：<a href="#5-0/1">実行できる確認</a>、<a href="#5-0/2">確認は的にもなる</a>、<a href="#5-0b/4">テストの順番</a>
 = Recording what the system does now
 今の動きを記録する
+= Explained in: <a href="#5-0/3">nobody knows the answer</a>, <a href="#5-0/4">what got recorded</a>
+説明のページ：<a href="#5-0/3">答えを知る人がいない</a>、<a href="#5-0/4">記録されたもの</a>
 = Testing the tests
 テストを試す
+= Explained in: <a href="#5-0b/1">lines that ran</a>
+説明のページ：<a href="#5-0b/1">実行された行</a>
 = Stand-ins and traceability
 代役と追跡のしくみ
+= Explained in: <a href="#5-0b/2">a stand-in answers</a>, <a href="#5-0b/3">what a test protects</a>
+説明のページ：<a href="#5-0b/2">代役が答える</a>、<a href="#5-0b/3">テストが守るもの</a>
 = AI code review
 AIのコードレビュー
+= Explained in: <a href="#6-0/1">a first reader</a>, <a href="#6-0/2">what a score is</a>, <a href="#6-0/3">who looks</a>
+説明のページ：<a href="#6-0/1">最初の読み手</a>、<a href="#6-0/2">点数とは</a>、<a href="#6-0/3">だれが見るか</a>
 = Fresh eyes and many agents
 別の目と複数のエージェント
+= Explained in: <a href="#6-0b/1">fresh eyes</a>, <a href="#6-0b/2">many agents</a>
+説明のページ：<a href="#6-0b/1">新しい目</a>、<a href="#6-0b/2">たくさんのエージェント</a>
 = Limits on what an agent can do
 エージェントにできることを制限する
+= Explained in: <a href="#6-0b/3">when text gives orders</a>, <a href="#6-0b/4">what stops it</a>
+説明のページ：<a href="#6-0b/3">文章が命令するとき</a>、<a href="#6-0b/4">止めるもの</a>
 = Accountability and law in Japan
 日本の責任と法律
+= Explained in: <a href="#7-0b/4">before you send code</a>
+説明のページ：<a href="#7-0b/4">コードを送る前に</a>

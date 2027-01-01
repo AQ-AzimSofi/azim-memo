@@ -58,8 +58,8 @@
 自分の言葉で説明してみる
 = The agent repeats a mistake for the third time. Say what you would add, and why it will work better than another sentence.
 エージェントが同じ間違いを3回しました。何を足すか、そしてなぜ一文を足すより効くのかを説明してください。
-= The next chapter, tests as the judge, is not written yet. All quotations: <a href="#8-0">the library</a>.
-次の章（テストで判定する）は、まだ書いていません。引用は<a href="#8-0">本棚</a>にまとめています。
+= Next: <a href="#5-0">tests as the judge</a>.
+次は<a href="#5-0">テストに判定させる</a>です。
 = example numbers
 例の数字
 = measured

@@ -311,6 +311,54 @@ window.SECTIONS = {
    "自分の言葉で説明してみる"
   ]
  ],
+ "7-0": [
+  [
+   "1. One question first",
+   "1. まず1つ問う"
+  ],
+  [
+   "2. Try it: pick a situation",
+   "2. 場面を選んで試す"
+  ],
+  [
+   "3. A written spec, and where to start",
+   "3. 仕様を書くか、そしてどこから始めるか"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "7-0b": [
+  [
+   "1. Every method, every weakness",
+   "1. すべての方法と弱点"
+  ],
+  [
+   "2. Output is not learning",
+   "2. 成果と学びは別"
+  ],
+  [
+   "3. Four questions for anything new",
+   "3. 新しいものに聞く4つの質問"
+  ],
+  [
+   "4. Before you send code",
+   "4. コードを送る前に"
+  ],
+  [
+   "The subject in one picture",
+   "この科目を1枚で"
+  ],
+  [
+   "Explain it to a colleague",
+   "同僚に説明してみる"
+  ]
+ ],
  "8-0": [
   [
    "Felt speed and measured speed",

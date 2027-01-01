@@ -48,6 +48,14 @@ window.OUTLINE = [
     ],
   },
   {
+    title: "7. Choose, and keep learning",
+    about: "A guide to play with, all methods against all weaknesses, and how to keep learning.",
+    lessons: [
+      { id: "7-0", number: "7", title: "What does this task need?", japanese: "この作業に何が必要か", where: "Chapter 7 of a study note", source: "学習ノートの第7章" },
+      { id: "7-0b", number: "7b", title: "Keep learning", japanese: "学び続ける", where: "Chapter 7 of a study note", source: "学習ノートの第7章" },
+    ],
+  },
+  {
     title: "8. Quotation library",
     about: "Every saved quotation, grouped by idea, with a link to the original.",
     lessons: [{ id: "8-0", number: "8", title: "Quotation library", japanese: "引用の本棚", where: "Chapter 8 of a study note", source: "学習ノートの第8章" }],
