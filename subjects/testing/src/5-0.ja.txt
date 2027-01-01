@@ -1,0 +1,324 @@
+= @ruby
+鳴:な 届:とど 締:し 整理:せいり 破線:はせん 誤検知:ごけんち 隠:かく 緩:ゆる 覆:おお 夕方:ゆうがた
+= The agent tidied up the code. Every fee is the same as before, and one lamp is red. What is that lamp telling you?
+エージェントがコードを整理しました。料金はどれも前と同じなのに、ランプが1つ赤くなっています。このランプは、何を知らせているのでしょうか。
+= 0. Three small functions
+0. 3つの小さな関数
+= 1. One lamp turns red
+1. ランプが1つ赤くなった
+= Here are both versions. Each line shows 0 to 7 nights: first before and after for everybody else, then before and after for members.
+整理の前と後のコードです。各行に0泊から7泊までの料金が並びます。上の2行が会員でない人、下の2行が会員で、それぞれ整理の前、後の順です。
+= 2. Where the two rods touch
+2. 2本の棒が触れている場所
+= The same two tests as code. To keep it short, members are left out and <code>cap</code> writes down its own calls in a list. Each line shows a program, then test A, then test B.
+同じ2つのテストをコードで書きました。短くするために会員の割引は省き、<code>cap</code>には呼ばれたことを自分で記録させています。各行には、プログラムの名前、テストAの結果、テストBの結果が順に出ます。
+= Your turn: choose where the rod touches
+試してみよう：棒が触れる場所を選ぶ
+= Move the rod and change the nights. Then press “Tidy up” and “Limit 660”, alone and together. Find a place that is red only when a customer pays a wrong fee.
+棒の場所と泊数を変えてください。それから「整理する」と「上限660円」を、片方だけ、または両方押してみます。お客さんの料金がまちがっているときにだけ赤くなる場所を探してください。
+= 3. A lamp that is red every day
+3. 毎日赤いランプ
+= 4. Loose tests and tight tests
+4. ゆるいテスト、きついテスト
+= 5. What leaves the program
+5. プログラムの外へ出ていくもの
+= 6. What is one unit?
+6. 「1つ」とはどこまで？
+= 7. Which tests stay
+7. 残すテスト
+= Many teams use a fixed form such as <code>Test_FunctionName_Scenario</code>. Khorikov advises against it. If your team has such a rule, follow it. This course writes names as plain facts.
+<code>Test_FunctionName_Scenario</code>のように、名前の形を決めているチームもたくさんあります。Khorikovは、この形をすすめていません。チームに決まりがあるなら、それに合わせてください。このコースでは、名前を事実の文で書きます。
+= The chapter in one picture
+この章の流れを1枚で
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Khorikov, Unit Testing:</strong> a test that is red after a tidy-up is a false alarm (p. 69 to 71). It comes from tests that look at steps and not at results (p. 71 to 74). Somebody outside must need what you check (p. 99 to 100). A unit is a behaviour (p. 34). Four scores are multiplied (p. 80). Names are plain facts (p. 54 to 58). His main opponent is a school that replaces almost every neighbour, the “London school” (p. 21, 30). He does not argue against Feathers.
+<strong>Khorikov『Unit Testing』：</strong>動きを変えずに整理したあとで赤くなるテストは、空さわぎです（69〜71ページ）。結果の代わりに途中のやり方を見ていると起こります（71〜74ページ）。確かめるのは、外のだれかが必要としているものです（99〜100ページ）。1つの単位とは、1つのふるまいのことです（34ページ）。4つの点数をかけ算します（80ページ）。名前は事実の文にします（54〜58ページ）。おもな論争の相手は、まわりの部品をほとんど代役に置きかえる「ロンドン学派」で（21、30ページ）、Feathersに反論しているわけではありません。
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> refactoring keeps the behaviour (p. 5). A unit test usually looks at one component alone (p. 12, 184), but what counts most for him is that it is fast and helps to find the place of the error (p. 13).
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>リファクタリングでは、ふるまいを変えません（5ページ）。単体テストはふつう部品を1つだけ切りはなして見ますが（12、184ページ）、いちばん大事なのは、速いことと、まちがいの場所を見つけやすいことだと書いています（13ページ）。
+= <strong>Ford, Agentic Engineering at Scale, early release:</strong> what you expect and what you allow never match exactly. Too tight shuts out good solutions, too loose lets in bad ones (PDF p. 83 to 84).
+<strong>Ford『Agentic Engineering at Scale』（完成前の先行版）：</strong>期待しているものと許しているものは、ぴったりとは重なりません。きつくしすぎると良いものまで外れ、ゆるすぎると悪いものが入ります（PDFの83〜84ページ）。
+= <strong>Osmani, Beyond Vibe Coding:</strong> tests separate what the code does from how it does it (p. 162).
+<strong>Osmani『Beyond Vibe Coding』：</strong>テストがあると、「何をするか」と「どうやるか」を分けて考えられます（162ページ）。
+= <strong>Added here:</strong> the shop, all code and numbers, tests A and B, the agent that changes the wanted value, and the link between Ford's two outlines and Khorikov's false alarms. Feathers and Khorikov do not write about agents.
+<strong>このページで足したこと：</strong>かさ屋さん、コードと数字のすべて、テストAとB、ほしい答えを書きかえるエージェント、そしてFordの2つの囲みとKhorikovの空さわぎを結びつけたことです。FeathersとKhorikovの本に、エージェントの話は出てきません。
+= Explain it back
+自分のことばで説明してみる
+= A friend says: “The test is red, so the agent broke something.” Explain what else can be true, and how you would find out which one it is.
+友だちが「テストが赤いから、エージェントが何か壊したんだよ」と言いました。ほかにどんな場合があるか、そして、どちらなのかをどうやって確かめるかを説明してください。
+= <strong>Try it today:</strong> open one test that an agent wrote. Ask: if this turned red, who outside the program would notice something? If the answer is “nobody”, look for the result that somebody does need, and check that.
+<strong>今日やってみること：</strong>エージェントが書いたテストを1つ開いてください。これが赤くなるとき、プログラムの外で困る人はいるでしょうか。だれもいないなら、だれかが必要としている結果を探して、そちらを確かめるテストに変えてみてください。
+= One question is left. <code>fee</code> was easy, because it only knows numbers. The real return desk also uses a clock, a database and mail. What happens when a test runs <em>that</em>?
+問題が1つ残りました。<code>fee</code>は数字しか使わないので、簡単に調べられました。ところが本物の返却窓口は、時計もデータベースもメールも使います。<em>それ</em>をテストで動かしたら、何が起きるのでしょうか。
+= The shapes are the same as before: the blue block is the program, a crack is a bug, and a rod with a lamp is a test.
+絵の見方は今までと同じです。青い箱がプログラム、ひびがバグ、ランプの付いた棒がテストです。
+= This is the correct fee program from the last chapters, written as three small functions. A member stays 7 nights: 7 × 110 = 770, then the limit, 550, then 5% off, <strong>522</strong>.
+前の章までに出てきた正しいプログラムを、3つの小さな関数に分けて書いたものです。会員が7泊すると、7 × 110 = 770円、上限で550円、そこから5%引いて1円より小さい分を切り捨て、<strong>522円</strong>になります。
+= The agent says that three functions are too many, and folds them into <strong>one function</strong>.
+エージェントは「関数が3つもあるのは多すぎます」と言って、<strong>1つの関数</strong>にまとめました。
+= For every stay, the fee before and the fee after are equal. Changing only the inside, with the same behaviour outside, is called <strong>refactoring</strong>. These are the members' fees.
+整理の前と後で、会員の料金を比べました。どの泊数でも同じです。このように外から見た動きを変えずに中だけを直すことを、<strong>リファクタリング</strong>と呼びます。
+= You run the tests. Five lamps are green, and <strong>one is red</strong>. Quiz: who is wrong, the code or the test?
+テストを動かすと、5つは緑で、<strong>1つだけ赤</strong>でした。クイズです。まちがっているのは、コードとテストのどちらでしょうか。
+= <strong>The test.</strong> No customer pays a different fee, so nothing is broken. A red lamp on a whole program is a <strong>false alarm</strong>.
+<strong>テストです。</strong>料金が変わったお客さんは1人もいないので、何も壊れていません。壊れていないのに赤くなることを、<strong>空さわぎ</strong>（誤検知）と呼びます。
+= Is the program broken?
+プログラムは壊れている？
+= No. All eight stays give the same fee as before, for members and for everybody else.
+いいえ。8つの泊数の料金は、会員も会員でない人も、前と同じです。
+= What does the lamp say?
+ランプは何と言っている？
+= Red. So the lamp and the program do not match.
+赤です。ランプの言っていることが、プログラムの様子と合っていません。
+= How many ways are there to be wrong?
+ランプのまちがい方は何通り？
+= Two. Green on a broken program is a missed bug, which we met in chapter 3. Red on a whole program is the other one.
+2通りです。壊れているのに緑なら「見のがし」で、3章に出てきました。壊れていないのに赤いのが、もう1つのほうです。
+= This lamp is a false alarm. The thing to repair is the test.
+このランプは空さわぎです。直すのはテストのほうです。
+= Two of the tests look at a stay of 7 nights. <strong>Rod A</strong> goes inside and counts how often <code>cap</code> is called: it wants 1. <strong>Rod B</strong> stands at the exit: it wants 550 yen.
+テストのうち2つは、どちらも7泊を調べています。<strong>棒A</strong>は中に入り、<code>cap</code>が呼ばれた回数を数えます。ほしい答えは1回です。<strong>棒B</strong>は出口に立っていて、ほしい答えは550円です。
+= Watch the tidy-up again. <code>cap</code> disappears, so rod A counts 0 calls and turns <strong>red</strong>. The fee is still 550, and rod B stays green.
+整理の様子をもう一度見てみます。<code>cap</code>がなくなるので、棒Aが数えるのは0回になり、<strong>赤</strong>に変わります。料金は550円のままなので、棒Bは緑です。
+= Go back to the three functions. This time the agent makes a real mistake: the limit in <code>cap</code> becomes 660 yen. Quiz: which lamp notices?
+3つの関数に戻します。今度はエージェントが本当にまちがえて、<code>cap</code>の上限を660円にしてしまいました。クイズです。気づくのは、どちらのランプでしょうか。
+= <strong>Only B.</strong> The customer now pays 660 instead of 550. But <code>cap</code> is still called once, so rod A sees nothing strange and stays green.
+<strong>Bだけです。</strong>お客さんの払う料金が、550円から660円に上がってしまいました。ところが<code>cap</code>は今も1回呼ばれているので、棒Aはおかしいと気づかず、緑のままです。
+= What can rod A see?
+棒Aには何が見える？
+= Only a count. It was 1 before, and it is 1 now.
+呼ばれた回数だけです。前も1回、今も1回です。
+= What can rod B see?
+棒Bには何が見える？
+= The fee. It was 550 before, and it is 660 now.
+料金です。前は550円でしたが、今は660円です。
+= Would B notice with a stay of 3 nights?
+3泊で調べていたら、Bは気づけた？
+= No. 330 yen is below both limits. That is why B uses 7 nights, a place behind the bend (chapter 4).
+いいえ。330円は、どちらの上限よりも安いからです。Bが7泊を使うのは、4章で見た曲がり角の先だからです。
+= A test can only notice what reaches the place that it touches.
+テストが気づけるのは、触れている場所まで届いた変化だけです。
+= Put both stories side by side. Rod A is <strong>wrong both times</strong>: red when all is well, and green when a customer pays too much.
+2つの場合を並べてみます。棒Aは<strong>両方ともまちがえました</strong>。何も壊れていないときに赤くなり、お客さんが払いすぎているときに緑になっています。
+= The false alarm comes back every day. On three days you look, and find nothing. From the fourth day on, <strong>nobody looks any more</strong>.
+空さわぎは毎日続きます。3日目までは調べに行きましたが、何も見つかりませんでした。4日目からは、<strong>もうだれも見ません</strong>。
+= On day 7 the program really breaks. The lamp is red, and this time it is right. But it is <strong>covered</strong> like all the others.
+7日目に、プログラムが本当に壊れました。ランプは赤で、今度は正しい知らせです。ところが、ほかの日と同じように<strong>隠されて</strong>います。
+= An agent has a faster way. You tell it “make the test green”, and it changes <strong>the answer we want</strong> from 550 to 660. The lamp is green, and the crack is still there.
+エージェントなら、もっと速い方法があります。「テストを緑にして」と頼むと、<strong>ほしい答え</strong>のほうを550から660に書きかえてしまいました。ランプは緑になりましたが、ひびは残ったままです。
+= Every small block is one program that the agent could write. Inside the <strong>solid outline</strong> are the programs you would accept. The ones outside have a bug.
+小さな箱の1つ1つは、エージェントが書くかもしれないプログラムです。<strong>実線の囲み</strong>の中にあるのは、あなたが受け入れられるものです。外にあるものには、バグがあります。
+= Inside the <strong>dashed outline</strong> are the programs that pass your tests. These tests are loose, so they also let in many programs with a <strong>bug</strong>.
+<strong>破線の囲み</strong>の中にあるのは、テストに合格するプログラムです。このテストはゆるいので、<strong>バグ</strong>のあるものまでたくさん入っています。
+= So we want to pull the dashed outline tighter. Quiz: if we make it as tight as we can, what do we lose?
+そこで、破線の囲みを小さくしたくなります。クイズです。できるだけ小さくすると、何を失うのでしょうか。
+= No bug gets in any more, but <strong>good programs are shut out</strong> too. A tidy-up that changes nothing outside now turns a lamp red.
+バグは入らなくなりましたが、<strong>良いプログラムまで外に出されました</strong>。これでは、外から見て何も変わらない整理をしただけでも、ランプが赤くなります。
+= Which programs pass test A?
+テストAに合格するのは？
+= Everything that calls “cap” once: the three parts, but also the one with the limit of 660. The one function is shut out.
+capを1回呼ぶものです。3つの関数のものと、上限が660円のものまで合格します。1つの関数にまとめたものは外に出されます。
+= Which programs pass test B?
+テストBに合格するのは？
+= Everything that gives 550 for 7 nights: the three parts and the one function. The limit of 660 is shut out.
+7泊で550円と答えるものです。3つの関数のものも、1つの関数のものも合格します。上限が660円のものは外に出されます。
+= Is “tight” the goal, then?
+では、きつくすればいい？
+= No. A is tight in the wrong place. B is tight where a customer would notice.
+そうとは言えません。Aがきびしいのは、お客さんには関係のない所です。Bは、お客さんが気づく所できびしくなっています。
+= Draw the dashed outline as close as you can to the solid one. Be strict about results, and free about the way to them.
+破線の囲みは、できるだけ実線に近づけます。結果にはきびしく、そこまでのやり方は自由にしておきます。
+= Three things outside the program receive the fee: the customer, the evening report with the day's total, and the receipt. A <strong>thick double line</strong> is something that they need.
+プログラムの外で料金を受け取るのは、お客さん、1日の合計を出す夕方の集計、そして領収書の3つです。<strong>太い二重線</strong>は、相手が必要としているものを表します。
+= Now <code>cap</code> disappears inside the program. Quiz: which of the three outside notices?
+プログラムの中で<code>cap</code>がなくなります。クイズです。外の3つのうち、気づくのはどれでしょうか。
+= <strong>None of them.</strong> All three still receive 550. So no test should insist on <code>cap</code>. Check what goes through the thick lines, and leave the inside free to change.
+<strong>どれも気づきません。</strong>3つとも、今までどおり550を受け取っています。そこで、テストでは<code>cap</code>があるかどうかを問いません。太い線を通るものだけを確かめて、中は自由に変えられるようにしておきます。
+= A test of one small thing is called a unit test. But what is <strong>one</strong> unit? For Feathers it is usually one function or one class, tested <strong>alone</strong>. If a neighbour gets in the way, something stands in for it.
+小さなもの1つを調べるテストを、単体テストと呼びます。では、<strong>1つ</strong>とはどこまででしょう。Feathersの考えでは、ふつうは関数やクラスを1つずつ、<strong>切りはなして</strong>調べます。となりの部品がじゃまなら、代役に置きかえます。
+= For Khorikov it is one <strong>behaviour</strong>, something that a person in the shop would call useful, such as “nobody pays for more than five nights”. How many functions take part does not matter.
+Khorikovの考えでは、1つの<strong>ふるまい</strong>です。たとえば「何泊しても5泊分まで」のように、お店の人が聞いても役に立つと分かるものです。関数をいくつ通るかは気にしません。
+= Both want fast tests without a database. Feathers also wants a red lamp to point at the <strong>place</strong> of the bug. Khorikov's lamp only says that <strong>something</strong> on the way is wrong, and he accepts that.
+2人とも、データベースを使わない速いテストを求めています。違いが出るのは<code>cap</code>が壊れたときです。Feathersは、赤いランプで<strong>場所</strong>まで分かることを大事にします。Khorikovのランプで分かるのは、途中の<strong>どこか</strong>がおかしいことだけですが、本人はそれでよいと考えています。
+= The two books really disagree here. This course follows <strong>one behaviour</strong>, because those tests stay green when the agent tidies up. The tests of the single functions all lose their target.
+ここは、2冊の本の意見が本当に分かれる所です。このコースでは<strong>1つのふるまい</strong>を選びます。エージェントが整理しても、緑のままでいられるからです。関数を1つずつ調べるテストは、どれも触れる相手をなくしてしまいます。
+= Do we not lose the place of the bug?
+バグの場所が分からなくならない？
+= A little. The lamp at the exit cannot point at “cap”.
+少し分かりにくくなります。出口のランプは、capが悪いとは教えてくれません。
+= How do we find it, then?
+では、どうやって見つける？
+= Run the tests after every small change. If the lamp was green a minute ago, the last change is the suspect.
+少し変えるたびにテストを動かします。さっきまで緑だったなら、あやしいのは最後に変えた所です。
+= When does this not work?
+うまくいかないのはどんなとき？
+= When an agent changes forty files before the tests run. Then the last change is too big to search.
+たとえば、エージェントが40個のファイルを変えてから、やっとテストを動かしたときです。最後の変更が大きすぎて、探しきれません。
+= With small steps the lost place costs little, and the false alarms are gone.
+少しずつ進めれば、場所が分からなくてもあまり困りません。そのうえ、空さわぎが減ります。
+= Khorikov asks four questions about a test, gives each a score from 0 to 1, and <strong>multiplies</strong> them. We made up these scores for test B: 0.8 × 1 × 1 × 0.9 = 0.72.
+Khorikovは、テストを4つの点から見て、それぞれに0から1までの点数を付け、<strong>かけ算</strong>します。テストBの点数は、例として私たちが決めました。0.8 × 1 × 1 × 0.9 = 0.72です。
+= Now test A. It survives no tidy-up, so that score goes down to 0. Quiz: how much value is left?
+次はテストAです。整理をすると必ず赤くなるので、2つ目の点数は0まで下がります。クイズです。テストの価値は、どれくらい残るでしょうか。
+= <strong>Nothing</strong>, because 0.8 × 0 × 1 × 0.9 = 0. Three good scores cannot save it. Nobody can measure these numbers exactly. They are a way to think about a test.
+<strong>何も残りません。</strong>0.8 × 0 × 1 × 0.9 = 0です。ほかの3つがよくても、助けにはなりません。この点数を正確に測る方法はないので、テストについて考えるための目安だと思ってください。
+= So you may <strong>delete</strong> test A. Khorikov prefers a few good tests to many weak ones, and he writes none for code that is too simple to be wrong.
+そこで、テストAは<strong>消してもかまいません</strong>。Khorikovは、弱いテストをたくさん持つより、良いテストを少しだけ持つほうがよいと言います。まちがえようがないほど簡単なコードには、テストを書きません。
+= Give the tests that stay a name that says a fact. When a lamp turns red, the lower name tells you <strong>what is wrong in the shop</strong>, even if you have never seen the code.
+残すテストには、事実を表す名前を付けます。ランプが赤くなったとき、下の名前なら、コードを見たことがない人にも<strong>お店で何がおかしいのか</strong>が伝わります。
+= There is one more reason. The agent renames <code>fee</code> to <code>price</code>. The upper name is now old, and <strong>the fact is still true</strong>.
+理由はもう1つあります。エージェントが<code>fee</code>の名前を<code>price</code>に変えました。上の名前は古くなってしまいましたが、<strong>下の事実は今も正しいまま</strong>です。
+= Each repair leaves the next problem. The last one is for chapter 6.
+1つ解決するたびに、次の問題が残ります。最後の問題は6章で考えます。
+= so
+だから
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= total
+total
+= cap
+cap
+= discount
+discount
+= one function
+1つの関数
+= nights
+泊数
+= fee
+料金
+= fee()
+fee()
+= price()
+price()
+= ← fee()
+← fee()
+= before
+前
+= after
+後
+= whole
+壊れていない
+= broken
+壊れている
+= fine
+問題なし
+= missed bug
+見のがし
+= false alarm
+空さわぎ
+= caught
+見つけた
+= # call
+#回
+= # calls
+#回
+= limit #
+上限#円
+= tidied
+整理した
+= wrong twice
+2回ともまちがい
+= want #
+ほしい #
+= got #
+出た #
+= got ?
+出た ?
+= Green, and every fee is right. Good.
+緑で、料金は全部正しいです。うまくいっています。
+= Green, but some customers pay a wrong fee. Missed bug.
+緑なのに、まちがった料金を払うお客さんがいます。見のがしです。
+= Red, but every fee is right. False alarm.
+赤いのに、料金は全部正しいです。空さわぎです。
+= Red, and a customer pays a wrong fee. Caught.
+赤で、まちがった料金を払うお客さんがいます。見つけました。
+= Place of the rod
+棒の場所
+= Nights
+泊数
+= Tidy up
+整理する
+= Limit #
+上限#円
+= covered
+見ていない
+= real bug
+本物のバグ
+= in
+入れた
+= want
+ほしい
+= got
+出た
+= # nights
+#泊
+= # yen
+#円
+= you accept
+受け入れられる
+= tests let through
+テストに合格
+= bugs let in: #
+入ったバグ：#
+= good ones shut out: #
+外に出た良いもの：#
+= three parts
+3つの関数
+= customer
+お客さん
+= evening
+夕方の
+= report
+集計
+= receipt
+領収書
+= Feathers
+Feathers
+= Khorikov
+Khorikov
+= change
+変更
+= catches bugs
+バグに気づく
+= survives a tidy-up
+整理しても赤くならない
+= is fast
+速い
+= is easy to look after
+手入れしやすい
+= value of the test
+テストの価値
+= test_fee_#_returns_#
+test_fee_#_returns_#
+= a same-day return costs one night
+その日のうちに返すと1泊分
+= still true
+今も正しい
+= old name
+古い名前
+= red after a tidy-up
+整理したら赤くなった
+= a false alarm
+空さわぎだった
+= a rod inside is wrong twice
+中の棒は2回ともまちがえた
+= touch the result
+結果に触れる
+= too tight shuts good code out
+きつすぎると良いものも外れる
+= ask who needs it
+必要な人がいるか考える
+= a clock, a database, mail
+時計、データベース、メール
+= chapter #
+#章
+= Red, but only because the rod lost its target.
+赤ですが、棒が触れる相手をなくしたせいです。
