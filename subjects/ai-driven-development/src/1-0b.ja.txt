@@ -1,0 +1,240 @@
+= If everyone writes code faster, does more working software reach users? And what happens to your own understanding?
+みんながコードを速く書けば、動くソフトがもっと多く利用者に届くのでしょうか。自分の理解はどうなるのでしょうか。
+= Before the story: where we are
+話の前に：今どこにいる？
+= 1. When everyone writes faster
+1. みんなが速く書くと
+= 2. Does the code stay good?
+2. コードの質は保たれる？
+= 3. And what happens to you?
+3. 自分の力はどうなる？
+= 4. So how do you know you are faster?
+4. 本当に速くなったかを知るには
+= Method card: pair speed with quality
+方法のまとめ：速さと品質を組で測る
+= <strong>Answers which weakness</strong>
+<strong>どの弱点に答えるか</strong>
+= 5W1H
+5W1H
+= <strong>Who:</strong> you and your team.
+<strong>だれが：</strong>自分とチーム。
+= <strong>What:</strong> every speed number gets a quality number beside it.
+<strong>何を：</strong>速さの数字には、必ず品質の数字を並べます。
+= <strong>When:</strong> against a few weeks of your own history.
+<strong>いつ：</strong>自分たちの数週間ぶんの記録と比べます。
+= <strong>Where:</strong> first commit to production, failed or undone changes, review time, PRs merged unread.
+<strong>どこで：</strong>最初のコミットから本番までの時間、失敗や取り消しになった変更、レビューの時間、読まれずにマージされたPR。
+= <strong>Why:</strong> the feeling of speed can point the wrong way, and a single number can be gamed.
+<strong>なぜ：</strong>速くなった感覚は逆を指すことがあり、数字1つは数字だけ良くできます。
+= <strong>How:</strong> do not count lines of code, PRs alone, tokens or felt time saved as success.
+<strong>どうやって：</strong>コードの行数、PRの数だけ、トークン、感覚での時短は、成功の指標にしません。
+= <strong>Cost:</strong> collecting and reading the numbers.
+<strong>費用：</strong>数字を集めて読む手間。
+= <strong>When not to use:</strong> with a handful of developers, do not read small changes as an effect.
+<strong>使わないとき：</strong>開発者が数人なら、小さな変化を効果と読まないでください。
+= <strong>Strength of evidence:</strong> the researchers' own synthesis. No validated way for a small team to measure this was found.
+<strong>根拠の強さ：</strong>調査した人の考えです。少人数のチーム向けに確かめられた測り方は、見つかっていません。
+= The page in one picture
+このページを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= A manager says: “Our PR count doubled, so AI is working.” Say in three sentences what you would check next.
+上司が「PRの数が2倍になった。AIは効いている」と言いました。次に何を確かめるか、3つの文で答えてみてください。
+= Every quotation in one place: <a href="#8-0">the quotation library</a>.
+引用をまとめて読むなら：<a href="#8-0">引用の本棚</a>。
+= example numbers
+例の数字
+= measured
+実測
+= example
+例
+= vendor claim
+ベンダーの主張
+= own synthesis
+調査した人の考え
+= practitioner reasoning
+実践者の考え
+= survey link
+アンケートの相関
+= ⤓ Download CSV
+⤓ CSVを保存
+= Weaknesses this method answers
+この方法が答える弱点
+= a team problem
+チームの問題
+= The button, the agent and a pull request
+ボタン、エージェント、プルリクエスト
+= The <strong>agent</strong> (an AI that reads and edits code) wrote our CSV button. The change now waits as a <strong>PR</strong> (pull request) for a teammate to read: a <strong>review</strong>.
+<strong>エージェント</strong>（コードを読んで直すAI）が、CSVのボタンを作りました。この変更は<strong>PR</strong>（プルリクエスト）として、仲間が読むのを待ちます。読んで確かめるのが<strong>レビュー</strong>です。
+= More pull requests than reviewers can read
+読み切れないほどのPR
+= A <strong>PR</strong> (pull request) is a change waiting for a second person to read it. That reading is the <strong>review</strong>.
+<strong>PR</strong>（プルリクエスト）は、別の人に読んでもらうのを待つ変更です。読んで確かめることを<strong>レビュー</strong>と呼びます。
+= author
+書いた人
+= reviewer
+レビュー担当
+= Studies that count PRs find more of them: 26% more in three company trials (code completion), about 24% more with agents, not randomised.
+PRの数を数えた研究では、PRが増えています。3社の実験（コード補完）では26%増、エージェントでは約24%増です。後者はランダム化していません。
+= before
+前
+= with AI
+AIあり
+= 24 to 26% more
+24〜26%増
+= At one company with 802 developers, the number of PRs grew <strong>3.1 times</strong>.
+開発者802人のある会社では、PRの数が<strong>3.1倍</strong>になりました。
+= before: 10
+前：10
+= The people who review grew only <strong>1.5 times</strong>.
+レビューする人は<strong>1.5倍</strong>にしか増えていません。
+= PRs
+PR
+= reviewers
+レビュー担当
+= Guess: changes grew faster than readers. What happened to the share of PRs that any person reviewed?
+ここでクイズです。変更は、読む人より速く増えました。人がレビューしたPRの割合はどうなったでしょうか。
+= before: 89 of 100
+前：100件中89件
+= It fell from <strong>89% to 68%</strong>.
+<strong>89%から68%</strong>に下がりました。
+= after: 68 of 100
+後：100件中68件
+= Surveys of many teams link more AI use with <strong>less stable releases</strong>: releases break more often. A link, not a proof.
+多くのチームへのアンケートでは、AIの利用が増えるほど<strong>リリースが不安定</strong>になる関係が出ています。壊れやすくなる、ということです。関係であって、証明ではありません。
+= when AI use rises
+AIの利用が増えると
+= 2024 shipped
+2024 届けた量
+= 2024 stability
+2024 安定性
+= 2025 shipped
+2025 届けた量
+= 2025 stability
+2025 安定性
+= 2024 figures: for 25% more adoption
+2024年の数字は、利用が25%増えた場合
+= months after adoption
+使い始めてからの月
+= speed
+速さ
+= about 2 months
+約2か月
+= warnings, complexity
+警告、複雑さ
+= Speed fades while warnings stay
+速さは消え、警告は残る
+= 806 projects that started using an AI code editor were compared with 1,380 similar ones that did not.
+AIのコードエディタを使い始めた806のプロジェクトを、使っていない似た1,380のプロジェクトと比べた研究があります。
+= 806 with AI editor
+806：AIエディタあり
+= 1,380 similar ones
+1,380：似たもの
+= Speed jumped, then <strong>faded after about two months</strong>. The curve shows the shape only.
+速さは一気に上がり、<strong>約2か月で元に戻りました</strong>。線は形だけを表しています。
+= Guess: the same study also counted problems in the code. Did those fade too?
+ここでクイズです。同じ研究は、コードの問題点も数えました。こちらも元に戻ったでしょうか。
+= No. Warnings (problems a tool finds by reading code) rose <strong>30.3%</strong> and complexity <strong>41.6%</strong>, and both stayed up.
+戻りませんでした。警告（ツールがコードを読んで見つける問題）は<strong>30.3%</strong>、コードの複雑さは<strong>41.6%</strong>増え、そのまま残りました。
+= A security company found a detectable security flaw in <strong>about 44%</strong> of raw model outputs on its 80 test tasks.
+あるセキュリティ会社は、80の試験課題でモデルが出したそのままのコードの<strong>約44%</strong>に、検出できる安全上の欠陥を見つけました。
+= before any review
+レビューの前の状態
+= Learning a library with and without AI
+AIあり、なしで新しいライブラリを学ぶ
+= In one trial, 52 developers learned a new Python library. Half of them could use an AI chat assistant.
+ある実験では、52人の開発者が新しいPythonのライブラリを学びました。半分の人は、AIのチャットを使えました。
+= 26 with AI
+26人：AIあり
+= 26 without
+26人：AIなし
+= Guess: both groups then sat the <strong>same test</strong> on the library. Which group scored higher?
+ここでクイズです。そのあと両方が、ライブラリについての<strong>同じテスト</strong>を受けました。点が高かったのはどちらでしょうか。
+= without
+AIなし
+= test
+テスト
+= The AI group scored <strong>about 17% lower</strong> and was not clearly faster.
+AIを使った組は点が<strong>約17%低く</strong>、はっきり速くもありませんでした。
+= about 17% lower
+約17%低い
+= People who asked about concepts, or questioned generated code until they understood it, kept much more. The groups were tiny, so take it as a hint.
+考え方を質問した人や、出てきたコードを分かるまで問い直した人は、ずっと多くを身につけていました。人数がとても少ないので、手がかり程度に考えてください。
+= “do it for me”
+「やっておいて」
+= little kept
+あまり残らない
+= “why this way?”
+「なぜこう書くの？」
+= much more kept
+ずっと多く残る
+= When code piles up faster than you understand it, the gap grows. One author calls it <strong>comprehension debt</strong>.
+理解するより速くコードがたまると、その差は広がります。ある書き手は、これを<strong>理解の借金</strong>と呼んでいます。
+= code you have
+持っているコード
+= code you understand
+分かっているコード
+= debt
+借金
+= Measuring speed together with quality
+速さと品質をいっしょに測る
+= One number alone misleads. Cut one change into four, and the PR count rises while the work stays the same.
+数字が1つだけだと、だまされます。1つの変更を4つに分けると、仕事は同じなのにPRの数だけ増えます。
+= one change
+変更1つ
+= count: 1
+数：1
+= count: 4
+数：4
+= So put a <strong>quality</strong> number beside every <strong>speed</strong> number.
+そこで、<strong>速さ</strong>の数字には、必ず<strong>品質</strong>の数字を並べます。
+= first commit to release
+最初のコミットから公開まで
+= undone changes
+取り消した変更
+= up too? be careful
+これも増えたら要注意
+= Why not just ask the team if it feels faster?
+チームに体感を聞くだけではだめ？
+= In the METR trial the feeling pointed the wrong way.
+METRの実験では、感覚は逆を指していました。
+= Why not count output?
+出来た量を数えるだけでは？
+= A measure that becomes a target stops being a good measure.
+目標になった数字は、よい物差しではなくなるからです。
+= Measure your own work against its own past, in pairs.
+自分たちの過去と、速さと品質を組にして比べます。
+= The same team, the same kind of task, with and without AI: the task times <strong>overlap</strong> a lot. Higher means slower.
+同じチームで、同じ種類の作業を、AIありとなしで行います。作業時間は大きく<strong>重なります</strong>。上ほど遅いです。
+= without AI
+AIなし
+= Pick only three tasks a side, twice. One pick says AI is faster, the other says slower.
+片側3件だけを2回選びます。1回目は「AIのほうが速い」、2回目は「遅い」という結果になりました。
+= pick 1: faster
+1回目：速い
+= pick 2: slower
+2回目：遅い
+= The chain of this page
+このページの流れ
+= What is left open: why can the machine not simply check its own work? That is the next chapter.
+残った問題は、なぜ機械に自分の仕事を確かめさせるだけではだめなのかです。次の章で扱います。
+= more PRs
+PRが増える
+= count what ships
+届く量を数える
+= quality may drop
+質が下がりうる
+= count quality too
+品質も数える
+= understanding lags
+理解が追いつかない
+= ask why
+理由を聞く
+= one number lies
+数字1つは危ない
+= measure in pairs
+組で測る
+= so
+だから
+= PR
+PR

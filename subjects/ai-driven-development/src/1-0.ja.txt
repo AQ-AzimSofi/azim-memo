@@ -1,5 +1,5 @@
-= Getting code written became cheap. Finding out whether it is right did not. Press <strong>Animate</strong>, and guess before you open an answer.
-コードを書くのは安くなりました。でも、それが正しいかを確かめる手間は安くなっていません。<strong>動かす</strong>を押すと絵が動きます。クイズは、先に自分の答えを考えてから開いてください。
+= The code for a button appears in minutes. Why might the whole job still be slow? Press <strong>Animate</strong>, and guess before you open an answer.
+ボタンのコードは数分で出てきます。それでも仕事全体が遅くなることがあるのは、なぜでしょうか。<strong>動かす</strong>を押すと絵が動きます。クイズは、自分の答えを考えてから開いてください。
 = You need nothing. Every new word is shown in a picture first. Green means measured, gold a vendor claim, blue the researchers' own conclusion. “Example numbers” are made up to show how it works.
 前の知識はいりません。新しいことばは、まず絵で出てきます。緑は実測、黄色はベンダーの主張、青は調査した人の考えです。「例の数字」は、仕組みを見せるために作った数字です。
 = Before the story: who and what
@@ -18,52 +18,26 @@
 試してみよう：確かめる時間を変える
 = Only the gold part moves. Find the checking time where the agent stops helping. All minutes are example numbers.
 動くのは黄色の部分だけです。エージェントを使う意味がなくなる時間を探してみてください。分の数字はすべて例です。
-= 6. When the whole team writes faster
-6. チーム全員が速く書くと
-= 7. Does the code stay good?
-7. コードの質は保たれる？
-= 8. And what happens to you?
-8. 自分の力はどうなる？
-= 9. So how do you know you are faster?
-9. 本当に速くなったかを知るには
-= Method card: pair speed with quality
-方法のまとめ：速さと品質を組で測る
-= <strong>Cause it answers:</strong> the feeling of speed can point the wrong way.
-<strong>解決する原因：</strong>速くなった感覚は、逆を指すことがあります。
-= <strong>Who:</strong> you and your team.
-<strong>だれが：</strong>自分とチーム。
-= <strong>What:</strong> every speed number gets a quality number beside it.
-<strong>何を：</strong>速さの数字には、必ず品質の数字を並べます。
-= <strong>When:</strong> against a few weeks of your own history.
-<strong>いつ：</strong>自分たちの数週間ぶんの記録と比べます。
-= <strong>Where:</strong> time from first commit to production, failed or undone changes, review time, share of PRs merged unread.
-<strong>どこを：</strong>最初のコミットから本番までの時間、失敗や取り消しになった変更、レビューの時間、読まれずにマージされたPRの割合。
-= <strong>Why:</strong> a single number can be gamed.
-<strong>なぜ：</strong>数字が1つだけだと、数字だけを良くできてしまいます。
-= <strong>How:</strong> do not count lines of code, PRs alone, tokens used or felt time saved as success.
-<strong>どうやって：</strong>コードの行数、PRの数だけ、使ったトークン、感覚での時短は、成功の指標にしません。
-= <strong>Cost:</strong> collecting and reading the numbers.
-<strong>費用：</strong>数字を集めて読む手間。
-= <strong>Limit:</strong> with a handful of developers, small effects are lost in noise.
-<strong>限界：</strong>開発者が数人だと、小さな効果はふだんの揺れに埋もれます。
-= <strong>Strength of evidence:</strong> the researchers' own synthesis. No validated way for a small team to measure this was found.
-<strong>根拠の強さ：</strong>調査した人の考えです。少人数のチーム向けに確かめられた測り方は、見つかっていません。
-= The chapter in one picture
-この章を1枚で
+= The page in one picture
+このページを1枚で
 = Explain it back
 自分の言葉で説明してみる
 = A colleague says: “It writes the code in a minute, so we are ten times faster.” Answer in three sentences, using the button example.
 同僚が「1分でコードが出るから、10倍速いね」と言いました。ボタンの例を使って、3つの文で答えてみてください。
-= Every quotation in one place: <a href="#8-0">the quotation library</a>.
-引用をまとめて読むなら：<a href="#8-0">引用の本棚</a>。
+= Next: <a href="#1-0b">what happens to the team and to you</a>.
+次：<a href="#1-0b">チームと自分に何が起きるか</a>。
 = example numbers
 例の数字
 = measured
 実測
+= example
+例
 = vendor claim
 ベンダーの主張
 = own synthesis
 調査した人の考え
+= practitioner reasoning
+実践者の考え
 = survey link
 アンケートの相関
 = ⤓ Download CSV
@@ -84,10 +58,6 @@
 実行
 = edit
 直す
-= Inside it is an <strong>LLM</strong> (large language model): a program that guesses the next piece of text. One piece is a <strong>token</strong>.
-中で動くのは<strong>LLM</strong>（大規模言語モデル）です。次に来る文字のかたまりを予想するプログラムです。このかたまりを<strong>トークン</strong>と呼びます。
-= one box = one token
-1つの箱 = 1トークン
 = Our job in this story: a button that saves the order list as a <strong>CSV</strong> file, a text table with commas between the values.
 この話で作るのは、注文の一覧を<strong>CSV</strong>で保存するボタンです。CSVは、値をカンマで区切った表のテキストです。
 = The agent hands back a <strong>diff</strong>: lines added (+) and removed (−). <strong>Checking</strong> means finding out whether they are right.
@@ -124,8 +94,6 @@
 正しくても間違っていても、もっともらしく見えるからです。理由は次の章で扱います。
 = Faster writing shrinks only the blue part.
 速く書けても、縮むのは青い部分だけです。
-= Even if writing took <strong>no time at all</strong>, 15 minutes would remain.
-書く時間が<strong>ゼロ</strong>になっても、15分は残ります。
 = same speed
 変わらない
 = ← faster
@@ -174,12 +142,16 @@ AIを使った作業は、<strong>19%長く</strong>かかりました。
 読むのは書くより楽に感じ、待ち時間は負担に感じにくく、確認や手直しは数え忘れやすい。まだ確かめられていない考えです。
 = A felt time saving is an opinion until you measure it.
 「速くなった気がする」は、測るまではただの意見です。
-= reading feels light
-読むのは楽
-= waiting is not felt
-待ちは感じない
-= rework is forgotten
-手直しは忘れる
+= waiting
+待つ
+= reading
+読む
+= redoing
+やり直し
+= clock
+時計
+= felt
+感覚
 = wrong date style
 日付の形が違う
 = skips a permission check
@@ -188,14 +160,8 @@ AIを使った作業は、<strong>19%長く</strong>かかりました。
 長い一覧で遅い
 = The same button in a large codebase
 大きなコードで作る同じボタン
-= Same button, but now in a <strong>big old app</strong> that you know very well.
-同じボタンを、今度はあなたがよく知っている<strong>大きくて古いアプリ</strong>に作ります。
-= small new app
-小さな新しいアプリ
-= big old app
-大きくて古いアプリ
-= The agent does not know the unwritten rules here, so you catch the problems and get them fixed.
-ここには、どこにも書かれていない決まりがあります。エージェントはそれを知らないので、あなたが問題を見つけて直させます。
+= Same button, now in a big old app you know well. It has <strong>unwritten rules</strong> the agent does not know, so you catch the problems.
+同じボタンを、よく知っている大きくて古いアプリに作ります。ここには<strong>どこにも書かれていない決まり</strong>があり、エージェントは知りません。だから、あなたが問題を見つけます。
 = Checking and fixing takes <strong>60 minutes</strong>. In total 75 against 60: slower, although the code appeared fast.
 確かめて直すのに<strong>60分</strong>かかります。合計は75分で、手で書く60分より長くなりました。コードはすぐに出たのに、です。
 = What did METR's screen recordings show?
@@ -210,22 +176,22 @@ AIを使うと、コードを書いたり探したりする時間が減り、指
 自分がよく知っているコードは、自分で書くのは安く、エージェントのコードを確かめるのは高くつきます。この結論は、集めた結果からの考えです。
 = METR trial, 2025
 METRの実験 2025年
+= 19% longer
+19%長い
 = one new small task, 2023
 小さな新規の課題 2023年
+= 55.8% faster
+55.8%速い
 = Google, 96 engineers, 2024
 Google 96人 2024年
+= 21 to 26% faster
+21〜26%速い
 = Study results side by side, with their ranges
 研究の結果と、その幅
 = One new small task in a lab: <strong>55.8% faster</strong> with an AI tool. The authors had a product interest.
 実験室の小さな新しい課題では、AIの道具で<strong>55.8%速く</strong>なりました。著者は製品に利害のある立場です。
 = At Google, 96 engineers were <strong>about 21 to 26% faster</strong>, but the difference was not statistically clear.
 Googleの96人では<strong>21〜26%ほど速く</strong>なりました。ただし、偶然ではないと言えるほどの差ではありませんでした。
-= Other studies count <strong>PRs</strong> (proposed changes) instead of minutes: 26% more in three company trials (code completion), about 24% more with agents, not randomised.
-時間ではなく<strong>PR</strong>（変更の提案）の数を数えた研究もあります。3社の実験（コード補完）では26%増、エージェントでは約24%増です。後者はランダム化していません。
-= before
-前
-= with AI
-AIあり
 = Guess: one study says 19% longer, another 55.8% faster. Is one of them wrong?
 ここでクイズです。19%長くなった研究と、55.8%速くなった研究があります。どちらかが間違っているのでしょうか。
 = Not necessarily. <strong>Different people did different jobs</strong>, with different tools.
@@ -234,22 +200,22 @@ AIあり
 熟練者
 = own big codebases
 自分の大きなコード
-= 19% longer
-19%長い
 = one server task
 サーバーの課題1つ
 = written from nothing
 ゼロから書く
-= 55.8% faster
-55.8%速い
 = Each result also has a <strong>range of uncertainty</strong>: the true value may sit anywhere inside it. For METR 2025 it is +2% to +39%.
 どの結果にも<strong>不確かさの幅</strong>があります。本当の値は、その中のどこにあってもおかしくありません。METRの2025年の結果では+2%〜+39%です。
 = METR ran it again. Both new ranges <strong>cross zero</strong>, so they cannot tell faster from slower.
 METRはもう一度実験しました。新しい幅はどちらも<strong>0をまたいで</strong>いて、速いか遅いかを決められません。
 = same developers again
 同じ開発者
+= 18% less time
+時間が18%減
 = new developers
 新しい開発者
+= 4% less time
+時間が4%減
 = Why are the new numbers unreliable?
 なぜ新しい数字は当てにならない？
 = Many developers refused to work without AI, so those who stayed were not typical.
@@ -266,12 +232,10 @@ METRはどう考えている？
 多くの研究に当てはまる形があります。<strong>作るのは安くなったが、確かめるのは安くなっていない</strong>ことです。
 = dashed = before
 点線＝以前
-= So ask of any job: <strong>what does it cost to find out the result is wrong?</strong> New, small, well-tested, low-risk code: little.
-そこで、どの仕事にもこう聞きます。<strong>「間違いに気づくのに、どれくらいかかる？」</strong>新しい、小さい、テストがある、危険が小さいコードなら、少しです。
+= So ask: <strong>what does it cost to find out the result is wrong?</strong> Cheap: a gain. Costly: the gain shrinks or turns into a loss.
+そこで<strong>「間違いに気づくのに、どれくらいかかる？」</strong>と聞きます。安ければ得。高ければ、得は小さくなるか損になります。
 = cheap to check: gain
 確認が安い：得
-= Code you already know well, or code that is expensive to check: the gain <strong>shrinks or turns into a loss</strong>.
-よく知っているコードや、確かめるのが大変なコードでは、得は<strong>小さくなるか、損に変わります</strong>。
 = costly to check: loss
 確認が高い：損
 = Did a study prove this sorting?
@@ -288,142 +252,10 @@ METRはどう考えている？
 手で書く時間と、エージェントを使う時間
 = Minutes to check the agent's code
 エージェントのコードを確かめる分
-= More pull requests than reviewers can read
-読み切れないほどのPR
-= A <strong>PR</strong> (pull request) is a change waiting for a second person to read it. That reading is the <strong>review</strong>.
-<strong>PR</strong>（プルリクエスト）は、別の人に読んでもらうのを待つ変更です。読んで確かめることを<strong>レビュー</strong>と呼びます。
-= author
-書いた人
-= reviewer
-レビュー担当
-= At one company with 802 developers, the number of PRs grew <strong>3.1 times</strong>.
-開発者802人のある会社では、PRの数が<strong>3.1倍</strong>になりました。
-= before: 10
-前：10
-= The people who review grew only <strong>1.5 times</strong>.
-レビューする人は<strong>1.5倍</strong>にしか増えていません。
-= PRs
-PR
-= reviewers
-レビュー担当
-= Guess: changes grew faster than readers. What happened to the share of PRs that any person reviewed?
-ここでクイズです。変更は、読む人より速く増えました。人がレビューしたPRの割合はどうなったでしょうか。
-= before: 89 of 100
-前：100件中89件
-= It fell from <strong>89% to 68%</strong>.
-<strong>89%から68%</strong>に下がりました。
-= after: 68 of 100
-後：100件中68件
-= Surveys of many teams link more AI use with <strong>less stable releases</strong>: releases break more often. A link, not a proof.
-多くのチームへのアンケートでは、AIの利用が増えるほど<strong>リリースが不安定</strong>になる関係が出ています。壊れやすくなる、ということです。関係であって、証明ではありません。
-= when AI use rises
-AIの利用が増えると
-= 2024 shipped
-2024 届けた量
-= 2024 stability
-2024 安定性
-= 2025 shipped
-2025 届けた量
-= 2025 stability
-2025 安定性
-= 2024 figures: for 25% more adoption
-2024年の数字は、利用が25%増えた場合
-= months after adoption
-使い始めてからの月
-= speed
-速さ
-= about 2 months
-約2か月
-= warnings, complexity
-警告、複雑さ
-= Speed fades while warnings stay
-速さは消え、警告は残る
-= 806 projects that started using an AI code editor were compared with 1,380 similar ones that did not.
-AIのコードエディタを使い始めた806のプロジェクトを、使っていない似た1,380のプロジェクトと比べた研究があります。
-= 806 with AI editor
-806：AIエディタあり
-= 1,380 similar ones
-1,380：似たもの
-= Speed jumped, then <strong>faded after about two months</strong>. The curve shows the shape only.
-速さは一気に上がり、<strong>約2か月で元に戻りました</strong>。線は形だけを表しています。
-= Guess: the same study also counted problems in the code. Did those fade too?
-ここでクイズです。同じ研究は、コードの問題点も数えました。こちらも元に戻ったでしょうか。
-= No. Warnings (problems a tool finds by reading code) rose <strong>30.3%</strong> and complexity <strong>41.6%</strong>, and both stayed up.
-戻りませんでした。警告（ツールがコードを読んで見つける問題）は<strong>30.3%</strong>、コードの複雑さは<strong>41.6%</strong>増え、そのまま残りました。
-= A security company found a detectable security flaw in <strong>about 44%</strong> of raw model outputs on its 80 test tasks.
-あるセキュリティ会社は、80の試験課題でモデルが出したそのままのコードの<strong>約44%</strong>に、検出できる安全上の欠陥を見つけました。
-= before any review
-レビューの前の状態
-= Learning a library with and without AI
-AIあり、なしで新しいライブラリを学ぶ
-= In one trial, 52 developers learned a new Python library. Half of them could use an AI chat assistant.
-ある実験では、52人の開発者が新しいPythonのライブラリを学びました。半分の人は、AIのチャットを使えました。
-= 26 with AI
-26人：AIあり
-= 26 without
-26人：AIなし
-= Guess: which group understood the library better in the quiz afterwards?
-ここでクイズです。終わったあとのテストで、ライブラリをよく理解していたのはどちらでしょうか。
-= without
-AIなし
-= The AI group scored <strong>about 17% lower</strong> and was not clearly faster.
-AIを使った組は点が<strong>約17%低く</strong>、はっきり速くもありませんでした。
-= about 17% lower
-約17%低い
-= People who asked about concepts, or questioned generated code until they understood it, kept much more. The groups were tiny, so take it as a hint.
-考え方を質問した人や、出てきたコードを分かるまで問い直した人は、ずっと多くを身につけていました。人数がとても少ないので、手がかり程度に考えてください。
-= “do it for me”
-「やっておいて」
-= little kept
-あまり残らない
-= “why this way?”
-「なぜこう書くの？」
-= much more kept
-ずっと多く残る
-= When code piles up faster than you understand it, the gap grows. One author calls it <strong>comprehension debt</strong>.
-理解するより速くコードがたまると、その差は広がります。ある書き手は、これを<strong>理解の借金</strong>と呼んでいます。
-= code you have
-持っているコード
-= code you understand
-分かっているコード
-= debt
-借金
-= Measuring speed together with quality
-速さと品質をいっしょに測る
-= One number alone misleads. Cut one change into four, and the PR count rises while the work stays the same.
-数字が1つだけだと、だまされます。1つの変更を4つに分けると、仕事は同じなのにPRの数だけ増えます。
-= one change
-変更1つ
-= count: 1
-数：1
-= count: 4
-数：4
-= So put a <strong>quality</strong> number beside every <strong>speed</strong> number.
-そこで、<strong>速さ</strong>の数字には、必ず<strong>品質</strong>の数字を並べます。
-= first commit to release
-最初のコミットから公開まで
-= undone changes
-取り消した変更
-= up too? be careful
-これも増えたら要注意
-= Why not just ask the team if it feels faster?
-チームに体感を聞くだけではだめ？
-= In the METR trial the feeling pointed the wrong way.
-METRの実験では、感覚は逆を指していました。
-= Why not count output?
-出来た量を数えるだけでは？
-= A measure that becomes a target stops being a good measure.
-目標になった数字は、よい物差しではなくなるからです。
-= Measure your own work against its own past, in pairs.
-自分たちの過去と、速さと品質を組にして比べます。
-= With only a few developers, a small effect drowns in the normal ups and downs.
-開発者が数人だけだと、小さな変化はふだんの上がり下がりに埋もれます。
-= is the red line really higher?
-赤い線は、本当に上がった？
-= The chain of the chapter
-この章の流れ
-= Each problem leads to the next. What is left open: why can the machine not be trusted to check itself?
-1つの問題が、次の問題につながります。残った問題は、なぜ機械に自分で確かめさせて信じてはいけないのかです。次の章で扱います。
+= The chain of this page
+このページの流れ
+= Code comes fast, but the job is done only when someone knows it is right. Next page: what this does to a whole team, and to you.
+コードはすぐ出ますが、正しいと分かるまで仕事は終わりません。次のページは、チームと自分に何が起きるかです。
 = code comes fast
 コードはすぐ出る
 = checking remains
@@ -434,16 +266,14 @@ METRの実験では、感覚は逆を指していました。
 時間を測る
 = studies disagree
 研究が食い違う
+= ask what differs
+違いを聞く
+= will it pay off?
+得になる？
 = ask the check cost
 確認の手間を聞く
-= too many PRs
-PRが多すぎる
-= count quality too
-品質も数える
-= understanding lags
-理解が追いつかない
-= ask why
-理由を聞く
+= so
+だから
 = With the agent # minutes: less than #.
 エージェントを使うと#分。#分より短い。
 = With the agent # minutes: more than #.
@@ -466,8 +296,6 @@ LLM
 orders
 = to
 to
-= so
-だから
 = Google, # engineers, # · #–#%
 Google #人 #年 · #〜#%
 = METR trial, # · +#%
