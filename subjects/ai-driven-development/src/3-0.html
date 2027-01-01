@@ -1,0 +1,111 @@
+<p class="lead">Two people ask the same agent for the same CSV button. One ships it in five minutes, one takes an hour. Who is doing it right?</p>
+
+<h2>1. Two ways with the same tool</h2>
+<figure id="s1"></figure>
+<div class="sources" id="q1"></div>
+<div class="method">
+<h3>Method card: agentic engineering</h3>
+<p><strong>Answers which weakness</strong></p>
+<div data-weak="0"></div>
+<details class="ex"><summary>5W1H</summary><ul>
+<li><strong>Who:</strong> Karpathy named vibe coding; Willison and Osmani sharpened the contrast.</li>
+<li><strong>What:</strong> you stay responsible: you specify, review and test what the agent writes.</li>
+<li><strong>When:</strong> whenever someone depends on the result.</li>
+<li><strong>Where:</strong> the request, the review and the tests.</li>
+<li><strong>Why:</strong> plausible text is not verified truth.</li>
+<li><strong>How:</strong> state what correct means before prompting, then read the change like a teammate's PR.</li>
+</ul></details>
+<ul>
+<li><strong>Cost:</strong> time to read, test and understand.</li>
+<li><strong>When not to use:</strong> a one-off script or a weekend experiment.</li>
+<li><strong>Strength of evidence:</strong> practitioner reasoning, not a measurement.</li>
+</ul></div>
+<div class="sources" id="m0"></div>
+
+<h2>2. See the assumption before the code</h2>
+<figure id="s2"></figure>
+<div class="sources" id="q2"></div>
+<div class="method">
+<h3>Method card: plan first</h3>
+<p><strong>Answers which weakness</strong></p>
+<div data-weak="1"></div>
+<details class="ex"><summary>5W1H</summary><ul>
+<li><strong>Who:</strong> built into coding agents as plan mode.</li>
+<li><strong>What:</strong> read, propose, edit only after approval.</li>
+<li><strong>When:</strong> before a change that touches several files.</li>
+<li><strong>Where:</strong> one developer, one session.</li>
+<li><strong>Why:</strong> a wrong assumption is cheaper to fix in a plan than in code.</li>
+<li><strong>How:</strong> explore, plan, correct, approve, implement, verify.</li>
+</ul></details>
+<ul>
+<li><strong>Cost:</strong> reading the plan; it is usually thrown away.</li>
+<li><strong>When not to use:</strong> a change you can describe in one or two sentences, or a small bug you can already reproduce.</li>
+<li><strong>Strength of evidence:</strong> vendor recommendation and indirect research; no controlled comparison with specs was found.</li>
+</ul></div>
+<div class="sources" id="m1"></div>
+
+<h2>The page in one picture</h2>
+<figure id="s3"></figure>
+
+<h2>Explain it back</h2>
+<p>A friend asks: “Is vibe coding bad?” Answer with one case where it is fine and one where it is not.</p>
+<p class="where">Next: <a href="#3-0b">writing the intent down as a spec</a>.</p>
+
+<script>
+
+const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK } = K.draw;
+const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
+const EXAMPLE = () => tag("example numbers", SOFT);
+const MEASURED = () => tag("measured", GREEN);
+const CASE = () => tag("example", SOFT);
+const VENDOR = () => tag("vendor claim", GOLD);
+const SYNTHESIS = () => tag("own synthesis", BLUE);
+const REASONING = () => tag("practitioner reasoning", BLUE);
+const SURVEY = () => tag("survey link", SOFT);
+const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
+const glass = (x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="${GOLD}" stroke-width="6"/>` + stroke(`M${x + 17} ${y + 17}L${x + 36} ${y + 36}`, GOLD, 9);
+const button = (x, y) => box(x - 80, y - 22, 160, 44, INK, "var(--sky)") + words(x, y + 6, "⤓ Download CSV", INK, 16);
+const note = (x, y, w, text, colour = INK, size = 16) => box(x - w / 2, y, w, 40, colour, "var(--bg)") + words(x, y + 26, text, colour === SOFT ? SOFT : INK, size);
+const showWeak = (card, weaknesses) => {
+  const holder = root.querySelector(`[data-weak="${card}"]`);
+  const picture = K.svg(holder, 640, Math.ceil(weaknesses.length / 2) * 44, "Weaknesses this method answers");
+  picture.innerHTML = Lang.svg(weaknesses.map(([id, name], id_i) => weakName(id, 30 + (id_i % 2) * 310, 22 + Math.floor(id_i / 2) * 44, name)).join(""));
+};
+showWeak(0, [["C4", "guesses"], ["C7", "fills gaps"]]);
+K.sources("#m0", ["agentic-def", "osmani-test"]);
+showWeak(1, [["C7", "fills gaps"], ["C8", "errors pile up"]]);
+K.sources("#m1", ["plan-mode"]);
+const app = (x, y, colour) => box(x - 55, y - 40, 110, 80, colour, "var(--bg)") + stroke(`M${x - 55} ${y - 22}h110`, colour, 3) + words(x, y + 16, "CSV", colour, 18);
+K.story("#s1", { label: "Vibe coding and agentic engineering side by side", height: 270, steps: [
+  { say: "One: you ask, click the button, a file downloads, you ship. The code is never read. This is <strong>vibe coding</strong>.", secs: 5,
+    draw: t => words(120, 40, "vibe coding", GOLD, 18) + note(120, 60, 170, "ask") + fade(part(t, 0.25, 0.45), arrow(120, 105, 120, 140, SOFT, 4) + note(120, 140, 170, "click")) + fade(part(t, 0.55, 0.75), arrow(120, 185, 120, 220, SOFT, 4) + note(120, 220, 170, "ship", GOLD)) },
+  { say: "Two: say what a correct file holds, ask for a test with a comma and a Japanese character, read the changes. This is <strong>agentic engineering</strong>.", secs: 6,
+    draw: t => words(120, 40, "vibe coding", SOFT, 18) + note(120, 60, 170, "ask", SOFT) + note(120, 140, 170, "click", SOFT) + note(120, 220, 170, "ship", SOFT) + words(440, 30, "agentic engineering", BLUE, 18) + ["say what is correct", "test: comma and 漢字", "read the changes", "explain it, then ship"].map((step, i) => fade(part(t, i * 0.22, i * 0.22 + 0.2), note(440, 45 + i * 56, 250, step, BLUE))).join("") },
+  { say: "Guess: a customer's order list goes into this file. Which way can you afford?", secs: 2,
+    draw: t => app(320, 130, INK) + words(130, 140, "vibe?", GOLD, 22) + words(510, 140, "agentic?", BLUE, 22) + fade(ease(t), words(320, 60, "？", INK, 44)) },
+  { say: "It depends on <strong>who pays when it is wrong</strong>. Throwaway page: vibe is fine. Something people depend on: engineer it.", secs: 6,
+    draw: t => SYNTHESIS() + fade(part(t, 0, 0.4), app(170, 110, GOLD) + words(170, 185, "throwaway", GOLD, 17) + words(170, 215, "vibe is fine", GOLD, 15)) + fade(part(t, 0.5, 0.9), app(450, 110, BLUE) + many(3, i => person(400 + i * 50, 250, INK, 0.5)) + words(450, 185, "people depend on it", BLUE, 17)),
+    why: [["Why does the same tool need two ways?", "A demo and a product cost different amounts when wrong."], ["Why is more care needed at all?", "The output is plausible whether it is right or not."], ["So", "Keep the speed, keep the responsibility: you answer for what ships."]] },
+  { say: "The <strong>names are young</strong>: vibe coding from February 2025, agentic engineering from February 2026 (second-hand dating).", secs: 4,
+    draw: t => stroke("M60 150H580", INK, 4) + fade(part(t, 0, 0.4), dot(180, 150, GOLD, 10) + words(180, 120, "vibe coding", GOLD, 17) + words(180, 185, "Feb 2025", SOFT, 15)) + fade(part(t, 0.5, 0.9), dot(460, 150, BLUE, 10) + words(460, 120, "agentic engineering", BLUE, 17) + words(460, 185, "Feb 2026", SOFT, 15)) },
+] });
+
+const planLines = (fixed, shown) => [["add a retry to upload", INK], ["retry on every error", fixed ? GREEN : RED], ["show a message", INK]].map(([text, colour], i) => fade(part(shown, i * 0.3, i * 0.3 + 0.2), note(320, 55 + i * 55, 310, i === 1 && fixed ? "never if “file too large”" : text, colour))).join("");
+K.story("#s2", { label: "Plan mode: read, propose, approve, then edit", height: 280, steps: [
+  { say: "New job: retry a failed upload. Without a plan the agent starts editing at once, on its own assumptions.", secs: 4,
+    draw: t => CASE() + agent(120, 130) + arrow(170, 130, 260, 130, SOFT, 4) + many(3, i => fade(part(t, i * 0.25, i * 0.25 + 0.2), code(320 + i * 95, 130))) + words(415, 220, "files change at once", SOFT, 15) },
+  { say: "<strong>Plan mode</strong>: it reads, writes a plan, and edits only after you approve.", secs: 5,
+    draw: t => ["read", "plan", "you approve", "edit"].map((step, i) => fade(part(t, i * 0.22, i * 0.22 + 0.2), note(95 + i * 150, 110, 125, step, i === 2 ? GOLD : INK) + (i < 3 ? arrow(158 + i * 150, 130, 182 + i * 150, 130, SOFT, 3) : ""))).join("") + fade(part(t, 0.5, 0.7), person(395, 230, GOLD, 0.8)) },
+  { say: "Guess: which line of this plan would you stop?", secs: 2,
+    draw: t => CASE() + planLines(false, 1).replaceAll(RED, INK) + fade(ease(t), words(560, 140, "？", INK, 50)) },
+  { say: "“Retry on every error” would resend a file the server says is <strong>too large</strong>. You fix one line. About a minute, and no code written yet.", secs: 6,
+    draw: t => CASE() + weakName("C7", 30, 24, "fills gaps") + planLines(t > 0.4, 1),
+    why: [["Why fix it in the plan and not later?", "A wrong early turn stays in the window and later code builds on it."], ["Why is it there at all?", "You did not say, so the model filled the gap with a default."], ["So", "Make assumptions visible while they are still cheap to change."]] },
+] });
+K.story("#s3", { label: "The chain of this page", height: 220, steps: [
+  { say: "A plan lives in one session and is usually thrown away. What if the next person needs the intent?", secs: 5,
+    draw: t => chain([["looks right", "decide who pays", WEAK.C4], ["silent assumption", "read a plan first", WEAK.C7], ["plan is gone", "write a spec", WEAK.C2]], 3 * t) },
+] });
+K.sources("#q1", ["karpathy-vibes"]);
+K.sources("#q2", ["laban-turn"]);
+</script>
