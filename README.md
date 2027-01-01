@@ -21,7 +21,7 @@ The contents list shows the sections of the open page. Every page and section ha
 | `engine/` | The page player: steps, なぜ？ panels, language switch, plots, styles | yes |
 | `engine/visuals/` | The pictures, in packs. Open `engine/gallery.html` to see them all | yes |
 | `rules/` | How to teach (`teaching.md`) and how to write a page (`pages.md`) | yes |
-| `tools/` | Builds a page and checks it | yes |
+| `tools/` | Builds a page, checks it and records it | yes |
 | `subjects/` | One folder per subject: only its content and settings | no |
 
 Pages use a picture by its name. Improve it once in `engine/visuals/`, and every page that uses it gets the better one.
@@ -82,6 +82,26 @@ Put a Gemini API key with billing on in `.env` first. `--dry-run` shows what wou
 `--voice` names another Gemini voice. More than 8 clips of about 300 characters go through the Batch API, which costs half and takes a few minutes. Finished
 clips are kept, so running the same command again only makes the ones that changed or failed. If a name is misread, write it in hiragana.
 Equations are not read well. Needs ffmpeg.
+
+## Listen to a page
+
+Pages of 愛するということ can be read aloud. Press 朗読 at the top right to open the player, then press play or click the sentence to start from.
+
+- The phrase being read is marked, the figures step along, and the next page starts by itself at the end
+- 本文 reads what the page shows. なぜ？も also opens and reads the parts behind a click
+- The keyboard button turns on the keys: ↑ play or pause, → next sentence, ← previous, ↓ again, Esc off. While paused, → and ← read one sentence and stop
+
+The recordings are made once and committed, so the site needs no key:
+
+```
+node tools/narrate.mjs 愛するということ 1-0
+node tools/narrate.mjs 愛するということ all --check
+```
+
+The first records the texts of a page that have no recording yet, cuts them into one mp3 per block in `narration/`, and removes recordings nobody uses. The
+second lists texts without a recording. It needs the key from "Read a text aloud", ffmpeg and `uv`, which fetches the speech model for `tools/align.py` (Whisper
+large-v3-turbo, run on this computer). For another subject in Japanese only, set `narration: true` in `subject.js`. The recordings are public: only the
+page's own words go in, never the book's.
 
 ## Add a picture
 
