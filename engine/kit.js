@@ -135,7 +135,38 @@ window.makeKit = (root, onLeave) => {
   // A caption that asks something. The steps after it stay covered until the reader wants the answer.
   const ASKS = /[?？]["”」』]?(<\/\w+>)*$|(でしょうか|ますか)。(<\/\w+>)*$|クイズです/;
   const PLAY_ICON = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4V9H9M4.6 9A6.5 6.5 0 1 1 4 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Where a claim comes from, shown beside it: { from: [source ids], own: true, invented: true }.
+  const anchor = (url, words) => `<a href="${url.replace(/"/g, "&quot;")}" target="_blank" rel="noopener">${words}</a>`;
+  const sourceName = id => {
+    const source = SUBJECT.sources[id];
+    if (!source) throw new Error(`no source: ${id}`);
+    const { who = source.author.replace(/ \(.*\)$/, ""), whoJa = who, date, url, kind } = source;
+    const year = /^undated/.test(date) ? "" : date.match(/\d{4}/)?.[0];
+    const isVendor = kind === "vendor";
+    return { url, english: `Source: ${who}${isVendor ? " (vendor)" : ""}${year ? `, ${year}` : ""} ↗`, japanese: `出典：${whoJa}${isVendor ? "（ベンダー）" : ""}${year ? `、${year}年` : ""} ↗` };
+  };
+  // Sources that read the same are numbered, so that it never looks like one line shown twice. The same page is listed once.
+  const sourceLines = ids => {
+    const named = [...new Map(ids.map(id => sourceName(id)).map(source => [source.url, source])).values()];
+    return named.map(source => {
+      const same = named.filter(({ english }) => english === source.english);
+      const part = same.length > 1 ? `${same.indexOf(source) + 1}/${same.length}` : "";
+      const [english, japanese] = [source.english, source.japanese].map(words => part ? words.replace(/ ↗$/, ` (${part}) ↗`) : words);
+      return anchor(source.url, Lang.pair(english, japanese));
+    });
+  };
+  const originLines = ({ from = [], own, invented } = {}) => [
+    ...(invented ? [["invented", from.length ? Lang.pair("The example is made up", "例は作り話です") : Lang.pair("Made-up example, not a study", "作り話の例です。研究の結果ではありません")]] : []),
+    ...sourceLines(from).map(line => ["from", line]),
+    ...(own ? [["own", Lang.pair("Our own synthesis, not a study result", "このノートのまとめです。研究の結果ではありません")]] : []),
+  ].map(([mark, line]) => `<span class="origin" data-mark="${mark}">${line}</span>`).join("");
+  // For text that is not a story step: <p data-from="id id" data-own data-invented>.
+  const origins = () => root.querySelectorAll("[data-from],[data-own],[data-invented]").forEach(element => {
+    const { from, own, invented } = element.dataset;
+    element.insertAdjacentHTML("beforeend", originLines({ from: from?.split(" "), own: own !== undefined, invented: invented !== undefined }));
+  });
   // An animated scene: every step has its own picture, side by side. Each step: { say, draw(t) returning svg markup for t from 0 to 1, secs, why }.
+  // from, own and invented say where the caption comes from; whyOrigin does the same for the reasons.
   // why is optional: [question, answer] rows behind a Why? button, ending with ["So", conclusion].
   // whyPicture { height, secs, draw } is the same reasoning drawn; the rows then sit behind "In words".
   const story = (parent, { label, steps, height = 280 }) => {
@@ -165,7 +196,7 @@ window.makeKit = (root, onLeave) => {
     };
     const panels = steps.map((step, i) => {
       const { why, whyPicture, draw } = step;
-      const element = append(host, `<div class="panel" data-step="${i}"><div class="picture"><div class="picture-top"><span>${i + 1}</span><button type="button" class="move">${PLAY_ICON}${Lang.both("Animate")}</button></div><div class="cover"><button type="button">${Lang.both("Show the answer")}</button></div></div><p class="caption" tabindex="-1">${Lang.both(step.say)}</p></div>`);
+      const element = append(host, `<div class="panel" data-step="${i}"><div class="picture"><div class="picture-top"><span>${i + 1}</span><button type="button" class="move">${PLAY_ICON}${Lang.both("Animate")}</button></div><div class="cover"><button type="button">${Lang.both("Show the answer")}</button></div></div><p class="caption" tabindex="-1">${Lang.both(step.say)}</p>${originLines(step)}</div>`);
       const canvas = svg(element.querySelector(".picture"), 640, height, `${label}, ${i + 1}`);
       const owner = `${host.id}-${i}`;
       canvas.innerHTML = withOwnIds(Lang.svg(draw(1)), owner);
@@ -177,7 +208,7 @@ window.makeKit = (root, onLeave) => {
       if (!why) return panel;
       const rows = `<ol>${why.map(([question, answer]) => `<li><strong>${Lang.both(question)}</strong>${Lang.both(answer)}</li>`).join("")}</ol>`;
       const ask = append(element, `<button type="button" class="ask" aria-expanded="false">${Lang.both("Why?")}</button>`);
-      const reasons = append(element, `<div class="reasons" hidden>${whyPicture ? `<svg viewBox="0 0 640 ${whyPicture.height}" aria-hidden="true"></svg><details class="ex"><summary>${Lang.both("In words")}</summary>${rows}</details>` : rows}</div>`);
+      const reasons = append(element, `<div class="reasons" hidden>${whyPicture ? `<svg viewBox="0 0 640 ${whyPicture.height}" aria-hidden="true"></svg><details class="ex"><summary>${Lang.both("In words")}</summary>${rows}</details>` : rows}${originLines(step.whyOrigin)}</div>`);
       ask.onclick = () => showReasons(i, reasons.hidden);
       return { ...panel, ask, reasons };
     });
@@ -255,5 +286,5 @@ window.makeKit = (root, onLeave) => {
     abs2: a => a[0] ** 2 + a[1] ** 2,
   };
   const tex = (target, source, display = false) => katex.render(source, find(target), { displayMode: display, macros: { ...TEX_MACROS } });
-  return { root, find, append, slider, button, arrow, svg, plot, animate, story, sources, draw, c, tex };
+  return { root, find, append, slider, button, arrow, svg, plot, animate, story, sources, origins, draw, c, tex };
 };

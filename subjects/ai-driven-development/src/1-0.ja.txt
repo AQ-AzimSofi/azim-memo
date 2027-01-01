@@ -1,7 +1,7 @@
 = The code for a button appears in minutes. Why might the whole job still be slow? Press <strong>Animate</strong>, and guess before you open an answer.
 ボタンのコードは数分で出てきます。それでも仕事全体が遅くなることがあるのは、なぜでしょうか。<strong>動かす</strong>を押すと絵が動きます。クイズは、自分の答えを考えてから開いてください。
-= You need nothing. Every new word is shown in a picture first. Green means measured, gold a vendor claim, blue the researchers' own conclusion. “Example numbers” are made up to show how it works.
-前の知識はいりません。新しいことばは、まず絵で出てきます。緑は実測、黄色はベンダーの主張、青は調査した人の考えです。「例の数字」は、仕組みを見せるために作った数字です。
+= You need nothing. Every new word is shown in a picture first. Under a caption you see where it comes from: a source link, a made-up example (dashed box), or our own synthesis.
+前の知識はいりません。新しいことばは、まず絵で出てきます。説明の下には、その話がどこから来たかを書いています。出典のリンク、作り話の例（点線の枠）、このノートのまとめ、のどれかです。
 = Before the story: who and what
 話の前に：何が出てくる？
 = 1. The code appears in minutes
@@ -16,8 +16,8 @@
 5. 分けるための質問は1つ
 = Your turn: change the checking time
 試してみよう：確かめる時間を変える
-= Only the gold part moves. Find the checking time where the agent stops helping. All minutes are example numbers.
-動くのは黄色の部分だけです。エージェントを使う意味がなくなる時間を探してみてください。分の数字はすべて例です。
+= Only the gold part moves. Find the checking time where the agent stops helping.
+動くのは黄色の部分だけです。エージェントを使う意味がなくなる時間を探してみてください。
 = The page in one picture
 このページを1枚で
 = Explain it back
@@ -108,8 +108,8 @@
 あとの感覚：20%速い
 = A trial where chance picks which tasks may use AI
 どの作業でAIを使うかを偶然で決める実験
-= A <strong>randomised trial</strong>: chance decides which tasks may use AI, so nobody can hand AI only the easy ones.
-<strong>ランダム化比較試験</strong>では、どの作業でAIを使えるかを、くじのように偶然で決めます。簡単な作業だけにAIを使う、といった偏りを防ぐためです。
+= <strong>Now real studies.</strong> In a <strong>randomised trial</strong>, chance decides which tasks may use AI, so nobody can hand AI only the easy ones.
+<strong>ここからは実際の研究です。</strong><strong>ランダム化比較試験</strong>では、AIを使える作業を偶然で決めます。簡単な作業だけにAIを使う、といった偏りを防ぐためです。
 = AI allowed
 AIを使える
 = no AI

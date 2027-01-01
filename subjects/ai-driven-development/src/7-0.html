@@ -4,7 +4,7 @@
 <figure id="s1"></figure>
 
 <h2>2. Try it: pick a situation</h2>
-<p>Press a situation. Green: use it. Crossed out: skip it. Grey: the notes say nothing either way. This guide is the researchers' own synthesis and has not been tested.</p>
+<p data-own>Press a situation. Green: use it. Crossed out: skip it. Grey: the notes say nothing either way. This guide is the researchers' own synthesis and has not been tested.</p>
 <div id="choose"></div>
 <figure id="pick"></figure>
 
@@ -22,11 +22,8 @@
 
 const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK, ladder } = K.draw;
 const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
-const EXAMPLE = () => tag("example numbers", SOFT);
 const MEASURED = () => tag("measured", GREEN);
-const CASE = () => tag("example", SOFT);
 const VENDOR = () => tag("vendor claim", GOLD);
-const SYNTHESIS = () => tag("own synthesis", BLUE);
 const REASONING = () => tag("practitioner reasoning", BLUE);
 const SURVEY = () => tag("survey link", SOFT);
 const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
@@ -37,10 +34,10 @@ const strip = (x, y, rows) => rows.map(([width, colour], row_i) => stroke(`M${x}
 const mark = (x, y, good) => dot(x, y, good ? GREEN : RED, 13) + words(x, y + 6, good ? "✓" : "✗", "var(--bg)", 16);
 const note = (x, y, w, text, colour = INK, size = 16) => box(x - w / 2, y, w, 40, colour, "var(--bg)") + words(x, y + 26, text, colour === SOFT ? SOFT : INK, size);
 K.story("#s1", { label: "The first question", height: 250, steps: [
-  { say: "Ask this first: <strong>if this is wrong, what will tell us before users do?</strong>", secs: 5,
-    draw: t => SYNTHESIS() + code(110, 110) + mark(145, 80, false) + arrow(170, 110, 450, 110, SOFT, 4) + many(3, i => person(500 + i * 40, 140, INK, 0.7)) + words(540, 195, "users", INK, 15) + fade(ease(t), glass(300, 105) + words(310, 195, "what catches it?", GOLD, 18)) },
-  { say: "No answer means you are <strong>vibe coding</strong>: fine for a toy, not for something others depend on.", secs: 4,
-    draw: t => SYNTHESIS() + note(190, 90, 200, "nothing catches it", RED) + arrow(300, 110, 380, 110, SOFT, 4) + note(470, 90, 160, "vibe coding", GOLD) + fade(ease(t), words(470, 180, "toys only", SOFT, 16)) },
+  { own: true, say: "Ask this first: <strong>if this is wrong, what will tell us before users do?</strong>", secs: 5,
+    draw: t => code(110, 110) + mark(145, 80, false) + arrow(170, 110, 450, 110, SOFT, 4) + many(3, i => person(500 + i * 40, 140, INK, 0.7)) + words(540, 195, "users", INK, 15) + fade(ease(t), glass(300, 105) + words(310, 195, "what catches it?", GOLD, 18)) },
+  { own: true, say: "No answer means you are <strong>vibe coding</strong>: fine for a toy, not for something others depend on.", secs: 4,
+    draw: t => note(190, 90, 200, "nothing catches it", RED) + arrow(300, 110, 380, 110, SOFT, 4) + note(470, 90, 160, "vibe coding", GOLD) + fade(ease(t), words(470, 180, "toys only", SOFT, 16)) },
 ] });
 
 const CHIPS = [["ask", "clear request"], ["plan", "plan first"], ["spec", "short spec"], ["kept", "kept spec"],
@@ -88,18 +85,19 @@ const buttons = SITUATIONS.map(situation => K.button("#choose", situation.name, 
 buttons[0].click();
 
 K.story("#s3", { label: "When a spec is worth writing, and the order to start", height: 280, steps: [
-  { say: "A written spec is worth it when <strong>all three</strong> are true. There is no size threshold.", secs: 7,
-    draw: t => SYNTHESIS() + ["a good newcomer would guess wrong from the code", "a wrong guess costs more than writing it", "a named person reads it now, and has reason later"].map((text, i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), mark(70, 70 + i * 70, true) + note(360, 50 + i * 70, 500, text))).join("") },
-  { say: "Several teams or a customer's sign-off: keep a spec of the changes, with one owner and one source of truth.", secs: 5,
-    draw: t => SYNTHESIS() + many(3, i => person(90 + i * 70, 190, [BLUE, GOLD, INK][i], 0.9) + arrow(90 + i * 70, 140, 300, 100, SOFT, 2)) + doc(340, 95, [GOLD, GOLD, GOLD], GOLD) + words(340, 160, "one spec", GOLD, 15) + fade(ease(t), person(500, 150, GREEN, 1) + words(500, 200, "one owner", GREEN, 15) + arrow(470, 100, 380, 95, GREEN, 3)) },
-  { say: "Starting from nothing? First check you are <strong>allowed</strong> to send the code to the service.", secs: 4,
-    draw: t => SYNTHESIS() + code(150, 120) + arrow(210, 120, 400, 120, SOFT, 4) + note(500, 100, 150, "AI service") + fade(ease(t), words(305, 100, "allowed?", RED, 20)) },
-  { say: "Then build up in order. Check again after the model or the tool changes.", secs: 8,
-    draw: t => SYNTHESIS() + ["1. protected branch, human approval, CI tests, no production access", "2. small pull requests", "3. AI review as advice, and measure it", "4. make chosen findings block", "5. only then, automation for low risk"].map((text, i) => fade(part(t, i * 0.18, i * 0.18 + 0.2), box(40 + i * 24, 222 - i * 46, 500, 38, [GREEN, GREEN, GOLD, GOLD, RED][i], "var(--bg)") + words(56 + i * 24, 246 - i * 46, text, INK, 14, "start"))).join("") },
+  { own: true, say: "A written spec is worth it when <strong>all three</strong> are true. There is no size threshold.", secs: 7,
+    draw: t => ["a good newcomer would guess wrong from the code", "a wrong guess costs more than writing it", "a named person reads it now, and has reason later"].map((text, i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), mark(70, 70 + i * 70, true) + note(360, 50 + i * 70, 500, text))).join("") },
+  { own: true, say: "Several teams or a customer's sign-off: keep a spec of the changes, with one owner and one source of truth.", secs: 5,
+    draw: t => many(3, i => person(90 + i * 70, 190, [BLUE, GOLD, INK][i], 0.9) + arrow(90 + i * 70, 140, 300, 100, SOFT, 2)) + doc(340, 95, [GOLD, GOLD, GOLD], GOLD) + words(340, 160, "one spec", GOLD, 15) + fade(ease(t), person(500, 150, GREEN, 1) + words(500, 200, "one owner", GREEN, 15) + arrow(470, 100, 380, 95, GREEN, 3)) },
+  { own: true, say: "Starting from nothing? First check you are <strong>allowed</strong> to send the code to the service.", secs: 4,
+    draw: t => code(150, 120) + arrow(210, 120, 400, 120, SOFT, 4) + note(500, 100, 150, "AI service") + fade(ease(t), words(305, 100, "allowed?", RED, 20)) },
+  { own: true, say: "Then build up in order. Check again after the model or the tool changes.", secs: 8,
+    draw: t => ["1. protected branch, human approval, CI tests, no production access", "2. small pull requests", "3. AI review as advice, and measure it", "4. make chosen findings block", "5. only then, automation for low risk"].map((text, i) => fade(part(t, i * 0.18, i * 0.18 + 0.2), box(40 + i * 24, 222 - i * 46, 500, 38, [GREEN, GREEN, GOLD, GOLD, RED][i], "var(--bg)") + words(56 + i * 24, 246 - i * 46, text, INK, 14, "start"))).join("") },
 ] });
 
 K.story("#s4", { label: "The chain of this page", height: 290, steps: [
-  { say: "Choosing methods saves time today. The next page is about what happens to <strong>you</strong> over months.", secs: 6,
+  { plain: true, say: "Choosing methods saves time today. The next page is about what happens to <strong>you</strong> over months.", secs: 6,
     draw: t => chain([["all methods, every time", "ask what catches it", WEAK.C7], ["tasks differ", "choose by situation", SOFT], ["specs for everything", "three conditions", WEAK.C2], ["everything at once", "add in order", GREEN]], 4 * t) },
 ] });
+K.origins();
 </script>

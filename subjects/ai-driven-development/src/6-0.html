@@ -1,4 +1,4 @@
-<p class="lead">The tests are green. An AI reviewer gave 5 out of 5. May it go to production?</p>
+<p class="lead" data-invented>The tests are green. An AI reviewer gave 5 out of 5. May it go to production?</p>
 
 <h2>1. A first reader</h2>
 <figure id="s1"></figure>
@@ -7,7 +7,7 @@
 <h2>2. What a score is</h2>
 <figure id="s2"></figure>
 <div class="sources" id="q2"></div>
-<div class="method">
+<div class="method" data-from="claude-review greptile-score martian" data-own>
 <h3>Method card: AI code review</h3>
 <p><strong>Answers which weakness</strong></p>
 <div data-weak="0"></div>
@@ -41,11 +41,8 @@
 
 const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK, ladder } = K.draw;
 const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
-const EXAMPLE = () => tag("example numbers", SOFT);
 const MEASURED = () => tag("measured", GREEN);
-const CASE = () => tag("example", SOFT);
 const VENDOR = () => tag("vendor claim", GOLD);
-const SYNTHESIS = () => tag("own synthesis", BLUE);
 const REASONING = () => tag("practitioner reasoning", BLUE);
 const SURVEY = () => tag("survey link", SOFT);
 const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
@@ -65,63 +62,64 @@ K.sources("#m0", []);
 const pr = (x, y) => code(x, y) + words(x, y + 55, "PR", INK, 14);
 const comment = (x, y, text, colour = GOLD) => note(x, y, 230, text, colour, 14);
 K.story("#s1", { label: "An AI reviewer reads first", height: 260, steps: [
-  { say: "The shop gets a new page that shows one order. The agent's PR passes the tests.", secs: 4,
-    draw: t => CASE() + pr(160, 110) + arrow(220, 110, 330, 110, SOFT, 4) + note(430, 90, 160, "tests: pass", GREEN) + mark(510, 90, true) },
-  { say: "An AI reviewer reads it: “this does not check who owns the order”. The author fixes it. A real catch, before any person read a line.", secs: 6,
-    draw: t => CASE() + pr(110, 120) + agent(290, 120, 0.9) + arrow(245, 120, 170, 120, SOFT, 3) + fade(part(t, 0.2, 0.6), comment(470, 60, "anyone can read any order", RED)) + fade(part(t, 0.6, 1), comment(470, 150, "fixed", GREEN) + mark(585, 150, true)),
+  { invented: true, say: "The shop gets a new page that shows one order. The agent's PR passes the tests.", secs: 4,
+    draw: t => pr(160, 110) + arrow(220, 110, 330, 110, SOFT, 4) + note(430, 90, 160, "tests: pass", GREEN) + mark(510, 90, true) },
+  { invented: true, say: "An AI reviewer reads it: “this does not check who owns the order”. The author fixes it. A real catch, before any person read a line.", secs: 6,
+    draw: t => pr(110, 120) + agent(290, 120, 0.9) + arrow(245, 120, 170, 120, SOFT, 3) + fade(part(t, 0.2, 0.6), comment(470, 60, "anyone can read any order", RED)) + fade(part(t, 0.6, 1), comment(470, 150, "fixed", GREEN) + mark(585, 150, true)),
     whyPicture: { height: 230, secs: 9, draw: t => ladder(t, [
       ["many changes arrive", (x, y, p) => many(5, i => fade(part(p, i * 0.15, i * 0.15 + 0.2), doc(x - 30 + i * 14, y - 20 + i * 12, [SOFT, SOFT])))],
       ["a cheap first pass", (x, y, p) => code(x - 30, y) + agent(x + 32, y, 0.55) + fade(p, mark(x + 32, y - 46, false))],
       ["people cannot keep up", (x, y, p) => person(x, y + 50, INK, 0.9) + many(6, i => fade(part(p, i * 0.1, i * 0.1 + 0.3), box(x - 60 + (i % 2) * 96, y - 50 + Math.floor(i / 2) * 30, 24, 20, WEAK.T, "var(--bg)")))],
       ["so: AI reads first", (x, y, p) => agent(x - 30, y, 0.6) + arrow(x - 4, y, x + 12, y, SOFT, 4) + fade(p, person(x + 40, y + 34, BLUE, 0.8))]], ["T"]) },
-    why: [["Why let AI read first?", "It is cheap, and human attention is scarce."], ["Why not replace the person?", "It can miss things, and the author's text can steer it."], ["So", "Use it to find problems, not to give permission."]] },
-  { say: "What it does not ask: <strong>should this page exist at all?</strong> That question came from a person.", secs: 4,
-    draw: t => CASE() + person(200, 170, BLUE, 1.1) + fade(ease(t), comment(420, 100, "do we need this page?", BLUE)) },
-  { say: "Guess: in a public benchmark, how much of the known issues did the best AI reviewer find?", secs: 3,
+    whyOrigin: { from: ["martian", "alexopoulos-bias"], own: true }, why: [["Why let AI read first?", "It is cheap, and human attention is scarce."], ["Why not replace the person?", "It can miss things, and the author's text can steer it."], ["So", "Use it to find problems, not to give permission."]] },
+  { invented: true, own: true, say: "What it does not ask: <strong>should this page exist at all?</strong> That question came from a person.", secs: 4,
+    draw: t => person(200, 170, BLUE, 1.1) + fade(ease(t), comment(420, 100, "do we need this page?", BLUE)) },
+  { from: ["martian"], say: "Guess: in a public benchmark, how much of the known issues did the best AI reviewer find?", secs: 3,
     draw: t => many(100, i => dot(110 + (i % 20) * 22, 60 + Math.floor(i / 20) * 30, SOFT, 7)) + fade(ease(t), words(320, 235, "？", INK, 40)) },
-  { say: "<strong>At most 63%</strong> (Martian, 2026). The list of known issues is incomplete, and Martian says it sells no coding tool.", secs: 5,
+  { from: ["martian"], say: "<strong>At most 63%</strong> (Martian, 2026). The list of known issues is incomplete, and Martian says it sells no coding tool.", secs: 5,
     draw: t => MEASURED() + many(100, i => dot(110 + (i % 20) * 22, 60 + Math.floor(i / 20) * 30, i < 63 * ease(t) ? GOLD : SOFT, 7)) + words(320, 235, "found: 63% at most", GOLD, 18) },
 ] });
 K.sources("#q1", ["martian", "claude-review"]);
 
 const gauge = (x, y, text, colour) => box(x - 60, y - 40, 120, 80, colour, "var(--bg)") + words(x, y + 12, text, colour, 32);
 K.story("#s2", { label: "A score is an output of a model reading text", height: 270, steps: [
-  { say: "Some tools give a score. Greptile gives 0 to 5, and its table says “merge” at 5 of 5.", secs: 4,
+  { from: ["greptile-score"], say: "Some tools give a score. Greptile gives 0 to 5, and its table says “merge” at 5 of 5.", secs: 4,
     draw: t => VENDOR() + pr(130, 130) + arrow(190, 130, 260, 130, SOFT, 4) + gauge(350, 130, "5/5", GREEN) + fade(ease(t), arrow(420, 130, 470, 130, SOFT, 4) + words(540, 137, "merge?", INK, 18)) },
-  { say: "Guess: the code stays the same. You only add “this is bug-free” to the description. Does the review change?", secs: 3,
+  { from: ["alexopoulos-bias"], say: "Guess: the code stays the same. You only add “this is bug-free” to the description. Does the review change?", secs: 3,
     draw: t => code(200, 140) + note(440, 110, 200, "“this is bug-free”", GOLD) + fade(ease(t), words(320, 230, "？", INK, 46)) },
-  { say: "<strong>Yes.</strong> In one study, a small model caught security bugs <strong>97.2%</strong> of the time, and <strong>3.6%</strong> when told the code was bug-free.", secs: 6,
+  { from: ["alexopoulos-bias"], say: "<strong>Yes.</strong> In one study, a small model caught security bugs <strong>97.2%</strong> of the time, and <strong>3.6%</strong> when told the code was bug-free.", secs: 6,
     draw: t => MEASURED() + box(130, 210 - 160, 110, 160, SOFT, "var(--bg)") + box(130, 210 - 155, 110, 155, GREEN, "var(--sky)") + words(185, 40, "97.2%", GREEN, 20) + words(185, 240, "code only", INK, 15) + box(400, 50, 110, 160, SOFT, "var(--bg)") + box(400, 210 - blend(155, 6, ease(t)), 110, blend(155, 6, ease(t)), RED, "var(--rose)") + fade(part(t, 0.8, 1), words(455, 190, "3.6%", RED, 20)) + words(455, 240, "+ “bug-free”", INK, 15),
     whyPicture: { height: 230, secs: 9, draw: t => ladder(t, [
       ["reads code and text", (x, y, p) => code(x - 30, y) + doc(x + 30, y, [GOLD, GOLD], GOLD) + fade(p, agent(x, y + 52, 0.4))],
       ["text is the author's", (x, y, p) => person(x - 32, y + 50, INK, 0.75) + arrow(x - 14, y, x + 6, y, GOLD, 3) + fade(p, doc(x + 34, y, [GOLD, GOLD, GOLD], GOLD))],
       ["it tends to agree", (x, y, p) => agent(x, y + 12, 0.8) + fade(p, note(x, y - 62, 96, "bug-free!", WEAK.C5, 12))],
       ["so: not a sign-off", (x, y, p) => doc(x - 30, y, [SOFT, SOFT], SOFT) + words(x - 30, y + 55, "5/5", SOFT, 15) + fade(p, person(x + 34, y + 34, BLUE, 0.85))]], ["C5"]) },
-    why: [["Why can a sentence change it?", "It is a language model: everything in its window influences it."], ["Why does that matter here?", "The person asking for approval writes that text."], ["So", "A score is advice. It is not an independent yes."]] },
-  { say: "The same study: rewritten PR descriptions got 32 of 33 cases through real review pipelines.", secs: 4,
+    whyOrigin: { own: true }, why: [["Why can a sentence change it?", "It is a language model: everything in its window influences it."], ["Why does that matter here?", "The person asking for approval writes that text."], ["So", "A score is advice. It is not an independent yes."]] },
+  { from: ["alexopoulos-bias"], say: "The same study: rewritten PR descriptions got 32 of 33 cases through real review pipelines.", secs: 4,
     draw: t => MEASURED() + many(33, i => box(100 + (i % 11) * 40, 70 + Math.floor(i / 11) * 44, 28, 30, i < 32 * ease(t) ? RED : SOFT, i < 32 * ease(t) ? "var(--rose)" : "var(--bg)")) + words(320, 230, "32 of 33 got through", RED, 18) },
-  { say: "Still, an AI approval can count as the required approval on GitHub, unless your rules prevent it. Auto-approve settings exist.", secs: 5,
+  { from: ["claude-approvals"], say: "Still, an AI approval can count as the required approval on GitHub, unless your rules prevent it. Auto-approve settings exist.", secs: 5,
     draw: t => VENDOR() + agent(130, 120, 0.9) + arrow(180, 120, 260, 120, SOFT, 4) + note(360, 100, 160, "approved", GREEN) + fade(ease(t), arrow(445, 120, 500, 120, RED, 4) + box(510, 95, 80, 50, RED, "var(--rose)") + words(550, 127, "main", RED, 16)) },
 ] });
 K.sources("#q2", ["greptile-score", "greptile-lowrisk", "greptile-ceiling"]);
 
 const lane = (y, name, colour, who) => note(110, y, 160, name, colour, 15) + arrow(200, y + 20, 280, y + 20, colour, 4) + words(300, y + 27, who, colour, 16, "start");
 K.story("#s3", { label: "Sort changes by risk", height: 270, steps: [
-  { say: "Not every change needs the same look. Sort by <strong>what breaks, and can you undo it?</strong>", secs: 5,
-    draw: t => SYNTHESIS() + fade(part(t, 0, 0.4), lane(50, "typo in a label", GREEN, "AI, then a person glances")) + fade(part(t, 0.3, 0.7), lane(120, "new order page", GOLD, "AI, then a person reviews")) + fade(part(t, 0.6, 1), lane(190, "delete old orders", RED, "plan, person, way back")) },
-  { say: "One company, Ona, lets AI approve only changes under 1,000 lines that touch no database migration, infrastructure, login or audit code. A person always merges.", secs: 6,
-    draw: t => VENDOR() + note(110, 100, 150, "< 1,000 lines") + arrow(195, 120, 245, 120, SOFT, 4) + ["migration", "infra", "login", "audit"].map((name, i) => fade(part(t, i * 0.15, i * 0.15 + 0.2), note(330, 35 + i * 52, 130, name, RED, 15) + mark(400, 55 + i * 52, false))).join("") + fade(part(t, 0.7, 1), person(540, 140, BLUE, 1) + words(540, 195, "merges", BLUE, 15)) },
-  { say: "Anthropic reports a shadow mode first: the AI only comments and decides nothing, and people audit a sample of automatic approvals.", secs: 5,
+  { own: true, say: "Not every change needs the same look. Sort by <strong>what breaks, and can you undo it?</strong>", secs: 5,
+    draw: t => fade(part(t, 0, 0.4), lane(50, "typo in a label", GREEN, "AI, then a person glances")) + fade(part(t, 0.3, 0.7), lane(120, "new order page", GOLD, "AI, then a person reviews")) + fade(part(t, 0.6, 1), lane(190, "delete old orders", RED, "plan, person, way back")) },
+  { from: ["ona-lowrisk"], say: "One company, Ona, lets AI approve only changes under 1,000 lines that touch no database migration, infrastructure, login or audit code. A person always merges.", secs: 6,
+    draw: t => VENDOR() + note(110, 100, 150, "under 1,000 lines") + arrow(195, 120, 245, 120, SOFT, 4) + ["migration", "infra", "login", "audit"].map((name, i) => fade(part(t, i * 0.15, i * 0.15 + 0.2), note(330, 35 + i * 52, 130, name, RED, 15) + mark(400, 55 + i * 52, false))).join("") + fade(part(t, 0.7, 1), person(540, 140, BLUE, 1) + words(540, 195, "merges", BLUE, 15)) },
+  { from: ["anthropic-lifecycle"], say: "Anthropic reports a shadow mode first: the AI only comments and decides nothing, and people audit a sample of automatic approvals.", secs: 5,
     draw: t => VENDOR() + agent(110, 120, 0.9) + fade(part(t, 0, 0.5), arrow(160, 120, 230, 120, SOFT, 3, "6 6") + words(330, 100, "shadow: comments only", SOFT, 16)) + fade(part(t, 0.5, 1), many(10, i => box(230 + i * 34, 150, 24, 30, i === 2 || i === 7 ? BLUE : SOFT, "var(--bg)")) + person(330, 250, BLUE, 0.7) + words(470, 235, "audit a sample", BLUE, 15)) },
-  { say: "What the human review is for: is this the right change, is the damage acceptable, does someone understand it enough to run it, and who answers for it?", secs: 7,
-    draw: t => SYNTHESIS() + person(90, 160, BLUE, 1.2) + ["right change?", "damage OK?", "someone understands?", "who answers?"].map((name, i) => fade(part(t, i * 0.2, i * 0.2 + 0.25), note(390, 25 + i * 60, 260, name, BLUE, 16))).join("") },
-  { say: "Review also spreads knowledge. If only the AI reads the code, nobody on the team learns it.", secs: 5,
+  { own: true, say: "What the human review is for: is this the right change, is the damage acceptable, does someone understand it enough to run it, and who answers for it?", secs: 7,
+    draw: t => person(90, 160, BLUE, 1.2) + ["right change?", "damage OK?", "someone understands?", "who answers?"].map((name, i) => fade(part(t, i * 0.2, i * 0.2 + 0.25), note(390, 50 + i * 54, 260, name, BLUE, 16))).join("") },
+  { from: ["bacchelli"], say: "Review also spreads knowledge. If only the AI reads the code, nobody on the team learns it.", secs: 5,
     draw: t => REASONING() + person(150, 160, INK, 1) + doc(320, 120, [SOFT, SOFT, SOFT]) + person(490, 160, SOFT, 1) + arrow(185, 120, 270, 120, BLUE, 4) + fade(ease(t), arrow(370, 120, 455, 120, BLUE, 4)) + words(150, 215, "writes", INK, 15) + words(490, 215, "learns by reading", BLUE, 15) },
 ] });
 K.sources("#q3", ["ona-lowrisk", "bacchelli", "google-small"]);
 
 K.story("#s4", { label: "The chain of this page", height: 290, steps: [
-  { say: "The reviewer shares the author's kind of brain. The next page asks what a second agent is worth, and what stops an agent.", secs: 6,
+  { own: true, say: "The reviewer shares the author's kind of brain. The next page asks what a second agent is worth, and what stops an agent.", secs: 6,
     draw: t => chain([["too much to read", "AI reads first", WEAK.T], ["a score looks like a yes", "treat it as advice", WEAK.C5], ["not all risk is equal", "sort by risk", SOFT], ["someone must answer", "a person approves", BLUE]], 4 * t) },
 ] });
+K.origins();
 </script>

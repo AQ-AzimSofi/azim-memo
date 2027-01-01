@@ -1,9 +1,9 @@
-<p class="lead">Two people ask the same agent for the same CSV button. One ships it in five minutes, one takes an hour. Who is doing it right?</p>
+<p class="lead" data-invented>Two people ask the same agent for the same CSV button. One ships it in five minutes, one takes an hour. Who is doing it right?</p>
 
 <h2>1. Two ways with the same tool</h2>
 <figure id="s1"></figure>
 <div class="sources" id="q1"></div>
-<div class="method">
+<div class="method" data-from="karpathy-vibes willison-explain osmani-test" data-own>
 <h3>Method card: agentic engineering</h3>
 <p><strong>Answers which weakness</strong></p>
 <div data-weak="0"></div>
@@ -25,7 +25,7 @@
 <h2>2. See the assumption before the code</h2>
 <figure id="s2"></figure>
 <div class="sources" id="q2"></div>
-<div class="method">
+<div class="method" data-from="plan-mode laban-turn" data-own>
 <h3>Method card: plan first</h3>
 <p><strong>Answers which weakness</strong></p>
 <div data-weak="1"></div>
@@ -55,11 +55,8 @@
 
 const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK, ladder } = K.draw;
 const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
-const EXAMPLE = () => tag("example numbers", SOFT);
 const MEASURED = () => tag("measured", GREEN);
-const CASE = () => tag("example", SOFT);
 const VENDOR = () => tag("vendor claim", GOLD);
-const SYNTHESIS = () => tag("own synthesis", BLUE);
 const REASONING = () => tag("practitioner reasoning", BLUE);
 const SURVEY = () => tag("survey link", SOFT);
 const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
@@ -80,45 +77,46 @@ showWeak(1, [["C7", "fills gaps"], ["C8", "errors pile up"]]);
 K.sources("#m1", ["plan-mode"]);
 const app = (x, y, colour) => box(x - 55, y - 40, 110, 80, colour, "var(--bg)") + stroke(`M${x - 55} ${y - 22}h110`, colour, 3) + words(x, y + 16, "CSV", colour, 18);
 K.story("#s1", { label: "Vibe coding and agentic engineering side by side", height: 270, steps: [
-  { say: "One: you ask, click the button, a file downloads, you ship. The code is never read. This is <strong>vibe coding</strong>.", secs: 5,
+  { from: ["karpathy-vibes"], invented: true, say: "One: you ask, click the button, a file downloads, you ship. The code is never read. This is <strong>vibe coding</strong>.", secs: 5,
     draw: t => words(120, 40, "vibe coding", GOLD, 18) + note(120, 60, 170, "ask") + fade(part(t, 0.25, 0.45), arrow(120, 105, 120, 140, SOFT, 4) + note(120, 140, 170, "click")) + fade(part(t, 0.55, 0.75), arrow(120, 185, 120, 220, SOFT, 4) + note(120, 220, 170, "ship", GOLD)) },
-  { say: "Two: say what a correct file holds, ask for a test with a comma and a Japanese character, read the changes. This is <strong>agentic engineering</strong>.", secs: 6,
+  { from: ["agentic-def"], invented: true, say: "Two: say what a correct file holds, ask for a test with a comma and a Japanese character, read the changes. This is <strong>agentic engineering</strong>.", secs: 6,
     draw: t => words(120, 40, "vibe coding", SOFT, 18) + note(120, 60, 170, "ask", SOFT) + note(120, 140, 170, "click", SOFT) + note(120, 220, 170, "ship", SOFT) + words(440, 30, "agentic engineering", BLUE, 18) + ["say what is correct", "test: comma and 漢字", "read the changes", "explain it, then ship"].map((step, i) => fade(part(t, i * 0.22, i * 0.22 + 0.2), note(440, 45 + i * 56, 250, step, BLUE))).join("") },
-  { say: "Guess: a customer's order list goes into this file. Which way can you afford?", secs: 2,
+  { invented: true, say: "Guess: a customer's order list goes into this file. Which way can you afford?", secs: 2,
     draw: t => app(320, 130, INK) + words(130, 140, "vibe?", GOLD, 22) + words(510, 140, "agentic?", BLUE, 22) + fade(ease(t), words(320, 60, "？", INK, 44)) },
-  { say: "It depends on <strong>who pays when it is wrong</strong>. Throwaway page: vibe is fine. Something people depend on: engineer it.", secs: 6,
-    draw: t => SYNTHESIS() + fade(part(t, 0, 0.4), app(170, 110, GOLD) + words(170, 185, "throwaway", GOLD, 17) + words(170, 215, "vibe is fine", GOLD, 15)) + fade(part(t, 0.5, 0.9), app(450, 110, BLUE) + many(3, i => person(400 + i * 50, 250, INK, 0.5)) + words(450, 185, "people depend on it", BLUE, 17)),
+  { own: true, say: "It depends on <strong>who pays when it is wrong</strong>. Throwaway page: vibe is fine. Something people depend on: engineer it.", secs: 6,
+    draw: t => fade(part(t, 0, 0.4), app(170, 110, GOLD) + words(170, 185, "throwaway", GOLD, 17) + words(170, 215, "vibe is fine", GOLD, 15)) + fade(part(t, 0.5, 0.9), app(450, 110, BLUE) + many(3, i => person(400 + i * 50, 250, INK, 0.5)) + words(450, 185, "people depend on it", BLUE, 17)),
     whyPicture: { height: 230, secs: 9, draw: t => ladder(t, [
       ["one tool, two uses", (x, y, p) => agent(x, y - 30, 0.7) + arrow(x - 10, y, x - 38, y + 24, GOLD, 3) + arrow(x + 10, y, x + 38, y + 24, BLUE, 3) + doc(x - 38, y + 32, [GOLD], GOLD) + person(x + 38, y + 68, BLUE, 0.55)],
       ["wrong: who pays?", (x, y, p) => mark(x, y - 42, false) + many(6, i => person(x - 44 + (i % 3) * 44, y + 20 + Math.floor(i / 3) * 44, p > i / 6 ? RED : SOFT, 0.5))],
       ["looks the same", (x, y, p) => doc(x - 30, y + 10, [SOFT, SOFT, SOFT, SOFT]) + doc(x + 34, y + 10, [SOFT, SOFT, p > 0.6 ? RED : SOFT, SOFT]) + words(x, y + 76, "？", INK, 22)],
       ["so: check it", (x, y, p) => doc(x - 8, y, [SOFT, SOFT, RED, SOFT]) + glass(x - 20 + 24 * p, y + 4) + fade(part(p, 0.6, 1), mark(x + 40, y - 44, false))]], ["C4"]) },
-    why: [["Why does the same tool need two ways?", "A demo and a product cost different amounts when wrong."], ["Why is more care needed at all?", "The output is plausible whether it is right or not."], ["So", "Keep the speed, keep the responsibility: you answer for what ships."]] },
-  { say: "The <strong>names are young</strong>: vibe coding from February 2025, agentic engineering from February 2026 (second-hand dating).", secs: 4,
+    whyOrigin: { own: true }, why: [["Why does the same tool need two ways?", "A demo and a product cost different amounts when wrong."], ["Why is more care needed at all?", "The output is plausible whether it is right or not."], ["So", "Keep the speed, keep the responsibility: you answer for what ships."]] },
+  { from: ["karpathy-vibes", "agentic-def"], say: "The <strong>names are young</strong>: vibe coding from February 2025, agentic engineering from February 2026 (second-hand dating).", secs: 4,
     draw: t => stroke("M60 150H580", INK, 4) + fade(part(t, 0, 0.4), dot(180, 150, GOLD, 10) + words(180, 120, "vibe coding", GOLD, 17) + words(180, 185, "Feb 2025", SOFT, 15)) + fade(part(t, 0.5, 0.9), dot(460, 150, BLUE, 10) + words(460, 120, "agentic engineering", BLUE, 17) + words(460, 185, "Feb 2026", SOFT, 15)) },
 ] });
 
 const planLines = (fixed, shown) => [["add a retry to upload", INK], ["retry on every error", fixed ? GREEN : RED], ["show a message", INK]].map(([text, colour], i) => fade(part(shown, i * 0.3, i * 0.3 + 0.2), note(320, 55 + i * 55, 310, i === 1 && fixed ? "never if “file too large”" : text, colour))).join("");
 K.story("#s2", { label: "Plan mode: read, propose, approve, then edit", height: 280, steps: [
-  { say: "New job: retry a failed upload. Without a plan the agent starts editing at once, on its own assumptions.", secs: 4,
-    draw: t => CASE() + agent(120, 130) + arrow(170, 130, 260, 130, SOFT, 4) + many(3, i => fade(part(t, i * 0.25, i * 0.25 + 0.2), code(320 + i * 95, 130))) + words(415, 220, "files change at once", SOFT, 15) },
-  { say: "<strong>Plan mode</strong>: it reads, writes a plan, and edits only after you approve.", secs: 5,
+  { invented: true, say: "New job: retry a failed upload. Without a plan the agent starts editing at once, on its own assumptions.", secs: 4,
+    draw: t => agent(120, 130) + arrow(170, 130, 260, 130, SOFT, 4) + many(3, i => fade(part(t, i * 0.25, i * 0.25 + 0.2), code(320 + i * 95, 130))) + words(415, 220, "files change at once", SOFT, 15) },
+  { from: ["plan-mode"], say: "<strong>Plan mode</strong>: it reads, writes a plan, and edits only after you approve.", secs: 5,
     draw: t => ["read", "plan", "you approve", "edit"].map((step, i) => fade(part(t, i * 0.22, i * 0.22 + 0.2), note(95 + i * 150, 110, 125, step, i === 2 ? GOLD : INK) + (i < 3 ? arrow(158 + i * 150, 130, 182 + i * 150, 130, SOFT, 3) : ""))).join("") + fade(part(t, 0.5, 0.7), person(395, 230, GOLD, 0.8)) },
-  { say: "Guess: which line of this plan would you stop?", secs: 2,
-    draw: t => CASE() + planLines(false, 1).replaceAll(RED, INK) + fade(ease(t), words(560, 140, "？", INK, 50)) },
-  { say: "“Retry on every error” would resend a file the server says is <strong>too large</strong>. You fix one line. About a minute, and no code written yet.", secs: 6,
-    draw: t => CASE() + weakName("C7", 30, 24, "fills gaps") + planLines(t > 0.4, 1),
+  { invented: true, say: "Guess: which line of this plan would you stop?", secs: 2,
+    draw: t => planLines(false, 1).replaceAll(RED, INK) + fade(ease(t), words(560, 140, "？", INK, 50)) },
+  { invented: true, say: "“Retry on every error” would resend a file the server says is <strong>too large</strong>. You fix one line. About a minute, and no code written yet.", secs: 6,
+    draw: t => weakName("C7", 30, 24, "fills gaps") + planLines(t > 0.4, 1),
     whyPicture: { height: 230, secs: 9, draw: t => ladder(t, [
       ["built on a guess", (x, y, p) => many(5, i => fade(part(p, i * 0.15, i * 0.15 + 0.2), box(x - 30, y + 46 - i * 24, 60, 20, i === 0 ? RED : INK, i === 0 ? "var(--rose)" : "var(--sky)")))],
       ["one line to fix", (x, y, p) => doc(x, y, [SOFT, p < 0.5 ? RED : GREEN, SOFT, SOFT]) + fade(part(p, 0.6, 1), mark(x + 38, y - 44, true))],
       ["gaps get filled", (x, y, p) => agent(x - 30, y - 10, 0.6) + box(x + 14, y + 16, 40, 40, WEAK.C7, "var(--bg)") + fade(p, box(x + 18, y + 20, 32, 32, WEAK.C7, WEAK.C7)) + arrow(x - 8, y, x + 22, y + 24, WEAK.C7, 3)],
       ["so: read first", (x, y, p) => doc(x + 22, y, [SOFT, SOFT, SOFT]) + person(x - 34, y + 50, GOLD, 0.8) + glass(x + 20, y - 4)]], ["C7"]) },
-    why: [["Why fix it in the plan and not later?", "A wrong early turn stays in the window and later code builds on it."], ["Why is it there at all?", "You did not say, so the model filled the gap with a default."], ["So", "Make assumptions visible while they are still cheap to change."]] },
+    whyOrigin: { from: ["laban-turn"], own: true }, why: [["Why fix it in the plan and not later?", "A wrong early turn stays in the window and later code builds on it."], ["Why is it there at all?", "You did not say, so the model filled the gap with a default."], ["So", "Make assumptions visible while they are still cheap to change."]] },
 ] });
 K.story("#s3", { label: "The chain of this page", height: 220, steps: [
-  { say: "A plan lives in one session and is usually thrown away. What if the next person needs the intent?", secs: 5,
+  { from: ["plan-mode"], say: "A plan lives in one session and is usually thrown away. What if the next person needs the intent?", secs: 5,
     draw: t => chain([["looks right", "decide who pays", WEAK.C4], ["silent assumption", "read a plan first", WEAK.C7], ["plan is gone", "write a spec", WEAK.C2]], 3 * t) },
 ] });
 K.sources("#q1", ["karpathy-vibes"]);
 K.sources("#q2", ["laban-turn"]);
+K.origins();
 </script>

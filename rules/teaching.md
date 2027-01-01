@@ -43,3 +43,5 @@ Equations do not count as text. Show them, and tie each symbol to the thing in t
   camera that moves (`view`, `sixWays`, `spaceArrow` in `engine/visuals/space.js`).
 - **Motion is computed, not decorated.** Animate the real formula or the real process.
 - **Be honest.** Keep what the source says apart from what is added. Mark a guess as a guess, and an unchecked page as unchecked.
+- **Show where a claim comes from, beside it.** A claim about the world (a study result, a number, a quotation, a person's or company's
+  statement) shows its source right there, and an invented example says that it is invented. In a story, use `from`, `invented` or `own` on the step.

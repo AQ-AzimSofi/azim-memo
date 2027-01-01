@@ -146,7 +146,8 @@ rt{font-size:.52em;font-weight:400}
 .covered .cover{display:grid}
 .covered .cover>button{visibility:hidden}
 .covered.first .cover>button{visibility:visible}
-.covered :is(.picture-top,.caption,.ask){visibility:hidden}
+.covered :is(.picture-top,.caption,.origin,.ask){visibility:hidden}
+.origin{display:block;margin:4px 0 0;font-size:13px;font-weight:400;color:var(--soft)}.origin[data-mark=invented]{width:fit-content;padding:0 7px;border:1px dashed currentColor;border-radius:5px}
 .finding,.try{padding:12px 18px 16px;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px}
 .finding::before{display:block;margin-bottom:4px;color:var(--soft);font-size:15px;font-weight:600;content:"What we found"}
 [data-lang=ja] .finding::before{content:"わかったこと";font-family:"BIZ UDPGothic","Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif}

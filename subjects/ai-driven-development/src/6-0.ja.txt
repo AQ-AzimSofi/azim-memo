@@ -166,7 +166,7 @@ AIのあと、人がレビュー
 計画、人、戻す手段
 = One company, Ona, lets AI approve only changes under 1,000 lines that touch no database migration, infrastructure, login or audit code. A person always merges.
 Onaという会社は、1,000行未満で、DB移行、インフラ、ログイン、監査のコードに触れない変更だけをAIに承認させています。マージは必ず人がします。
-= < 1,000 lines
+= under 1,000 lines
 1,000行未満
 = migration
 DB移行
