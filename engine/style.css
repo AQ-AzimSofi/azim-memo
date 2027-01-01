@@ -118,7 +118,8 @@ rt{font-size:.52em;font-weight:400}
 .finding,.try{padding:12px 18px 16px;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px}
 .finding::before{display:block;margin-bottom:4px;color:var(--soft);font-size:15px;font-weight:600;content:"What we found"}
 [data-lang=ja] .finding::before{content:"わかったこと";font-family:"BIZ UDPGothic","Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif}
-.finding>.eq{margin:0 0 8px;padding:0;background:none}
+.finding>.eq{grid-template-columns:minmax(0,1fr);gap:0;margin:0 0 8px;padding:0;background:none}
+.scene>.finding:not(.try+*,:has(+.try)){grid-column:1/-1}
 .finding>:last-child{margin-bottom:0}
 .try{border-color:var(--line)}
 .try>h3{margin:0 0 8px}
