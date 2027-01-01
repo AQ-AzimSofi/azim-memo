@@ -4,7 +4,7 @@
 window.Narration = (() => {
   const SPEED = { min: 0.5, max: 2, step: 0.05, normal: 1 };
   const MODES = [["main", "本文"], ["all", "なぜ？も"]];
-  const BLOCKED = ".where,.controls,.reasons,.next,button,.readout:not(.captions)";
+  const BLOCKED = ".where,.controls,.reasons,.next,button,.readout";
   const HEADER_PX = 72;
   const KEY_HELP = "キーボードで操作（↑ 再生・一時停止　→ 次の文　← 前の文　↓ もう一度　Esc 終わり）";
   const recordings = {};
@@ -30,33 +30,32 @@ window.Narration = (() => {
   };
 
   // An entry is one block of text. panel names the hidden part it belongs to, if any.
-  const reasonEntries = (figure, step) => (figure.story.steps[step].why ?? []).flat().map((reason, row) => {
+  const reasonEntries = (figure, step) => { const panel = figure.story.panelOf(step); return (figure.story.steps[step].why ?? []).flat().map((reason, row) => {
     const holder = document.createElement("div");
     holder.innerHTML = Lang.both(reason);
-    const isShown = () => figure.story.step === step && figure.story.reasonsOpen && figure.querySelector(".reasons details")?.open !== false;
+    const isShown = () => figure.story.areReasonsOpen(step) && panel.querySelector(".reasons details")?.open !== false;
     return {
       figure, step, panel: `${figure.id} ${step}`, ...textsOf(holder.querySelector("[lang=ja]")), isShown,
-      find: () => isShown() ? figure.querySelectorAll(".reasons ol span[lang=ja]")[row] : undefined,
+      find: () => isShown() ? panel.querySelectorAll(".reasons ol span[lang=ja]")[row] : undefined,
       reveal: () => {
-        if (figure.story.step !== step) figure.story.show(step);
-        if (!figure.story.reasonsOpen) figure.story.showReasons(true);
-        const words = figure.querySelector(".reasons details");
+        if (!figure.story.isShown(step)) figure.story.show(step);
+        if (!figure.story.areReasonsOpen(step)) figure.story.showReasons(step, true);
+        const words = panel.querySelector(".reasons details");
         if (words) words.open = true;
       },
     };
-  });
+  }); };
   const captionEntry = (figure, element, step) => {
-    const isShown = () => figure.story.step === step;
-    return { figure, step, panel: null, ...textsOf(element), isShown, find: () => isShown() ? element : undefined, reveal: () => { if (!isShown() || !figure.story.reasonsOpen) figure.story.show(step); } };
+    const isShown = () => figure.story.isShown(step);
+    return { figure, step, panel: null, ...textsOf(element), isShown, find: () => isShown() ? element : undefined, reveal: () => figure.story.show(step) };
   };
   const blockEntry = element => {
     const panel = element.closest("details");
     return { panel, isHeading: Boolean(element.closest("h1,h2,h3")), ...textsOf(element), isShown: () => !panel || panel.open, find: () => element, reveal: () => { if (panel) panel.open = true; } };
   };
   const entriesOf = main => [...main.querySelectorAll("span[lang=ja]")].filter(element => !element.closest(BLOCKED)).flatMap(element => {
-    const captions = element.closest(".captions");
-    if (!captions) return [blockEntry(element)];
-    const figure = captions.parentElement, step = [...captions.children].indexOf(element.closest("p"));
+    if (!element.closest(".caption")) return [blockEntry(element)];
+    const figure = element.closest(".story"), step = +element.closest(".panel").dataset.step;
     return [captionEntry(figure, element, step), ...reasonEntries(figure, step)];
   }).filter(entry => entry.text);
 
@@ -153,7 +152,7 @@ window.Narration = (() => {
     const { entry } = current(), element = entry.find();
     if (!element) return;
     const isCaption = entry.figure && !entry.panel;
-    const target = isCaption ? entry.figure : element;
+    const target = isCaption ? entry.figure.story.panelOf(entry.step) : element;
     const { top, bottom, height } = target.getBoundingClientRect();
     const floor = innerHeight - bar.offsetHeight;
     if (top >= HEADER_PX && bottom <= floor) return;
