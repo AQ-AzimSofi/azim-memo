@@ -86,6 +86,8 @@ details.ex>:last-child{padding-bottom:12px}
 #title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tools{flex-shrink:0}
 @media(max-width:600px){header{gap:10px;padding-inline:12px}header button{padding-inline:8px;font-size:14px}#theme{padding-inline:12px}#title{flex:1;min-width:88px}.themes{display:none}.tools{gap:6px}}
+/* Too narrow for both names: the button shows the language it switches to, at a fixed width. */
+@media(max-width:420px){#title{min-width:72px}#lang{width:72px;font-size:0}#lang span{font-size:14px}[data-lang=ja] #lang span:first-of-type,[data-lang=en] #lang span:last-of-type{display:none}[data-lang] #lang span{opacity:1}}
 @media(max-width:520px){dl.read{grid-template-columns:1fr;gap:2px}dl.read dd{margin-bottom:10px}.eq{grid-template-columns:minmax(0,1fr)}}
 button:disabled{opacity:.35;cursor:default}
 .aloud{font-size:20px;font-style:italic}
