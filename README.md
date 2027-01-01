@@ -67,6 +67,22 @@ Usually nobody runs these by hand. `.github/workflows/site.yml` builds every pag
 `repo:<owner>@<owner number>/<repository>@<repository number>:ref:refs/heads/main`, and the role's address is the repository secret `AWS_PUBLISH_ROLE`.
 Changes in `infra/` are still deployed by hand.
 
+## Read a text aloud
+
+Turns a text or Markdown file into an mp3 in `audio/`, which git ignores.
+
+```
+cp .env.example .env
+node tools/speak.mjs notes.txt
+node tools/speak.mjs --text "愛は技術だろうか。" hello.mp3
+node tools/speak.mjs notes.txt --dry-run
+```
+
+Put a Gemini API key with billing on in `.env` first. `--dry-run` shows what would be read, without calling Gemini. The voice is Sulafat unless
+`--voice` names another Gemini voice. More than 8 clips of about 300 characters go through the Batch API, which costs half and takes a few minutes. Finished
+clips are kept, so running the same command again only makes the ones that changed or failed. If a name is misread, write it in hiragana.
+Equations are not read well. Needs ffmpeg.
+
 ## Add a picture
 
 Add a function to a pack in `engine/visuals/`, with a line in `show` so that it appears in the gallery. For a new pack, add its name to

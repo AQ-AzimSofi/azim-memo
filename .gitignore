@@ -16,3 +16,7 @@
 /subjects/*/_*.html
 .yomiyasu/
 __pycache__/
+
+# API keys, and recordings: they can hold the text of a book
+.env
+/audio/
