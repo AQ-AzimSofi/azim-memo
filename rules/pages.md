@@ -90,6 +90,8 @@ One per chapter: `src/<n>-0.html` and `<n>-0.ja.txt`. Read `teaching.md`, then `
 - `why` is a list of `[question, answer]` ending with `["So", conclusion]`. `whyPicture` is `{ height, secs, draw }`: the same reasoning as an
   animation. When it exists, it is what opens, and the written chain sits under "In words".
 - Order: opening scene with every object, then the scenes, then the chain of problems and repairs, then "explain it back".
+- A subject with `books` in `subject.js` names the page under each step: `from: ["K 42-43"]`, `invented: true`, `own: true`, or `plain: true` for a step that claims nothing.
+  Steps with `why` also need `whyOrigin`. The check fails without them.
 - List the page in `outline.js`. Quantum mechanics generates that file: add the digit to `STORY_CHAPTERS` in its `tools/make_outline.py`.
 - `K.draw` holds the shared look: colours, `part ease blend` for timing, `words dot stroke box fade many`, `pointer meter gauge ray sweep
   barMagnet`, and `cross` (an idea that fails) and `ring` (the conclusion). Destructure it at the top of the script. Open `engine/gallery.html` to see them all, or read `engine/visuals/`.

@@ -65,6 +65,12 @@ const movementTest = () => addEventListener("load", () => setTimeout(() => {
     input.dispatchEvent(new Event("input"));
     check(`slider ${input.parentElement.textContent.slice(0, 20)}`);
   }));
+  // Twice, so that a button is also pressed after the others have changed the picture.
+  const isPlayer = button => button.closest(".story,.cover,.choice") || /Play|Pause/.test(button.textContent);
+  [1, 2].forEach(() => [...main.querySelectorAll("figure button")].filter(button => !isPlayer(button) && !button.disabled).forEach(button => {
+    button.click();
+    check(`button ${button.textContent.slice(0, 20)}`);
+  }));
   found.sidewaysScroll = html.scrollWidth > innerWidth;
   found.error = html.dataset.error || "";
   html.dataset.result = encodeURIComponent(JSON.stringify(found));
