@@ -73,6 +73,16 @@ input[type=range]{display:block;width:100%;height:40px;accent-color:var(--red)}
 .out,.readout{font-size:19px;font-weight:600;margin:10px 0}
 pre{overflow-x:auto;padding:14px 0;border-block:1px solid var(--line);font:14.5px/1.55 ui-monospace,Consolas,monospace}
 pre.out{font-weight:400;border-top:0;margin-top:-14px;color:var(--soft)}
+/* Code in two programming languages: engine/code.js. */
+.code{margin:18px 0}
+.code .choice{display:inline-flex}
+.code .choice button{min-height:40px;padding:4px 14px;font-size:15px;border-radius:0}
+.code .choice button:first-child{border-radius:6px 0 0 6px;border-right:0}
+.code .choice button:last-child{border-radius:0 6px 6px 0}
+.code .programs{display:grid}
+.code .programs>pre{grid-area:1/1;margin:8px 0 0;white-space:pre-wrap}
+.code>pre.out{margin-top:0}
+[data-code=ts] .programs>.py,[data-code=py] .programs>.ts{visibility:hidden}
 code{font-size:.9em;overflow-wrap:anywhere}
 details.ex{border-bottom:1px solid var(--line)}
 details.ex summary{cursor:pointer;padding:13px 0}

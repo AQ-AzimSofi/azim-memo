@@ -35,12 +35,21 @@ const checkMath = html => [...html.matchAll(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\
   } catch (error) { return [`math: ${source.trim().slice(0, 90)} -> ${error.message}`]; }
 });
 
+const tidy = text => text.trim().split(/\r?\n/).map(line => line.trimEnd()).join("\n");
+
 const checkPython = html => [...html.matchAll(/<pre class="py">([\s\S]*?)<\/pre>(?:\s*<pre class="out">([\s\S]*?)<\/pre>)?/g)].flatMap(match => {
   const run = spawnSync("python", ["-"], { input: decode(match[1]), encoding: "utf-8", timeout: 60000, env: { ...process.env, PYTHONIOENCODING: "utf-8", MPLBACKEND: "Agg" } });
   if (run.status !== 0) return [`python failed: ${(run.stderr || "timeout").trim().split("\n").at(-1)}`];
-  const tidy = text => text.trim().split(/\r?\n/).map(line => line.trimEnd()).join("\n");
   const printed = tidy(run.stdout), claimed = tidy(decode(match[2] ?? ""));
   return printed === claimed ? [] : [`python output differs.\n--- printed\n${printed}\n--- lesson says\n${claimed}`];
+});
+
+// Node runs TypeScript by removing the types. A Python version may stand between the code and the output that both must print.
+const checkTypeScript = html => [...html.matchAll(/<pre class="ts">([\s\S]*?)<\/pre>(?:\s*<pre class="py">[\s\S]*?<\/pre>)?(?:\s*<pre class="out">([\s\S]*?)<\/pre>)?/g)].flatMap(match => {
+  const run = spawnSync(process.execPath, ["--input-type=module-typescript", "-"], { input: decode(match[1]), encoding: "utf-8", timeout: 60000 });
+  if (run.status !== 0) return [`typescript failed: ${(run.stderr || "timeout").trim().split("\n").find(line => /Error/.test(line)) ?? run.stderr}`];
+  const printed = tidy(run.stdout), claimed = tidy(decode(match[2] ?? ""));
+  return printed === claimed ? [] : [`typescript output differs.\n--- printed\n${printed}\n--- lesson says\n${claimed}`];
 });
 
 const checkBrowser = (id, shotFolder) => {
@@ -75,7 +84,7 @@ const build = (id, shotFolder) => {
   writeFileSync(path.join(home, `lessons/${id}.js`), `addLesson(${JSON.stringify(id)}, {\nhtml: ${JSON.stringify(html)},\n${japanese ? `ja: ${JSON.stringify(japanese)},\n` : ""}run(root, K) {\n${scripts.join("\n")}\n}});\n`);
   const isStory = /^[1-9]\d*-0$/.test(id);
   const required = isStory ? [] : LESSON_PARTS.filter(part => !html.includes(part)).map(part => `missing part: ${part}`);
-  return [...required, ...checkMath(html), ...checkMath(Object.values(japanese ?? {}).join("\n")), ...checkPython(html), ...checkBrowser(id, shotFolder)];
+  return [...required, ...checkMath(html), ...checkMath(Object.values(japanese ?? {}).join("\n")), ...checkPython(html), ...checkTypeScript(html), ...checkBrowser(id, shotFolder)];
 };
 
 // The headings of every page, so the contents list can link to them without loading the pages.

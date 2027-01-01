@@ -189,6 +189,7 @@ const show = async () => {
   paintDone();
   openMemo(id);
   arrange(document.getElementById("done").parentElement);
+  CodeBlocks.open(main);
   try { lessons[id].run(main, makeKit(main, task => leaveTasks.push(task))); } catch (error) { report(error.message); }
   document.documentElement.dataset.ready = id;
   drawMap(id);

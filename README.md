@@ -7,10 +7,11 @@ A template for learning hard material through animations, with as few words as p
 | `quantum-mechanics` | *Modern Quantum Mechanics*, Sakurai and Napolitano | Japanese and English |
 | `愛するということ` | *The Art of Loving* by Erich Fromm, in the Japanese translation by 鈴木晶 | Japanese |
 | `ai-driven-development` | Public articles and studies, not a book | Japanese and English |
+| `testing` | Four books: *Unit Testing* (Khorikov), *Working Effectively with Legacy Code* (Feathers), *Beyond Vibe Coding* (Osmani), *Agentic Engineering at Scale* (Ford, early release) | Japanese and English |
 
 ## Read
 
-Download the repository and open `index.html` in a browser, then choose a subject. It needs no server and no internet. Start with the story of chapter 1. In quantum mechanics and AI-driven development, the button at the top right switches the language.
+Download the repository and open `index.html` in a browser, then choose a subject. It needs no server and no internet. Start with the story of chapter 1. In every subject except 愛するということ, the button at the top right switches the language.
 
 The contents list shows the sections of the open page. Every page and section has its own address, such as `index.html#2-3` or
 `index.html#2-3/4` for its fourth section, so an ordinary browser bookmark brings you back to the same place.
@@ -35,6 +36,7 @@ Pages use a picture by its name. Improve it once in `engine/visuals/`, and every
 4. Build and check it, then open `index.html`.
 
 For a subject in Japanese only, set `language: "ja"` in `subject.js`. Write `src/1-0.html` in Japanese and leave out the `.ja.txt` file.
+On the home page (`index.html`), put the subject under the category it belongs to.
 `lessonParts` in `subject.js` replaces the list of parts the build demands from pages that are not stories.
 
 ```
@@ -43,7 +45,7 @@ node tools/check.mjs <name> 1-0 --shot shots
 ```
 
 The check presses every button, switches the language at three window widths, and reports anything that moved or has no Japanese.
-The tools need Node, Python and Chrome in its default Windows location.
+The tools need Node 24, Python and Chrome in its default Windows location.
 
 ## Publish
 
@@ -143,5 +145,10 @@ A personal study note about why the ways of developing with AI coding agents exi
 - The running examples, their numbers and the 95% per step in the error arithmetic are made up and labelled as examples.
 - The guide for choosing methods (chapter 7) is the researchers' own synthesis and has not been tested.
 - No native Japanese reader has checked the Japanese.
+
+## State of testing
+
+Chapter 1 of a planned 11 is written. The learner has not read it yet, and no native Japanese reader has checked it. The books are not here: the pages explain them in our own
+words and name the page. `subjects/testing/tools/convert_books.py` turns your own copies of the PDFs into Markdown and page images, which git ignores.
 
 KaTeX (MIT) and the Literata font (OFL) are included. Their licences are in `engine/vendor/`.
