@@ -114,7 +114,7 @@ K.story("#s3", { label: "The harness: everything around the model", height: 260,
     draw: t => words(255, 30, "before", BLUE, 17) + words(475, 30, "after", GOLD, 17) + words(140, 90, "program", INK, 15, "end") + words(140, 180, "model", INK, 15, "end") + fade(part(t, 0, 0.25), cell(150, 45, "types, generators", "same every time", BLUE)) + fade(part(t, 0.25, 0.5), cell(370, 45, "type check, tests, CI", "same every time", GOLD)) + fade(part(t, 0.5, 0.75), cell(150, 140, "files, skills, specs", "can be ignored", BLUE)) + fade(part(t, 0.75, 1), cell(370, 140, "AI review", "can be wrong", GOLD)) },
   { say: "The loop that builds it: see a failure, add the <strong>smallest</strong> thing that prevents it, repeat.", secs: 5,
     draw: t => ["see a failure", "add the smallest part", "watch again"].map((name, i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), note(120 + i * 200, 100, 170, name, i === 1 ? GREEN : INK, 14) + (i < 2 ? arrow(208 + i * 200, 120, 232 + i * 200, 120, SOFT, 4) : ""))).join("") + fade(part(t, 0.8, 1), stroke("M520 145C520 210 120 210 120 150", SOFT, 3, "6 6") + arrow(120, 165, 120, 145, SOFT, 3)),
-    why: [["Why wait for a failure?", "Parts built for imagined failures cost upkeep and may never fire."]] },
+    why: [["Why wait for a failure?", "Parts built for imagined failures cost upkeep and may never fire."], ["So", "Add a part for a failure you have seen."]] },
 ] });
 
 const turn = (x, y) => `<path d="M${x + 24} ${y}A24 24 0 1 1 ${x} ${y - 24}" fill="none" stroke="${SOFT}" stroke-width="6"/>` + arrow(x, y - 24, x + 22, y - 24, SOFT, 6);
