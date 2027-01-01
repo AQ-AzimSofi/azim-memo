@@ -76,6 +76,10 @@
 アンケートの相関
 = ⤓ Download CSV
 ⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
 = Weaknesses this method answers
 この方法が答える弱点
 = no memory
@@ -88,28 +92,52 @@
 仕様
 = next session
 次のセッション
-= Spec-driven development
-仕様駆動開発
-= A leave request form. The rule “the end date cannot be before the start date” was said once, in chat.
-休暇申請のフォームです。「終了日は開始日より前にできない」という決まりは、チャットで一度言っただけです。
-= “end ≥ start date”
-「終了日は開始日以降」
-= Next session, it is gone. A <strong>spec</strong> keeps it: intended behaviour in a file, written before the code.
-次のセッションでは、消えています。<strong>仕様（spec）</strong>なら残ります。ほしい動きを、コードより先にファイルに書きます。
-= Three depths. <strong>First</strong>: write, build, leave it. <strong>Anchored</strong>: keep updating it. <strong>As source</strong>: people edit only the spec.
-深さは3段階です。<strong>spec-first</strong>は書いて作って終わり、<strong>anchored</strong>は更新し続け、<strong>as-source</strong>は人が仕様だけを直します。
+= end date after start date
+終了日は開始日より後
 = spec-first
 spec-first
-= most real use
-実際はほぼこれ
-= spec-anchored
-spec-anchored
-= kept and updated
-残して更新
-= spec-as-source
-spec-as-source
-= least proven
-実績が最少
+= anchored
+anchored
+= as source
+as-source
+= Spec-driven development
+仕様駆動開発
+= A leave request form. In today's chat you say one rule: <strong>the end date must be after the start date</strong>.
+休暇申請のフォームです。今日のチャットで、決まりを1つ伝えます。<strong>終了日は開始日より後</strong>、です。
+= today
+今日
+= Tomorrow is a new session. <strong>The rule stayed behind.</strong> The agent's code accepts a leave that ends before it starts.
+明日は新しいセッションです。<strong>決まりは前に置き去り</strong>になります。エージェントのコードは、始まる前に終わる休暇も受け付けます。
+= tomorrow
+明日
+= from 5th to 3rd: OK
+5日から3日：OK
+= A <strong>spec</strong> is the intended behaviour written in a file before the code. The file stays, so tomorrow's agent reads it.
+<strong>仕様（spec）</strong>は、ほしい動きをコードより先にファイルに書いたものです。ファイルは残るので、明日のエージェントも読めます。
+= next one guesses
+次は当て推量
+= a file survives
+ファイルは残る
+= nothing is kept
+何も残らない
+= so: write it first
+だから先に書く
+= Why write it down?
+なぜ書き残す？
+= The next session cannot see what was said in the last one.
+次のセッションは、前の会話を見られません。
+= Why can it not?
+なぜ見られない？
+= The model keeps nothing between sessions.
+モデルはセッションをまたいで何も覚えません。
+= Put the intent where every session can read it.
+どのセッションでも読める場所に意図を置きます。
+= Three depths of spec. Watch <strong>what a person edits</strong>: in the first two, the code still gets hand edits. In the third, only the spec.
+仕様の深さは3段階です。<strong>人が何を直すか</strong>を見てください。前の2つはコードも人が直し、3つ目は仕様だけを直します。
+= code
+コード
+= Then the code changes. <strong>First</strong>: the spec is left behind. <strong>Anchored</strong>: it is updated too. <strong>As source</strong>: the spec changes, and code is rebuilt from it.
+変更が起きると、<strong>spec-first</strong>は仕様が置き去り、<strong>anchored</strong>は仕様も更新、<strong>as-source</strong>は仕様を直してコードを作り直します。
 = Four ways a spec goes wrong
 仕様がうまくいかない4つの形
 = <strong>Too much to read.</strong> One small date display became 8 files, about 1,300 lines of text.
@@ -118,24 +146,26 @@ spec-as-source
 日付の表示1つ
 = one author's experiment
 筆者1人の実験
-= <strong>One size for all.</strong> A one-line fix goes through the same heavy steps as a big feature.
-<strong>大きさを問わず同じ手順。</strong>1行の修正も、大きな機能と同じ重い手順を通ります。
+= <strong>One size for all.</strong> A one-line fix walks through the same five gates as a big feature, and waits just as often.
+<strong>大きさを問わず同じ手順。</strong>1行の修正も、大きな機能と同じ5つの関門を通り、同じだけ待ちます。
 = 1-line fix
 1行の修正
 = big feature
 大きな機能
-= same 5 steps
-同じ5手順
-= <strong>Ignored, or followed too literally.</strong> A written rule is still only a request.
-<strong>無視されるか、字面どおりすぎる。</strong>書いた決まりも、お願いにすぎません。
-= skips a rule
-決まりを飛ばす
-= obeys it blindly
-考えずに従う
+= same 5 gates
+同じ5つの関門
+= <strong>Ignored, or followed too literally.</strong> “End after start” may be skipped, or may also block a one-day leave from the 3rd to the 3rd.
+<strong>無視されるか、字面どおりすぎる。</strong>「終了は開始より後」は、飛ばされることも、3日から3日の1日休暇まで断ることもあります。
+= 5th to 3rd
+5日〜3日
+= accepted
+受付
+= 3rd to 3rd
+3日〜3日
+= rejected
+却下
 = <strong>It goes stale.</strong> Code moves on, the spec does not. A test shows they disagree, not which one is wrong.
 <strong>古くなる。</strong>コードは進み、仕様は止まります。テストは食い違いを示しますが、どちらが間違いかは分かりません。
-= code
-コード
 = which is wrong?
 どちらが間違い？
 = Is this just waterfall again?
@@ -148,6 +178,10 @@ spec-as-source
 仕様についての根拠は弱い
 = Guess: 88,052 pull requests were checked. Did those with a “spec” have fewer defects?
 ここでクイズです。88,052件のPRを調べました。「仕様」のあるPRは、不具合が少なかったでしょうか。
+= with a “spec”
+「仕様」あり
+= without
+「仕様」なし
 = No clear difference. But <strong>97.5%</strong> of those “specs” were only a link to a ticket, so this did not test spec tools.
 はっきりした差はありません。ただし「仕様」の<strong>97.5%</strong>はチケットへのリンクだけで、仕様ツールを試した結果ではありません。
 = 39 of every 40 were only a link
@@ -188,6 +222,14 @@ Construction
 Operations
 = approve
 承認
+= AI builds fast
+AIは速く作る
+= people decide later
+決定は後回し
+= unasked = guessed
+聞かなければ推測
+= so: decide together
+だから一緒に決定
 = Why questions first?
 なぜ最初に質問？
 = So assumptions are not filled in silently.

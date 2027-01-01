@@ -74,6 +74,10 @@
 アンケートの相関
 = ⤓ Download CSV
 ⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
 = Weaknesses this method answers
 この方法が答える弱点
 = lost in a long window
@@ -110,6 +114,14 @@
 サブエージェント
 = returns a summary
 要約を返す
+= a rule gets lost
+決まりが埋もれる
+= less to compete
+競う物を減らす
+= attention is limited
+注意には限り
+= so: choose
+だから選ぶ
 = Why not just a bigger window?
 ウィンドウを大きくすればよいのでは？
 = Room to hold is not attention to use.
@@ -122,10 +134,6 @@
 役に立つ最小限だけを入れます。
 = instruction file
 指示ファイル
-= ✓
-✓
-= ✗
-✗
 = An instruction file
 指示ファイル
 = An <strong>instruction file</strong> (CLAUDE.md, AGENTS.md) is read at the start of every session.
@@ -142,18 +150,40 @@ B：このファイルはTypeScript
 C：oldフォルダーは今も使う
 = <strong>B.</strong> The agent can see that by reading the code. Keep what it cannot find: the exact command, a misleading name.
 <strong>B</strong>です。コードを読めば分かります。残すのは、読んでも分からないこと。正確なコマンドや、まぎらわしい名前です。
-= Do they help? Studies measure different things: one saw about 20% higher cost and no significant gain; another saw 28.64% shorter runs.
-効果はあるのでしょうか。研究は別々のものを測っています。費用が約20%増で有意な改善なし、という結果と、実行時間が28.64%短縮、という結果があります。
-= cost: about +20%
-費用：約20%増
-= success: no clear gain
-成功率：はっきりしない
-= median run: −28.64%
-実行時間の中央値：28.64%減
-= correctness: not checked
-正しさ：未確認
-= not the same question
-測っているものがちがう
+= you repeat yourself
+何度も伝える
+= one file, read back
+1つを読み直す
+= starts empty
+毎回空っぽ
+= 0
+0
+= so: a short file
+だから短く書く
+= Why a file at all?
+そもそも、なぜファイル？
+= Without it you repeat the same facts in every session.
+ないと、毎回同じことを伝え直します。
+= Why repeat them?
+なぜ伝え直す？
+= A new session remembers nothing.
+新しいセッションは何も覚えていません。
+= Write the few facts the code does not show, and keep them true.
+コードから分からない少しの事実を書き、正しく保ちます。
+= Do they help? One study: success about the same, cost about <strong>20% higher</strong>. Another: runs <strong>28.64% shorter</strong>, correctness not checked.
+効果はあるのでしょうか。ある研究では成功率はほぼ同じで費用が<strong>約20%増</strong>。別の研究では実行時間が<strong>28.64%短縮</strong>で、正しさは未確認です。
+= study 1
+研究1
+= no file
+なし
+= file
+あり
+= success
+成功率
+= study 2
+研究2
+= correct?  ？
+正しい？
 = Stale and long files
 古いファイルと長いファイル
 = The file says one thing, the code now does another. Guess: which does the agent follow?
@@ -172,8 +202,8 @@ C：oldフォルダーは今も使う
 今のコードに従った割合
 = one preprint, small Python projects
 査読前の研究1件、小さなPython
-= How long? Advice differs: under 200 lines, about 100, under 300. All from vendors. Shorter and current beats complete.
-長さの目安は、200行未満、約100行、300行未満とばらばらで、どれもベンダーの意見です。網羅より、短くて新しいことが大事です。
+= How long? Advice differs: under 200 lines, about 100, under 300. All from vendors.
+長さの目安は、200行未満、約100行、300行未満とばらばらで、どれもベンダーの意見です。
 = lines
 行数
 = Why does a stale file hurt more than none?
@@ -182,6 +212,12 @@ C：oldフォルダーは今も使う
 エージェントは従ってしまい、古いことに気づきません。
 = Every line needs an owner who deletes it when it stops being true.
 どの行にも、正しくなくなったら消す担当が必要です。
+= What the notes conclude from this: a <strong>short, current</strong> file beats a complete one that has gone stale.
+調査した人の結論はこうです。網羅していて古いファイルより、<strong>短くて新しい</strong>ファイルがよい、です。
+= complete, stale
+網羅、古い
+= short, current
+短い、新しい
 = The chain of this page
 このページの流れ
 = Everything here is still only text the model may ignore. Next: things it cannot ignore.

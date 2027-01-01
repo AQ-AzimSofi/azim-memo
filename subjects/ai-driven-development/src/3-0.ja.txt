@@ -72,6 +72,10 @@
 アンケートの相関
 = ⤓ Download CSV
 ⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
 = Weaknesses this method answers
 この方法が答える弱点
 = guesses
@@ -118,6 +122,14 @@ vibe？
 vibeでよい
 = people depend on it
 人が頼る
+= one tool, two uses
+同じ道具で2用途
+= wrong: who pays?
+間違えたら誰が損
+= looks the same
+見た目は同じ
+= so: check it
+だから確かめる
 = Why does the same tool need two ways?
 同じ道具なのに、なぜ使い方が2つ？
 = A demo and a product cost different amounts when wrong.
@@ -162,6 +174,14 @@ vibeでよい
 ここでクイズです。この計画のどの行で止めますか。
 = “Retry on every error” would resend a file the server says is <strong>too large</strong>. You fix one line. About a minute, and no code written yet.
 「どのエラーでも再試行」だと、サーバーが<strong>「大きすぎる」</strong>と返したファイルも送り直します。1行直すだけです。約1分で、コードはまだありません。
+= built on a guess
+思い込みの上に
+= one line to fix
+直すのは1行
+= gaps get filled
+すき間が埋まる
+= so: read first
+だから先に読む
 = Why fix it in the plan and not later?
 なぜ後ではなく、計画で直す？
 = A wrong early turn stays in the window and later code builds on it.

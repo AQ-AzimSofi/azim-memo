@@ -34,6 +34,10 @@
 アンケートの相関
 = ⤓ Download CSV
 ⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
 = The model, its window and four icons
 モデル、ウィンドウ、4つのマーク
 = Inside the agent is an <strong>LLM</strong> (large language model). It guesses the next piece of text, a <strong>token</strong>, again and again.

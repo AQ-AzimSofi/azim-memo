@@ -19,10 +19,18 @@ addVisuals("agents", draw => {
   const weak = (id, x, y, size = 1) => `<g transform="translate(${x} ${y}) scale(${size})">${ICONS[id](WEAK[id])}</g>`;
   // icon on the left, name beside it
   const weakName = (id, x, y, name, size = 17) => weak(id, x, y) + words(x + 30, y + 6, name, WEAK[id], size, "start");
-  return { agent, doc, WEAK, weak, weakName };
+  // A why-chain drawn in four rungs: the third rung carries the weakness the chain goes down to.
+  const ladder = (t, rungs, ids) => rungs.map(([label, scene], rung_i) => {
+    const x = 80 + rung_i * 160, root = rung_i === 2, colour = root ? WEAK[ids[0]] : INK;
+    const picture = box(x - 72, 20, 144, 170, root ? colour : draw.LINE, "var(--bg)") + scene(x, 112, draw.ease(draw.part(t, rung_i * 0.22, rung_i * 0.22 + 0.3)))
+      + (root ? ids.map((id, id_i) => weak(id, x - 50 + id_i * 36, 44, 0.8)).join("") : "") + words(x, 214, label, colour, 14) + (rung_i < 3 ? draw.arrow(x + 73, 112, x + 87, 112, SOFT, 3) : "");
+    return draw.fade(draw.part(t, rung_i * 0.22, rung_i * 0.22 + 0.06), picture);
+  }).join("");
+  return { agent, doc, WEAK, weak, weakName, ladder };
 }, {
   agent: ["An AI coding agent", d => d.agent(100, 66, 1.3)],
   doc: ["A page of text or code", d => d.doc(100, 60, [d.SOFT, d.SOFT, d.SOFT, d.SOFT])],
   weak: ["The fixed icon of each weakness", d => ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"].map((id, id_i) => d.weak(id, 30 + (id_i % 4) * 47, 35 + Math.floor(id_i / 4) * 55)).join("")],
   weakName: ["A weakness with its name", d => d.weakName("C4", 50, 60, "guesses")],
+  ladder: ["A drawn why-chain down to one weakness", (d, t) => `<g transform="scale(.31)">${d.ladder(t, [0, 1, 2, 3].map(() => ["", (x, y) => d.agent(x, y)]), ["C2"])}</g>`],
 });

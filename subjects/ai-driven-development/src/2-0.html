@@ -28,7 +28,7 @@
 
 <script>
 
-const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK } = K.draw;
+const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK, ladder } = K.draw;
 const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
 const EXAMPLE = () => tag("example numbers", SOFT);
 const MEASURED = () => tag("measured", GREEN);
@@ -40,6 +40,9 @@ const SURVEY = () => tag("survey link", SOFT);
 const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
 const glass = (x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="${GOLD}" stroke-width="6"/>` + stroke(`M${x + 17} ${y + 17}L${x + 36} ${y + 36}`, GOLD, 9);
 const button = (x, y) => box(x - 80, y - 22, 160, 44, INK, "var(--sky)") + words(x, y + 6, "⤓ Download CSV", INK, 16);
+const pane = (x, y, w, h, colour = INK) => box(x, y, w, h, colour, "var(--bg)");
+const strip = (x, y, rows) => rows.map(([width, colour], row_i) => stroke(`M${x} ${y + row_i * 12}h${width}`, colour, 5)).join("");
+const mark = (x, y, good) => dot(x, y, good ? GREEN : RED, 13) + words(x, y + 6, good ? "✓" : "✗", "var(--bg)", 16);
 const note = (x, y, w, text, colour = INK, size = 16) => box(x - w / 2, y, w, 40, colour, "var(--bg)") + words(x, y + 26, text, colour === SOFT ? SOFT : INK, size);
 const frame = (x, y, w, h, colour = INK) => box(x, y, w, h, colour, "var(--bg)");
 const line = (x, y, w, colour = SOFT) => stroke(`M${x} ${y}h${w}`, colour, 7);
@@ -56,7 +59,7 @@ K.story("#s0", { label: "The model, its window and four icons", height: 250, ste
 
 // C1
 const rule = y => note(320, y, 300, "rule: dates as 2026-01-31", GOLD, 15);
-const pile = (count, faded = 1) => many(count, i => fade(faded, line(190, 95 + i * 18, 120 + 140 * noise(i + 3), i === 5 ? RED : SOFT)));
+const pile = (count, faded = 1) => many(count, i => fade(faded, line(190, 112 + i * 17, 120 + 140 * noise(i + 3), i === 5 ? RED : SOFT)));
 K.story("#s1", { label: "A rule buried in a full window", height: 280, steps: [
   { say: "At the start you write one rule for the CSV file: how dates must look.", secs: 3,
     draw: t => heading("C1", "lost in a long window") + frame(150, 45, 340, 225, BLUE) + fade(ease(t), rule(55)) },

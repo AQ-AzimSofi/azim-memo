@@ -76,6 +76,10 @@
 アンケートの相関
 = ⤓ Download CSV
 ⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
 = Weaknesses this method answers
 この方法が答える弱点
 = answers vary
@@ -112,12 +116,20 @@
 ここでクイズです。もっと強い言い方に変えれば直るでしょうか。
 = NEVER!!
 絶対にダメ！
-= No guarantee. A <strong>lint rule</strong> (a program that reads code) or a <strong>hook</strong> (runs at a fixed moment) blocks it every time, and its message says what to use.
-保証はありません。<strong>lintルール</strong>（コードを調べるプログラム）や<strong>フック</strong>（決まった時点で動く仕組み）なら毎回止め、何を使うかも伝えられます。
+= No guarantee. A <strong>lint rule</strong> (a program that reads code) or a <strong>hook</strong> (runs at a fixed moment) blocks it whenever it runs, and its message says what to use.
+保証はありません。<strong>lintルール</strong>（コードを調べるプログラム）や<strong>フック</strong>（決まった時点で動く仕組み）は、動いたときには必ず止め、何を使うかも伝えられます。
 = lint
 lint
 = “use the API client”
 「APIクライアントを使う」
+= the rule is passed
+決まりを素通り
+= a program runs
+プログラムは必ず
+= it wants green
+緑を目指す
+= so: block in code
+だから仕組みで
 = Why is text not enough?
 なぜ文章では足りない？
 = It is one more request competing for attention, and output varies.
@@ -138,17 +150,17 @@ hook
 サーバー（CI）
 = The harness: everything around the model
 ハーネス：モデルのまわりの全部
-= All of this is the <strong>harness</strong>: everything around the model. Careful, the word has several meanings.
-こうした仕組み全体を<strong>ハーネス</strong>と呼びます。モデルのまわりの全部です。意味がいくつかある言葉なので注意します。
+= All of this is the <strong>harness</strong>: everything around the model. A <strong>guide</strong> steers, a <strong>check</strong> catches and sends back, a <strong>limit</strong> stops.
+こうした仕組み全体が<strong>ハーネス</strong>、モデルのまわりの全部です。<strong>ガイド</strong>は導き、<strong>確認</strong>は捕まえて戻し、<strong>制限</strong>は止めます。
 = harness
 ハーネス
-= guides
+= guide
 ガイド
-= tools
-道具
-= checks
+= check
 確認
-= limits
+= “delete the database”
+「DBを削除」
+= limit
 制限
 = Two questions sort the parts: before or after? A program (<strong>computational</strong>) or a model's judgment (<strong>inferential</strong>)?
 部品は2つの質問で分けられます。前か後か。プログラム（<strong>計算型</strong>）か、モデルの判断（<strong>推論型</strong>）か。
@@ -160,28 +172,30 @@ hook
 プログラム
 = model
 モデル
-= types, generators
-型、生成ツール
-= same every time
-毎回同じ
-= type check, tests, CI
-型検査、テスト、CI
-= files, skills, specs
-ファイル、スキル、仕様
-= can be ignored
-無視されうる
-= AI review
-AIレビュー
-= can be wrong
-間違いうる
-= The loop that builds it: see a failure, add the <strong>smallest</strong> thing that prevents it, repeat.
-作り方のくり返しはこうです。失敗を見る、防ぐための<strong>最小の</strong>部品を足す、またくり返す。
-= see a failure
-失敗を見る
-= add the smallest part
-最小の部品を足す
-= watch again
-もう一度見る
+= types reject it
+型が合わない
+= tests run: one fails
+テストで1件失敗
+= a file can be ignored
+ファイルは無視されうる
+= AI review can be wrong
+AIレビューは間違いうる
+= The loop that builds it: see a failure, add the <strong>smallest</strong> thing that prevents it, and the same failure bounces off.
+作り方のくり返しはこうです。失敗を見る、防ぐための<strong>最小の</strong>部品を足す、同じ失敗がはね返る。
+= 1. see a failure
+1. 失敗を見る
+= 2. add a small part
+2. 小さな部品を足す
+= 3. it bounces
+3. はね返る
+= same mistake twice
+同じ間違いが2回
+= a part stops it
+部品が止める
+= output varies
+出力はぶれる
+= so: add one part
+だから部品を足す
 = Why wait for a failure?
 なぜ失敗を待つ？
 = Parts built for imagined failures cost upkeep and may never fire.
@@ -192,8 +206,6 @@ AIレビュー
 手入れ
 = false alarm
 誤った警告
-= ✓
-✓
 = old errors
 前からのエラー
 = throwaway
