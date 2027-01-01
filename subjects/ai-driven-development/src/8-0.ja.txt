@@ -1,0 +1,56 @@
+= Every saved quotation, grouped by idea. Each card opens the original page in a new tab. A quotation stays in its own language.
+保存した引用を、考えごとに並べました。カードのリンクは、元のページを新しいタブで開きます。引用は原文の言語のままです。
+= Felt speed and measured speed
+感じる速さと測った速さ
+= Explained in: <a href="#1-0/3">a clock and a feeling</a>
+説明のページ：<a href="#1-0/3">時計と感覚</a>
+= Why the studies disagree
+研究が食い違う理由
+= Explained in: <a href="#1-0/5">other studies</a>, <a href="#1-0/6">one question</a>
+説明のページ：<a href="#1-0/5">ほかの研究</a>、<a href="#1-0/6">1つの質問</a>
+= More code, not more delivery
+コードは増えても、届く量は別
+= Explained in: <a href="#1-0/7">the whole team</a>
+説明のページ：<a href="#1-0/7">チーム全体</a>
+= Code quality
+コードの質
+= Explained in: <a href="#1-0/8">does the code stay good</a>
+説明のページ：<a href="#1-0/8">コードの質</a>
+= Learning and understanding
+学びと理解
+= Explained in: <a href="#1-0/9">what happens to you</a>
+説明のページ：<a href="#1-0/9">自分の力</a>
+= Measuring your own result
+自分の結果を測る
+= Explained in: <a href="#1-0/10">how do you know</a>
+説明のページ：<a href="#1-0/10">本当に速いか</a>
+= Vibe coding and agentic engineering
+vibe codingとエージェント型の開発
+= Explanation not written yet.
+説明のページは、まだ書いていません。
+= Plan first
+先に計画する
+= Spec-driven development
+仕様駆動開発
+= AI-DLC
+AI-DLC
+= Context: what the model reads
+コンテキスト：モデルに何を読ませるか
+= Harness: the surroundings
+ハーネス：モデルのまわりの仕組み
+= Tests as the control
+テストで確かめる
+= Recording what the system does now
+今の動きを記録する
+= Testing the tests
+テストを試す
+= Stand-ins and traceability
+代役と追跡のしくみ
+= AI code review
+AIのコードレビュー
+= Fresh eyes and many agents
+別の目と複数のエージェント
+= Limits on what an agent can do
+エージェントにできることを制限する
+= Accountability and law in Japan
+日本の責任と法律
