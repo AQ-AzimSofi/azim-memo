@@ -150,6 +150,7 @@ window.makeKit = (root, onLeave) => {
         if (t < 1) scene.frame = requestAnimationFrame(tick);
       };
       tick(start);
+      host.dispatchEvent(new CustomEvent("story-step", { bubbles: true, detail: step }));
     };
     const back = button(host, "Back", () => play(scene.step - 1));
     const next = button(host, "Next", () => play(scene.step + 1));
@@ -173,6 +174,7 @@ window.makeKit = (root, onLeave) => {
       };
       tick(start);
     };
+    host.story = { steps, show: play, showReasons, get step() { return scene.step; }, get reasonsOpen() { return !reasons.hidden; } };
     play(0);
     const seen = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;

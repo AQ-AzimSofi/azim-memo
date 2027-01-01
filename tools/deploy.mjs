@@ -14,7 +14,7 @@ const PROFILE_ARGS = process.env.GITHUB_ACTIONS ? [] : ["--profile", process.env
 const PUBLIC_FILES = [
   /^(index|404)\.html$/,
   /^engine\//,
-  /^subjects\/(?!_)[^/]+\/(index\.html|(subject|macros|outline|sections)\.js|lessons\/[^/]+\.js|extra\/[^/]+\.html)$/,
+  /^subjects\/(?!_)[^/]+\/(index\.html|(subject|macros|outline|sections)\.js|lessons\/[^/]+\.js|narration\/[^/]+\.(js|mp3)|extra\/[^/]+\.html)$/,
 ];
 // Browsers ask again on every visit. CloudFront keeps its copy until the invalidation below.
 const CACHE_CONTROL = "public, max-age=0, s-maxage=31536000";
