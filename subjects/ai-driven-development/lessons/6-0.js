@@ -79,7 +79,7 @@ K.story("#s3", { label: "Sort changes by risk", height: 270, steps: [
   { say: "Anthropic reports a shadow mode first: the AI only comments and decides nothing, and people audit a sample of automatic approvals.", secs: 5,
     draw: t => VENDOR() + agent(110, 120, 0.9) + fade(part(t, 0, 0.5), arrow(160, 120, 230, 120, SOFT, 3, "6 6") + words(330, 100, "shadow: comments only", SOFT, 16)) + fade(part(t, 0.5, 1), many(10, i => box(230 + i * 34, 150, 24, 30, i === 2 || i === 7 ? BLUE : SOFT, "var(--bg)")) + person(330, 250, BLUE, 0.7) + words(470, 235, "audit a sample", BLUE, 15)) },
   { say: "What the human review is for: is this the right change, is the damage acceptable, does someone understand it enough to run it, and who answers for it?", secs: 7,
-    draw: t => SYNTHESIS() + person(90, 160, BLUE, 1.2) + ["right change?", "damage OK?", "someone understands?", "who answers?"].map((name, i) => fade(part(t, i * 0.2, i * 0.2 + 0.25), note(390, 25 + i * 60, 260, name, BLUE, 16))).join("") },
+    draw: t => SYNTHESIS() + person(90, 160, BLUE, 1.2) + ["right change?", "damage OK?", "someone understands?", "who answers?"].map((name, i) => fade(part(t, i * 0.2, i * 0.2 + 0.25), note(390, 50 + i * 54, 260, name, BLUE, 16))).join("") },
   { say: "Review also spreads knowledge. If only the AI reads the code, nobody on the team learns it.", secs: 5,
     draw: t => REASONING() + person(150, 160, INK, 1) + doc(320, 120, [SOFT, SOFT, SOFT]) + person(490, 160, SOFT, 1) + arrow(185, 120, 270, 120, BLUE, 4) + fade(ease(t), arrow(370, 120, 455, 120, BLUE, 4)) + words(150, 215, "writes", INK, 15) + words(490, 215, "learns by reading", BLUE, 15) },
 ] });
