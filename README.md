@@ -148,7 +148,8 @@ A personal study note about why the ways of developing with AI coding agents exi
 
 ## State of testing
 
-Chapter 1 of a planned 11 is written. The learner has not read it yet, and no native Japanese reader has checked it. The books are not here: the pages explain them in our own
+Chapters 1 to 11 are written. The cited pages were compared with the text of the books, but not with most of their figures. The learner has not read the course yet, and
+no native Japanese reader has checked it. The books are not here: the pages explain them in our own
 words and name the page. `subjects/testing/tools/convert_books.py` turns your own copies of the PDFs into Markdown and page images, which git ignores.
 
 KaTeX (MIT) and the Literata font (OFL) are included. Their licences are in `engine/vendor/`.

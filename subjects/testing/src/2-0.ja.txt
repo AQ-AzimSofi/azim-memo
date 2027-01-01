@@ -1,0 +1,274 @@
+= The agent offered to write the tests too, and you said yes. Every lamp is green. Can you merge now?
+「テストも書きましょうか」と言うエージェントに、お願いしました。ランプは全部緑です。もうマージしてもいいでしょうか。
+= 0. The agent writes the tests
+0. エージェントがテストを書く
+= 1. Five tests from the agent
+1. エージェントの書いた5つのテスト
+= 2. A test as a scale
+2. テストを天びんにしてみる
+= 3. Where the number comes from
+3. その数字はどこから来た？
+= The same five stays as code. The program is the same in both lines. Only the place the answers came from is different.
+同じ5つの泊数をコードで書きました。プログラムはどちらの行も同じで、違うのは答えを持ってきた場所だけです。
+= 4. A new rule for members
+4. 会員の決まりが増えた
+= The program with your decision in it. It prints the fee of a member for one night and for seven nights.
+決めたことを入れたプログラムです。会員の1泊と7泊の料金を表示します。
+= 5. Three gates
+5. 3つの門
+= 6. Who reads the sheet
+6. 決まりを読むのはだれ？
+= 7. Two books, two pieces of advice
+7. 2冊の本の、2つのすすめ
+= Your turn: choose where each answer comes from
+試してみよう：答えをどこから持ってくる？
+= Choose a program with a bug. Then press a test to take its answer from the sheet, and press it again to take the answer from the program.
+バグのあるプログラムを選びます。テストを押すと答えが決まりから、もう一度押すとプログラムから来るようになります。
+= The chapter in one picture
+この章の流れを1枚で
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Osmani, Beyond Vibe Coding:</strong> generated tests can be trivial, or can follow the code instead of the requirement (p. 136, 206). You decide what to test (p. 92). Correcting an expected value makes you say clearly what you want (p. 154). One misreading can spread into the code and its tests (p. 199). Perhaps people should write more of the tests when agents write the code (p. 216; he says “maybe”).
+<strong>Osmani『Beyond Vibe Coding』：</strong>AIの書いたテストは、あまり意味がないことや、頼んだことよりコードのほうに合わせてあることがあります（136、206ページ）。何をテストするかは自分で決めます（92ページ）。テストのほしい答えを直すときには、どう動いてほしいのかをはっきり決めることになります（154ページ）。1つの読みちがいが、コードにもテストにも広がることがあります（199ページ）。エージェントがコードを書くなら、テストは人が多めに書くといいかもしれません（216ページ。本でも「maybe」と書いてあります）。
+= <strong>Khorikov, Unit Testing:</strong> do not repeat the program's calculation in the test. Write the result down, worked out by something other than the program (p. 265 to 266). A test should check for itself, like an auditor (p. 224).
+<strong>Khorikov『Unit Testing』：</strong>プログラムと同じ計算を、テストの中でくり返してはいけません。プログラム以外の方法で出した結果を、そのまま数字で書きます（265〜266ページ）。テストは監査する人のように、自分で確かめます（224ページ）。
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> for old code without tests, record what the code does now, and use that to notice change (p. 186 to 188).
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>テストのない古いコードでは、今の動きを記録しておいて、変化に気づくために使います（186〜188ページ）。
+= <strong>Ford, Agentic Engineering at Scale, early release:</strong> keep the evidence beside each rule (PDF p. 54). Ask what a specification rules out (PDF p. 61). Use several imperfect checks (PDF p. 64). Settle the open choices before the code is generated (PDF p. 84 to 86).
+<strong>Ford『Agentic Engineering at Scale』（完成前の先行版）：</strong>決まりのそばに、その証拠を残します（PDFの54ページ）。仕様を見たら、何を通さないのかを考えます（PDFの61ページ）。完全でない確かめ方を、いくつか重ねて使います（PDFの64ページ）。決まっていないことは、コードを作らせる前に決めておきます（PDFの84〜86ページ）。
+= <strong>Added here:</strong> the shop, all the code and numbers, the scale, the tags on the answers, the gates, and the reason “a copy cannot show a mistake in the original”. Khorikov's own reason against the copied calculation is that the test becomes tied to the inside of the program. Khorikov and Feathers do not write about AI agents.
+<strong>このページで足したこと：</strong>かさ屋さん、コードと数字のすべて、天びん、答えに付けた札、門、そして「写した答えでは、元のまちがいに気づけない」という理由です。計算を写してはいけない理由として、Khorikovが書いているのは、テストがプログラムの中のやり方に縛られてしまうことです。KhorikovとFeathersの本に、AIのエージェントの話は出てきません。
+= Explain it back
+自分のことばで説明してみる
+= A friend says: “The agent wrote 40 tests and all of them pass, so the code is right.” Explain which question you would ask about those 40 tests, and why.
+友だちが「エージェントが書いた40個のテストに全部合格したから、このコードは正しいよ」と言いました。その40個のテストについて何を聞きますか。理由もいっしょに説明してください。
+= <strong>Try it today:</strong> open one test that an agent wrote. Choose one expected value and work it out yourself from the requirement, without looking at the code.
+<strong>今日やってみること：</strong>エージェントが書いたテストを1つ開きます。ほしい答えを1つ選び、コードを見ないで、仕様から自分で計算してみてください。
+= One question is left. The answers in our tests are correct at last. But does a test with the right answer really notice when the program breaks?
+問題が1つ残りました。テストに書いた答えは、これで正しくなりました。でも、答えの正しいテストなら、プログラムが壊れたときに本当に気づいてくれるのでしょうか。
+= The shapes from chapter 1. The blue block is the program, and a crack in it is a bug. A test touches the program with a rod, and its lamp is green when the answers agree.
+1章で使った形です。青い箱がプログラムで、ひびがバグです。テストは棒でプログラムに触れ、答えが合えばランプが緑になります。
+= We are back at the agent's <strong>first version</strong>. The sheet wants 110 yen for a return on the same day, and the program gives 0.
+エージェントの<strong>はじめのコード</strong>に戻ります。その日のうちに返すと、決まりでは110円なのに、プログラムは0を出します。
+= A test needs two things: an input, and the answer you want. The answer you want is called the <strong>expected value</strong>.
+テストには、入れるものと<strong>ほしい答え</strong>の2つが必要です。ほしい答えは、英語でexpected valueといいます。
+= You let the agent write the tests. It chooses five stays: 0, 1, 2, 5 and 7 nights. They have not run yet.
+テストはエージェントに書いてもらいました。選んだのは0、1、2、5、7泊の5つで、まだ動かしていません。
+= Quiz: the same-day bug is still there. When the five tests run, how many lamps turn red?
+クイズです。その日のうちに返すときのバグは、まだ残っています。5つのテストを動かすと、赤くなるランプはいくつでしょうか。
+= <strong>None.</strong> All five are green, and the crack is still in the program.
+<strong>1つもありません。</strong>5つとも緑になりましたが、プログラムにはひびが入ったままです。
+= To find the expected value, the agent <strong>looked at the program</strong>. The program gives 0, so the test says that 0 is wanted.
+ほしい答えを書くとき、エージェントは<strong>プログラムのほうを見ました</strong>。プログラムが0を出すので、テストにも「ほしい答えは0」と書いたのです。
+= What is on the two sides of the lamp?
+ランプは何と何を比べている？
+= On one side is the number the program gives now. On the other is a number that was taken from the same program.
+片方は、プログラムが今出した数字です。もう片方も、同じプログラムから持ってきた数字です。
+= What if the number had come from the sheet?
+決まりを見て書いていたら？
+= The test would want 110 and get 0, and the lamp would be red.
+ほしい答えは110、出た答えは0なので、ランプは赤くなります。
+= A test whose answer is copied from the program shows that the program does what it does. It does not show that this is right.
+答えをプログラムから写したテストで分かるのは、プログラムが今の動きをしていることだけです。それが正しいかどうかは分かりません。
+= A test compares two numbers, so we draw it as a <strong>scale</strong>. The answer you want hangs on the left, and the answer that came out hangs on the right. Level means green.
+テストは2つの数字を比べるものなので、<strong>天びん</strong>の絵にしてみます。左にほしい答え、右に出た答えをつるします。水平なら緑です。
+= The agent can also write <strong>the same calculation again</strong> instead of a number. “min” takes the smaller of the two numbers. For 0 nights both sides are 0, so the scale is level.
+エージェントは、数字を書く代わりに<strong>プログラムと同じ計算をもう一度書く</strong>こともあります。minは、2つのうち小さいほうを選ぶという意味です。0泊ならどちらも0なので、天びんは水平です。
+= One day somebody types 111 instead of 110 in the program. For 2 nights the two sides now differ, and the lamp is red.
+ある日、だれかがプログラムの110を、まちがえて111と打ってしまいました。2泊で比べると左右の数字が違うので、ランプは赤になります。
+= Quiz: to “repair” the test, somebody copies the new calculation from the program into it. What does the lamp show now?
+クイズです。テストを「直す」ために、プログラムの新しい計算をテストに写しました。ランプは何色になるでしょうか。
+= Green. Both sides hold the same mistake, and a customer with two nights pays 2 yen too much.
+緑です。左右に同じまちがいが入ったので、つり合ってしまいました。2泊したお客さんは、2円多く払うことになります。
+= Write <strong>a plain number</strong> instead, and work it out without the program. For a return on the same day the sheet says 110, and now the scale tips.
+そこで、プログラムを使わずに計算した<strong>ただの数字</strong>を書いておきます。その日のうちに返す場合、決まりでは110です。今度は天びんが傾きました。
+= What happens to a copied answer when the program changes?
+プログラムが変わると、写した答えはどうなる？
+= It is copied again, so both sides move together and the scale stays level.
+また写されるので、左右がいっしょに動き、天びんは水平のままです。
+= What happens to a plain number?
+ただの数字はどうなる？
+= It stays where it is. When the program moves, the two come apart.
+数字は変わらないので、プログラムが変わると左右がずれます。
+= Is the plain number always right?
+ただの数字なら、いつも正しい？
+= No. You can work it out wrongly too. But then the two disagree, and somebody looks.
+いいえ、計算をまちがえることもあります。それでも左右が合わなくなるので、だれかが調べてくれます。
+= To show a mistake in the program, the answer has to come from somewhere else.
+プログラムのまちがいに気づくには、答えをプログラムの外から持ってくる必要があります。
+= The expected value can come from three places: the program, the rule sheet, or a person who works it out.
+ほしい答えの出どころは3つあります。プログラム、お店の決まり、そして自分で計算する人です。
+= A number on paper does not show where it came from. So we tie a tag to it: <strong>promise</strong> if it follows from the sheet, <strong>today</strong> if it was copied from the program.
+数字だけを見ても、どこから来たのかは分かりません。そこで札を付けます。決まりから出した数字は<strong>約束</strong>、プログラムから写した数字は<strong>今の姿</strong>です。
+= Ford tells of a team that rebuilt an old system. They kept the evidence beside every rule they found, so anyone could check it later.
+Fordの本に、古いシステムを作り直したチームの話があります。見つけた決まりの1つひとつに証拠を付けておき、あとから確かめられるようにしていました。
+= Now take the five answers <strong>from the sheet</strong>. The program is the same as before, and the lamp for the same day turns red.
+今度は、5つの答えを<strong>お店の決まりから</strong>出しました。プログラムはさっきと同じですが、「その日」のランプが赤くなります。
+= The shop adds a rule: members pay 5% less. We choose the 5%. It is one of 20 equal pieces, and 110 ÷ 20 = 5.5, so one night costs a member 110 − 5.5 = <strong>104.5</strong>.
+お店に「会員は5%引き」という決まりができました。5%は私たちが決めた数字です。5%は20個に分けた1つ分で、110 ÷ 20 = 5.5なので、会員の1泊は110 − 5.5 = <strong>104.5</strong>になります。
+= There is no half yen. We decide that the part below 1 yen is dropped, so a member pays <strong>104 yen</strong> for one night.
+0.5円というお金はありません。1円より小さい部分は切り捨てると決めて、会員の1泊は<strong>104円</strong>にします。
+= The sheet now has four lines. Quiz: a member keeps an umbrella for seven nights. How much does this member pay?
+お店の決まりは4行になりました。クイズです。会員が傘を7泊借りると、いくらになるでしょうか。
+= The sheet allows <strong>two answers</strong>. With the limit first it is 550, then 522.5, which drops to 522. With the discount first it is 731.5, which drops to 731, and the limit makes it 550.
+実は、決まりに合う答えが<strong>2つ</strong>あります。先に上限を使うと550、次に5%引いた522.5を切り捨てて522です。先に5%引くと731.5を切り捨てて731になり、上限で550になります。
+= Does “limit first” break a line of the sheet?
+「上限が先」は、決まりに反している？
+= No. The nights, the minimum, the limit and the discount are all used.
+いいえ。泊数、1泊と数える決まり、上限、割引を全部使っています。
+= Does “discount first” break one?
+「割引が先」はどう？
+= No. It uses the same four lines in another order.
+こちらも反していません。同じ4行を、違う順番で使っただけです。
+= Then which one is the right fee?
+では、正しい料金はどっち？
+= The sheet does not say. It never mentions an order.
+決まりには書いてありません。順番のことには、ひと言も触れていないのです。
+= The hole is in the sheet. Nobody can test for the right answer before somebody decides what it is.
+穴があったのは、決まりのほうです。正しい答えをだれかが決めるまで、テストは書けません。
+= A program must use some order. If nobody has decided it, the agent picks one, and it may not tell you.
+プログラムは、どちらかの順番で計算しなければなりません。だれも決めていなければ、エージェントが片方を選びます。そのことを教えてくれないかもしれません。
+= You choose: the limit first, then the discount, so this member pays <strong>522 yen</strong>. Write that on the sheet, and then give the sheet to the agent.
+あなたは「上限が先、割引が後」と決めました。この会員は<strong>522円</strong>です。決めたことを紙に書いてから、エージェントに渡します。
+= From one request, many different programs can be written. Here are five. Each block shows what it answers for a return on the same day.
+同じことを頼んでも、いろいろなプログラムができます。ここに5つ並べました。箱の中は、その日のうちに返したときに出す答えです。
+= Now think of a test as a <strong>gate</strong>. It lets a program pass only when the answer fits. We put up three, from loose to strict.
+ここで、テストを<strong>門</strong>だと考えてみます。答えが条件に合うプログラムだけを通します。ゆるい門から厳しい門まで、3つ置きました。
+= Quiz: one of them gives umbrellas away for 0 yen. Which gate stops it?
+クイズです。0円で傘を貸してしまうプログラムが1つあります。これを止めるのは、どの門でしょうか。
+= Only the <strong>last one</strong>. 0 is a number, and 0 is “0 or more”, so the free umbrella walks through the first two.
+<strong>最後の門</strong>だけです。0は数字で、「0以上」にも合うので、はじめの2つの門は通れてしまいます。
+= What does “a number” let in?
+「数字」の門は何を通す？
+= Every number: −110, 0, 110, 550. A filled circle is an answer that passes.
+−110、0、110、550など、数字なら全部通します。ぬってある丸が、通れる答えです。
+= What does “0 or more” let in?
+「0以上」の門は？
+= It stops −110, but 0 is still inside.
+−110は止めますが、0はまだ通れます。
+= What does “exactly 110” let in?
+「ちょうど110」の門は？
+= Only one answer.
+通れる答えは1つだけです。
+= A test can see a bug only if the wrong answer falls outside what the test allows.
+まちがった答えを通さないテストだけが、そのバグに気づけます。
+= Ford suggests asking of any specification: <strong>what does it rule out?</strong> In our example, each stricter gate turns more programs away.
+Fordは、仕様を見たら<strong>何を通さないのか</strong>を考えるようにすすめています。この例でも、門が厳しくなるほど、止められるプログラムが増えました。
+= One agent reads the sheet for both. It misreads the line about the same day, so <strong>the same mistake</strong> goes into the code and into the test. The lamp is green.
+1人のエージェントが決まりを読んで、コードとテストの両方を書きました。「その日」の行を読みちがえたので、<strong>同じまちがい</strong>が両方に入ります。ランプは緑です。
+= Now one agent writes only the code, and another writes only the test. Quiz: the first one misreads the sheet and the second one does not. What does the lamp show?
+今度は、1人のエージェントがコードだけを、もう1人がテストだけを書きます。クイズです。決まりを読みちがえたのは、コードを書くほうだけでした。ランプは何色になるでしょうか。
+= Red. Two separate readings meet at the lamp and <strong>do not agree</strong>. Osmani suggests something close to this, with a “maybe”: when agents write the code, people write more of the tests.
+赤です。別々に読んだ結果が、ランプの所で<strong>食いちがいました</strong>。Osmaniも「maybe（もしかすると）」と前置きして、エージェントがコードを書くなら人がテストを多めに書く、という案を出しています。
+= This is not perfect either. If the sheet itself is unclear, both can read it the same wrong way. Every check has holes, so use <strong>more than one</strong>.
+これも完全ではありません。決まりの書き方があいまいだと、2人とも同じように読みちがえることがあります。どんな確かめ方にも穴があるので、<strong>いくつか重ねて</strong>使います。
+= Khorikov: do not take the answer from the program. Feathers, about old code without tests: <strong>run it and copy the answer</strong> into the test.
+Khorikovは、答えをプログラムから取ってはいけないと書いています。ところがFeathersは、テストのない古いコードなら、<strong>動かして出た答えを写す</strong>ようにすすめています。
+= Quiz: the two books seem to say the opposite. Is one of them wrong?
+クイズです。2冊の本が反対のことを言っているように見えます。どちらかがまちがっているのでしょうか。
+= No. They ask different questions. The left one asks <strong>“is it right?”</strong>, and the right one asks <strong>“did it change?”</strong>. Khorikov also allows copied answers when you tidy up the inside of old code.
+いいえ、知りたいことが違います。左は<strong>「正しい？」</strong>、右は<strong>「変わった？」</strong>を調べています。Khorikovも、古いコードの中身を整理するときなら、答えを写してもいいと書いています。
+= Each repair leaves the next problem. The last one is for chapter 3.
+1つ解決するたびに、次の問題が残ります。最後の問題は3章で考えます。
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= fee()
+fee()
+= Rule sheet
+お店の決まり
+= → # yen
+→ #円
+= in
+入れた
+= want
+ほしい
+= got
+出た
+= expected
+ほしい答え
+= same day
+その日
+= min(# × #, #)
+min(# × #, #)
+= copied
+写した答え
+= plain number
+ただの数字
+= so
+だから
+= promise
+約束
+= today
+今の姿
+= member
+会員
+= max #
+上限 #
+= max #, then −#%
+上限 # → −#%
+= limit first
+上限が先
+= discount first
+割引が先
+= # yen
+#円
+= yen
+円
+= sheet
+決まり
+= nothing
+なし
+= a number
+数字
+= # or more
+#以上
+= exactly #
+ちょうど#
+= Khorikov
+Khorikov
+= Feathers
+Feathers
+= is it right?
+正しい？
+= did it change?
+変わった？
+= Same day is free
+その日なら無料
+= No limit
+上限がない
+= # instead of #
+#で計算（正しくは#）
+= Test: # nights
+テスト：#泊
+= Test: # nights, member
+テスト：#泊、会員
+= Red lamps: # of #. The bug is found.
+赤いランプは#つです（全部で#つ）。バグに気づけます。
+= Red lamps: # of #. The bug stays hidden.
+赤いランプは#つです（全部で#つ）。バグは隠れたままです。
+= tests copied the bug
+テストがバグを写していた
+= take the answer from outside
+答えを外から持ってくる
+= the sheet had a hole
+決まりに穴があった
+= decide it, and write it down
+決めて、紙に書く
+= a loose test let # through
+ゆるいテストが#を通した
+= ask what the test rules out
+何を通さないかを考える
+= does the test notice a break?
+壊れたら気づける？
+= chapter #
+#章
+= @ruby
+天:てん 傾:かたむ 札:ふだ 門:もん 割引:わりびき 監査:かんさ 縛:しば 証拠:しょうこ 厳:きび 隠:かく 穴:あな 食:く 払:はら

@@ -1,0 +1,309 @@
+<p class="lead">An agent rewrote the inside of an old program and says: “I only tidied it up.” Four tests are green. Can you put the new one in the place of the old one?</p>
+
+<h2>0. The old terminal and its new inside</h2>
+<figure id="s0"></figure>
+
+<h2>1. “I only tidied it up”</h2>
+<figure id="s1"></figure>
+<p>Rewrite A, for members. It passes all four recorded tests. The shop, the terminal and the agent's code are our own invention.</p>
+<div class="code">
+<pre class="ts">const newFee = (nights: number): number =&gt;
+  Math.min(Math.round(Math.max(nights, 1) * 110 * 0.95), 550);
+
+const recorded = [
+  [2, 209],
+  [4, 418],
+  [6, 550],
+  [7, 550],
+];
+
+recorded.forEach(([nights, today]) =&gt; {
+  console.log(nights, today, newFee(nights) === today ? "ok" : "NG");
+});</pre>
+<pre class="py">import math
+
+
+def new_fee(nights):
+    return min(math.floor(max(nights, 1) * 110 * 0.95 + 0.5), 550)
+
+
+recorded = [(2, 209), (4, 418), (6, 550), (7, 550)]
+
+for nights, today in recorded:
+    print(nights, today, "ok" if new_fee(nights) == today else "NG")</pre>
+<pre class="out">2 209 ok
+4 418 ok
+6 550 ok
+7 550 ok</pre>
+</div>
+
+<h2>2. Somebody who knows every old answer</h2>
+<figure id="s2"></figure>
+<p>A side-by-side run in code. Nobody typed an expected value: the old version gives it.</p>
+<div class="code">
+<pre class="ts">const oldFee = (nights: number): number =&gt;
+  Math.min(Math.floor(Math.max(nights, 1) * 110 * 0.95), 550);
+
+const newFee = (nights: number): number =&gt;
+  Math.min(Math.round(Math.max(nights, 1) * 110 * 0.95), 550);
+
+[0, 1, 2, 3, 4, 5, 6, 7]
+  .filter((nights) =&gt; oldFee(nights) !== newFee(nights))
+  .forEach((nights) =&gt; console.log(nights, oldFee(nights), newFee(nights)));</pre>
+<pre class="py">import math
+
+
+def old_fee(nights):
+    return min(math.floor(max(nights, 1) * 110 * 0.95), 550)
+
+
+def new_fee(nights):
+    return min(math.floor(max(nights, 1) * 110 * 0.95 + 0.5), 550)
+
+
+for nights in range(8):
+    if old_fee(nights) != new_fee(nights):
+        print(nights, old_fee(nights), new_fee(nights))</pre>
+<pre class="out">0 104 105
+1 104 105
+3 313 314
+5 522 523</pre>
+</div>
+
+<h2>3. The two do not agree</h2>
+<figure id="s3"></figure>
+
+<h2>4. Five days of real customers</h2>
+<figure id="s4"></figure>
+<p class="where">There is a second way: run both at the counter on live returns, and read the day of borrowing from the shop's database. Then an umbrella borrowed long ago is seen on the day it comes back.</p>
+
+<h2>5. Twenty files at once</h2>
+<figure id="s5"></figure>
+
+<h2>6. What may be thrown away?</h2>
+<figure id="s6"></figure>
+<h3>Your turn: which rewrite may replace the old terminal?</h3>
+<figure id="play"><p class="readout"></p><figcaption>Choose a rewrite and the length of the log. The upper row is the old terminal, the lower row is the rewrite. “Show every stay” also runs the stays that are not in the log.</figcaption></figure>
+
+<h2>The chapter in one picture</h2>
+<figure id="s7"></figure>
+
+<h2>From the books, and added here</h2>
+<ul>
+<li><strong>Feathers, Working Effectively with Legacy Code:</strong> refactoring changes the structure and keeps the behaviour (p. 5). A good refactoring tool can guarantee its moves, but he saw two tools that changed behaviour, so run tests anyway (p. 46 to 47, 294). After one small change, a red test points at that change (p. 13). Do one thing at a time (p. 312). Somebody may depend on a bug, so mark it and ask (p. 190).</li>
+<li><strong>Khorikov, Unit Testing:</strong> if you run the tests after each change, the cause is what you edited last (p. 36).</li>
+<li><strong>Osmani, Beyond Vibe Coding:</strong> commit often and keep the agent's changes apart (p. 74). Run the new version in the shadow of the old one (p. 169). Tests separate “what it does” from “how it does it” (p. 162).</li>
+<li><strong>Ford, Agentic Engineering at Scale, early release:</strong> fixed rules or judgement (PDF p. 101 to 103), the old system as the one that knows (p. 123 to 124), what a short log does not show (p. 44), when to replace and when to patch (p. 105 to 106), and one slice at a time (p. 122 to 123).</li>
+<li><strong>Added here:</strong> the shop, all code and numbers, the three rewrites with a fault, the danger of sending two mails, and the calendar with its window of five days. Feathers and Khorikov write about people changing code. Applying it to agents is ours.</li>
+</ul>
+
+<h2>Explain it back</h2>
+<p>An agent writes: “I only refactored it. All tests pass.” Explain which three questions you ask before you believe it, and why each one is needed.</p>
+<p><strong>Try it today:</strong> the next time an agent refactors a function, keep the old version for an hour. Run both on ten inputs, including a very long and an empty one, and print only the differences.</p>
+<p class="where">One question is left. If lamps can judge a rewrite, the agent can write, run and repair by itself until all of them are green. Can you go to lunch while it does?</p>
+
+<script>
+const { BLUE, GOLD, GREEN, RED, INK, SOFT, LINE, part, ease, blend, words, dot, stroke, box, fade, many, arrow, person, agent, bubble, chain, codeBlock, crack, lamp, probe, pill, clock, store, envelope, originTag, fourShapes, moon, ruleSheet } = K.draw;
+
+const PRICE = 110, LIMIT = 550, SHARE = 0.95;
+const full = nights => Math.max(nights, 1) * PRICE;
+const old = nights => Math.min(Math.floor(full(nights) * SHARE), LIMIT);
+const rewriteA = nights => Math.min(Math.round(full(nights) * SHARE), LIMIT);
+const rewriteB = nights => Math.floor(Math.min(full(nights), LIMIT) * SHARE);
+const rewriteC = nights => Math.floor(full(nights) * SHARE);
+const rewriteD = nights => Math.min(Math.floor((full(nights) * 95) / 100), LIMIT);
+const RECORDED = [2, 4, 6, 7];
+
+// The same program can have a tangled or a tidy inside.
+const tangle = (x, y, size = 1) => `<g transform="translate(${x} ${y}) scale(${size})">${stroke("M-44 -8C-20 -40 -4 30 14 0S30 -34 44 -10M-44 12C-26 28 -18 -26 4 -18S16 32 44 14", BLUE, 3)}</g>`;
+const tidy = (x, y, size = 1) => `<g transform="translate(${x} ${y}) scale(${size})">${stroke("M-44 0H44", BLUE, 3)}${[-30, 0, 30].map(at => box(at - 10, -10, 20, 20, BLUE, "var(--bg)")).join("")}</g>`;
+const oldBlock = (x, y, name = "old") => codeBlock(x, y, "", 120, 72) + tangle(x, y) + words(x, y + 58, name, BLUE, 16);
+const newBlock = (x, y, name = "new", inside = tidy) => codeBlock(x, y, "", 120, 72) + inside(x, y) + words(x, y + 58, name, BLUE, 16);
+const sign = (x, y, isSame, r = 16) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${isSame ? GREEN : RED}"/>` + words(x, y + r * 0.45, isSame ? "=" : "≠", "var(--bg)", r * 1.4);
+
+// A calculation as values on a line: every arrow is one thing that is done to the value.
+const work = (y, steps, t, name) => stroke(`M40 ${y}H600`, LINE, 3) + steps.map(([doing, value], i) => fade(part(t, i * 0.2, i * 0.2 + 0.15), (i ? words(i * 126 + 7, y - 28, doing, INK, 15) : "") + pill(70 + i * 126, y, String(value), INK, 92))).join("") + (name ? words(40, y - 56, name, BLUE, 16, "start") : "");
+const oldWork = nights => [["", `${nights} nights`], ["× 110", full(nights)], ["× 0.95", full(nights) * SHARE], ["drop below 1", Math.floor(full(nights) * SHARE)], ["max 550", old(nights)]];
+const sheetWork = nights => [["", `${nights} nights`], ["× 110", full(nights)], ["max 550", Math.min(full(nights), LIMIT)], ["× 0.95", Math.min(full(nights), LIMIT) * SHARE], ["drop below 1", rewriteB(nights)]];
+
+// Every stay from 0 to 7 nights: the old answer above, the new answer below, and a sign that compares them.
+const STAYS = [0, 1, 2, 3, 4, 5, 6, 7];
+const stayX = nights => 130 + nights * 66;
+const compared = ({ fee, isKnown = () => true, t = 1, name = "new" }) => words(88, 47, "nights", SOFT, 15, "end") + words(88, 97, "old", BLUE, 16, "end") + words(88, 152, name, BLUE, 16, "end") + STAYS.map(nights => {
+  const at = part(t * 9, nights, nights + 1), x = stayX(nights);
+  return words(x, 48, String(nights), INK, 18) + (isKnown(nights) ? fade(at, pill(x, 91, String(old(nights)), INK, 54) + pill(x, 146, String(fee(nights)), INK, 54) + sign(x, 200, old(nights) === fee(nights))) : words(x, 126, "?", SOFT, 28));
+}).join("");
+
+const recordedTests = (fee, t, blockName) => codeBlock(320, 196, "", 540, 74) + (fee === old ? tangle(320, 196, 0.9) : tidy(320, 196)) + words(320, 256, blockName, BLUE, 16) + RECORDED.map((nights, i) => {
+  const x = 110 + i * 140, hasRun = t > 0.15 + i * 0.2;
+  return words(x, 30, `${nights} nights → ${old(nights)}`, INK, 16) + originTag(x + 44, 78, "today", 62) + probe(x - 14, 78, 166, hasRun ? (fee(nights) === old(nights) ? "pass" : "fail") : "off");
+}).join("");
+
+K.story("#s0", { label: "The old terminal", height: 270, steps: [
+  { plain: true, say: "The shapes are the same as before. New here: one program can have a <strong>tangled inside</strong> or a <strong>tidy inside</strong>. From outside both are blue blocks.", secs: 3,
+    draw: t => fourShapes(44) + fade(ease(t), oldBlock(200, 180, "old") + newBlock(440, 180, "new")) },
+  { invented: true, say: "Members pay 5% less, so 95% is left: × 0.95. A part below 1 yen is dropped. Three nights: 330 yen, then 313.5, then <strong>313 yen</strong>.", secs: 6,
+    draw: t => work(140, oldWork(3).slice(0, 4), t) + many(3, i => moon(70 + i * 30, 220)) },
+  { invented: true, say: "The old terminal has worked in this order for six years. Its last step is the limit: nobody pays more than 550 yen. Here are 7 nights.", secs: 6,
+    draw: t => work(190, oldWork(7), t) + oldBlock(320, 54, "old terminal") },
+  { invented: true, say: "It had no tests. So we ran it four times for members and wrote down what came out. The tag <strong>today</strong> means: this is what it does now, and nobody has said that it is right.", secs: 5,
+    draw: t => recordedTests(old, t, "old terminal") },
+] });
+
+const SHAPES = [(x, y) => tidy(x, y, 0.8), (x, y) => `<g transform="translate(${x} ${y})">${stroke("M-34 0H-10L10 -14H34M-10 0L10 14H34", BLUE, 3)}${dot(-10, 0, BLUE, 6)}</g>`, (x, y) => `<g transform="translate(${x} ${y})">${many(3, i => box(-30 + i * 8, -18 + i * 12, 44, 9, BLUE, "var(--bg)"))}</g>`];
+const coin = (x, y, isHalf, colour = INK) => isHalf ? `<path d="M${x} ${y - 15}A15 15 0 0 0 ${x} ${y + 15}Z" fill="var(--sky)" stroke="${colour}" stroke-width="3"/>` : `<circle cx="${x}" cy="${y}" r="15" fill="var(--sky)" stroke="${colour}" stroke-width="3"/>`;
+K.story("#s1", { label: "A rewrite and four green tests", height: 280, steps: [
+  { from: ["F 5", "C 94", "K 69"], invented: true, say: "The agent says it has <strong>refactored</strong> the terminal. That word is a claim: the inside is different, and nobody can see a difference from outside.", secs: 5,
+    draw: t => agent(100, 190, 1.1, INK) + bubble(150, 66, 260, "I only tidied it up") + stroke("M210 190H620", LINE, 4) + codeBlock(420, 190, "", 130, 84) + fade(1 - part(t, 0.3, 0.6), tangle(420, 190)) + fade(part(t, 0.4, 0.7), tidy(420, 190)) + pill(260, 190, "4", INK) + pill(570, 190, String(old(4)), INK) },
+  { invented: true, say: "We run the four recorded tests on rewrite A. All four are green.", secs: 4,
+    draw: t => recordedTests(rewriteA, t, "rewrite A") },
+  { plain: true, say: "Quiz: is it still the same program for the customers?", secs: 2,
+    draw: t => words(88, 47, "nights", SOFT, 15, "end") + compared({ fee: rewriteA, isKnown: nights => RECORDED.includes(nights), name: "rewrite A" }) + fade(ease(t), words(320, 264, "= ?", INK, 30)) },
+  { invented: true, whyOrigin: { own: true }, say: "<strong>No.</strong> Three nights cost 313 yen before and 314 yen now. Four of these eight stays are different, and our tests stood on the other four.", secs: 6,
+    draw: t => compared({ fee: rewriteA, t, name: "rewrite A" }) + RECORDED.map(nights => box(stayX(nights) - 31, 26, 62, 196, GOLD)).join("") + words(320, 262, "recorded tests", GOLD, 16),
+    whyPicture: { height: 270, secs: 9, draw: t => [2, 3].map((nights, row) => { const y = 64 + row * 100, at = part(t, row * 0.3, row * 0.3 + 0.3); return words(78, y + 6, `${nights} nights`, INK, 17) + many(nights, i => coin(150 + (nights === 2 ? i * 15 * (1 - at) + 15 * at : i * 42), y, true)) + (nights === 2 && at === 1 ? coin(165, y, false) : "") + words(300, y + 7, `${nights} × 104.5 = ${nights * 104.5}`, INK, 19, "start") + fade(part(t, 0.7, 0.95), pill(520, y, String(old(nights)), INK, 60) + pill(590, y, String(rewriteA(nights)), INK, 60)); }).join("") + fade(part(t, 0.7, 0.95), words(520, 26, "old", BLUE, 16) + words(590, 26, "new", BLUE, 16)) + fade(part(t, 0.6, 0.7), words(320, 236, "the last ½: dropped or rounded up", INK, 17)) },
+    why: [["Where does the difference come from?", "One night for a member is 110 × 0.95 = 104.5 yen. The old terminal drops the half. Rewrite A rounds to the nearest yen, and a half goes up."], ["Why are 2 and 4 nights equal?", "Two halves make a whole yen, so nothing is left to drop or to round."], ["Why are 6 and 7 nights equal?", "They are above the limit. Both versions say 550, whatever happened to the half."], ["So", "Green means “equal on the inputs we tried”. Ours were all places where the half cannot be seen."]] },
+  { from: ["C 101-103", "F 46-47, 294"], say: "A renaming tool follows fixed rules, so only one result is possible. An agent <strong>chooses</strong> among many results, so what it chose has to be checked.", secs: 6,
+    draw: t => words(150, 30, "tool", INK, 17) + codeBlock(80, 140, "", 90, 64) + tangle(80, 140, 0.8) + arrow(130, 140, 190, 140, SOFT, 4) + codeBlock(245, 140, "", 90, 64) + tangle(245, 140, 0.8) + fade(ease(part(t, 0, 0.3)), words(245, 200, "new name", INK, 15)) + stroke("M320 20V250", LINE, 2) + agent(385, 150, 0.8, INK) + words(385, 212, "agent", INK, 16) + SHAPES.map((shape, i) => fade(part(t, 0.3 + i * 0.2, 0.45 + i * 0.2), arrow(426, 145, 490, 60 + i * 80, SOFT, 3) + codeBlock(545, 60 + i * 80, "", 90, 60) + shape(545, 60 + i * 80) + words(612, 67 + i * 80, "?", INK, 24))).join("") },
+] });
+
+const twoWires = "M40 145H130L180 78H430L480 145M130 145L180 212H430L480 145";
+const sideBySide = ({ t, nights, fee, customer = 0 }) => {
+  const goes = ease(part(t, 0, 0.2)), splits = ease(part(t, 0.2, 0.35)), leaves = ease(part(t, 0.45, 0.65));
+  const before = t < 0.35, x = before ? blend(50, 130, goes) + 60 * splits : 0;
+  return stroke(twoWires, LINE, 4) + codeBlock(290, 78, "", 120, 66) + tangle(290, 78) + codeBlock(290, 212, "", 120, 66) + tidy(290, 212) + words(290, 30, "old", BLUE, 16) + words(290, 266, "new", BLUE, 16)
+    + (before ? (splits ? pill(x, 145 - 67 * splits, String(nights)) + pill(x, 145 + 67 * splits, String(nights)) : pill(x, 145, String(nights))) : pill(60, 145, String(nights)))
+    + (t > 0.45 ? fade(part(t, 0.45, 0.5), pill(blend(352, 402, leaves), 78, String(old(nights)), INK, 60) + pill(blend(352, 402, leaves), 212, String(fee(nights)), INK, 60)) : "")
+    + (t > 0.75 ? sign(480, 145, old(nights) === fee(nights), 20) : `<circle cx="480" cy="145" r="20" fill="var(--bg)" stroke="${LINE}" stroke-width="3"/>`)
+    + (customer ? fade(part(t, 0.65, 0.75), stroke("M432 78H560", INK, 4)) + person(600, 130, SOFT) + words(590, 156, "customer", SOFT, 15) + fade(part(t, 0.8, 1), arrow(520, 78, 572, 78, INK, 4)) : "");
+};
+// The shared stand-ins carry their name inside a moved group, where the overflow check cannot place it. Here the name is written outside.
+const dashed = (x, y, shape) => shape(x, y, true).replace(/<text.*?<\/text>/, "") + words(x, y + 52, "stand-in", SOFT, 15);
+const twice = (x, y, t) => fade(part(t, 0.7, 0.9), words(x, y, "× 2", INK, 26));
+const outsideReal = t => stroke("M180 66H480L530 120M180 226H480L530 172M180 92L330 138M180 200L330 156", LINE, 4) + oldBlock(120, 76) + newBlock(120, 212) + store(366, 146) + person(560, 190, SOFT) + words(560, 216, "customer", SOFT, 15) + words(366, 200, "record", SOFT, 15) + (t > 0 ? envelope(blend(210, 480, ease(part(t, 0, 0.6))), 66, false, 0.7) + envelope(blend(210, 480, ease(part(t, 0, 0.6))), 226, false, 0.7) + twice(428, 155, t) + twice(612, 155, t) : "");
+K.story("#s2", { label: "Two programs side by side", height: 285, steps: [
+  { from: ["C 95, 123"], invented: true, say: "Which stays did we forget to record? We need an answer for every one. The old terminal can give it: whatever you put in, it says what it does today.", secs: 6,
+    draw: t => { const nights = Math.min(7, Math.floor(t * 8)); return stroke("M90 120H550", LINE, 4) + codeBlock(320, 120, "", 150, 90) + tangle(320, 120, 1.2) + words(320, 190, "old terminal", BLUE, 16) + pill(140, 120, String(nights)) + pill(500, 120, String(old(nights)), INK, 70) + STAYS.map(stay => fade(stay <= nights ? 1 : 0.15, words(95 + stay * 64, 234, String(stay), SOFT, 15) + words(95 + stay * 64, 262, String(old(stay)), INK, 17))).join(""); } },
+  { from: ["C 46-47, 149", "O 169"], invented: true, say: "So let every return go through <strong>both</strong>. Where the two answers meet, a sign compares them: = for equal, ≠ for different.", secs: 7,
+    draw: t => sideBySide({ t, nights: 3, fee: rewriteA }) },
+  { from: ["O 169"], invented: true, say: "The customer still gets the <strong>old</strong> answer. The new one runs behind it like a shadow, so this is called a <strong>shadow run</strong>. Nobody pays a wrong fee while you look.", secs: 6,
+    draw: t => sideBySide({ t, nights: 3, fee: rewriteA, customer: 1 }) },
+  { plain: true, say: "Quiz: both programs also write the record and send a mail to the customer. What happens if you simply run the two?", secs: 2,
+    draw: () => outsideReal(0) },
+  { own: true, say: "The customer gets <strong>two mails</strong>, and the fee is written into the record twice. Comparing was meant to be harmless, and now it has touched the world.", secs: 5,
+    draw: t => outsideReal(Math.max(t, 0.01)) },
+  { own: true, say: "So the new one writes to <strong>stand-ins</strong>, drawn with a dashed line: they keep what would have been sent. Then you compare that too.", secs: 5,
+    draw: t => stroke("M180 76H530M180 212H430", LINE, 4) + oldBlock(120, 76) + newBlock(120, 212) + store(310, 76) + envelope(430, 76) + dashed(310, 212, store) + dashed(430, 212, envelope) + person(570, 124, SOFT) + words(570, 150, "customer", SOFT, 15) + envelope(blend(460, 522, ease(part(t, 0, 0.5))), 50, false, 0.5) + fade(part(t, 0.6, 1), sign(310, 145, true, 13) + sign(430, 145, true, 13)) },
+] });
+
+const faceOff = (t, isAnswer) => {
+  const oldValue = old(7), newValue = rewriteB(7);
+  return oldBlock(110, 70, "old terminal") + pill(110, 180, String(oldValue), INK, 76) + newBlock(320, 70, "rewrite B") + pill(320, 180, String(newValue), INK, 76) + fade(part(t, 0.2, 0.4), sign(215, 180, oldValue === newValue, 20))
+    + (isAnswer ? fade(part(t, 0.4, 0.6), ruleSheet(530, 24, 130, 92) + many(3, i => stroke(`M490 ${68 + i * 16}h${80 - i * 14}`, SOFT, 4)) + pill(530, 180, String(newValue), INK, 76)) + fade(part(t, 0.7, 0.9), sign(425, 180, true, 20) + words(215, 236, "same as today?", INK, 16) + words(425, 236, "same as the promise?", INK, 16)) : fade(part(t, 0.5, 1), words(530, 196, "?", INK, 70)));
+};
+K.story("#s3", { label: "An old answer and a new answer", height: 280, steps: [
+  { invented: true, say: "Another agent writes rewrite B from the rule sheet. The sheet says: <strong>first</strong> the limit, then 5% less. The old terminal does it the other way round. Look at 7 nights.", secs: 8,
+    draw: t => work(92, oldWork(7), part(t, 0, 0.5), "old terminal") + work(222, sheetWork(7), part(t, 0.5, 1), "rewrite B") },
+  { plain: true, say: "The sign turns red: 550 before, 522 now. Quiz: which of the two is right?", secs: 4,
+    draw: t => faceOff(t, false) },
+  { from: ["C 94-95, 123-124"], invented: true, whyOrigin: { from: ["C 123-124"], own: true }, say: "First ask: <strong>same as what?</strong> Compared with the old terminal, B is different. Compared with the promise on the sheet, B is right and the old one was wrong for six years.", secs: 6,
+    draw: t => faceOff(t, true),
+    whyPicture: { height: 260, secs: 8, draw: t => { const copied = part(t, 0.3, 0.55); return oldBlock(120, 80, "old terminal") + crack(160, 80, 0.8) + pill(120, 190, "550", INK, 70) + newBlock(320, 80, "exact copy") + fade(copied, crack(blend(160, 360, ease(copied)), 80, 0.8)) + fade(part(t, 0.55, 0.65), pill(320, 190, "550", INK, 70) + sign(220, 190, true, 18)) + fade(part(t, 0.7, 0.9), ruleSheet(530, 34, 130, 92) + many(3, i => stroke(`M490 ${78 + i * 16}h${80 - i * 14}`, SOFT, 4)) + pill(530, 190, "522", INK, 70) + sign(425, 190, false, 18)); } },
+    why: [["Why not make the new one equal everywhere?", "Then every sign is green, and the new program has the old bug too."], ["Is the old terminal useless as a judge, then?", "No. It tells you exactly where something changed. It cannot tell you whether the change is good."], ["So", "A red sign in a shadow run is a question for a person. It is not yet a bug in the new code."]] },
+  { from: ["F 190"], invented: true, say: "Somebody may already count on the 550. So write the difference down and ask the person who decides. Our shop owner says: 522 is the promise.", secs: 5,
+    draw: t => box(50, 50, 250, 150, INK, "var(--bg)") + words(175, 82, "7 nights, member", INK, 17) + words(80, 126, "old", BLUE, 17, "start") + words(270, 126, "550", INK, 20, "end") + words(80, 168, "new", BLUE, 17, "start") + words(270, 168, "522", INK, 20, "end") + fade(part(t, 0.1, 0.35), arrow(310, 126, 420, 150, SOFT, 4)) + person(480, 236, INK, 1.1) + fade(part(t, 0.5, 0.8), bubble(480, 60, 240, "522 is the promise")) },
+  { from: ["F 312"], own: true, say: "Then make <strong>two separate changes</strong>. First exchange the inside and keep 550. After that, correct the price. If something turns red, you know which of the two it was.", secs: 6,
+    draw: t => oldBlock(100, 90) + pill(100, 192, "550", INK, 70) + fade(part(t, 0.1, 0.4), arrow(170, 90, 250, 90, INK, 4) + words(210, 74, "inside", INK, 16) + newBlock(320, 90) + pill(320, 192, "550", INK, 70) + sign(210, 192, true)) + fade(part(t, 0.55, 0.9), arrow(390, 90, 470, 90, INK, 4) + words(430, 74, "price", INK, 16) + newBlock(540, 90) + pill(540, 192, "522", INK, 70) + sign(430, 192, false) + words(430, 232, "on purpose", INK, 15)) },
+] });
+
+// One bar is one umbrella, from the day it goes out to the day it comes back. All ours.
+const RENTALS = [[1, 3], [2, 9], [3, 5], [4, 8], [5, 6], [7, 7], [6, 9], [4, 10]];
+const WINDOW_DAYS = 5, FIRST_DAY = 4;
+const dayX = day => 60 + (day - 1) * 56;
+const isInside = ([out, back], from) => out >= from && back <= from + WINDOW_DAYS - 1;
+const days = many(10, i => words(dayX(i + 1), 40, String(i + 1), SOFT, 15) + stroke(`M${dayX(i + 1)} 50V252`, LINE, 1)) + words(14, 20, "day", SOFT, 14, "start");
+const bar = ([out, back], y, isSeen = true) => fade(isSeen ? 1 : 0.3, stroke(`M${dayX(out)} ${y}H${dayX(back)}`, INK, 6, isSeen ? "" : "8 6") + dot(dayX(out), y, INK, 7) + dot(dayX(back), y, INK, 7) + words(dayX(back) + 16, y + 6, String(back - out), INK, 16, "start"));
+const windowBox = from => `<rect x="${dayX(from) - 22}" y="50" width="${(WINDOW_DAYS - 1) * 56 + 58}" height="206" rx="6" fill="var(--sky)" stroke="${INK}" stroke-width="3"/>`;
+const seenNights = RENTALS.filter(rental => isInside(rental, FIRST_DAY)).map(([out, back]) => back - out);
+const LONGEST = WINDOW_DAYS - 1;
+K.story("#s4", { label: "A log of five days", height: 275, steps: [
+  { invented: true, say: "A new picture: a calendar of ten days. One bar is one umbrella, from the day it goes out to the day it comes back. The number beside it is the nights.", secs: 6,
+    draw: t => days + RENTALS.map((rental, i) => fade(part(t, i * 0.1, i * 0.1 + 0.15), bar(rental, 70 + i * 24))).join("") },
+  { invented: true, say: "We keep a <strong>log</strong> from day 4 to day 8. Five days is our choice. To run a return again we need both ends, so an umbrella counts only if it goes out and comes back inside the log.", secs: 6,
+    draw: t => fade(part(t, 0, 0.3), windowBox(FIRST_DAY)) + days + RENTALS.map((rental, i) => bar(rental, 70 + i * 24, t < 0.5 || isInside(rental, FIRST_DAY))).join("") },
+  { invented: true, say: "A third rewrite, C, gets the logged returns of members. Every answer equals the old one. Quiz: what kind of customer is missing in this log?", secs: 5,
+    draw: t => seenNights.map((nights, i) => { const x = 160 + i * 160; return fade(part(t, i * 0.25, i * 0.25 + 0.25), words(x, 50, nights === 1 ? "1 night" : `${nights} nights`, INK, 18) + pill(x, 100, String(old(nights)), INK, 64) + pill(x, 158, String(rewriteC(nights)), INK, 64) + sign(x, 218, old(nights) === rewriteC(nights), 18)); }).join("") + words(84, 106, "old", BLUE, 16, "end") + words(84, 164, "rewrite C", BLUE, 16, "end") },
+  { invented: true, whyOrigin: { own: true }, say: "The one who stays long. In five days at most 4 nights fit, so the limit of 550 was <strong>never needed</strong>. Rewrite C has lost it: 7 nights cost 731 yen.", secs: 7,
+    draw: t => compared({ fee: rewriteC, t: 1, isKnown: nights => nights <= LONGEST || t > 0.6, name: "rewrite C" }) + box(stayX(0) - 34, 24, 66 * LONGEST + 68, 204, INK) + words(stayX(2), 256, "fits in the log", INK, 16),
+    whyPicture: { height: 275, secs: 8, draw: t => { const from = 1 + Math.round(3 * ease(part(t, 0, 0.9))); return windowBox(from) + days + bar([from, from + LONGEST], 116) + bar([from, from + LONGEST + 2], 190, false); } },
+    why: [["What is the longest stay that fits?", "Out on the first of the five days, back on the last: 4 nights, wherever the log starts."], ["When does a member reach the limit?", "At 6 nights: 660 × 0.95 = 627, which is more than 550. At 5 nights it is 522."], ["Would a hundred customers help?", "No. Within five days none of them can stay for 6 nights."], ["So", "More customers do not repair a log that is too short. You need more time, or inputs that you choose yourself."]] },
+  { from: ["C 44"], own: true, say: "A log shows only what happened while you looked. Things that come once a month or once a year are missing. So <strong>add them by hand</strong>: here 5, 6 and 7 nights.", secs: 5,
+    draw: t => STAYS.map(nights => { const isLogged = nights <= LONGEST, at = isLogged ? 1 : part(t, 0.2 + (nights - 5) * 0.2, 0.35 + (nights - 5) * 0.2), x = stayX(nights) - 45; return `<circle cx="${x}" cy="110" r="24" fill="${isLogged ? "var(--sky)" : "var(--bg)"}" stroke="${INK}" stroke-width="3" opacity="${at}"/>` + fade(at, words(x, 117, String(nights), INK, 20) + lamp(x, 176, old(nights) === rewriteC(nights) ? "pass" : "fail", 13)); }).join("") + words(stayX(2) - 45, 62, "from the log", INK, 16) + words(stayX(6) - 45, 62, "added by hand", INK, 16) + stroke(`M${stayX(0) - 70} 74H${stayX(4) - 20}M${stayX(5) - 70} 74H${stayX(7) - 20}`, SOFT, 3) + words(320, 236, "rewrite C", BLUE, 16) },
+] });
+
+const file = (x, y, isEdited = true) => box(x - 10, y - 14, 20, 28, INK, isEdited ? "var(--sky)" : "var(--bg)") + stroke(`M${x - 5} ${y - 5}h10M${x - 5} ${y + 3}h7`, INK, 2);
+const FILES = 20, fileX = i => 50 + i * 28, BAD = 12;
+const runMark = (x, y) => arrow(x, y, x + 46, y, SOFT, 4) + words(x + 20, y - 12, "run", INK, 15);
+K.story("#s5", { label: "The distance from the edit to the lamp", height: 260, steps: [
+  { from: ["F 13", "K 36"], invented: true, say: "You change one file and run the checks. The lamp is red. It was green a moment ago, so the cause is <strong>what you just changed</strong>.", secs: 4,
+    draw: t => lamp(120, 120, "pass", 20) + arrow(150, 120, 236, 120, SOFT, 4) + file(270, 120) + fade(part(t, 0.3, 0.5), runMark(310, 120)) + fade(part(t, 0.55, 0.7), lamp(400, 120, "fail", 20)) + fade(part(t, 0.75, 1), stroke("M400 148C380 210 290 210 272 146", INK, 3, "6 5") + words(336, 222, "1 place to look", INK, 17)) },
+  { invented: true, say: "The agent changes 20 files and runs the checks once at the end. Red. Quiz: where do you look now?", secs: 4,
+    draw: t => many(FILES, i => fade(part(t * 1.4 * FILES, i, i + 1), file(fileX(i), 90))) + fade(part(t, 0.72, 0.8), arrow(320, 120, 320, 158, SOFT, 4) + words(346, 146, "run", INK, 15, "start")) + fade(part(t, 0.85, 1), lamp(320, 188, "fail", 20)) },
+  { from: ["F 12-13", "O 170"], invented: true, say: "In all 20. Above: one run at the end. Below: a run after <strong>every</strong> change. The same bug is in the same file, and now only one lamp asks you to look.", secs: 7,
+    draw: t => many(FILES, i => file(fileX(i), 60)) + fade(part(t, 0.1, 0.25), many(FILES, i => words(fileX(i), 98, "?", INK, 16)) + lamp(612, 60, "fail", 14)) + many(FILES, i => fade(i > BAD ? 0.25 : 0.25 + 0.75 * part(t * 20, i + 5, i + 6), file(fileX(i), 170)) + (i > BAD ? "" : fade(part(t * 20, i + 5, i + 6), lamp(fileX(i), 204, i === BAD ? "fail" : "pass", 10)))) + fade(part(t, 0.92, 1), stroke(`M${fileX(BAD)} 244V222`, INK, 4) + words(fileX(BAD) + 12, 246, "1 place to look", INK, 16, "start")) },
+  { from: ["O 74", "F 13"], own: true, say: "Save after every green lamp (a <strong>commit</strong>). When a step turns red, go back to the last saved one and take a smaller step. Ask the agent to work this way too.", secs: 6,
+    draw: t => { const falls = ease(part(t, 0.6, 0.85)); return many(5, i => { const x = 80 + i * 110, y = 196 - i * 32, isRed = i === 4; return fade(part(t, i * 0.11, i * 0.11 + 0.1), box(x - 44, y, 88, 12, isRed ? LINE : INK, "var(--sky)") + lamp(x - 22, y - 22, isRed ? "fail" : "pass", 12) + (isRed ? "" : stroke(`M${x + 20} ${y}V${y - 34}`, INK, 3) + `<path d="M${x + 20} ${y - 34}h20l-6 7l6 7h-20Z" fill="${INK}"/>`)); }) + fade(falls, stroke("M510 92C490 150 450 150 424 126", INK, 4, "7 5") + `<path d="M418 112L438 120L424 134Z" fill="${INK}"/>`) + words(190, 240, "saved", INK, 16) + fade(falls, words(540, 112, "back", INK, 16)); } },
+] });
+
+const EDGE = [2, 3, 6, 7];
+const hole = (x, fee, inside, name, t = 1, w = 180) => `<rect x="${x - w / 2}" y="110" width="${w}" height="110" rx="6" fill="var(--bg)" stroke="${BLUE}" stroke-width="9"/>` + fade(ease(part(t, 0, 0.5)), `<g transform="translate(0 ${-60 * (1 - ease(part(t, 0, 0.5)))})">${inside(x, 165)}</g>`) + EDGE.map((nights, i) => { const at = x - w / 2 + 24 + i * (w - 48) / 3; return words(at, 30, String(nights), INK, 16) + probe(at, 54, 108, t < 0.6 ? "off" : fee(nights) === old(nights) ? "pass" : "fail"); }).join("") + words(x, 250, name, BLUE, 16);
+const insideA = (x, y) => SHAPES[1](x, y) + crack(x + 46, y, 0.7);
+const job = (x, isBig, t = 1) => isBig
+  ? codeBlock(x, 140, "", 190, 120) + tangle(x - 40, 120) + tangle(x + 36, 128) + tangle(x - 6, 168) + stroke(`M${x - 96} 100H${x - 130}M${x - 96} 180H${x - 130}M${x + 96} 100H${x + 130}M${x + 96} 180H${x + 130}`, SOFT, 4) + clock(x - 130, 84, 10, false, 0.6) + store(x - 130, 190, false, 0.6) + envelope(x + 130, 100, false, 0.6) + box(x + 112, 162, 34, 40, SOFT, "var(--bg)") + `<rect x="${x - 65}" y="16" width="130" height="52" rx="4" fill="none" stroke="${LINE}" stroke-width="2" stroke-dasharray="7 6"/>` + words(x, 49, "?", SOFT, 22) + stroke(`M${x + 119} 194v-10M${x + 129} 194v-20M${x + 139} 194v-14`, SOFT, 4)
+  : codeBlock(x, 140, "", 90, 64) + tangle(x, 140, 0.8) + ruleSheet(x, 24, 130, 62) + many(2, i => stroke(`M${x - 40} ${60 + i * 12}h${80 - i * 24}`, SOFT, 3));
+K.story("#s6", { label: "Fixed edges and a new inside", height: 275, steps: [
+  { from: ["O 162", "C 118"], own: true, say: "Look at where our tests touch: only the <strong>edge</strong>. Nights go in and a fee comes out. The inside may be anything, so the program is like a hole with fixed edges.", secs: 5,
+    draw: t => hole(320, old, t < 0.5 ? tangle : () => "", "fixed edge", 1, 320) + fade(part(t, 0.55, 0.9), words(320, 174, "?", INK, 44)) },
+  { from: ["C 118-119"], invented: true, say: "Three insides fall into the hole. The tests now include 3 nights, because we learned that from the shadow run. Only an inside with <strong>all lamps green</strong> may stay.", secs: 7,
+    draw: t => hole(110, old, tangle, "old", part(t, 0, 0.5)) + hole(320, rewriteD, tidy, "rewrite D", part(t, 0.25, 0.75)) + hole(530, rewriteA, insideA, "rewrite A", part(t, 0.5, 1)) },
+  { from: ["C 104"], say: "There are two ways to change it. <strong>Patch</strong>: change a few places and keep the rest. <strong>Replace</strong>: take the whole inside out and write a new one.", secs: 5,
+    draw: t => codeBlock(170, 130, "", 200, 130) + tangle(130, 104) + tangle(206, 110) + tangle(150, 162) + tangle(214, 160) + fade(part(t, 0.1, 0.4), box(190, 92, 34, 34, INK, "var(--sky)") + box(112, 148, 34, 34, INK, "var(--sky)")) + words(170, 226, "patch", INK, 18) + codeBlock(470, 130, "", 200, 130) + fade(1 - part(t, 0.3, 0.6), tangle(430, 104) + tangle(506, 110) + tangle(450, 162) + tangle(514, 160)) + fade(part(t, 0.6, 0.9), `<rect x="380" y="76" width="180" height="108" rx="4" fill="var(--sky)" stroke="${INK}" stroke-width="2"/>` + tidy(470, 130, 1.6)) + words(470, 226, "replace", INK, 18) },
+  { invented: true, say: "Quiz: two jobs. 1: only the fee, with the rule sheet above it. 2: the whole terminal, connected to the clock, the record, mail and the evening report, with no sheet. In which one would you throw the inside away?", secs: 2,
+    draw: () => job(120, false) + words(120, 226, "1", INK, 20) + job(430, true) + words(430, 236, "2", INK, 20) },
+  { from: ["C 105-106, 161"], invented: true, whyOrigin: { from: ["C 105-106"], own: true }, say: "In job 1. It is small, it has few connections, and the sheet says what is right. In job 2 the old code is the only place where the rules are written, so <strong>patch</strong> it.", secs: 6,
+    draw: t => job(120, false) + fade(part(t, 0.1, 0.4), `<rect x="80" y="113" width="80" height="54" rx="4" fill="var(--sky)"/>` + tidy(120, 140, 0.8)) + job(430, true) + fade(part(t, 0.5, 0.8), box(450, 106, 30, 30, INK, "var(--sky)")) + words(120, 226, "replace", INK, 18) + words(430, 240, "patch", INK, 18),
+    whyPicture: { height: 260, secs: 8, draw: t => codeBlock(320, 130, "", 190, 120) + fade(1 - part(t, 0.1, 0.35), tangle(280, 110) + tangle(356, 118) + tangle(314, 160)) + fade(part(t, 0.35, 0.6), tidy(320, 130, 1.7)) + [[100, 74, "clock"], [100, 186, "record"], [540, 74, "mail"]].map(([x, y, name], i) => fade(t < 0.35 ? 1 : 0.25 + 0.75 * part(t, 0.5 + i * 0.08, 0.6 + i * 0.08), stroke(`M${x < 320 ? x + 44 : x - 44} ${y}H${x < 320 ? 222 : 418}`, SOFT, 4)) + words(x, y + 6, name, SOFT, 17)).join("") + fade(1 - part(t, 0.1, 0.35), stroke("M418 186H480", SOFT, 4)) + words(550, 192, "evening report", SOFT, 16) + fade(part(t, 0.8, 1), stroke("M418 186H436M462 186H480", INK, 4) + words(449, 176, "?", INK, 26)) },
+    why: [["What goes wrong if you replace job 2?", "The new inside gets the connections that somebody told the agent about. Nobody wrote down the evening report, so it is forgotten."], ["Why is a patch safer there?", "Everything you do not touch stays as it was."], ["Does size alone decide?", "No. Few connections and a promise you can check matter as much."], ["So", "Throw away only what you can describe and check from outside."]] },
+  { from: ["C 47, 122-123"], own: true, say: "Job 2 can still become new, <strong>one slice at a time</strong>. Put an edge around a slice, compare old and new, exchange it, and go on. You can stop or go back after any slice.", secs: 7,
+    draw: t => { const done = Math.floor(t * 4.5); return codeBlock(320, 130, "", 500, 130) + many(6, i => { const x = 112 + i * 83; return (i ? stroke(`M${x - 41} 68V192`, LINE, 2) : "") + (i < done ? `<rect x="${x - 34}" y="74" width="68" height="112" rx="4" fill="var(--bg)" stroke="${INK}" stroke-width="2"/>` + tidy(x, 130, 0.66) + sign(x, 222, true, 13) : tangle(x, 110, 0.66) + tangle(x, 154, 0.66)); }) + words(112 + 83 * 1.5, 44, "new", BLUE, 16) + words(112 + 83 * 4.5, 44, "old", BLUE, 16); } },
+] });
+
+const REWRITES = [["Rewrite A", rewriteA], ["Rewrite B", rewriteB], ["Rewrite C", rewriteC], ["Rewrite D", rewriteD]];
+const chosen = { fee: rewriteA, isOpen: false };
+const picture = K.svg("#play", 640, 240, "Compare the old terminal with a rewrite");
+const readout = K.find("#play").querySelector(".readout");
+const paint = logDays => {
+  const longest = logDays - 1, isLogged = nights => nights <= longest;
+  const different = STAYS.filter(nights => isLogged(nights) && old(nights) !== chosen.fee(nights)).length;
+  picture.innerHTML = Lang.svg(compared({ fee: chosen.fee, isKnown: nights => isLogged(nights) || chosen.isOpen }) + box(stayX(0) - 33, 24, 66 * longest + 66, 204, INK));
+  readout.innerHTML = Lang.both(`Days in the log: ${logDays}. Longest stay in it: ${longest}. Different answers in the log: ${different}.`);
+};
+const logSlider = K.slider("#play", { label: "Days in the log", min: 1, max: 8, value: 5 }, paint);
+const buttons = REWRITES.map(([name, fee]) => K.button("#play", name, button => {
+  chosen.fee = fee;
+  buttons.forEach(other => other.setAttribute("aria-pressed", other === button));
+  paint(logSlider.value);
+}));
+buttons[0].setAttribute("aria-pressed", true);
+K.button("#play", "Show every stay", button => {
+  chosen.isOpen = !chosen.isOpen;
+  button.setAttribute("aria-pressed", chosen.isOpen);
+  paint(logSlider.value);
+});
+paint(logSlider.value);
+
+K.story("#s7", { label: "The chain of this chapter", height: 410, steps: [
+  { own: true, say: "Each repair leaves the next problem. The last one is for chapter 11.", secs: 9,
+    draw: t => chain([["“I only tidied it up”", "run old and new together", INK], ["550 or 522?", "ask: same as what?", INK], ["the log is too short", "add rare inputs by hand", INK], ["20 files, one red lamp", "small steps, saved", INK], ["the inside must be new", "fix the edges first", INK], ["can it loop alone now?", "chapter 11", SOFT]], 6 * t) },
+] });
+</script>

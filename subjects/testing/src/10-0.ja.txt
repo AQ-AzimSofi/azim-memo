@@ -1,0 +1,316 @@
+= @ruby
+端末:たんまつ 影:かげ 穴:あな 暦:こよみ 整理:せいり 主張:しゅちょう 端数:はすう 上書:うわが 縁:ふち 削:けず 夕方:ゆうがた 判定:はんてい 代役:だいやく
+= An agent rewrote the inside of an old program and says: “I only tidied it up.” Four tests are green. Can you put the new one in the place of the old one?
+エージェントが古いプログラムの中身を書き直して、「整理しただけです」と言っています。4つのテストは緑です。このまま新しいほうに入れかえてもいいでしょうか。
+= 0. The old terminal and its new inside
+0. 古い端末と、新しい中身
+= 1. “I only tidied it up”
+1. 「整理しただけです」
+= Rewrite A, for members. It passes all four recorded tests. The shop, the terminal and the agent's code are our own invention.
+書き直しAの、会員の料金の計算です。写しておいた4つのテストに全部合格します。お店も端末もエージェントのコードも、私たちが作ったものです。
+= 2. Somebody who knows every old answer
+2. 前の答えを全部知っている相手
+= A side-by-side run in code. Nobody typed an expected value: the old version gives it.
+並べて動かすところをコードにしました。ほしい答えはだれも書いていません。古いほうが答えてくれます。
+= 3. The two do not agree
+3. 2つの答えが合わない
+= 4. Five days of real customers
+4. 本物のお客さん、5日分
+= There is a second way: run both at the counter on live returns, and read the day of borrowing from the shop's database. Then an umbrella borrowed long ago is seen on the day it comes back.
+もう1つ方法があります。お店で返却があるたびに両方を動かし、借りた日はデータベースから読むのです。それなら、ずっと前に貸した傘も、返ってきた日に確かめられます。
+= 5. Twenty files at once
+5. 20個のファイルを一度に
+= 6. What may be thrown away?
+6. 捨ててもいいのはどこ？
+= Your turn: which rewrite may replace the old terminal?
+試してみよう：古い端末と入れかえてもいいのは、どの書き直し？
+= Choose a rewrite and the length of the log. The upper row is the old terminal, the lower row is the rewrite. “Show every stay” also runs the stays that are not in the log.
+書き直しとログの日数を選んでください。上の段が古い端末、下の段が書き直したほうです。「全部の泊数を見る」を押すと、ログにない泊数も動かします。
+= The chapter in one picture
+この章の流れを1枚で
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> refactoring changes the structure and keeps the behaviour (p. 5). A good refactoring tool can guarantee its moves, but he saw two tools that changed behaviour, so run tests anyway (p. 46 to 47, 294). After one small change, a red test points at that change (p. 13). Do one thing at a time (p. 312). Somebody may depend on a bug, so mark it and ask (p. 190).
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>リファクタリングは、動きを保ったまま作りを変えることです（5ページ）。よい道具なら動きが変わらないことを保証できますが、動きを変えてしまう道具も2つ見つかっているので、やはりテストは必要です（46〜47、294ページ）。小さく1つ変えて赤くなったら、原因はその変更です（13ページ）。一度にやることは1つにします（312ページ）。バグに頼っている人がいるかもしれないので、印を付けて聞きます（190ページ）。
+= <strong>Khorikov, Unit Testing:</strong> if you run the tests after each change, the cause is what you edited last (p. 36).
+<strong>Khorikov『Unit Testing』：</strong>変えるたびにテストを動かしていれば、原因は最後に直した所だと分かります（36ページ）。
+= <strong>Osmani, Beyond Vibe Coding:</strong> commit often and keep the agent's changes apart (p. 74). Run the new version in the shadow of the old one (p. 169). Tests separate “what it does” from “how it does it” (p. 162).
+<strong>Osmani『Beyond Vibe Coding』：</strong>こまめにコミットし、エージェントの変更を混ぜないようにします（74ページ）。新しいバージョンは、今のバージョンの影で動かして比べられます（169ページ）。テストがあると「何をするか」と「どうやるか」を分けられます（162ページ）。
+= <strong>Ford, Agentic Engineering at Scale, early release:</strong> fixed rules or judgement (PDF p. 101 to 103), the old system as the one that knows (p. 123 to 124), what a short log does not show (p. 44), when to replace and when to patch (p. 105 to 106), and one slice at a time (p. 122 to 123).
+<strong>Ford『Agentic Engineering at Scale』（完成前の先行版）：</strong>決まった規則で変えるか、判断して変えるか（PDFの101〜103ページ）。古いシステムを正解として使う方法（123〜124ページ）。短い記録では見えないもの（44ページ）。入れかえと部分的な修正の選び方（105〜106ページ）。一部分ずつ進める方法（122〜123ページ）。
+= <strong>Added here:</strong> the shop, all code and numbers, the three rewrites with a fault, the danger of sending two mails, and the calendar with its window of five days. Feathers and Khorikov write about people changing code. Applying it to agents is ours.
+<strong>このページで足したこと：</strong>かさ屋さん、コードと数字のすべて、3つの書き直しの失敗、メールが2通届く話、5日分だけを見る暦です。FeathersとKhorikovは、人がコードを変えるときの話をしています。エージェントに当てはめたのは私たちです。
+= Explain it back
+自分のことばで説明してみる
+= An agent writes: “I only refactored it. All tests pass.” Explain which three questions you ask before you believe it, and why each one is needed.
+エージェントが「リファクタリングしただけです。テストは全部合格です」と書いてきました。信じる前に聞きたいことを3つ挙げて、なぜそれを聞くのか説明してください。
+= <strong>Try it today:</strong> the next time an agent refactors a function, keep the old version for an hour. Run both on ten inputs, including a very long and an empty one, and print only the differences.
+<strong>今日やってみること：</strong>次にエージェントが関数をリファクタリングしたら、古いほうを1時間だけ残しておきます。とても長い入力や空の入力も混ぜて10個ほど両方に入れ、答えが違うものだけを表示してみてください。
+= One question is left. If lamps can judge a rewrite, the agent can write, run and repair by itself until all of them are green. Can you go to lunch while it does?
+問題が1つ残りました。書き直しの良し悪しをランプで判定できるなら、エージェントは全部緑になるまで、自分で書いて、動かして、直せます。その間、昼ごはんに行っても大丈夫でしょうか。
+= The shapes are the same as before. New here: one program can have a <strong>tangled inside</strong> or a <strong>tidy inside</strong>. From outside both are blue blocks.
+絵の約束は今までと同じです。この章では、箱の中身も描きます。<strong>からまった中身</strong>でも<strong>整った中身</strong>でも、外から見ればどちらも青い箱です。
+= Members pay 5% less, so 95% is left: × 0.95. A part below 1 yen is dropped. Three nights: 330 yen, then 313.5, then <strong>313 yen</strong>.
+会員は5%引きなので、残りは95%、つまり × 0.95です。1円より小さい端数は切り捨てます。3泊なら330円が313.5になり、<strong>313円</strong>になります。
+= The old terminal has worked in this order for six years. Its last step is the limit: nobody pays more than 550 yen. Here are 7 nights.
+古い端末は、6年間ずっとこの順番で計算してきました。最後に上限を当てはめ、550円より高くならないようにします。図は7泊の場合です。
+= It had no tests. So we ran it four times for members and wrote down what came out. The tag <strong>today</strong> means: this is what it does now, and nobody has said that it is right.
+この端末にはテストがありませんでした。そこで会員の料金を4回計算させ、出た答えを書き写しました。<strong>今の姿</strong>という札は「今はこう動く」という意味で、正しいかどうかはまだだれも確かめていません。
+= The agent says it has <strong>refactored</strong> the terminal. That word is a claim: the inside is different, and nobody can see a difference from outside.
+エージェントは、端末を<strong>リファクタリング</strong>（中身の整理）したと言います。これは「中身は変えたけれど、外から見た動きは同じです」という主張です。
+= We run the four recorded tests on rewrite A. All four are green.
+写しておいた4つのテストを、書き直しAで動かしました。4つとも緑です。
+= Quiz: is it still the same program for the customers?
+クイズです。お客さんから見て、前と同じプログラムだと言えるでしょうか。
+= <strong>No.</strong> Three nights cost 313 yen before and 314 yen now. Four of these eight stays are different, and our tests stood on the other four.
+<strong>言えません。</strong>3泊は313円だったのに、314円になりました。8つのうち4つの泊数で答えが違っていて、テストがあったのは、ちょうど残りの4つでした。
+= Where does the difference come from?
+どうして差が出る？
+= One night for a member is 110 × 0.95 = 104.5 yen. The old terminal drops the half. Rewrite A rounds to the nearest yen, and a half goes up.
+会員の1泊は110 × 0.95 = 104.5円です。古い端末は0.5を切り捨てます。書き直しAはいちばん近い円に丸めるので、0.5は切り上がります。
+= Why are 2 and 4 nights equal?
+2泊と4泊は、なぜ同じ？
+= Two halves make a whole yen, so nothing is left to drop or to round.
+0.5が2つ集まると1円になるので、切り捨てるものも丸めるものも残りません。
+= Why are 6 and 7 nights equal?
+6泊と7泊は、なぜ同じ？
+= They are above the limit. Both versions say 550, whatever happened to the half.
+上限を超えているからです。0.5をどう扱っても、どちらも550円になります。
+= Green means “equal on the inputs we tried”. Ours were all places where the half cannot be seen.
+緑は「試した入力では同じ」という意味です。試したのは、0.5の扱いの差が見えない泊数ばかりでした。
+= A renaming tool follows fixed rules, so only one result is possible. An agent <strong>chooses</strong> among many results, so what it chose has to be checked.
+名前を変える道具は決まった規則で動くので、結果は1通りです。エージェントはたくさんの書き方から<strong>選ぶ</strong>ので、選んだものを確かめる必要があります。
+= Which stays did we forget to record? We need an answer for every one. The old terminal can give it: whatever you put in, it says what it does today.
+テストし忘れた泊数を見つけるには、全部の泊数の答えが必要です。実は、古い端末に聞けば分かります。何泊を入れても、今の答えを返してくれます。
+= So let every return go through <strong>both</strong>. Where the two answers meet, a sign compares them: = for equal, ≠ for different.
+そこで、返却があるたびに<strong>両方</strong>に通します。2つの答えが出会う所で比べて、同じなら =、違えば ≠ の印を出します。
+= The customer still gets the <strong>old</strong> answer. The new one runs behind it like a shadow, so this is called a <strong>shadow run</strong>. Nobody pays a wrong fee while you look.
+お客さんに渡すのは、今までどおり<strong>古いほう</strong>の答えです。新しいほうは影のように後ろで動くので、<strong>シャドー実行</strong>と呼びます。調べている間に、まちがった料金を払う人は出ません。
+= Quiz: both programs also write the record and send a mail to the customer. What happens if you simply run the two?
+クイズです。どちらのプログラムも、記録を書き、お客さんにメールを送ります。そのまま両方を動かすと、何が起こるでしょうか。
+= The customer gets <strong>two mails</strong>, and the fee is written into the record twice. Comparing was meant to be harmless, and now it has touched the world.
+お客さんに<strong>メールが2通</strong>届き、料金も2回記録されます。比べるだけのつもりが、外の世界まで変えてしまいました。
+= So the new one writes to <strong>stand-ins</strong>, drawn with a dashed line: they keep what would have been sent. Then you compare that too.
+そこで、新しいほうは点線の<strong>代役</strong>につなぎます。代役は、送るはずだった内容を取っておくだけです。その内容も、古いほうと比べられます。
+= Another agent writes rewrite B from the rule sheet. The sheet says: <strong>first</strong> the limit, then 5% less. The old terminal does it the other way round. Look at 7 nights.
+別のエージェントが、お店の決まりを読んで書き直しBを作りました。決まりでは<strong>先に</strong>上限、そのあとで5%引きです。古い端末は順番が逆でした。7泊で比べてみます。
+= The sign turns red: 550 before, 522 now. Quiz: which of the two is right?
+印が赤くなりました。前は550円、今は522円です。クイズです。正しいのはどちらでしょうか。
+= First ask: <strong>same as what?</strong> Compared with the old terminal, B is different. Compared with the promise on the sheet, B is right and the old one was wrong for six years.
+まず<strong>「何と同じならいいのか」</strong>を決めます。古い端末と比べれば、Bは違います。紙に書いた約束と比べればBが正しく、古い端末は6年間まちがえていたことになります。
+= Why not make the new one equal everywhere?
+全部同じにしてしまえばいいのでは？
+= Then every sign is green, and the new program has the old bug too.
+印は全部緑になりますが、古いバグも新しいプログラムにそのまま写ります。
+= Is the old terminal useless as a judge, then?
+では、古い端末と比べても意味がない？
+= No. It tells you exactly where something changed. It cannot tell you whether the change is good.
+意味はあります。どこが変わったのかは、はっきり教えてくれます。ただ、その変化が良いかどうかまでは分かりません。
+= A red sign in a shadow run is a question for a person. It is not yet a bug in the new code.
+シャドー実行の赤い印は、人に聞くべきことが見つかったという合図です。新しいコードのバグだとは、まだ言えません。
+= Somebody may already count on the 550. So write the difference down and ask the person who decides. Our shop owner says: 522 is the promise.
+550円を当てにしている人が、もういるかもしれません。違いを書き出して、決める立場の人に聞きます。このお店の店長の答えは「約束は522円」でした。
+= Then make <strong>two separate changes</strong>. First exchange the inside and keep 550. After that, correct the price. If something turns red, you know which of the two it was.
+そこで、<strong>変更を2つに分けます</strong>。まず550円のまま中身を入れかえ、そのあとで料金を直します。途中で赤くなっても、どちらの変更が原因か分かります。
+= A new picture: a calendar of ten days. One bar is one umbrella, from the day it goes out to the day it comes back. The number beside it is the nights.
+新しい絵です。10日分の暦で、横棒1本が傘1本を表します。左の端が借りた日、右の端が返した日で、横の数字は泊数です。
+= We keep a <strong>log</strong> from day 4 to day 8. Five days is our choice. To run a return again we need both ends, so an umbrella counts only if it goes out and comes back inside the log.
+4日目から8日目まで、<strong>ログ</strong>（動きの記録）を取ります。5日間というのは私たちが決めました。あとで同じ返却を再現するには両端が必要なので、ログの中で借りて返した傘だけが使えます。
+= A third rewrite, C, gets the logged returns of members. Every answer equals the old one. Quiz: what kind of customer is missing in this log?
+3つ目の書き直しCに、ログに残った返却を会員の料金で計算させました。答えは全部、前と同じです。クイズです。このログには、どんなお客さんが抜けているでしょうか。
+= The one who stays long. In five days at most 4 nights fit, so the limit of 550 was <strong>never needed</strong>. Rewrite C has lost it: 7 nights cost 731 yen.
+長く借りるお客さんです。5日間に収まるのは4泊までなので、上限の550円は<strong>一度も出番がありません</strong>でした。実はCは上限をなくしていて、7泊だと731円になります。
+= What is the longest stay that fits?
+いちばん長くて何泊まで入る？
+= Out on the first of the five days, back on the last: 4 nights, wherever the log starts.
+5日間の最初の日に借りて、最後の日に返すと4泊です。何日目からログを取り始めても変わりません。
+= When does a member reach the limit?
+会員が上限に届くのは？
+= At 6 nights: 660 × 0.95 = 627, which is more than 550. At 5 nights it is 522.
+6泊からです。660 × 0.95 = 627で、550を超えます。5泊なら522です。
+= Would a hundred customers help?
+お客さんが100人いれば大丈夫？
+= No. Within five days none of them can stay for 6 nights.
+いいえ。何人いても、5日間のうちに6泊できる人はいません。
+= More customers do not repair a log that is too short. You need more time, or inputs that you choose yourself.
+人数を増やしても、短すぎるログは補えません。もっと長く記録するか、自分で入力を選んで足す必要があります。
+= A log shows only what happened while you looked. Things that come once a month or once a year are missing. So <strong>add them by hand</strong>: here 5, 6 and 7 nights.
+ログに残るのは、見ている間に起きたことだけです。月に1回や年に1回のことは抜けてしまいます。そこで<strong>自分で足します</strong>。ここでは5泊、6泊、7泊です。
+= You change one file and run the checks. The lamp is red. It was green a moment ago, so the cause is <strong>what you just changed</strong>.
+ファイルを1つ変えてテストを動かすと、赤くなりました。ついさっきまで緑だったので、原因は<strong>今変えた所</strong>です。
+= The agent changes 20 files and runs the checks once at the end. Red. Quiz: where do you look now?
+エージェントがファイルを20個変えて、最後に1回だけテストを動かしました。赤です。クイズです。今度は、どこを見ればいいでしょうか。
+= In all 20. Above: one run at the end. Below: a run after <strong>every</strong> change. The same bug is in the same file, and now only one lamp asks you to look.
+20個全部です。上は最後に1回だけ動かした場合、下は<strong>1つ変えるたびに</strong>動かした場合です。同じファイルに同じバグがあっても、下なら見る所は1か所です。
+= Save after every green lamp (a <strong>commit</strong>). When a step turns red, go back to the last saved one and take a smaller step. Ask the agent to work this way too.
+緑になるたびに保存します（<strong>コミット</strong>）。赤くなったら、最後に保存した所まで戻って、もっと小さく進みます。エージェントにも、このやり方で進めるように頼みます。
+= Look at where our tests touch: only the <strong>edge</strong>. Nights go in and a fee comes out. The inside may be anything, so the program is like a hole with fixed edges.
+テストが触れている場所を見てください。泊数を入れて料金が出る所、つまり<strong>縁</strong>だけです。中は何でもかまわないので、縁の決まった穴のようなものです。
+= Three insides fall into the hole. The tests now include 3 nights, because we learned that from the shadow run. Only an inside with <strong>all lamps green</strong> may stay.
+穴に3つの中身を入れてみます。シャドー実行で分かったので、3泊のテストも足しました。残していいのは、<strong>ランプが全部緑</strong>の中身だけです。
+= There are two ways to change it. <strong>Patch</strong>: change a few places and keep the rest. <strong>Replace</strong>: take the whole inside out and write a new one.
+変え方は2つあります。何か所かだけ直して残りをそのまま使うのが<strong>部分修正</strong>、中身を全部出して新しく書くのが<strong>入れかえ</strong>です。
+= Quiz: two jobs. 1: only the fee, with the rule sheet above it. 2: the whole terminal, connected to the clock, the record, mail and the evening report, with no sheet. In which one would you throw the inside away?
+仕事が2つあります。1は料金の計算だけで、上に決まりの紙があります。2は端末全体で、時計、記録、メール、夕方の集計につながっていますが、紙はありません。クイズです。中身を捨てて書き直すなら、どちらでしょうか。
+= In job 1. It is small, it has few connections, and the sheet says what is right. In job 2 the old code is the only place where the rules are written, so <strong>patch</strong> it.
+1です。小さくて、つながりが少なく、何が正しいかも紙に書いてあります。2では、決まりが古いコードの中にしか残っていないので、<strong>部分修正</strong>が向いています。
+= What goes wrong if you replace job 2?
+2を入れかえると、何が困る？
+= The new inside gets the connections that somebody told the agent about. Nobody wrote down the evening report, so it is forgotten.
+新しい中身につながるのは、エージェントに伝えた相手だけです。夕方の集計のことはどこにも書いていないので、忘れられてしまいます。
+= Why is a patch safer there?
+部分修正のほうが安全なのは、なぜ？
+= Everything you do not touch stays as it was.
+触らなかった所は、そのまま残るからです。
+= Does size alone decide?
+大きさだけで決まる？
+= No. Few connections and a promise you can check matter as much.
+いいえ。つながりが少ないことと、確かめられる約束があることも、同じくらい大事です。
+= Throw away only what you can describe and check from outside.
+捨ててもいいのは、外から説明できて、外から確かめられるものだけです。
+= Job 2 can still become new, <strong>one slice at a time</strong>. Put an edge around a slice, compare old and new, exchange it, and go on. You can stop or go back after any slice.
+2も、<strong>一部分ずつ</strong>なら新しくできます。一部分を縁で囲み、新旧を比べて入れかえたら、次へ進みます。どこで止めても、戻ってもかまいません。
+= Each repair leaves the next problem. The last one is for chapter 11.
+1つ解決するたびに、次の問題が残ります。最後の問題は11章で考えます。
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= old
+古い
+= new
+新しい
+= # nights
+#泊
+= # night
+#泊
+= drop below #
+切り捨て
+= max #
+上限 #
+= old terminal
+古い端末
+= today
+今の姿
+= # nights → #
+#泊 → #
+= I only tidied it up
+整理しただけです
+= rewrite A
+書き直しA
+= rewrite B
+書き直しB
+= rewrite C
+書き直しC
+= rewrite D
+書き直しD
+= nights
+泊数
+= recorded tests
+写しておいたテスト
+= the last ½: dropped or rounded up
+最後の½を、切り捨てるか、切り上げるか
+= tool
+道具
+= agent
+エージェント
+= new name
+新しい名前
+= customer
+お客さん
+= record
+記録
+= stand-in
+代役
+= Rule sheet
+お店の決まり
+= same as today?
+今の姿と同じ？
+= same as the promise?
+約束と同じ？
+= exact copy
+そっくりの写し
+= # nights, member
+#泊、会員
+= # is the promise
+約束は#円です
+= inside
+中身
+= price
+料金
+= on purpose
+わざと変えた
+= day
+日
+= fits in the log
+ログに入る
+= from the log
+ログから
+= added by hand
+自分で足す
+= run
+実行
+= # place to look
+見る所は#つ
+= saved
+保存
+= back
+戻る
+= fixed edge
+決まった縁
+= patch
+部分修正
+= replace
+入れかえ
+= clock
+時計
+= mail
+メール
+= evening report
+夕方の集計
+= Rewrite A
+書き直しA
+= Rewrite B
+書き直しB
+= Rewrite C
+書き直しC
+= Rewrite D
+書き直しD
+= Show every stay
+全部の泊数を見る
+= Days in the log
+ログの日数
+= Days in the log: #. Longest stay in it: #. Different answers in the log: #.
+ログの日数：#日。その中でいちばん長いのは#泊です。ログの中で答えが違うのは#か所です。
+= “I only tidied it up”
+「整理しただけです」
+= run old and new together
+新旧を並べて動かす
+= # or #?
+#円か#円か
+= ask: same as what?
+何と同じならいいか聞く
+= the log is too short
+ログが短すぎる
+= add rare inputs by hand
+めずらしい入力を足す
+= # files, one red lamp
+ファイル#個に赤が1つ
+= small steps, saved
+小さく進んで保存
+= the inside must be new
+中身を新しくしたい
+= fix the edges first
+先に縁を決める
+= can it loop alone now?
+エージェントだけで回せる？
+= so
+だから
+= chapter #
+#章

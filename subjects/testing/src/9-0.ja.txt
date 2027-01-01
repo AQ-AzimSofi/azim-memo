@@ -1,0 +1,306 @@
+= @ruby
+矢印:やじるし 端末:たんまつ 扉:とびら 鍵:かぎ 写:うつ 影響:えいきょう 閉店:へいてん 偶然:ぐうぜん 芽:め 生:は 直:なお 印:しるし
+= In the corner of the shop stands an old terminal. It works, nobody remembers how, and it has no tests. Today it has to learn something new, and the shop closes in an hour.
+お店のすみに、古い端末があります。ちゃんと動いていますが、中のしくみを覚えている人はいなくて、テストもありません。その端末に、今日、新しい仕事を足すことになりました。閉店まであと1時間です。
+= 0. Four o'clock
+0. 午後4時
+= 1. Two locked doors
+1. 鍵のかかった2つの扉
+= 2. The first move
+2. 最初の一手
+= 3. Who notices?
+3. だれが気づく？
+= The terminal in short: the number of nights is handed in, and the mail is left out. It is written in an old style, and it changes the same value again and again. Look for the value that lives outside the function.
+端末のコードを短くしたものです。泊数は外から渡し、メールは省きました。古い書き方なので、同じ値を何度も書きかえています。関数の外に置いてある値を探してみてください。
+= 4. Ask the code
+4. コードに聞いてみる
+= 5. 550 or 522?
+5. 550か、522か
+= Asking and recording, as code. The first line is the question, and the other two are the tests we keep.
+聞いて写し取るところをコードにしました。結果の1行目が質問で、残りの2行が、とっておくテストです。
+= Your turn: ask the terminal, and keep its answers
+試してみよう：端末に聞いて、答えをとっておく
+= Choose the nights and who is paying, and keep the answer as a test. Then retype the limit line wrongly, and see which of your tests notice.
+泊数と、会員かどうかを選んで、出た答えをテストとして残してください。そのあとで上限の行をわざと打ちまちがえると、どのテストが気づくでしょうか。
+= 6. Fifty minutes left
+6. 残り50分
+= The new piece alone. It can be tried without the terminal, the database or the mail.
+新しい部品だけを取り出しました。端末もデータベースもメールもなしで試せます。
+= 7. Throw it away and start again?
+7. 捨てて作り直す？
+= The chapter in one picture
+この章の流れを1枚で
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> legacy code is code without tests (p. xvi). The dilemma of tests and changes (p. 16), and his five steps (p. 18). Careful small moves before there are tests (p. 312 to 314, 325). Effect sketches, hidden values and pinch points (p. 155, 164 to 165, 180). Tests that record what the code does now (p. 186 to 188). A sprout, and its price (p. 59 to 62, 87). Second teams that chase a moving system (p. 319 to 320). He wrote this about people, long before AI agents.
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>レガシーコードとは、テストのないコードです（xviページ）。テストと変更が、おたがいを必要とする問題（16ページ）と、5つの手順（18ページ）。テストがないうちの、慎重で小さな一手（312〜314、325ページ）。影響の図、隠れた値、影響が集まる場所（155、164〜165、180ページ）。今の動きを写すテスト（186〜188ページ）。横に生やすやり方と、その代償（59〜62、87ページ）。動きつづけるシステムを追いかける2つ目のチーム（319〜320ページ）。AIのエージェントが出てくるずっと前に、人の仕事について書かれた本です。
+= <strong>Khorikov, Unit Testing:</strong> expected values should come from outside the code, but when you rework an old program, its own answers may be used (p. 266).
+<strong>Khorikov『Unit Testing』：</strong>ほしい答えは、コードの外から持ってきます。ただし、古いプログラムを整理するときは、そのプログラムが出した答えを使ってもかまいません（266ページ）。
+= <strong>Ford, Agentic Engineering at Scale, early release:</strong> such recording tests are a good check that a rewrite keeps the behaviour (PDF p. 49 to 50). Agents make changing code cheaper (PDF p. 95), but the old program can carry its bugs into the new one (PDF p. 123). Small, well described parts are easier to replace than large ones (PDF p. 105 to 106, 161), slice by slice (PDF p. 47, 122 to 123).
+<strong>Ford『Agentic Engineering at Scale』（完成前の先行版）：</strong>今の姿を写したテストは、書き直しても動きが同じかを確かめるのに役立ちます（PDFの49〜50ページ）。エージェントのおかげでコードの変更は安くなりますが（PDFの95ページ）、古いプログラムのバグが新しいほうに移ることもあります（PDFの123ページ）。大きなものより、小さくてきちんと説明できる部品のほうが入れかえやすく（PDFの105〜106、161ページ）、少しずつ進めます（PDFの47、122〜123ページ）。
+= <strong>Added here:</strong> the old terminal, the points, all the code and numbers, the two doors, and the step from Feathers' definition to code an agent wrote two minutes ago.
+<strong>このページで足したこと：</strong>古い端末、ポイント、コードと数字のすべて、2つの扉の絵、そしてFeathersの定義を、エージェントが2分前に書いたコードに当てはめたことです。
+= Explain it back
+自分のことばで説明してみる
+= A friend looks at your recorded test and says: “The sheet says 522. Your test wants 550. Your test is wrong.” Explain what this test is for, and what the question mark on it means.
+友だちがこのテストを見て、「決まりでは522円なのに、テストのほしい答えが550円になっている。まちがいだよ」と言いました。このテストは何のためにあるのか、付いている「？」は何を表すのかを説明してください。
+= <strong>Try it today:</strong> take one function without tests. Write a test that wants −1, run it, and put the answer that comes out into the test.
+<strong>今日やってみること：</strong>テストのない関数を1つ選びます。ほしい答えを−1にしたテストを書いて動かし、出てきた答えをテストに入れてみてください。
+= One question is left. The terminal is held in place now. The agent offers to rewrite the inside and says: “I only tidied it.” How can you see that it still does the same?
+問題が1つ残りました。端末の今の動きは、テストで押さえてあります。そこへエージェントが中身を書き直して、「整理しただけです」と言ってきました。動きが前と同じだと、どうすれば分かるのでしょうか。
+= The shapes are the same as before. New today is the <strong>old terminal</strong>. It is blue, because customers use it, and it has no rods and no lamps: no tests.
+形の意味はこれまでと同じです。今日は新しく<strong>古い端末</strong>が出てきます。お客さんが使うものなので青い箱ですが、棒もランプもありません。テストがないからです。
+= It is six years old. When an umbrella comes back, it works out the fee, saves the record and sends a mail.
+6年前から動いています。傘が返ってくると、料金を計算し、記録を残し、メールを送ります。
+= From today it must also give points. We choose 1 point for every full 110 yen paid, so 220 yen gives 2 points. 313 yen gives 2 as well, because the last 93 is not enough.
+今日からは、ポイントも付けることになりました。払ったお金110円ごとに1ポイントと決めます。220円なら2ポイントです。313円も、最後の93円では足りないので2ポイントです。
+= It is 16:00, and the shop closes at 17:00. There is one hour, and there are no tests.
+今は16時で、お店は17時に閉まります。時間は1時間しかなく、テストもありません。
+= To change code safely, you want tests. To put in tests, you often have to change the code. Each door holds the key to the other.
+安全に変えるには、テストがほしいところです。ところがテストを入れるには、コードを変えないといけないことがよくあります。どちらの鍵も、もう片方の扉の中にあるのです。
+= Feathers calls code without tests <strong>legacy code</strong> (preface, p. xvi). Quiz: an agent wrote a function two minutes ago, without tests. Is that legacy code?
+Feathersは、テストのないコードを<strong>レガシーコード</strong>と呼びます（まえがき、xviページ）。クイズです。エージェントが2分前に書いた、テストのない関数があります。これもレガシーコードでしょうか。
+= By his definition, yes. Age does not matter: if you change either one by mistake, <strong>nothing tells you</strong>. Using his words for an agent's code is our step, not his.
+この定義なら、そうなります。古さは関係ありません。どちらも、まちがえて変えてしまったときに<strong>教えてくれるものがない</strong>からです。エージェントのコードに当てはめたのは私たちで、本にある話ではありません。
+= A mistake slips into old code without tests. Who tells you?
+テストのない古いコードに、まちがいが入った。だれが教えてくれる？
+= Nobody, until a customer does.
+お客さんに言われるまで、だれも教えてくれません。
+= And in new code without tests?
+テストのない新しいコードなら？
+= Nobody either. That it is new does not help.
+やはり、だれも教えてくれません。新しいからといって、気づけるわけではないのです。
+= And in old code with a test at that place?
+古くても、その場所にテストがあったら？
+= The lamp turns red at once.
+すぐにランプが赤くなります。
+= What matters is whether a change is noticed, and not how old the code is.
+コードが古いか新しいかよりも、変わったことに気づけるかどうかを見ます。
+= Feathers works in this order: find the place to change, find the place to test, loosen what holds it, write tests, and only then change and tidy.
+Feathersの手順はこうです。変える場所を探し、試せる場所を探し、くっついているものをゆるめ、テストを書きます。変えて整えるのは、そのあとです。
+= Some moves are small enough to make before there are tests, if you make them carefully. Here the clock sat inside the terminal. We take it out and <strong>hand the date in</strong>.
+とても小さな一手なら、気をつければテストがなくてもできます。端末の中には時計が入っていました。それを外に出して、<strong>日付を渡す</strong>形にします。
+= While you move things, do only that. <strong>Copy</strong> whole lines and the list of inputs as they are. In this line, “amount” is the fee worked out so far.
+動かすときは、動かすことだけをします。行も、入力の並びも、そのまま<strong>コピー</strong>します。図の行の「amount」は、そこまでに計算した料金です。
+= Here somebody typed the line again. “&gt;” means “is more than” and “&lt;” means “is less than”. Quiz: what does a customer with 2 nights pay now?
+ここでは、だれかが行を打ち直しました。「&gt;」は「より大きい」、「&lt;」は「より小さい」という意味です。クイズです。2泊のお客さんは、いくら払うことになるでしょうか。
+= <strong>550 yen</strong>. 220 is less than 550, so the line makes it 550. Nothing stops, and there is no lamp to turn red, so such a slip is found late.
+<strong>550円です。</strong>220は550より小さいので、この行が550に変えてしまいます。止まりもせず、赤くなるランプもないので、こういうまちがいは見つかるのが遅くなります。
+= This is an <strong>effect sketch</strong>. Each bubble is something that can change. An arrow means: if this changes, that can change too.
+これは<strong>影響の図</strong>です。丸は、変わるかもしれないものを表します。矢印は「こちらが変わると、あちらも変わるかもしれない」という意味です。
+= Our points will use “amount”, the fee that the terminal has worked out. Quiz: if that value changes, who notices?
+ポイントの計算には、端末が出した料金「amount」を使います。クイズです。この値が変わると、どこに影響が出るでしょうか。
+= The record and the mail. And later, without any sign at the door, a <strong>total kept outside</strong> the function, which the evening report reads.
+まず、記録とメールです。さらに、入口からは見えませんが、<strong>関数の外に置いた合計</strong>も変わります。夕方の集計は、この合計を読んでいます。
+= What does the list of inputs show?
+入力の並びを見ると、何が分かる？
+= The rental, the database, the mail and the date. That is what the door shows.
+貸し出し、データベース、メール、日付です。入口から見えるのは、ここまでです。
+= Is the total in that list?
+合計は、その中にある？
+= No. The function reaches out and changes it. You see it only when you read the inside.
+ありません。関数が自分で外に手を伸ばして変えています。中を読まないと分かりません。
+= Follow the value through the code, and do not trust the list of inputs alone.
+入力の並びだけを信じないで、値がどこへ行くのかをコードの中で追いかけます。
+= Many things flow into “amount”. A test that looks there notices a change in any of them. Feathers calls such a narrow place a <strong>pinch point</strong>.
+「amount」には、いろいろなものが流れこみます。ここを見るテストがあれば、どれが変わっても気づけます。影響がこうして1か所に集まる場所を、Feathersは<strong>pinch point</strong>と呼びます。
+= A member, 2 nights. We do not know yet what the terminal answers. So we write an answer that is <strong>surely wrong</strong>: −1.
+会員が2泊した場合を調べます。端末が何と答えるかは、まだ分かりません。そこで、<strong>絶対にまちがっている</strong>答えを書いておきます。−1です。
+= Quiz: a fee is never −1. What is such a test good for?
+クイズです。料金が−1になることはありません。こんなテストが、何の役に立つのでしょうか。
+= It has to turn red, and a red test says <strong>what really came out</strong>: 209.
+必ず赤くなります。そして赤くなったテストは、<strong>本当は何が出たのか</strong>を教えてくれます。209でした。
+= Put that answer into the test, and it turns green. It now records the program as it is today. Feathers calls this a <strong>characterization test</strong>.
+その答えをテストに入れると、緑になります。これで、プログラムの今の姿を写したことになります。Feathersの言うcharacterization testで、日本語では<strong>仕様化テスト</strong>と呼ばれます。
+= Next, a member with 7 nights. The terminal takes 5% off, drops the half yen (731.5 becomes 731), and then applies the limit. So it answers <strong>550</strong>.
+次は、会員が7泊した場合です。端末は先に5%引き、0.5円を切り捨ててから（731.5 → 731）、上限を見ます。答えは<strong>550</strong>です。
+= The sheet, as we settled it in chapter 2, applies the limit first and then takes 5% off: <strong>522</strong>. Quiz: which number goes into this test?
+ところが2章で決めたとおり、お店の決まりでは先に上限を見て、そこから5%引くので<strong>522</strong>です。クイズです。このテストには、どちらの数字を入れればいいでしょうか。
+= <strong>550</strong>, marked “today” and with a “?”. The test does not say that 550 is right. It guards against changing it by accident.
+<strong>550</strong>を入れて、「今の姿」と「？」の印を付けます。正しい数字だという意味はなく、うっかり変えてしまうのを防ぐためのテストです。
+= What if we put in 522?
+522を入れたら、どうなる？
+= The lamp is red today, before we touch anything. It is red after a good change and after a bad one, so it tells us nothing about our change.
+まだ何も触っていないのに、今日から赤です。いい変更をしても悪い変更をしても赤いままなので、自分の変更のことは何も分かりません。
+= And with 550?
+550なら？
+= Green today, still green when only the points are added, and red when we break the limit.
+今日は緑で、ポイントを足しただけなら緑のままです。上限をおかしくすると、赤くなります。
+= To notice a change, the test has to start from what the program does now.
+変わったことに気づくには、プログラムの今の動きから始める必要があります。
+= The “?” stays until a person has decided which number is right. An old program can carry bugs, and a recording <strong>keeps them too</strong>.
+「？」は、どちらが正しいかを人が決めるまで付けておきます。古いプログラムにはバグもあるので、写し取ったテストには、<strong>バグもそのまま残る</strong>からです。
+= The points can be written in two ways. Left: new lines mixed into the old ones. Right: a <strong>new piece beside</strong> the old code, and one line that calls it.
+ポイントの書き方は2つあります。左は、新しい行を古い行の間に混ぜたものです。右は、古いコードの<strong>横に新しい部品</strong>を置いて、1行で呼び出しています。
+= Feathers calls this a <strong>sprout</strong>. The new piece can have real tests from the first minute, even while the old part has none.
+Feathersはこれを<strong>スプラウト</strong>（芽）と呼びます。古いほうにテストがなくても、横に生やした新しい部品には、最初からきちんとテストを付けられます。
+= Quiz: “points” is tested, and its lamps are green. Is the new feature finished?
+クイズです。ポイントの部品にはテストがあり、ランプは緑です。新しい機能は、これで完成でしょうか。
+= Not yet. Nobody has tested the <strong>one line that calls it</strong>. Take that line away: the customer gets no points, and the lamps stay green.
+まだです。部品を<strong>呼び出す1行</strong>を、だれも試していません。その行が消えると、お客さんにはポイントが付かないのに、ランプは緑のままです。
+= What does the test of “points” touch?
+ポイントの部品のテストは、どこに触れている？
+= Only the new piece. The line in the terminal is outside its reach.
+新しい部品だけです。端末の中の1行には、届いていません。
+= Which test would notice the missing line?
+その1行がないことに気づけるのは、どんなテスト？
+= One that starts at the terminal and looks at the points that come out. It is the joint test of chapter 8.
+端末から始めて、出てきたポイントを見るテストです。8章の、つなぎ目を通るテストと同じです。
+= A tested piece is not a tested feature. Try the call once as well.
+部品を試しただけでは、機能を試したことにはなりません。呼び出すところも、一度は試します。
+= The sprout has a price: the old part <strong>gets no better</strong>. When there is time, Feathers prefers to bring the old code under test first.
+このやり方には代償もあります。古い部分は<strong>少しも良くなりません</strong>。時間があるなら、先に古いコードにテストを付けるほうがいいと、Feathersは考えています。
+= Why not write it all again? Feathers has often seen it go wrong. The old system stays in use and keeps changing, so the new team <strong>chases a moving target</strong>.
+いっそ全部書き直したら、と思うかもしれません。Feathersは、それがうまくいかない例を何度も見てきました。古いシステムは使われながら変わりつづけるので、新しいチームは<strong>動く的を追いかける</strong>ことになります。
+= Ford thinks that agents make replacing cheaper. But he says it fits <strong>small parts</strong> that are well described and can be checked, not large ones that nobody can describe.
+Fordは、エージェントのおかげで、入れかえは前より安くできると考えています。ただし向いているのは、どう動くべきかを説明できて、確かめることもできる<strong>小さな部品</strong>です。だれも説明できない大きなものには向きません。
+= He too prefers <strong>slice by slice</strong>, with the old one beside the new, to one big switch. So the two agree more than it seems: the size and the checks decide.
+そのFordも、一度に全部切りかえるより、古いものと新しいものを並べて<strong>少しずつ</strong>進めるほうを勧めています。2人の意見は、見た目ほどちがいません。決め手は、大きさと、確かめる方法があるかどうかです。
+= Each repair leaves the next problem. The last one is for chapter 10.
+1つ解決するたびに、次の問題が残ります。最後の問題は10章で考えます。
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= old terminal
+古い端末
+= terminal
+端末
+= record
+記録
+= mail
+メール
+= # nights
+#泊
+= # yen
+#円
+= closes at #:#
+#:#に閉店
+= change safely
+安全に変える
+= put in tests
+テストを入れる
+= # years old
+#年前のコード
+= # minutes old
+#分前のコード
+= old
+古い
+= new
+新しい
+= place to change
+変える場所
+= place to test
+試せる場所
+= loosen
+ゆるめる
+= write tests
+テストを書く
+= change, tidy
+変えて整える
+= date
+日付
+= if amount &gt; #, then #
+amount &gt; # なら # にする
+= if amount &lt; #, then #
+amount &lt; # なら # にする
+= typed again
+打ち直した
+= amount
+amount
+= today's total
+今日の合計
+= report
+夕方の集計
+= rental
+貸し出し
+= database
+データベース
+= nights
+泊数
+= member
+会員
+= guest
+会員でない
+= limit
+上限
+= member, # nights
+会員、#泊
+= want
+ほしい
+= today
+今の姿
+= promise
+約束
+= Rule sheet
+お店の決まり
+= now
+今
+= points added
+ポイントを足した
+= limit broken
+上限がおかしい
+= Which one is right?
+どちらが正しい？
+= mixed in
+混ぜる
+= beside it
+横に置く
+= points
+ポイント
+= # points
+#ポイント
+= through both
+両方を通る
+= stays as it is
+そのまま残る
+= when there is time
+時間があるとき
+= stays for now
+今は残す
+= small and checked
+小さくて確かめられる
+= Nights
+泊数
+= Member
+会員
+= Keep the answer as a test
+答えをテストとして残す
+= Retype the limit line wrongly
+上限の行を打ちまちがえる
+= The terminal answers # yen. # of # kept tests are green.
+端末の答えは#円です。緑のテストは#個（残したテストは#個）です。
+= tests need a change first
+テストを入れるにも変更がいる
+= a tiny move, copied lines
+小さな一手、行はコピー
+= a change travels far
+変更は遠くまで届く
+= follow the arrows
+矢印をたどる
+= nobody knows the right answer
+正しい答えをだれも知らない
+= ask the code, and record it
+コードに聞いて写す
+= there is no time
+時間がない
+= a new piece, and test the call
+横に生やし、呼び出しも試す
+= “I only tidied it”
+「整理しただけです」
+= chapter #
+#章
+= so
+だから
+= Does Khorikov agree? He wants answers from outside the code.
+ほしい答えはコードの外から、と言うKhorikovの意見は？
+= Yes, for this case. When you rework an old program, he lets its own answers be the expected ones.
+この場合は同じ意見です。古いプログラムを整理するときは、そのプログラムの答えをほしい答えにしてよいと書いています。
+= # hour
+#時間

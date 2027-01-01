@@ -1,0 +1,291 @@
+<p class="lead">The expected values come from the rule sheet now, and every lamp is green. What does that green tell you?</p>
+
+<h2>0. One test, one line</h2>
+<figure id="s0"></figure>
+
+<h2>1. The number 100%</h2>
+<figure id="s1"></figure>
+<p>The same test as code. It runs the only line that calculates, and it agrees with the sheet.</p>
+<div class="code">
+<pre class="ts">const fee = (nights: number): number =&gt; Math.min(nights * 110, 550);
+
+console.log("test:", fee(2) === 220 ? "green" : "red");</pre>
+<pre class="py">def fee(nights):
+    return min(nights * 110, 550)
+
+print("test:", "green" if fee(2) == 220 else "red")</pre>
+<pre class="out">test: green</pre>
+</div>
+
+<h2>2. Another test at 100%</h2>
+<figure id="s2"></figure>
+
+<h2>3. Asking for a number</h2>
+<figure id="s3"></figure>
+
+<h2>4. Break it yourself</h2>
+<figure id="s4"></figure>
+
+<h2>5. Eight breaks</h2>
+<figure id="s5"></figure>
+
+<h2>6. Which test is missing?</h2>
+<figure id="s6"></figure>
+<p>One of the eight breaks as code. The limit is gone from the program, and the four tests run with the answers from the sheet.</p>
+<div class="code">
+<pre class="ts">const withoutLimit = (nights: number, member: boolean): number =&gt; {
+  const amount = Math.max(nights, 1) * 110;
+  return member ? Math.floor((amount * 95) / 100) : amount;
+};
+
+const tests: [number, boolean, number][] = [
+  [2, false, 220],
+  [0, false, 110],
+  [3, true, 313],
+  [7, true, 522],
+];
+
+tests.forEach(([nights, member, wanted]) =&gt; {
+  const got = withoutLimit(nights, member);
+  console.log(nights, wanted, got, got === wanted ? "green" : "red");
+});</pre>
+<pre class="py">def without_limit(nights, member):
+    amount = max(nights, 1) * 110
+    return amount * 95 // 100 if member else amount
+
+tests = [
+    (2, False, 220),
+    (0, False, 110),
+    (3, True, 313),
+    (7, True, 522),
+]
+
+for nights, member, wanted in tests:
+    got = without_limit(nights, member)
+    print(nights, wanted, got, "green" if got == wanted else "red")</pre>
+<pre class="out">2 220 220 green
+0 110 110 green
+3 313 313 green
+7 522 731 red</pre>
+</div>
+<h3>Your turn: choose the tests, and watch both numbers</h3>
+<figure id="play"><p class="readout"></p><figcaption>Press a test to switch it on or off. The bar is the share of lines that ran. The lamps show which of the eight breaks the tests notice.</figcaption></figure>
+
+<h2>7. One more edit</h2>
+<figure id="s7"></figure>
+
+<h2>8. Four boxes</h2>
+<figure id="s8"></figure>
+
+<h2>The chapter in one picture</h2>
+<figure id="s9"></figure>
+
+<h2>From the books, and added here</h2>
+<ul>
+<li><strong>Khorikov, Unit Testing:</strong> what coverage measures (p. 9 to 11), and why it cannot judge a set of tests: a test may not check every result, and paths inside library code are not counted (p. 12 to 15). Low coverage is a warning, and a required number does harm (p. 15). A test and a program can meet in four ways (p. 76 to 77).</li>
+<li><strong>Osmani, Beyond Vibe Coding:</strong> raising coverage to 80% is a good task for an agent (p. 202). He also warns that generated tests can be trivial (p. 136).</li>
+<li><strong>Ford, Agentic Engineering at Scale, early release:</strong> coverage shows which lines ran, and mutation testing shows whether the tests would reject a changed program (PDF p. 49). He uses it to lead into checking a specification.</li>
+<li><strong>Feathers, Working Effectively with Legacy Code:</strong> change the code a little and see if a distant test fails (p. 178).</li>
+<li><strong>Added here:</strong> the shop, all the code and numbers, the step counter, the eight breaks and their table, the search for the smallest set of tests, and the edit that changes nothing. Khorikov does not discuss mutation testing in the pages we use.</li>
+</ul>
+
+<h2>Explain it back</h2>
+<p>A friend says: “Our coverage is 100%, so nothing can break without us noticing.” Explain what the 100% means, and how you would find out whether the tests notice a break.</p>
+<p><strong>Try it today:</strong> choose one line an agent wrote, and change one number or one comparison in it. Run the tests. If all of them stay green, ask which input would notice, and then put the line back.</p>
+<p class="where">One question is left. We planted eight breaks and tried a few inputs. Many more wrong programs are possible. How many tests are enough?</p>
+
+<script>
+const { BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, words, dot, stroke, box, fade, many, arrow, person, agent, chain, codeBlock, crack, plantedCrack, lamp, probe, pill, caseNote, originTag, fourShapes, moon, sun, ruleSheet, feeCompare, feeKey, through } = K.draw;
+
+const PRICE = 110, LIMIT = 550;
+const first = nights => Math.min(nights * PRICE, LIMIT);
+// The correct program, and one option for each planted break.
+const build = ({ least = 1, price = PRICE, limit = LIMIT, hasDiscount = true, isDropped = true, isLimitLast = false } = {}) => (nights, member) => {
+  const reduce = amount => member && hasDiscount ? Math.floor(amount * 95 / 100 + (isDropped ? 0 : 0.5)) : amount;
+  const total = Math.max(nights, least) * price;
+  return isLimitLast ? Math.min(reduce(total), limit) : reduce(Math.min(total, limit));
+};
+const right = build();
+const CHIPS = ["at least 1", "× 110", "max 550", "−5%", "drop"];
+const BREAKS = [
+  { name: "110 → 111", program: build({ price: 111 }), at: 1, text: "× 111" },
+  { name: "no limit", program: build({ limit: Infinity }), at: 2, isGone: true },
+  { name: "550 → 660", program: build({ limit: 660 }), at: 2, text: "max 660" },
+  { name: "no minimum", program: build({ least: 0 }), at: 0, isGone: true },
+  { name: "minimum 2", program: build({ least: 2 }), at: 0, text: "at least 2" },
+  { name: "no discount", program: build({ hasDiscount: false }), at: 3, isGone: true },
+  { name: "round half up", program: build({ isDropped: false }), at: 4, text: "round" },
+  { name: "limit last", program: build({ isLimitLast: true }), at: 4, text: "max 550", order: ["at least 1", "× 110", "−5%", "drop", "max 550"] },
+];
+const TESTS = [[2, false], [0, false], [3, true], [7, true]];
+const notices = (program, [nights, member]) => program(nights, member) !== right(nights, member);
+const caughtBy = tests => BREAKS.filter(({ program }) => tests.some(test => notices(program, test))).length;
+
+const LINE_TEXT = "min(nights × 110, 550)";
+// The inside of the block: the pale band lies behind a line that ran.
+const ourLine = (x, y, ran) => box(x - 150, y - 46, 300, 92, BLUE, "var(--bg)") + `<rect x="${x - 142}" y="${y - 18}" width="${284 * ran}" height="36" fill="var(--sky)"/>` + words(x, y + 6, LINE_TEXT, BLUE, 19);
+const coverage = (x, y, share) => words(x, y - 12, "coverage", INK, 16, "start") + `<rect x="${x}" y="${y}" width="${200 * share}" height="24" fill="${SOFT}"/><rect x="${x}" y="${y}" width="200" height="24" fill="none" stroke="${INK}" stroke-width="2"/>` + words(x + 212, y + 19, `${Math.round(100 * share)}%`, INK, 20, "start");
+
+K.story("#s0", { label: "One test and the inside of the program", height: 260, steps: [
+  { plain: true, say: "The shapes from chapter 1. In this chapter we look at what a green lamp really knows about the blue block.", secs: 2,
+    draw: () => `<g transform="translate(0 60)">${fourShapes()}</g>` },
+  { invented: true, say: "An agent writes the fee program again from the start. You write one test: 2 nights, 220 yen. The 220 comes from the sheet, and the lamp is green.", secs: 5,
+    draw: t => agent(90, 176, 1, INK) + arrow(138, 180, 196, 180, SOFT, 4) + codeBlock(330, 184, "fee()", 240, 80) + fade(part(t, 0.3, 0.5), probe(330, 84, 148, t > 0.7 ? "pass" : "off") + words(330, 52, "2 → 220", INK, 20) + originTag(440, 47, "promise", 84)) },
+  { invented: true, say: "Now open the block and look inside. All the calculation is in <strong>one line</strong>: nights × 110, and never more than 550.", secs: 4,
+    draw: t => { return fade(1 - part(t, 0.1, 0.4), codeBlock(320, 130, "fee()", 240, 80)) + fade(part(t, 0.4, 0.8), ourLine(320, 130, 0)); } },
+] });
+
+const listing = (x, y, ranCount, t) => box(x, y, 220, 156, BLUE, "var(--bg)") + many(4, i => (i < ranCount ? `<rect x="${x + 8}" y="${y + 12 + i * 34}" width="${204 * part(t, i * 0.25, i * 0.25 + 0.25)}" height="28" fill="var(--sky)"/>` : "") + stroke(`M${x + 20} ${y + 26 + i * 34}h${[150, 110, 130, 90][i]}`, BLUE, 5));
+K.story("#s1", { label: "Coverage of one line", height: 270, steps: [
+  { from: ["K 9"], invented: true, say: "While the tests run, a tool can watch which lines are used. Take a program with four lines as an example. A line that ran gets a <strong>pale band</strong>.", secs: 5,
+    draw: t => listing(120, 62, 3, t) + probe(230, 30, 66, "off") + `<rect x="372" y="90" width="50" height="26" fill="var(--sky)"/>` + words(434, 110, "ran", INK, 18, "start") + box(373, 171, 48, 24, LINE) + words(434, 190, "not run", INK, 18, "start") + stroke("M350 103H362M350 183H362", SOFT, 3) },
+  { from: ["K 9"], invented: true, say: "<strong>Coverage</strong> is the lines that ran, divided by all the lines. Here 3 ÷ 4 = 0.75, which is 75%.", secs: 5,
+    draw: t => listing(60, 62, 3, 1) + words(350, 84, "3 ÷ 4 = 0.75", INK, 22, "start") + fade(part(t, 0.2, 0.4), coverage(350, 150, Math.min(3, Math.floor(4 * part(t, 0.4, 1))) / 4)) },
+  { invented: true, say: "Your one test runs the one line of our program. 1 ÷ 1 = 1, so the coverage is <strong>100%</strong>.", secs: 5,
+    draw: t => ourLine(190, 138, part(t, 0.1, 0.6)) + probe(190, 36, 102, t > 0.6 ? "pass" : "off") + words(250, 42, "2 → 220", INK, 19, "start") + coverage(372, 130, t > 0.6 ? 1 : 0) },
+  { plain: true, say: "Quiz: 100% of the lines ran, and the lamp is green. Can there still be a bug?", secs: 2,
+    draw: () => ourLine(190, 138, 1) + probe(190, 36, 102, "pass") + words(250, 42, "2 → 220", INK, 19, "start") + coverage(372, 130, 1) + words(480, 84, "?", INK, 44) },
+  { from: ["K 12, 15", "C 49"], invented: true, whyOrigin: { from: ["K 10-12, 14"], own: true }, say: "Yes. A return on the same day still costs <strong>0 yen</strong>. The line ran, but only with a 2 in it.", secs: 5,
+    draw: t => through({ t: part(t, 0, 0.7), input: "0", output: "0", y: 84 }) + crack(272, 84, 0.8) + coverage(70, 200, 1) + fade(part(t, 0.7, 1), ruleSheet(480, 150, 210, 100) + sun(412, 216) + words(440, 223, "→ 110 yen", INK, 19, "start")),
+    whyPicture: { height: 260, secs: 7, draw: t => { const isZero = t > 0.5, run = isZero ? part(t, 0.5, 1) : part(t, 0, 0.45); return ourLine(320, 80, 1) + pill(blend(70, 130, ease(part(run, 0, 0.4))), 80, isZero ? "0" : "2") + fade(part(run, 0.5, 0.8), pill(520, 80, isZero ? "0" : "220")) + coverage(200, 190, 1) + fade(part(run, 0.8, 1), lamp(590, 80, isZero ? "fail" : "pass", 18)); } },
+    why: [["What does the band show?", "That the line ran at least once. It does not show which number was in it."], ["Would the band look different with 0 nights?", "No. It is the same line, so the coverage is 100% both times. Only the answer is wrong."], ["Some tools count branches, the places where the code can go two ways. Is that enough?", "Khorikov calls it better, but still not enough. Our line has no “if” of its own. The choice happens inside min, and the tool does not look in there."], ["So", "Coverage tells you which code ran. It does not tell you that the code is right."]] },
+] });
+
+const testParts = hasCompare => [["prepare", x => pill(x, 96, "2")], ["run", x => codeBlock(x, 96, "fee()", 120, 70)], ["compare", x => hasCompare ? pill(x - 44, 96, "220") + pill(x + 44, 96, "220") : stroke(`M${x - 80} 66h160v60h-160Z`, SOFT, 3, "7 6")]].map(([name, picture], i) => picture([110, 310, 520][i]) + words([110, 310, 520][i], 170, name, i === 2 && !hasCompare ? SOFT : INK, 18) + (i < 2 ? arrow([150, 384][i], 96, [236, 426][i], 96, SOFT, 4) : "")).join("");
+const WRONG = [["220", "pass"], ["0", "pass"], ["999", "pass"]];
+K.story("#s2", { label: "A test with a part missing", height: 260, steps: [
+  { from: ["K 12-13"], invented: true, say: "A test prepares the input, runs the program, and compares. Here is a test that <strong>stops before the last part</strong>.", secs: 4,
+    draw: t => fade(1 - part(t, 0.4, 0.7), testParts(true)) + fade(part(t, 0.4, 0.7), testParts(false)) },
+  { invented: true, say: "We break the program so that it always answers 999. Quiz: what does the lamp of this test show?", secs: 3,
+    draw: t => codeBlock(220, 180, "fee()", 220, 76) + crack(150, 180, 0.9) + probe(220, 76, 146, "off") + words(262, 84, "?", INK, 28) + arrow(334, 180, 400, 180, SOFT, 4) + fade(part(t, 0.3, 0.8), pill(450, 180, "999")) },
+  { from: ["K 12-13"], invented: true, whyOrigin: { own: true }, say: "<strong>Green.</strong> No comparison can fail, so the lamp is green for every answer, and the coverage is 100%. Only a program that stops with an error would turn it red.", secs: 6,
+    draw: t => { const [answer, state] = WRONG[Math.min(2, Math.floor(t * 3))]; return codeBlock(160, 170, "fee()", 180, 76) + (answer === "220" ? "" : crack(104, 170, 0.9)) + probe(160, 66, 136, state) + arrow(254, 170, 304, 170, SOFT, 4) + pill(350, 170, answer) + coverage(364, 66, 1); },
+    whyPicture: { height: 260, secs: 7, draw: t => [["with a comparison", 70, true], ["without one", 190, false]].map(([name, y, hasCompare], row) => words(20, y - 36, name, INK, 17, "start") + WRONG.map(([answer], i) => fade(part(t, i * 0.25 + row * 0.1, i * 0.25 + row * 0.1 + 0.2), pill(110 + i * 200, y, answer, BLUE, 76) + lamp(176 + i * 200, y, hasCompare && answer !== "220" ? "fail" : "pass", 17))).join("")).join("") },
+    why: [["Where does a red lamp come from?", "From a comparison that does not agree, or from a program that stops with an error."], ["What is left without the comparison?", "Only the error. A wrong fee is not an error, so 0 and 999 pass too."], ["So", "Running a line is not the same as checking it. Coverage counts the first one only."]] },
+] });
+
+const counter = (x, y, steps) => `<rect x="${x - 62}" y="${y - 34}" width="124" height="68" rx="14" fill="var(--bg)" stroke="${INK}" stroke-width="4"/>` + words(x, y + 2, steps.toLocaleString("en-US"), INK, 26) + words(x, y + 24, "steps", SOFT, 15);
+const zone = (x, y, t) => `<rect x="${x}" y="${y}" width="${400 * 0.6}" height="30" fill="var(--rose)" opacity="${part(t, 0.1, 0.4)}"/><rect x="${x}" y="${y}" width="400" height="30" fill="none" stroke="${INK}" stroke-width="2"/>` + [0, 60, 100].map(mark => stroke(`M${x + 4 * mark} ${y + 30}v10`, INK, 2) + words(x + 4 * mark, y + 58, `${mark}%`, INK, 16)).join("");
+K.story("#s3", { label: "A number as a goal", height: 260, steps: [
+  { own: true, say: "You want a friend to walk more, so you ask for a number, say 10,000 steps a day. Walking gets the step counter there. So does <strong>shaking it</strong> while sitting at home.", secs: 7,
+    draw: t => { const walk = part(t, 0, 0.5), shaken = part(t, 0.5, 1), shake = shaken > 0 && shaken < 1 ? 8 * Math.sin(shaken * 60) : 0; return stroke("M20 226H300M340 226H620M320 30V240", LINE, 3) + person(blend(60, 240, walk), 226, INK) + counter(160, 74, Math.round(10000 * walk)) + box(376, 190, 80, 36, SOFT, "var(--bg)") + person(416, 204, INK) + stroke("M434 154L486 124", INK, 7) + counter(540 + shake, 92, Math.round(10000 * shaken)) + stroke("M470 104q-10 14 0 28M610 104q10 14 0 28", SOFT, 4); } },
+  { from: ["O 202", "K 13, 15"], say: "Here two books disagree. Osmani: “reach 80% coverage” is a <strong>good task</strong> for an agent. Khorikov: once the number is required, people write tests that check nothing.", secs: 6,
+    draw: t => stroke("M320 16V244", LINE, 2) + words(160, 30, "Osmani", INK, 18) + words(480, 30, "Khorikov", INK, 18) + agent(90, 110, 0.9, INK) + arrow(134, 110, 176, 110, SOFT, 4) + [0, 1, 2].map(i => fade(part(t, i * 0.12, i * 0.12 + 0.1), codeBlock(240, 74 + i * 38, "", 90, 28) + lamp(240, 74 + i * 38, "pass", 10))).join("") + words(160, 220, "80%", INK, 30) + [0, 1, 2].map(i => fade(part(t, 0.4 + i * 0.12, 0.5 + i * 0.12), lamp(400 + i * 80, 76, "pass", 16) + stroke(`M${400 + i * 80} 92V128`, GOLD, 5) + codeBlock(400 + i * 80, 166, "", 60, 36) + stroke(`M${388 + i * 80} 136h24`, SOFT, 3, "4 4"))).join("") + words(480, 220, "100%", INK, 30) },
+  { from: ["K 9, 15"], own: true, say: "Our answer: a low number is a useful <strong>warning</strong>, because code that never ran was never checked. Khorikov puts the line at about 60%. A high number is not evidence.", secs: 5,
+    draw: t => zone(120, 100, t) + fade(part(t, 0.3, 0.6), words(240, 84, "warning", INK, 20)) + fade(part(t, 0.6, 0.9), words(440, 84, "?", INK, 34)) },
+] });
+
+// The program as a row of parts. A planted break changes, removes or moves one of them.
+const chipX = i => 128 + i * 108;
+const pipe = (y, { order = CHIPS, at = -1, text = "", isGone = false } = {}, size = 34) => stroke(`M62 ${y}H612`, LINE, 3) + words(32, y + 6, "nights", INK, 15) + order.map((chip, i) => { const isBroken = i === at; return (isBroken && isGone ? `<rect x="${chipX(i) - 47}" y="${y - size / 2}" width="94" height="${size}" rx="5" fill="var(--bg)" stroke="${INK}" stroke-width="3" stroke-dasharray="6 5"/>` : `<rect x="${chipX(i) - 47}" y="${y - size / 2}" width="94" height="${size}" rx="5" fill="${isBroken ? "var(--bg)" : "var(--sky)"}" stroke="${isBroken ? INK : BLUE}" stroke-width="3"/>` + words(chipX(i), y + 6, isBroken ? text : chip, isBroken ? INK : BLUE, 17)) + (isBroken ? `<path d="M${chipX(i) + 40} ${y - size / 2}v-16l18 6l-18 6" fill="${INK}" stroke="${INK}" stroke-width="2"/>` : ""); }).join("");
+const withTest = (broken, state, t = 1) => pipe(190, broken, 44) + probe(320, 76, 190 - 50, state) + stroke("M80 140H608V146M80 140V146", GOLD, 4) + words(320, 46, "2 → 220", INK, 20) + fade(t, "");
+K.story("#s4", { label: "Planting a break", height: 260, steps: [
+  { invented: true, say: "From here on we use the <strong>correct program</strong>, with the member rule. Read its parts from left to right: at least 1 night, × 110, at most 550, and then, for members, −5% and dropping the part below 1 yen.", secs: 5,
+    draw: t => pipe(130, {}, 44) + CHIPS.map((chip, i) => fade(1 - part(t, i * 0.18, i * 0.18 + 0.15), `<rect x="${chipX(i) - 55}" y="100" width="110" height="60" fill="var(--bg)"/>`)).join("") + fade(part(t, 0.8, 1), stroke(`M${chipX(3) - 46} 168v10H${chipX(4) + 46}v-10`, SOFT, 3) + words((chipX(3) + chipX(4)) / 2, 204, "member", INK, 16)) },
+  { from: ["C 49", "F 178"], invented: true, say: "Now <strong>break it on purpose</strong>: 110 becomes 111. The flag says that we did it. Run the test: 222 is not 220, so the lamp is red. Somebody is watching this part.", secs: 6,
+    draw: t => withTest(t > 0.35 ? BREAKS[0] : {}, t > 0.7 ? "fail" : t > 0.35 ? "off" : "pass") + fade(part(t, 0.7, 0.9), words(440, 82, "222 ≠ 220", INK, 19, "start")) },
+  { invented: true, say: "Put the 110 back. Next we take the limit away. Quiz: what does the test for 2 nights show now?", secs: 4,
+    draw: t => withTest(t > 0.5 ? BREAKS[1] : {}, "off") + words(372, 86, "?", INK, 34) },
+  { invented: true, whyOrigin: { own: true }, say: "<strong>Green.</strong> The limit is gone and nothing happened. No test is watching that part.", secs: 4,
+    draw: t => withTest(BREAKS[1], t > 0.5 ? "pass" : "off"),
+    whyPicture: { height: 290, secs: 7, draw: t => { const look = t < 0.5 ? 2 : 7, free = nights => BREAKS[1].program(nights, false), wanted = nights => right(nights, false); return feeCompare({ wanted, program: free }) + feeKey(310, 200) + box(76 + look * 62 - 22, 18, 44, 226, INK) + lamp(300, 40, free(look) === wanted(look) ? "pass" : "fail", 20); } },
+    why: [["What does the test see at 2 nights?", "2 × 110 = 220, with the limit or without it. The limit has nothing to do there."], ["Where does the limit change the answer?", "Only above five nights. For 7 nights the sheet wants 550, and this program gives 770."], ["So", "A break that stays green shows a place where no test is looking."]] },
+  { from: ["C 49"], say: "This is called <strong>mutation testing</strong>. Coverage says which lines ran. A planted break says whether the tests would turn a wrong program away.", secs: 5,
+    draw: t => [["fail", 170, 1], ["pass", 470, 0]].map(([state, x, isSeen], i) => fade(part(t, i * 0.4, i * 0.4 + 0.3), codeBlock(x, 176, "", 160, 64) + plantedCrack(x + 46, 180, 0.9) + probe(x - 30, 74, 148, state) + words(x, 240, isSeen ? "noticed" : "nobody looks", INK, 18))).join("") },
+] });
+
+const colX = i => 290 + i * 92;
+const rowY = i => 74 + i * 29;
+const testName = ([nights, member], x) => words(x, member ? 24 : 40, nights ? `${nights} nights` : "same day", INK, 15) + (member ? words(x, 44, "member", INK, 15) : "");
+// Rows are breaks and columns are tests. run is how many breaks the newest column has tried.
+const grid = ({ tests, rows = BREAKS.length, run = BREAKS.length, totals = true }) => stroke(`M200 54H${colX(3) + 46}M200 54V${rowY(rows - 1) + 16}`, LINE, 2)
+  + BREAKS.slice(0, rows).map(({ name }, i) => words(190, rowY(i) + 5, name, INK, 16, "end")).join("")
+  + tests.map((test, column) => testName(test, colX(column)) + BREAKS.slice(0, rows).map(({ program }, i) => column < tests.length - 1 || i < run ? lamp(colX(column), rowY(i), notices(program, test) ? "fail" : "pass", 11) : lamp(colX(column), rowY(i), "off", 11)).join("")).join("")
+  + (totals && run >= BREAKS.length ? words(190, 318, "noticed", INK, 16, "end") + tests.map((test, column) => words(colX(column), 318, `${caughtBy([test])} / 8`, INK, 18)).join("") : "");
+K.story("#s5", { label: "The table of breaks and tests", height: 330, steps: [
+  { invented: true, say: "Try more breaks, one at a time. Five of them touch the first three parts: a wrong number, or a part that is gone. The 660 is the price of six nights.", secs: 6,
+    draw: t => BREAKS.slice(0, 5).map((broken, i) => fade(part(t, i * 0.18, i * 0.18 + 0.15), pipe(48 + i * 62, broken))).join("") },
+  { invented: true, say: "Three more touch the member rule: no discount, rounding 313.5 up to 314 instead of dropping the half, and the limit moved to the end.", secs: 6,
+    draw: t => BREAKS.slice(5).map((broken, i) => fade(part(t, i * 0.3, i * 0.3 + 0.25), pipe(80 + i * 84, broken, 40))).join("") },
+  { plain: true, say: "We write the results in a table. A <strong>row</strong> is one break, and a <strong>column</strong> is one test. Here red is the good colour: the test noticed the break.", secs: 5,
+    draw: t => grid({ tests: [TESTS[0]], rows: 2, run: t > 0.6 ? 2 : 1, totals: false }) + fade(part(t, 0.1, 0.4), arrow(70, 180, 130, 126, INK, 4) + words(66, 204, "break", INK, 18)) + fade(part(t, 0.3, 0.6), arrow(440, 60, 340, 38, INK, 4) + words(480, 74, "test", GOLD, 18)) },
+  { invented: true, say: "Quiz: we have only the test for 2 nights. How many of the eight breaks does it notice?", secs: 2,
+    draw: () => grid({ tests: [TESTS[0]], run: 0 }) + words(480, 190, "?", INK, 60) },
+  { invented: true, say: `<strong>${caughtBy([TESTS[0]])} of 8.</strong> The coverage was 100%, and seven wrong programs still pass.`, secs: 6,
+    draw: t => grid({ tests: [TESTS[0]], run: Math.floor(9 * t) }) + coverage(364, 180, 1) },
+] });
+
+const STAYS = Array.from({ length: 16 }, (_, i) => [i % 8, i > 7]);
+const PAIR = [TESTS[1], TESTS[3]];
+const rowFrame = i => box(70, rowY(i) - 15, 520, 30, INK);
+K.story("#s6", { label: "Adding the missing tests", height: 330, steps: [
+  { own: true, say: "A green row is a question: <strong>which input would notice this?</strong> Without the minimum, a return on the same day costs 0. So we add a test for the same day.", secs: 6,
+    draw: t => grid({ tests: t < 0.4 ? [TESTS[0]] : TESTS.slice(0, 2), run: t < 0.4 ? 8 : Math.floor(9 * part(t, 0.4, 1)) }) + rowFrame(3) },
+  { invented: true, say: "The discount needs a member. For 3 nights, 330 × 0.95 = 313.5, and the sheet wants 313. Two more breaks turn red.", secs: 5,
+    draw: t => grid({ tests: TESTS.slice(0, 3), run: Math.floor(9 * t) }) + rowFrame(5) + rowFrame(6) },
+  { invented: true, say: "The limit needs a long stay. A member with 7 nights pays 522. Now <strong>every row</strong> has at least one red lamp.", secs: 5,
+    draw: t => grid({ tests: TESTS, run: Math.floor(9 * t) }) },
+  { plain: true, say: "Quiz: four tests notice all eight breaks. What is the smallest number of tests that can do it?", secs: 2,
+    draw: () => grid({ tests: TESTS }) },
+  { invented: true, whyOrigin: { own: true }, say: "<strong>Two.</strong> The same day and the member with 7 nights notice all eight together.", secs: 4,
+    draw: t => grid({ tests: TESTS }) + [0, 2].map(i => fade(0.8 * part(t, 0.1, 0.5), `<rect x="${colX(i) - 42}" y="8" width="84" height="318" fill="var(--bg)"/>`)).join("") + [1, 3].map(i => fade(part(t, 0.4, 0.8), box(colX(i) - 42, 8, 84, 318, INK))).join(""),
+    whyPicture: { height: 300, secs: 7, draw: t => words(20, 28, "noticed, of 8", INK, 16, "start") + words(4, 268, "nights", SOFT, 14, "start") + stroke("M40 246H626", INK, 2) + stroke("M40 54H626", SOFT, 2, "6 6") + words(34, 60, "8", INK, 16, "end") + STAYS.map((stay, i) => { const count = caughtBy([stay]), x = 62 + i * 34 + (i > 7 ? 14 : 0); return fade(part(t, i * 0.04, i * 0.04 + 0.1), `<rect x="${x - 11}" y="${246 - 24 * count}" width="22" height="${24 * count}" fill="${GOLD}"/>` + words(x, 236 - 24 * count, String(count), INK, 15) + words(x, 268, String(stay[0]), INK, 15)); }).join("") + words(180, 292, "not a member", SOFT, 15) + words(466, 292, "member", SOFT, 15) },
+    why: [["Could one test be enough?", `No. We counted every stay from 0 to 7 nights, with and without membership. The best single test notices ${Math.max(...STAYS.map(stay => caughtBy([stay])))} of 8.`], ["Why do these two fit together?", "The same day sees the price and the minimum. The 7 nights of a member see the limit, the discount, the rounding and the order."], ["So", "What counts is where the tests stand. Two tests in the right places notice as many breaks as four."]] },
+  { own: true, say: "“3 nights, member” finds nothing new, but it helps you <strong>search</strong>. Rounding turns both member lamps red. The limit breaks turn only the 7 nights red.", secs: 5,
+    draw: t => grid({ tests: TESTS }) + fade(part(t, 0, 0.4), rowFrame(6)) + fade(part(t, 0.4, 0.8), rowFrame(7) + rowFrame(1) + rowFrame(2)) },
+  { own: true, say: "One warning: these are the eight breaks <strong>we thought of</strong>. They are not all the bugs there can be.", secs: 4,
+    draw: t => many(40, i => fade(0.3 * part(t, 0.4, 1), crack(50 + (i % 10) * 60, 54 + Math.floor(i / 10) * 74, 0.7))) + `<rect x="196" y="92" width="248" height="146" rx="8" fill="var(--bg)" stroke="${INK}" stroke-width="3"/>` + many(8, i => plantedCrack(236 + (i % 4) * 54, 142 + Math.floor(i / 4) * 66, 0.65)) },
+] });
+
+const RULES = [["over 550", amount => amount > LIMIT ? LIMIT : amount], ["550 or over", amount => amount >= LIMIT ? LIMIT : amount]];
+const edited = nights => RULES[1][1](Math.max(nights, 1) * PRICE);
+K.story("#s7", { label: "An edit that is hard to notice", height: 290, steps: [
+  { invented: true, say: "A ninth edit. “Over 550 becomes 550” is rewritten as “550 or over becomes 550”. Quiz: which of the four tests turns red?", secs: 4,
+    draw: t => RULES.map(([name], i) => fade(i ? part(t, 0.4, 0.8) : 1, box(70 + i * 280, 90, 220, 70, i ? INK : BLUE, i ? "var(--bg)" : "var(--sky)") + words(180 + i * 280, 122, name, INK, 19) + words(180 + i * 280, 148, "→ 550", INK, 19))).join("") + arrow(296, 125, 342, 125, SOFT, 4) + TESTS.map(([nights, member], i) => lamp(110 + i * 140, 210, "off", 18) + words(110 + i * 140, 250, nights ? `${nights} nights` : "same day", INK, 15) + (member ? words(110 + i * 140, 270, "member", INK, 15) : "")).join("") },
+  { invented: true, whyOrigin: { own: true }, say: "<strong>None.</strong> The ring is the fee the sheet wants, and the dot is what the edited program gives. They are equal for every stay, so no test can turn red.", secs: 6,
+    draw: t => feeCompare({ wanted: nights => right(nights, false), program: edited, rings: part(t, 0, 0.4), dots: part(t, 0.4, 0.9) }) + feeKey(400, 196),
+    whyPicture: { height: 250, secs: 6, draw: t => [440, 550, 660].map((amount, i) => { const x = 250 + i * 150; return fade(part(t, i * 0.25, i * 0.25 + 0.2), pill(x, 40, String(amount), INK, 76) + arrow(x, 62, x, 86, SOFT, 4) + RULES.map(([, rule], row) => pill(x, 110 + row * 84, String(rule(amount)), BLUE, 76)).join("")); }).join("") + RULES.map(([name], row) => words(30, 116 + row * 84, name, INK, 17, "start")).join("") + fade(part(t, 0.8, 1), box(350, 14, 100, 224, INK)) },
+    why: [["Where do the two sentences differ?", "Only at exactly 550. The first one leaves it alone, and the second one turns it into 550."], ["What comes out at 550?", "550 both times. Below and above it the two do the same thing."], ["So", "This edit changes the words of the program and nothing else. There is no bug for a test to notice."]] },
+  { own: true, say: "So “notice 100% of the breaks” is not a good goal either. For each break that stays green, ask: <strong>is a test missing, or did nothing change?</strong>", secs: 5,
+    draw: t => codeBlock(110, 140, "", 130, 70) + plantedCrack(110, 144, 0.9) + lamp(110, 60, "pass", 18) + arrow(190, 120, 290, 76, SOFT, 4) + arrow(190, 160, 290, 206, SOFT, 4) + fade(part(t, 0.1, 0.4), probe(350, 46, 96, "off") + words(394, 78, "add a test", INK, 19, "start")) + fade(part(t, 0.5, 0.8), pill(350, 212, "=", INK, 60) + words(394, 218, "nothing changed", INK, 19, "start")) },
+] });
+
+const boxX = i => 190 + i * 220, boxY = i => 56 + i * 124;
+const situation = (x, y, isCracked, state, size = 1) => `<g transform="translate(${x} ${y}) scale(${size})">${codeBlock(0, 26, "", 90, 40)}${isCracked ? crack(24, 26, 0.65) : ""}${stroke("M-12 -6V10", GOLD, 5)}${lamp(-12, -20, state, 15)}</g>`;
+const fourBoxes = many(4, i => box(boxX(i % 2), boxY(Math.floor(i / 2)), 210, 116, LINE)) + codeBlock(295, 28, "", 70, 32) + codeBlock(515, 28, "", 70, 32) + crack(515, 28, 0.55) + lamp(150, 114, "pass", 18) + lamp(150, 238, "fail", 18);
+K.story("#s8", { label: "Four ways a lamp and a block can meet", height: 310, steps: [
+  { from: ["K 76-77"], say: "A block is whole or cracked, and a lamp is green or red. Put the two together and there are <strong>four boxes</strong>.", secs: 4,
+    draw: t => fourBoxes + many(4, i => fade(part(t, i * 0.2, i * 0.2 + 0.2), situation(boxX(i % 2) + 105, boxY(Math.floor(i / 2)) + 48, i % 2 === 1, i < 2 ? "pass" : "fail"))) },
+  { from: ["K 76-77"], say: "In two boxes the lamp is right. In the other two it is wrong: a <strong>missed bug</strong> (green, but cracked) and a <strong>false alarm</strong> (red, but whole).", secs: 4,
+    draw: t => fourBoxes + many(4, i => fade(i === 1 || i === 2 ? 1 : 0.3, situation(boxX(i % 2) + 105, boxY(Math.floor(i / 2)) + 40, i % 2 === 1, i < 2 ? "pass" : "fail", 0.9))) + fade(part(t, 0.3, 0.6), box(boxX(1), boxY(0), 210, 116, INK) + words(boxX(1) + 105, boxY(0) + 106, "missed bug", INK, 17)) + fade(part(t, 0.6, 0.9), box(boxX(0), boxY(1), 210, 116, INK) + words(boxX(0) + 105, boxY(1) + 106, "false alarm", INK, 17)) },
+  { invented: true, say: "Put in what we met in this chapter. The missed bugs fill up: 0 yen on the same day, the test without a comparison, the lost limit. We have met <strong>no false alarm</strong> yet.", secs: 6,
+    draw: t => fourBoxes + [[0, 105, 58, "220 = 220"], [1, 54, 34, "0 yen"], [1, 156, 34, "999"], [1, 105, 82, "no limit"], [3, 105, 58, "110 → 111"]].map(([cell, dx, y, name], i) => { const inMissed = cell === 1; return fade(part(t, i * 0.18, i * 0.18 + 0.15), pill(boxX(cell % 2) + dx, boxY(Math.floor(cell / 2)) + y, name, INK, inMissed ? 92 : 130)); }).join("") + fade(part(t, 0.9, 1), words(boxX(0) + 105, boxY(1) + 66, "empty", SOFT, 18)) },
+] });
+
+const PLAY_TESTS = [...TESTS.map((test, i) => ({ test, name: ["2 nights", "same day", "3 nights, member", "7 nights, member"][i] })), { test: null, name: "7 nights, member, no comparison" }];
+const chosen = new Set([0]);
+const picture = K.svg("#play", 640, 340, "The table of breaks and the coverage for the tests you choose");
+const readout = K.find("#play").querySelector(".readout");
+const paint = () => {
+  const comparing = TESTS.filter((_, i) => chosen.has(i)), share = chosen.size ? 1 : 0;
+  const cells = TESTS.map((test, column) => fade(chosen.has(column) ? 1 : 0.25, testName(test, colX(column)) + BREAKS.map(({ program }, i) => lamp(colX(column), rowY(i), chosen.has(column) ? (notices(program, test) ? "fail" : "pass") : "off", 11)).join(""))).join("");
+  picture.innerHTML = Lang.svg(stroke(`M200 54H${colX(3) + 46}M200 54V${rowY(7) + 16}`, LINE, 2) + BREAKS.map(({ name }, i) => words(190, rowY(i) + 5, name, INK, 16, "end")).join("") + cells + words(190, 322, "coverage", INK, 16, "end") + `<rect x="250" y="304" width="${200 * share}" height="24" fill="${SOFT}"/><rect x="250" y="304" width="200" height="24" fill="none" stroke="${INK}" stroke-width="2"/>` + words(462, 323, `${100 * share}%`, INK, 20, "start"));
+  readout.innerHTML = Lang.both(`Coverage ${100 * share}%. The tests notice ${caughtBy(comparing)} of 8 breaks.`);
+};
+PLAY_TESTS.forEach(({ name }, i) => {
+  const toggle = K.button("#play", name, button => {
+    const isOn = !chosen.has(i);
+    if (isOn) chosen.add(i);
+    else chosen.delete(i);
+    button.setAttribute("aria-pressed", isOn);
+    paint();
+  });
+  toggle.setAttribute("aria-pressed", chosen.has(i));
+});
+paint();
+
+K.story("#s9", { label: "The chain of this chapter", height: 290, steps: [
+  { own: true, say: "Each repair leaves the next problem. The last one is for chapter 4.", secs: 8,
+    draw: t => chain([["every line ran, a bug stayed", "running is not checking", INK], ["is anybody looking?", "break it on purpose", INK], ["some breaks stay green", "find the missing test", INK], ["are a few inputs enough?", "chapter 4", SOFT]], 4 * t) },
+] });
+</script>

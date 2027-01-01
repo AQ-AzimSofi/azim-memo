@@ -1,0 +1,350 @@
+= @ruby
+返却:へんきゃく 窓口:まどぐち 代役:だいやく 届:とど 覚:おぼ 宛先:あてさき 差:さ 隠:かく 渡:わた 暦:こよみ 郵便:ゆうびん 点線:てんせん 裏口:うらぐち 整理:せいり 誤検知:ごけんち 直:なお 抜:ぬ
+= Until now our program only knew numbers. The program that takes umbrellas back also uses a clock, a database and mail. You write its first test, and it is green. What else did that test do?
+ここまでのプログラムは、数字を計算するだけでした。ところが傘の返却を受け付けるプログラムは、時計やデータベースやメールも使います。はじめてテストを書いてみると、ランプは緑になりました。このテストは、ほかに何をしたのでしょうか。
+= 0. The return desk
+0. 傘の返却窓口
+= This is the return desk as the agent wrote it. It makes its own <code>Post</code> and asks the clock by itself. To keep this page quiet, our “real” post only prints where the mail goes. We do not print the fee, because it would be a different number on another day. The TypeScript version counts its days in UTC.
+エージェントが書いた返却窓口のコードです。メールを送る<code>Post</code>も中で作り、時計にも自分で聞きに行きます。このページから本当にメールを送るわけにはいかないので、ここの「本物」は宛先を表示するだけです。料金を表示していないのは、動かす日によって数字が変わってしまうからです。TypeScriptのほうは、日付をUTCで数えています。
+= 1. The next day
+1. 次の日
+= 2. Two kinds of trouble
+2. 困ることは2種類ある
+= 3. One line that stands still
+3. 書きかえない1行
+= 4. The smallest move
+4. いちばん小さい直し方
+= The same desk after the two moves, and its test. Only the first lines of the function changed. The test hands in 4 March and a stand-in that writes the mails into a list. The database here is a small one that lives in memory.
+2か所を直した返却窓口と、そのテストです。変わったのは関数のはじめの数行だけです。テストからは3月4日という日付と、メールをリストに書きとめる代役を渡します。ここのデータベースは、メモリの中だけにある小さなものです。
+= We gave <code>today</code> no value of its own. If it could be left out, a test that forgets it would depend on the clock again. In Python, <code>today=date.today()</code> would bring one more problem: it is worked out only once, when the function is defined.
+<code>today</code>には、省いたときの値を決めていません。省けるようにすると、渡し忘れたテストがまた時計しだいになるからです。Pythonで<code>today=date.today()</code>と書くと、困ることがもう1つあります。日付が計算されるのは関数を定義したときの1回だけで、あとは古い日付のままになります。
+= 5. Two faces
+5. 2つの顔
+= A stand-in can also grow old while the real thing changes. <a href="../ai-driven-development/index.html#5-0b">The course on working with agents</a> shows how to check now and then that the two still agree.
+本物のほうが変わって、代役だけが古くなることもあります。2つが今も同じかどうかをときどき確かめる方法は、<a href="../ai-driven-development/index.html#5-0b">エージェントと開発するノート</a>にあります。
+= 6. In or out?
+6. 入ってくる？出ていく？
+= 7. What may a test insist on?
+7. テストは何にこだわっていい？
+= Your turn: choose the checks, then change the desk
+試してみよう：確かめることを選んで、窓口を変える
+= Switch the three checks on or off. Then choose a version of the desk. Two versions have a bug, and two do not.
+3つの確認は、押すたびに入れたり外したりできます。次に、窓口のコードを選んでください。4つのうち2つにはバグがあり、2つにはありません。
+= The chapter in one picture
+この章の流れを1枚で
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> separation and sensing (p. 21 to 22), stand-ins with two sides and what they cannot show (p. 23 to 28), the seam and its switch, which he calls the enabling point (p. 31 to 36, 40 to 42), handing in what was made inside, without disturbing the callers (p. 114 to 116, 379 to 381), and leaving alone what does not hurt (p. 108).
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>切りはなすことと、のぞくこと（21〜22ページ）。代役には2つの面があり、確かめられないこともあるという話（23〜28ページ）。差しかえ口と、切りかえる場所（31〜36、40〜42ページ。原書ではseamとenabling point）。中で作っていたものを外から渡し、呼ぶ側には影響を出さない方法（114〜116、379〜381ページ）。困らないものはそのまま使うこと（108ページ）。
+= <strong>Khorikov, Unit Testing:</strong> the date as something that changes by itself (p. 29), and handing it in as a plain value (p. 271 to 273). Stubs answer and mocks are checked, and a question to a stub is never checked (p. 93 to 98). Only what people outside can see is worth insisting on (p. 110 to 116).
+<strong>Khorikov『Unit Testing』：</strong>日付は、動かすたびに変わるものの例として出てきます（29ページ）。日付はただの値として渡すのがいいという話（271〜273ページ）。スタブは答えを返し、モックは呼ばれたことを確かめる。スタブへの問い合わせは確かめない（93〜98ページ）。こだわっていいのは、外の人から見えるやりとりだけ（110〜116ページ）。
+= <strong>Two words, two meanings:</strong> “fake” and “mock” do not mean the same in these two books. This course uses Khorikov's words, with “stand-in” for all of them.
+<strong>ことばの違い：</strong>「フェイク」と「モック」の意味は、この2冊で違います。このコースではKhorikovの使い方に合わせ、全部をまとめて言うときは「代役」と呼びます。
+= <strong>Added here:</strong> the return desk, its code, Hana and her umbrella, the bug in the mail, the tidied desk that loads twice, the remark about replacing imports, and everything about agents. Neither book mentions AI.
+<strong>このページで足したこと：</strong>返却窓口とそのコード、ハナさんと傘、メールのバグ、2回読みこむ窓口、importを入れかえる話、そしてエージェントについての話のすべてです。この2冊に、AIの話は出てきません。
+= Explain it back
+自分のことばで説明してみる
+= A friend's test is green today and was red yesterday, and nobody changed the code. Explain what went into the program without being written in the test, and how to hand it in.
+友だちのテストが、昨日は赤かったのに今日は緑です。コードはだれも変えていません。テストに書かれていないのに、プログラムに入っていたものは何でしょうか。それをどうやって渡せばいいかも説明してください。
+= <strong>Try it today:</strong> search your code for the place that asks for the current time. See who chooses that time: the function itself, or its caller.
+<strong>今日やってみること：</strong>自分のコードで、今の時刻を聞いている場所を探してください。その時刻を決めているのは関数自身か、それとも呼ぶ側かを見てみましょう。
+= One question is left. The test runs now, and nobody gets a mail. But to check one number, 220, it needs a database, a date and a letterbox. Does a fee really need all that?
+問題が1つ残りました。テストは動くようになり、だれにもメールは届きません。ところが、220という数字を1つ確かめるのに、データベースと日付とメールの代役がいります。料金の計算に、本当にそこまで必要でしょうか。
+= The shapes from chapter 1 are back. The three grey ones are new: a clock, a database and mail. <strong>Grey</strong> stands for things outside the program.
+上の段は1章からおなじみの形です。下の3つがこの章で加わります。時計、データベース、メールです。<strong>灰色</strong>は、プログラムの外にあるものを表します。
+= An umbrella comes back to the shop. A program, the <strong>return desk</strong>, gets one thing from us: the number of the rental. We choose number 7.
+お店に傘が返ってきました。受け付けるのは<strong>返却窓口</strong>というプログラムです。渡すのは貸し出しの番号だけで、ここでは7番にします。
+= The <strong>database</strong> keeps one record for each rental. Hana borrowed number 7 on 2 March. She is not a member.
+<strong>データベース</strong>には、貸し出し1回ごとに記録が1つ残っています。7番は、ハナさんが3月2日に借りた傘です。ハナさんは会員ではありません。
+= First the desk <strong>asks</strong>. The database gives it the record, and the clock gives it today's date, 4 March.
+窓口は、まず<strong>聞きます</strong>。データベースからは7番の記録が、時計からは今日の日付が返ってきます。今日は3月4日です。
+= Two nights have passed, so the fee is 2 × 110 = 220. Then the desk <strong>acts</strong>: it saves the fee, and sends Hana a mail.
+2泊したので、料金は2 × 110 = 220円です。窓口は次に<strong>動きます</strong>。料金を保存し、ハナさんにメールを送ります。
+= You write the first test: return number 7, and want 220. It is green. Quiz: who noticed that you ran a test?
+はじめてのテストを書きました。7番を返すと220になるはずで、動かすとランプは緑でした。クイズです。テストを動かしたことに気づいたのは、だれでしょうか。
+= <strong>Hana did.</strong> The desk used the real mail, so a real person got a receipt. Her umbrella is still at home.
+<strong>ハナさんです。</strong>窓口が本物のメールを使ったので、本物のお客さんに領収書が届きました。傘は、まだハナさんの家にあります。
+= The next day you run the same test again. Nobody touched the code. Quiz: why is it red today?
+次の日、同じテストをもう一度動かしました。コードにはだれも触っていません。クイズです。今日はなぜ赤いのでしょうか。
+= <strong>Today</strong> is another day. The desk asked the clock, and it said 5 March. Three nights have passed, and 3 × 110 = 330.
+<strong>今日の日付</strong>が変わったからです。窓口が時計に聞くと、3月5日だと言われました。3泊になったので、3 × 110 = 330円です。
+= What did the test hand in?
+テストは何を渡した？
+= Number 7, on both days.
+どちらの日も、7番だけです。
+= Was the code different?
+コードは違っていた？
+= No. Nobody touched it.
+いいえ。だれも触っていません。
+= What else went in?
+ほかに何が入った？
+= Today's date. The desk took it from the clock, and the test does not mention it.
+今日の日付です。窓口が時計から受け取ったもので、テストには書いてありません。
+= If the same test gives a different answer, something went in that the test does not show.
+同じテストなのに答えが変わるなら、テストに書かれていない何かが入っています。
+= Trouble one: the desk <strong>cannot run by itself</strong>. Without the database, it stops before it has worked out a single yen.
+困ることの1つ目は、窓口が<strong>それだけでは動かない</strong>ことです。データベースがないと、料金を1円も計算しないうちに止まってしまいます。
+= Trouble two: it runs, but you <strong>cannot see what it did</strong>. Here a bug writes the nights into the mail, not the fee. The lamp stays green.
+2つ目は、動いても<strong>何をしたのかが見えない</strong>ことです。このコードにはバグがあり、メールの料金の所に泊数を書いています。それでもランプは緑のままです。
+= Feathers gives the two repairs names. <strong>Separation</strong>: cut the program loose, so that it runs. <strong>Sensing</strong>: look at what it gives to others.
+Feathersは、この2つの直し方に名前を付けています。プログラムだけで動くようにするのが<strong>切りはなす</strong>、外に何を渡したかを見るのが<strong>のぞく</strong>です。
+= One line in the desk sends the mail. Keep that line still, and change only <strong>what stands behind it</strong>.
+窓口のコードには、メールを送る行が1つあります。その行には触らずに、<strong>線の先にあるものだけ</strong>を取りかえます。
+= The dashed envelope is a <strong>stand-in</strong>. In a test it takes the place of the real mail. It sends nothing, and writes down what it was given.
+点線の封筒は<strong>代役</strong>です。テストのときだけ、本物のメールの代わりをします。送ることはせず、渡されたものをリストに書きとめます。
+= Feathers calls such a place a <strong>seam</strong>: what happens there can change, although nobody rewrites it. The <strong>switch</strong> is somewhere else, where <code>post</code> is handed in.
+Feathersは、こういう場所をシーム（<strong>差しかえ口</strong>）と呼びます。そこを書きかえなくても、起きることを変えられる場所です。<strong>切りかえる場所</strong>は別にあって、ここでは<code>post</code>を渡す所がそれです。
+= Quiz: this desk makes its own post, and then uses it. From outside, can you exchange what stands behind <code>post.send</code>?
+クイズです。この窓口は、postを自分で作って、そのまま使っています。<code>post.send</code>の先にあるものを、外から取りかえられるでしょうか。
+= <strong>No.</strong> The choice is made inside the desk, so there is no switch for you to turn.
+<strong>できません。</strong>どのpostを使うかを窓口が中で決めているので、外には切りかえる場所がありません。
+= Who decides which post is used, when the desk makes it?
+窓口が中で作るとき、どのpostを使うかはだれが決める？
+= The desk itself. To exchange it, you would have to rewrite the desk.
+窓口自身です。取りかえたければ、窓口を書きかえるしかありません。
+= And when the post is handed in?
+外から渡すときは？
+= Whoever calls the desk. A customer's screen hands in the real one, and a test hands in a stand-in.
+窓口を呼ぶ側が決めます。お店の画面からは本物を、テストからは代役を渡せます。
+= To swap something without touching the program, somebody outside must be able to choose it.
+プログラムに触らずに取りかえるには、外から選べるようになっている必要があります。
+= Test tools have a side entrance: <code>vi.mock</code>, or <code>unittest.mock.patch</code> in Python, exchanges the import itself. It works, but the test must then know where the program gets its names.
+実は、テストの道具には裏口もあります。<code>vi.mock</code>やPythonの<code>unittest.mock.patch</code>を使うと、importしたものごと入れかえられます。ただしテストは、プログラムがその名前をどこから取ってくるかまで知っていなければなりません。
+= Take the clock out of the desk. <strong>Today</strong> comes in at the front, as a plain value.
+時計を窓口の外に出します。<strong>今日の日付</strong>は、ただの値として入り口から渡します。
+= The post is handed in too. If a caller gives none, the <strong>real one</strong> is used. So the shop's screen only has to add one word: today.
+postも外から渡します。何も渡さなければ、<strong>本物</strong>が使われます。だからお店の画面のほうは、todayを1つ書き足すだけで済みます。
+= Turn the calendar as far as you like. The test hands in 4 March every time, so it stays green, and nobody gets a mail.
+カレンダーがいくら進んでも大丈夫です。テストはいつも3月4日を渡すので、緑のままです。メールもだれにも届きません。
+= A stand-in has two faces. The desk sees only <code>send</code>, as always. The test sees the other side: the <strong>list</strong> of what was sent.
+代役には顔が2つあります。窓口から見えるのは、いつもと同じ<code>send</code>だけです。テストからは反対側の、送ったものの<strong>リスト</strong>が見えます。
+= Now the bug from before cannot hide. We want “Fee: 220 yen”, and the list says “Fee: 2 yen”.
+これで、さっきのバグが見つかります。ほしいのは「料金：220円」なのに、リストには「料金：2円」と書いてあります。
+= With the bug repaired, the list says: one mail for Hana, 220 yen. Quiz: did Hana get it?
+バグを直すと、リストにはハナさん宛てのメールが1通、220円と残りました。クイズです。ハナさんにメールは届いたでしょうか。
+= Nobody knows. The stand-in shows what the desk <strong>handed over</strong>. The road from there to Hana was not used at all.
+それは分かりません。代役が教えてくれるのは、窓口が<strong>何を渡したか</strong>までです。そこからハナさんまでの道は、一度も使っていません。
+= If the road to Hana works, what does the lamp say?
+ハナさんまでの道が無事なら、ランプは何色？
+= Green.
+緑です。
+= If the mail company is down today?
+メールの会社が、今日は止まっていたら？
+= Green as well. The stand-in never calls it.
+やはり緑です。代役は、メールの会社には連絡しません。
+= Was the test useless, then?
+では、このテストに意味はなかった？
+= No. It shows that the desk asks for the right mail. That was one of the two things that can go wrong.
+あります。窓口が正しいメールを頼んだことは分かりました。まちがえるかもしれない2か所のうち、片方は確かめられたわけです。
+= A stand-in tests your side of the wire. The other side needs another kind of check, and chapter 8 is about that.
+代役で確かめられるのは、線のこちら側です。向こう側には別の確かめ方が必要で、それは8章で考えます。
+= Look which way things travel. The date and the record come <strong>in</strong>: the desk asked for them. The saved fee and the mail go <strong>out</strong>: the desk makes something happen.
+どちら向きに動くかを見てください。日付と記録は、窓口が聞いて<strong>入ってくる</strong>ものです。料金の保存とメールは<strong>出ていく</strong>もので、窓口が外で何かを起こします。
+= A stand-in that <strong>gives an answer</strong> is called a stub. A stand-in that is <strong>checked afterwards</strong> is called a mock. In this course, “stand-in” means both.
+<strong>答えを返す</strong>代役をスタブ、<strong>呼ばれたことをあとで確かめる</strong>代役をモックと呼びます。このコースで「代役」と言うときは、両方を指します。
+= Careful: our two books use these words differently. Ask a colleague which of the two they mean.
+注意が1つあります。2冊の本で、ことばの使い方が違います。だれかが「モック」と言ったら、どちらの意味かを聞いてみてください。
+= Three calls leave the desk: it loads, it saves, and it sends. A test could watch each of them. Quiz: on which call may a test insist?
+窓口は外のものを3回呼びます。読みこむ、保存する、送る、の3つです。テストはどれでも見張れます。クイズです。「必ずこう呼ぶこと」とテストでこだわっていいのは、どれでしょうか。
+= On <strong>send</strong>. Hana sees that mail. However we tidy the inside of the desk, she must still get the same one.
+<strong>「送る」</strong>です。メールはハナさんの目に入ります。窓口の中をどう整理しても、同じメールが届かなければ困ります。
+= Never on <strong>load</strong>. A tidied desk may load the record twice. The fee and the mail stay the same, but a test that counts the loads turns red.
+<strong>「読みこむ」</strong>には、こだわってはいけません。整理した窓口は、記録を2回読みこむかもしれません。料金もメールも同じなのに、回数を数えるテストだけが赤くなります。
+= What changed when the desk was tidied?
+窓口を整理して、何が変わった？
+= It loads the record twice, once for the fee and once for the mail address.
+記録を2回読みこむようになりました。料金のために1回、メールの宛先のために1回です。
+= What did Hana and the shop get?
+ハナさんとお店が受け取ったものは？
+= 220 in the record and “Fee: 220 yen” in the mail, the same as before.
+記録には220、メールには「料金：220円」で、前と同じです。
+= What does the red lamp tell us, then?
+では、赤いランプは何を教えている？
+= Only that the way inside is different. Chapter 5 called this a false alarm.
+中のやり方が変わったことだけです。5章では、これを空さわぎと呼びました。
+= A question the desk asks is a way to the result. Check the result.
+窓口が何かを聞くのは、結果を出すための途中の仕事です。確かめるのは結果のほうです。
+= <strong>Save</strong> lies in between. Nobody outside our program sees the call, but the record remains. So open the database afterwards, and read what is there.
+<strong>「保存する」</strong>は、その間にあります。呼んだことは外から見えませんが、記録はあとに残ります。そこで、終わってからデータベースを開いて、中身を読みます。
+= So replace <strong>only what hurts</strong>: the clock and the mail. If everything is replaced and every call is counted, tidying up turns lamps red for nothing.
+そこで、代役にするのは<strong>困るものだけ</strong>にします。ここでは時計とメールです。全部を代役にして呼んだ回数まで数えると、整理しただけでランプが赤くなります。
+= Each repair leaves the next problem. The last one is for chapter 7.
+1つ解決するたびに、次の問題が残ります。最後の問題は7章で考えます。
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= stand-in
+代役
+= clock
+時計
+= database
+データベース
+= mail
+メール
+= return desk
+返却窓口
+= No. #
+#番
+= number
+番号
+= borrowed
+借りた日
+= # March
+3月#日
+= member
+会員
+= no
+いいえ
+= hana@example.com
+hana@example.com
+= Fee: # yen
+料金：#円
+= in
+入れた
+= want
+ほしい
+= got
+出た
+= What?
+えっ？
+= March
+3月
+= Error
+エラー
+= separation
+切りはなす
+= sensing
+のぞく
+= post.send()
+post.send()
+= list
+リスト
+= seam
+差しかえ口
+= switch
+切りかえる場所
+= makes a post
+postを作る
+= made inside
+中で作る
+= handed in
+外から渡す
+= import Post
+import Post
+= shop's screen
+お店の画面
+= #, today
+#、今日の日付
+= #, # March, stand-in
+#、3月#日、代役
+= send
+送る
+= tested
+確かめた
+= not tested
+確かめていない
+= the date
+日付
+= the record
+記録
+= save the fee
+料金を保存
+= send the mail
+メールを送る
+= asks
+聞く
+= causes
+起こす
+= stub
+スタブ
+= mock
+モック
+= mock*
+モック*
+= any stand-in
+代役なら何でも
+= fake
+フェイク
+= test double
+テストダブル
+= checked afterwards
+あとで確かめる
+= gives an answer
+答えを返す
+= * it checks by itself
+* 代役が自分で確かめるもの
+= load
+読みこむ
+= save
+保存する
+= before
+整理する前
+= tidied
+整理したあと
+= fee
+料金
+= all replaced
+全部を代役に
+= only what hurts
+困るものだけ
+= As before
+前のまま
+= Tidied up
+整理した
+= Nights in the mail
+メールに泊数を書く
+= Forgets to save
+保存し忘れる
+= Count the loads
+読みこみを数える
+= Read the record
+記録を読む
+= Read the mail
+メールを読む
+= empty
+空
+= No check is on, so nothing can turn red.
+確認が1つも入っていないので、赤くなることはありません。
+= Green, and everything is right.
+緑です。どこもおかしくありません。
+= Green, but something is broken: a missed bug.
+緑ですが、おかしい所があります。バグの見のがしです。
+= Red, but nothing is broken: a false alarm.
+赤ですが、どこも壊れていません。空さわぎです。
+= Red, and something is broken: the bug was caught.
+赤です。おかしい所があり、テストがバグを見つけました。
+= a customer gets a test mail
+お客さんにテストのメールが届く
+= a stand-in for the mail
+メールの代役を使う
+= red tomorrow
+明日になると赤い
+= hand in today's date
+今日の日付を外から渡す
+= red for nothing
+壊れていないのに赤い
+= check what others see
+外から見えるものを確かめる
+= a big setup for one number
+数字1つに大きな準備
+= chapter #
+#章
+= so
+だから
+= Feathers
+Feathers
+= Khorikov
+Khorikov
+= yesterday
+昨日
+= today
+今日
+= send()
+send()

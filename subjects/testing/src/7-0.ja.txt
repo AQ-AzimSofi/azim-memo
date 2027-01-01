@@ -1,0 +1,342 @@
+= @ruby
+返却:へんきゃく 窓口:まどぐち 代役:だいやく 渡:わた 覆:おお 歯車:はぐるま 整理:せいり 検査:けんさ 伝票:でんぴょう 隠:かく 割引:わりびき 扉:とびら 透:す 継承:けいしょう 抜:ぬ 誤検知:ごけんち 直:なお 譲:ゆず
+= A fee is one number. To check it at the return desk, we had to prepare a database, a record, a date and a letterbox. Why is so much needed for so little?
+料金は、たった1つの数字です。ところが返却窓口で確かめようとすると、データベースと記録と日付と、メールの代役まで用意しなければなりませんでした。なぜこんなに準備がいるのでしょうか。
+= 0. One small number
+0. 小さな数字が1つ
+= 1. A map of code
+1. コードの地図
+= 2. Two kinds of lines
+2. 2種類の行
+= The same desk in two parts. <code>settle</code> decides, and the return desk acts on the slip. The price lines that the agent had copied into the desk are gone: <code>settle</code> uses the <code>fee</code> we tested in chapters 2 to 5. Look at the test at the bottom: three values go in. The return desk itself is not run here.
+同じ窓口を2つに分けたコードです。<code>settle</code>が決めて、返却窓口は伝票のとおりに動きます。エージェントが窓口の中に書き写していた料金の計算は消えて、<code>settle</code>は2〜5章でテストした<code>fee</code>を使っています。いちばん下のテストを見てください。渡しているのは3つの値だけです。返却窓口のほうは、ここでは動かしていません。
+= Your turn: sort the lines of the desk
+試してみよう：窓口の行を分ける
+= At first, every line is in the acting part. Press a line to move it to the deciding part, and press again to move it back. Try to get the setup down to nothing.
+はじめは、全部の行が「動かす」側にあります。押すと「決める」側に移り、もう一度押すと戻ります。準備するものを0にできるか、試してください。
+= 3. Where does the inspector stand?
+3. 検査する人はどこに立つ？
+= 4. A gear inside
+4. 中にある歯車
+= 5. A sheet of paper
+5. 1枚の紙
+= The two sheets as code. The price has a bug: the limit is missing. The small sheet covers only what talks to the world. The big sheet also covers the price.
+2枚の紙をコードで書きました。料金の計算にはバグがあり、上限が抜けています。小さい紙は、外とやりとりする所だけを覆います。大きい紙は、料金の計算まで覆います。
+= 6. What the split costs
+6. 分けるのにかかる手間
+= The chapter in one picture
+この章の流れを1枚で
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Khorikov, Unit Testing:</strong> a very long preparation is a sign about the code (p. 35). The map of four kinds of code, and deep or wide but never both (p. 152 to 157). Deciding and acting (p. 132 to 145). Three places to look (p. 120 to 128). Private parts (p. 260 to 264). Replacing half a class (p. 268 to 271). The price of the split (p. 148 to 149, 169 to 172), and when an interface is worth it (p. 197 to 200).
+<strong>Khorikov『Unit Testing』：</strong>準備がとても長いときは、コードのほうに問題がある（35ページ）。コードを4種類に分ける地図と、「深い」か「広い」のどちらかにする話（152〜157ページ）。決めるコードと動かすコード（132〜145ページ）。結果を見る3つの場所（120〜128ページ）。外から呼べない部分のテスト（260〜264ページ）。クラスの半分だけを入れかえる方法（268〜271ページ）。分けるのにかかる手間（148〜149、169〜172ページ）。インターフェースを作るべき所（197〜200ページ）。
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> code that is hard to test is badly designed (p. 139). Peel the logic away from the calls to the outside (p. 203 to 205), and return the text instead of sending it (p. 236 to 238). Private parts (p. 138 to 140, 250). The sheet of paper (p. 401 to 403). Making an interface to get in (p. 108 to 109, 362).
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>テストしにくい設計は、よくない設計だ（139ページ）。外とのやりとりから、計算の部分をはがす（203〜205ページ）。文章をその場で送らずに、返すようにする（236〜238ページ）。外から呼べない部分のテスト（138〜140、250ページ）。紙を重ねる見方（401〜403ページ）。テストを始めるためにインターフェースを作る方法（108〜109、362ページ）。
+= <strong>They really disagree about three things:</strong> opening a private part for a test, covering a part of the class under test, and how often to write an interface. Each picture shows both answers before we choose.
+<strong>2人の意見が本当に分かれるのは3つです：</strong>テストのために中の部分を開けるか、テストする相手の一部を覆ってもいいか、インターフェースをどれくらい作るか。どの絵でも、両方の答えを見せてからこのコースの答えを選びました。
+= <strong>Added here:</strong> Ken, number 8, the code and the numbers, the counting of decisions on the map, the coupon, the sorting game, and our choice in each disagreement. Neither book mentions AI.
+<strong>このページで足したこと：</strong>ケンさんと8番の傘、コードと数字、地図の上で「決めること」を数える方法、クーポン、行を分けるゲーム、そして意見が分かれた所での選び方です。この2冊に、AIの話は出てきません。
+= Explain it back
+自分のことばで説明してみる
+= A friend says: “My tests are long because my code is important.” Explain what the length of a test can tell about the code, and what could move where.
+友だちが「大事なコードだから、テストも長くなるんだよ」と言いました。テストの長さからコードの何が分かるのか、どの行をどこへ移せるのかを説明してください。
+= <strong>Try it today:</strong> take one function that reads something and then decides something. Mark every line “decides” or “acts”. See if the deciding lines could stand together.
+<strong>今日やってみること：</strong>何かを読みこんで、そのあと何かを決めている関数を1つ選びます。1行ずつ「決める」か「動かす」の印を付けて、「決める」行だけをまとめられるか見てみましょう。
+= One question is left. <code>fee</code> is green, <code>settle</code> is green, and the return desk is so simple that we hardly test it. Nobody has run them together with a real database. What could still go wrong in between?
+問題が1つ残りました。<code>fee</code>も<code>settle</code>も緑で、返却窓口はとても単純なので、ほとんどテストしていません。でも、本物のデータベースにつないで全部を一緒に動かした人は、まだいません。つなぎ目では、何が起きるでしょうか。
+= Our shapes again, and four things from chapter 6: the return desk, its database, a stand-in for the mail, and a date that we hand in.
+おなじみの形と、6章で出てきた4つです。返却窓口、データベース、メールの代役、そして外から渡す日付です。
+= Ken is a member. He kept umbrella number 8 for seven nights. The limit comes first: 550. Then 5% less is 522.5, and the part below 1 yen is dropped: <strong>522 yen</strong>.
+会員のケンさんが、8番の傘を7泊借りました。先に上限をかけて550円、そこから5%引いて522.5円です。1円より下は切り捨てるので、<strong>522円</strong>になります。
+= To check this 522 at the return desk, you build something around it: a stand-in, a date, a record, and a database that holds the record.
+この522を返却窓口で確かめるには、まわりにいろいろ組み立てます。メールの代役、日付、8番の記録、それを入れておくデータベースです。
+= Quiz: look at the whole test. What is it about?
+クイズです。このテスト全体で、確かめたいことは何でしょうか。
+= About <strong>one number</strong>. Everything else is there only because the desk also talks to the world. Khorikov reads a large setup as a message about the code.
+<strong>数字1つ</strong>です。ほかのものがいるのは、窓口が外ともやりとりするからです。準備が大きすぎるときは、コードのほうに問題がある。Khorikovはそう読み取ります。
+= Can 522 be checked without all that?
+準備なしで522を確かめられる？
+= Yes. The function fee from chapter 2 needs only two values: 7 nights, and that Ken is a member.
+できます。2章のfeeという関数なら、7泊と、会員だということの2つを渡すだけです。
+= So why does the desk need more?
+では、窓口だとなぜ増える？
+= The agent wrote the same price lines again inside the desk, between loading and sending.
+エージェントが同じ料金の計算を、窓口の中にもう一度書いたからです。読みこむ行と送る行の間にあります。
+= Would a tool that builds the setup faster help?
+準備を速くする道具を使えばいい？
+= A little. But the reason would still be there.
+少しは楽になりますが、原因はそのまま残ります。
+= When a small question needs a large setup, first look at the code, and ask what the small thing is mixed with.
+小さなことを確かめるのに大きな準備がいるときは、まずコードを見て、何と混ざっているのかを考えます。
+= Here is a map for code. <strong>Up</strong> means that it decides more, or decides something more important. <strong>Right</strong> means that it talks to more others, such as a database.
+コードを置く地図です。<strong>上</strong>に行くほど、決めることが多いか、大事なことを決めています。<strong>右</strong>に行くほど、データベースのような、やりとりする相手が多くなります。
+= To place code, we count by hand. <code>fee</code> decides three things: at least one night, the limit, and the discount for members. It talks to nobody, so it stands at 3 and 0.
+地図のどこに置くかは、手で数えて決めます。<code>fee</code>が決めることは、少なくとも1泊と数えること、上限、会員の割引の3つです。やりとりする相手はいないので、上に3、右に0の所に置きます。
+= A line that only hands out a name decides nothing and talks to nobody. Quiz: the return desk decides the same three things, and talks to the database and the mail. Where is it?
+名前を返すだけの1行は、何も決めず、だれともやりとりしません。クイズです。返却窓口は<code>fee</code>と同じ3つを決めて、データベースとメールの2つとやりとりします。地図のどこに来るでしょうか。
+= <strong>Top right.</strong> That corner is the trouble: too hard to test, and too important to leave without tests.
+<strong>右上です。</strong>ここがいちばん困る場所です。テストするのは大変なのに、大事なのでテストなしでは置いておけません。
+= Each corner gets its own treatment; a joint test runs several pieces together. Code can be <strong>deep</strong> or <strong>wide</strong>, says Khorikov, but it should never be both.
+場所によって、やることが違います。「つなぐテスト」は、いくつかの部品を一緒に動かすテストです。Khorikovは、コードは<strong>深い</strong>か<strong>広い</strong>かのどちらかにして、両方にはしないように、と言っています。
+= Open the desk, and look at its six lines. Three only <strong>think</strong>. Three <strong>do something</strong> outside, or fetch something from there.
+窓口を開けて、6つの行を見てみます。3つは<strong>考えるだけ</strong>です。残りの3つは外のものを取ってきたり、外で<strong>何かをしたり</strong>します。
+= The thinking lines become a function of their own, <code>settle</code>. Three values go in. It does nothing outside; it only hands back a <strong>slip</strong> with the fee and the text.
+考える行を集めて、<code>settle</code>という関数にします。3つの値を入れると、料金と文章を書いた<strong>伝票</strong>が返ってきます。外のものには何もしません。
+= The desk keeps only the acting: it loads, asks <code>settle</code>, saves and sends. Code that <strong>decides</strong> is separate from code that <strong>acts</strong>.
+窓口に残るのは、外とやりとりする仕事だけです。読みこんで、<code>settle</code>に聞いて、保存して、送ります。これで<strong>決めるコード</strong>と<strong>動かすコード</strong>が分かれました。
+= Quiz: you write a new test for Ken's 522. Where is the database in it?
+クイズです。ケンさんの522円を確かめるテストを、新しく書きます。データベースはどこに出てくるでしょうか。
+= <strong>Nowhere.</strong> Three values go in, a slip comes out, and the lamp compares.
+<strong>どこにも出てきません。</strong>3つの値を入れると伝票が出てくるので、ランプはそれを比べるだけです。
+= What did the old test prepare?
+前のテストでは何を準備した？
+= A date, a record, a database for the record, and a stand-in for the mail.
+日付、記録、記録を入れるデータベース、メールの代役です。
+= Which of these does the fee depend on?
+料金を決めるのに必要なのは？
+= Two dates, and whether Ken is a member. These are plain values.
+2つの日付と、会員かどうかです。どれもただの値です。
+= Who uses the database now?
+今、データベースを使うのはだれ？
+= Only the return desk. It hands on the values, so settle never learns where they came from.
+返却窓口だけです。窓口が値を渡してくれるので、settleは値がどこから来たのかを知りません。
+= The setup did not get smaller by a trick. The fee no longer stands next to things that need a setup.
+準備が減ったのは、料金の計算が、準備のいるものから離れたからです。
+= On the map, the one dot becomes two: <code>settle</code> is deep, and the desk is wide. Two books, many years apart, recommend the same move.
+地図の上では、1つの点が2つに分かれました。<code>settle</code>は深く、窓口は広くなります。何年も離れて書かれた2冊の本が、どちらもこの分け方をすすめています。
+= A test is like an inspector who can stand in three places: at the exit, to see what <strong>comes out</strong>; inside afterwards, to see what <strong>remains</strong>; or at the wires, to see what it <strong>calls</strong>.
+テストを、検査する人だと考えてみます。立てる場所は3つあります。出口で<strong>出てきたもの</strong>を見るか、終わったあとに中で<strong>残ったもの</strong>を見るか、線のそばで<strong>呼んだ相手</strong>を見るかです。
+= Now somebody tidies the inside, and nothing else changes. Quiz: which inspector is the most likely to complain for nothing?
+だれかが中を整理しました。ほかは何も変わっていません。クイズです。何も壊れていないのに文句を言いそうなのは、どこに立つ人でしょうか。
+= The one at the <strong>wires</strong>, because that inspector knows the most about the inside. If you can choose, stand at the exit. Code that only decides always has one.
+<strong>線のそば</strong>の人です。中のやり方をいちばんよく知っているからです。選べるなら、出口に立ちましょう。決めるだけのコードには、いつでも出口があります。
+= What does the inspector at the exit know?
+出口の人が知っていることは？
+= Only what went in and what came out.
+入れたものと、出てきたものだけです。
+= And the one who looks at what remains?
+残ったものを見る人は？
+= A little more: where the result is kept. If that moves, this inspector has to move too.
+もう少し多く、結果がどこに置かれるかも知っています。置き場所が変われば、見る場所も変えなければなりません。
+= And the one at the wires?
+線のそばの人は？
+= Which calls are made, how often, and with what. All of this can change although the result is the same.
+だれを、何回、何を渡して呼ぶかです。どれも、結果が同じまま変わることがあります。
+= Is the wire always the wrong place?
+線のそばに立つのは、いつもまちがい？
+= No. For a mail that a customer sees, the call is the result. That was chapter 6. The number of lines in the picture is only a drawing, not a count.
+いいえ。お客さんが読むメールなら、送ること自体が結果です。6章で見たとおりです。なお、絵の線の本数は多い少ないを表しただけで、数えた値ではありません。
+= The less a test knows about the inside, the fewer false alarms it gives.
+テストが中のことを知らないほど、空さわぎは少なくなります。
+= A small part inside <code>settle</code> writes the receipt text. It is <strong>private</strong>: only <code>settle</code> itself can call it. You would like to test just this gear.
+<code>settle</code>の中には、領収書の文章を書く小さな部分があります。<code>settle</code>しか呼べない、<strong>外には見せていない</strong>部分（private）です。この歯車だけをテストしたくなりました。
+= First try the <strong>front door</strong>. Call <code>settle</code> as everybody does, and read the text on the slip. The gear has turned, and you have seen what it made.
+まずは<strong>正面の入り口</strong>から試します。みんなと同じように<code>settle</code>を呼んで、伝票の文章を読みます。歯車はそこで回るので、作ったものも見られます。
+= If the gear grows until you cannot see it well from the door, it is a program of its own. Move it into <strong>its own box</strong>, with its own door.
+歯車が大きくなって、入り口からではよく見えなくなったら、もう一人前のプログラムです。<strong>自分の箱</strong>に移して、入り口を付けます。
+= And until then? Feathers would open the gear a little for the test: a <strong>fair trade</strong>. Khorikov would not open anything <strong>only for a test</strong>. We start with the front door.
+では、移すまではどうするか。Feathersは、テストができるなら<strong>少し開けてもいい</strong>と言います。Khorikovは、<strong>テストのためだけ</strong>に開けるのには反対です。このコースでは、正面の入り口から始めます。
+= Back to the old desk, before the split. Say that you cannot split it yet. We write it as a class with three parts: load, price and send.
+分ける前の窓口に戻ります。まだ分けられない事情があるとしましょう。窓口を、読みこむ、計算する、送る、の3つの部分からなるクラスとして書きました。
+= Feathers imagines a <strong>thin sheet of paper</strong> on top. Where something is written on the paper, the paper runs; elsewhere the real code shows through. In code, the paper is a subclass.
+Feathersは、上に<strong>うすい紙</strong>をのせた様子を思い浮かべます。書いてある所は紙が動き、ほかの所は下の本物が透けて動きます。コードで言うと、この紙はサブクラスです。
+= Now an agent puts a bigger sheet on top. The price is covered as well, and the paper says 522. The lamp is green. Quiz: what does this test still check?
+エージェントが、もっと大きな紙をのせました。料金の計算も覆われて、紙には522と書いてあります。ランプは緑です。クイズです。このテストは今、何を確かめているのでしょうか。
+= <strong>Not our price.</strong> Take the limit out of it: the small sheet turns red, and the big one stays green. Feathers himself warns to be careful with this.
+<strong>料金の計算は確かめていません。</strong>ためしに上限を抜いてみると、小さい紙のほうは赤くなるのに、大きい紙のほうは緑のままです。Feathers自身も、気をつけて使うようにと書いています。
+= Small sheet: where does the number come from?
+小さい紙では、数字はどこから来る？
+= From our price code. Without the limit it is 7 × 110 = 770. 5% less is 731.5, and the part below 1 yen is dropped: 731.
+本物の計算からです。上限がないので7 × 110 = 770、そこから5%引くと731.5で、1円より下を切り捨てて731になります。
+= Big sheet: where does it come from?
+大きい紙では？
+= From the paper. We wrote 522 there ourselves, and then compared it with 522.
+紙からです。自分で522と書いておいて、それを522と比べています。
+= A test can only check code that really runs. Every sheet of paper makes that part smaller.
+テストが確かめられるのは、本当に動いたコードだけです。紙をのせるたびに、その部分は小さくなります。
+= Feathers calls this a <strong>core technique</strong> for getting in. Khorikov calls it a <strong>mistake</strong>, and splits the class. We use the paper as a way in, and then split.
+Feathersは、テストを始めるための<strong>中心となる技</strong>だと言います。Khorikovは<strong>よくないやり方</strong>だと言って、クラスを2つに分けます。このコースでは、まず紙を使ってテストを始め、そのあとで分けます。
+= The split has a price. Say that some members have a coupon in the database. <strong>A</strong> always loads it, <strong>B</strong> lets <code>settle</code> ask for it, and in <strong>C</strong> the desk first looks whether it is needed.
+分けると、別の手間が出てきます。会員のクーポンをデータベースに入れたとしましょう。<strong>A</strong>はいつでも読みこみ、<strong>B</strong>は<code>settle</code>が自分で聞き、<strong>C</strong>は窓口が先に、いるかどうかを調べます。
+= Khorikov's rule: you get <strong>two of these three</strong>. Each way is one side of the triangle, and gives up the corner across from it. He mostly chooses C, and keeps the ifs in the desk under control.
+Khorikovによると、手に入るのは<strong>3つのうち2つ</strong>までです。どの方法も三角形の1辺で、向かいのかどをあきらめます。彼はたいていCを選び、窓口に「もし」が増えすぎないようにします。
+= A script that runs once and is then thrown away does not need the split. A program that decides about money for years does.
+1回動かして捨てるスクリプトなら、分けなくてかまいません。何年もお金の計算をするプログラムなら、分けておきます。
+= How many of these lists do you write? Feathers makes one wherever it helps him to get a test in. Khorikov makes one only where a test needs a mock, here for the mail. For new code we follow Khorikov.
+この一覧は、どれくらい作ればいいのでしょう。Feathersは、テストを始めるのに役立つ所に作ります。Khorikovが作るのはモックが必要な所だけで、ここではメールです。新しいコードでは、Khorikovに合わせます。
+= Each repair leaves the next problem. The last one is for chapter 8.
+1つ解決するたびに、次の問題が残ります。最後の問題は8章で考えます。
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= stand-in
+代役
+= so
+だから
+= Feathers
+Feathers
+= Khorikov
+Khorikov
+= return desk
+返却窓口
+= database
+データベース
+= March
+3月
+= limit
+上限
+= member
+会員
+= stand-in mail
+メールの代役
+= today's date
+今日の日付
+= record #
+#番の記録
+= small database
+小さなデータベース
+= number
+番号
+= decides
+決める
+= acts
+動かす
+= talks to others
+やりとりする相手
+= min #
+最低 #泊
+= max #
+上限 #
+= a name
+名前を返す
+= fee()
+fee()
+= settle()
+settle()
+= if
+もし
+= many small tests
+小さいテストをたくさん
+= split it
+分ける
+= no test
+テストしない
+= a few joint tests
+つなぐテストを少し
+= load the record
+記録を読みこむ
+= count the nights
+泊数を数える
+= work out the fee
+料金を計算する
+= write the text
+文章を書く
+= save the fee
+料金を保存する
+= send the mail
+メールを送る
+= Load the record
+記録を読みこむ
+= Count the nights
+泊数を数える
+= Work out the fee
+料金を計算する
+= Write the text
+文章を書く
+= Save the fee
+料金を保存する
+= Send the mail
+メールを送る
+= Outside things to prepare for the fee: #
+料金を確かめるために準備する、外のものの数：#
+= # values
+#つの値
+= slip
+伝票
+= # March
+3月#日
+= fee
+料金
+= text
+文章
+= Fee: # yen
+料金：#円
+= what comes out
+出てきたもの
+= what remains
+残ったもの
+= what it calls
+呼んだ相手
+= inside
+中のやり方
+= receipt text
+領収書の文章
+= a fair trade
+少し開ける
+= not for tests only
+テストのためだけなら開けない
+= load
+読みこむ
+= price
+計算する
+= send
+送る
+= gives record #
+#番の記録を返す
+= gives #
+#を返す
+= does nothing
+何もしない
+= a way in
+始めるために使う
+= desk
+窓口
+= simple desk
+単純な窓口
+= easy to test
+テストしやすい
+= few trips
+読みこみが少ない
+= once
+1回だけ
+= for years
+何年も使う
+= a big setup for one number
+数字1つに大きな準備
+= decide first, then act
+決めてから動く
+= I want to test a gear
+中の歯車をテストしたい
+= the door, or its own box
+入り口から見るか、箱を分ける
+= paper over the code
+コードに紙をのせる
+= a way in, then split
+紙で始めて、あとで分ける
+= every piece is green
+どの部品も緑
+= chapter #
+#章
+= An <strong>interface</strong> is a list of what something can do, without the code. Whatever can do everything on the list fits, the real thing and the stand-in alike.
+<strong>インターフェース</strong>は、できることの一覧だけを書いたもので、中身のコードはありません。一覧にあることが全部できれば、本物でも代役でも同じ所にはまります。
+= Both authors write for languages such as Java and C#, where a stand-in usually needs a written interface. In TypeScript and Python it fits as soon as it has the same methods, so this last disagreement matters less for us.
+2人が例に使っているのは、JavaやC#のような言語です。そこでは、代役を使うのにふつうインターフェースを書く必要があります。TypeScriptとPythonでは、同じメソッドがあればそのままはまるので、最後の意見の違いは、私たちにはあまり大きな問題になりません。
+= interface
+インターフェース
+= to, text
+宛先、文章
+= limit: # nights
+上限は#泊分
+= member: #% less
+会員は#%引き
+= # nights
+#泊
+= every time
+いつも

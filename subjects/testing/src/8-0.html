@@ -1,0 +1,346 @@
+<p class="lead">Every piece is green, but nobody has run the pieces together. That was the end of chapter 7. Now two programs, written in two separate sessions, are connected, and the first customer gets a strange bill.</p>
+
+<h2>0. A return machine arrives</h2>
+<figure id="s0"></figure>
+
+<h2>1. Two nights, 550 yen</h2>
+<figure id="s1"></figure>
+<p>The two halves as they were before the agreement, each tried alone and then together. In TypeScript we check the month ourselves: <code>Date</code> would quietly turn month 25 of 2027 into January 2029. Python stops by itself.</p>
+<div class="code">
+<pre class="ts">const DAY_MS = 24 * 60 * 60 * 1000;
+
+const fee = (nights: number): number =&gt;
+  Math.min(Math.max(nights, 1) * 110, 550);
+
+const machineDate = (date: Date): string =&gt; {
+  const [year, month, day] = date.toISOString().slice(0, 10).split("-");
+  return `${month}/${day}/${year}`;
+};
+
+const deskFee = (borrowed: Date, returned: string): number =&gt; {
+  const [day, month, year] = returned.split("/").map(Number);
+  if (month &gt; 12) throw new RangeError(`no month ${month}`);
+  const back = Date.UTC(year, month - 1, day);
+  return fee((back - borrowed.getTime()) / DAY_MS);
+};
+
+const borrowed = new Date("2027-03-02");
+const returned = new Date("2027-03-04");
+
+console.log("machine:", machineDate(returned));
+console.log("fee desk:", deskFee(borrowed, "04/03/2027"));
+console.log("joined:", deskFee(borrowed, machineDate(returned)));</pre>
+<pre class="py">from datetime import date, datetime
+
+def fee(nights):
+    return min(max(nights, 1) * 110, 550)
+
+def machine_date(day):
+    return day.strftime("%m/%d/%Y")
+
+def desk_fee(borrowed, returned):
+    back = datetime.strptime(returned, "%d/%m/%Y").date()
+    return fee((back - borrowed).days)
+
+borrowed = date(2027, 3, 2)
+returned = date(2027, 3, 4)
+
+print("machine:", machine_date(returned))
+print("fee desk:", desk_fee(borrowed, "04/03/2027"))
+print("joined:", desk_fee(borrowed, machine_date(returned)))</pre>
+<pre class="out">machine: 03/04/2027
+fee desk: 220
+joined: 550</pre>
+</div>
+
+<h2>2. Which day goes into the test?</h2>
+<figure id="s2"></figure>
+<h3>Your turn: move the return day</h3>
+<figure id="play"><p class="readout"></p><figcaption>The umbrella was borrowed on 2 March. Choose a version, then move the return day, and watch the three lamps.</figcaption></figure>
+
+<h2>3. The real thing or a stand-in</h2>
+<figure id="s3"></figure>
+<p>The misspelling as code. The table has a column <code>amount</code>. This is the real SQLite, kept in memory for the demonstration.</p>
+<div class="code">
+<pre class="ts">import { DatabaseSync } from "node:sqlite";
+
+type Run = (sql: string, amount: number) =&gt; unknown;
+
+const save = (run: Run) =&gt; run("INSERT INTO rentals (amuont) VALUES (?)", 220);
+
+const database = new DatabaseSync(":memory:");
+database.exec("CREATE TABLE rentals (amount INTEGER)");
+
+const standIn: Run = () =&gt; "saved";
+const real: Run = (sql, amount) =&gt; database.prepare(sql).run(amount);
+
+const check = (name: string, run: Run) =&gt; {
+  try {
+    save(run);
+    console.log(name, "ok");
+  } catch (error) {
+    console.log(name, "NG", (error as Error).message);
+  }
+};
+
+check("stand-in", standIn);
+check("real", real);</pre>
+<pre class="py">import sqlite3
+
+def save(run):
+    run("INSERT INTO rentals (amuont) VALUES (?)", 220)
+
+database = sqlite3.connect(":memory:")
+database.execute("CREATE TABLE rentals (amount INTEGER)")
+
+def stand_in(sql, amount):
+    return "saved"
+
+def real(sql, amount):
+    return database.execute(sql, (amount,))
+
+def check(name, run):
+    try:
+        save(run)
+        print(name, "ok")
+    except sqlite3.Error as error:
+        print(name, "NG", error)
+
+check("stand-in", stand_in)
+check("real", real)</pre>
+<pre class="out">stand-in ok
+real NG table rentals has no column named amuont</pre>
+</div>
+<p>Our shop uses SQLite for the customers too. That matters: a test database should be the same kind as the one in use, because another kind can behave differently (Khorikov, p. 246).</p>
+
+<h2>4. Where to listen</h2>
+<figure id="s4"></figure>
+
+<h2>5. How many of each</h2>
+<figure id="s5"></figure>
+
+<h2>6. Red since this morning</h2>
+<figure id="s6"></figure>
+
+<h2>7. No real database at hand</h2>
+<figure id="s7"></figure>
+<p>Feathers does put stand-ins in many places, also for a database. But the two authors ask different questions. Feathers wants to run the code around it at all; Khorikov wants to know whether the joint works. Both can be right. (Feathers, p. 23, 238; Khorikov, p. 192 to 193)</p>
+
+<h2>The chapter in one picture</h2>
+<figure id="s8"></figure>
+
+<h2>From the books, and added here</h2>
+<ul>
+<li><strong>Osmani, Beyond Vibe Coding:</strong> parts that an AI wrote separately can hold different assumptions. He shows it with two date formats in an online shop, and our example is close to his (p. 157). Agree on the format with both sides, or try the whole path (p. 132). Chain two functions in one test (p. 105).</li>
+<li><strong>Khorikov, Unit Testing:</strong> use the real thing if only your program can see it, and a stand-in if others can (p. 190 to 191). Listen at the very edge (p. 219 to 222). Edge cases go to unit tests, and one long normal path to an integration test (p. 187 to 188). Clean at the start of a test (p. 244). No real database means no integration test (p. 192 to 193).</li>
+<li><strong>Feathers, Working Effectively with Legacy Code:</strong> a test that talks to a database is not a unit test, but it can be worth writing (p. 14). A tenth of a second is slow for a unit test (p. 13). A value that every test shares has to be put back (p. 122, 375 to 376). Stand-ins let a piece of code run by itself (p. 23), also in place of a database (p. 238).</li>
+<li><strong>Ford, Agentic Engineering at Scale, early release:</strong> a contract says what the joint with another system should look like (PDF p. 65).</li>
+<li><strong>Added here:</strong> the return machine, all dates and amounts, the grid of March, the quick repair, the misspelled column, and the numbers 300 and 0.5 seconds. Khorikov and Feathers do not write about AI.</li>
+</ul>
+
+<h2>Explain it back</h2>
+<p>A friend says: “Both parts have tests and everything is green, so I can connect them.” Explain what the lamps have not looked at, and which one test you would add.</p>
+<p><strong>Try it today:</strong> find one place where a date, an amount or a name travels between two programs. Write down what each side believes about it, and compare.</p>
+<p class="where">One question is left. The machine and the fee desk are new, and their code was easy to test. In the corner of the shop stands the old terminal. It has no tests at all. Where do you begin?</p>
+
+<script>
+const { BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, words, dot, stroke, box, fade, many, arrow, person, agent, bubble, chain, codeBlock, crack, lamp, probe, pill, store: plainStore, envelope: plainEnvelope, fourShapes, umbrella, moon, shop, street } = K.draw;
+
+// tools/check.mjs measures a label before its group is moved, so the tag of a stand-in is written again at its real place.
+const tagged = (make, tagY) => (x, y, standIn = false, size = 1) => make(x, y, standIn, size).replace(/<text.*?<\/text>/, "") + (standIn ? words(x, y + tagY * size, "stand-in", SOFT, 15) : "");
+const store = tagged(plainStore, 52), envelope = tagged(plainEnvelope, 44);
+const DAY_MS = 86400000, BORROWED = 2, LAST_DAY = 31;
+const dayNumber = ({ month, day }) => Date.UTC(2027, month - 1, day) / DAY_MS;
+const pad = value => String(value).padStart(2, "0");
+const fee = nights => Math.min(Math.max(nights, 1) * 110, 550);
+const nightsUntil = date => dayNumber(date) - dayNumber({ month: 3, day: BORROWED });
+const monthFirst = ({ month, day }) => `${pad(month)}/${pad(day)}/2027`;
+const dayFirst = ({ month, day }) => `${pad(day)}/${pad(month)}/2027`;
+const yearFirst = ({ month, day }) => `2027-${pad(month)}-${pad(day)}`;
+const existing = date => date.month > 12 ? null : date;
+const readDayFirst = text => { const [day, month] = text.split("/").map(Number); return existing({ month, day }); };
+const readQuickRepair = text => { const [first, second] = text.split("/").map(Number); return second > 12 ? { month: first, day: second } : { month: second, day: first }; };
+const readYearFirst = text => { const [, month, day] = text.split("-").map(Number); return { month, day }; };
+// own is the text the fee desk's own tests use: what its author believed a date looks like.
+const BEFORE = { write: monthFirst, read: readDayFirst, own: dayFirst };
+const QUICK = { write: monthFirst, read: readQuickRepair, own: dayFirst };
+const AGREED = { write: yearFirst, read: readYearFirst, own: yearFirst };
+const inMarch = day => ({ month: 3, day });
+const wantedOn = day => fee(nightsUntil(inMarch(day)));
+const deskFee = (version, text) => { const understood = version.read(text); return understood && fee(nightsUntil(understood)); };
+const joined = (version, day) => deskFee(version, version.write(inMarch(day)));
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const spoken = ({ month, day }) => `${day} ${MONTHS[month - 1]}`;
+const verdict = (got, want) => got === want ? "pass" : "fail";
+
+const MACHINE_X = 140, DESK_X = 500;
+const machine = (y, x = MACHINE_X) => codeBlock(x, y, "machine", 150, 74);
+const desk = (y, x = DESK_X) => codeBlock(x, y, "fee desk", 150, 74);
+const jointRing = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="${INK}" stroke-width="4"/>`;
+const halves = (y, ring = true) => stroke(`M${MACHINE_X + 75} ${y}H${DESK_X - 75}`, LINE, 6) + machine(y) + desk(y) + (ring ? jointRing(320, y) : "");
+// A test through the joint: one rod that touches both halves.
+const bridge = (y, topY, state) => stroke(`M${MACHINE_X} ${y - 30}V${topY}H${DESK_X}V${y - 30}`, GOLD, 5) + dot(MACHINE_X, y - 30, GOLD, 6) + dot(DESK_X, y - 30, GOLD, 6) + lamp(320, topY, state, 18);
+const dayCard = (x, y, day) => box(x - 42, y - 24, 84, 48, INK, "var(--bg)") + words(x, y + 7, `${day} March`, INK, 17);
+
+K.story("#s0", { label: "A return machine and a fee desk", height: 290, steps: [
+  { plain: true, say: "The shapes are the same as before. New today is the <strong>joint</strong>: the place where two programs are connected.", secs: 3,
+    draw: t => fourShapes(44) + fade(ease(t), stroke("M130 210H510", LINE, 6) + codeBlock(130, 210, "", 120, 64) + codeBlock(510, 210, "", 120, 64) + jointRing(320, 210) + words(320, 262, "joint", INK, 18)) },
+  { invented: true, say: "The station gets a return machine. You put the umbrella in, and the machine sends the return date to the shop. There a new program, the <strong>fee desk</strong>, takes over the work of the return desk.", secs: 6,
+    draw: t => { const walk = ease(part(t, 0, 0.35)), fall = part(t, 0.35, 0.5); return stroke("M20 262H620", LINE, 3) + stroke("M236 190H420", LINE, 6) + codeBlock(176, 200, "", 116, 120) + stroke("M140 176H212", INK, 7) + words(176, 126, "return machine", BLUE, 16) + person(blend(20, 74, walk), 262, SOFT) + fade(1 - fall, umbrella(blend(50, 104, walk), 182, 1, INK)) + shop(520, 262) + fade(part(t, 0.5, 0.6), pill(blend(240, 400, ease(part(t, 0.55, 1))), 190, "date", INK, 76)); } },
+  { invented: true, say: "Two agents wrote the two programs, each in its own session. Each also wrote tests for its own half, and all the lamps are green.", secs: 4,
+    draw: t => [[MACHINE_X, "session A"], [DESK_X, "session B"]].map(([x, name], i) => box(x - 120, 16, 240, 258, LINE) + words(x, 42, name, SOFT, 16) + agent(x - 70, 108, 0.72, INK) + probe(x - 22 + 30, 96, 186, t > 0.4 + i * 0.2 ? "pass" : "off") + probe(x + 62, 96, 186, t > 0.5 + i * 0.2 ? "pass" : "off")).join("") + machine(214) + desk(214) + stroke("M320 16V274", SOFT, 4, "9 8") },
+  { invented: true, say: "Now they are connected. A customer borrows on 2 March and returns on 4 March: 2 nights, 220 yen. The bill says <strong>550 yen</strong>.", secs: 5,
+    draw: t => stroke("M100 60H350", LINE, 4) + [2, 3, 4].map((day, i) => fade(part(t, i * 0.12, i * 0.12 + 0.1), dayCard(90 + i * 140, 60, day))).join("") + fade(part(t, 0.35, 0.5), moon(160, 116, 1.3) + moon(300, 116, 1.3) + words(430, 124, "2 × 110 = 220", INK, 20, "start")) + fade(part(t, 0.6, 0.8), box(220, 160, 200, 104, INK, "var(--bg)") + words(320, 190, "Bill", SOFT, 16) + words(320, 236, "550 yen", INK, 30)) },
+] });
+
+const DATE_PARTS = [["month", "03"], ["day", "04"], ["year", "2027"]];
+const dateParts = (x, y, order, shown = 3) => order.map((partName, i) => i < shown ? box(x + i * 92, y, i === 2 ? 92 : 80, 46, INK, "var(--bg)") + words(x + i * 92 + (i === 2 ? 46 : 40), y + 31, DATE_PARTS[i][1], INK, 22) + words(x + i * 92 + (i === 2 ? 46 : 40), y + 70, partName, SOFT, 16) : "").join("");
+const MOON_ROW = 11;
+const moonAt = index => [72 + (index % MOON_ROW) * 44, 74 + Math.floor(index / MOON_ROW) * 54];
+const NIGHTS_READ = nightsUntil({ month: 4, day: 3 }), NIGHTS_IN_MARCH = nightsUntil(inMarch(LAST_DAY));
+const agreement = (x, y) => box(x - 84, y, 168, 100, INK, "var(--bg)") + words(x, y + 28, "agreement", INK, 16) + words(x, y + 60, "2027-03-04", INK, 21) + words(x, y + 84, "year - month - day", SOFT, 14);
+const together = (t, before = true) => fade(part(t, 0, 0.1), halves(190)) + probe(MACHINE_X, 78, 158, t > 0.2 ? "pass" : "off") + probe(DESK_X, 78, 158, t > 0.45 ? "pass" : "off") + fade(part(t, 0.1, 0.2), words(MACHINE_X, 46, monthFirst(inMarch(4)), INK, 17)) + fade(part(t, 0.35, 0.45), words(DESK_X, 46, dayFirst(inMarch(4)), INK, 17)) + fade(part(t, 0.7, 0.85), lamp(320, 118, before ? "fail" : "pass", 24) + stroke("M320 142V177", GOLD, 5));
+K.story("#s1", { label: "Two halves read one date", height: 280, steps: [
+  { plain: true, say: "Quiz: both halves are tested, and both are green. Where is the bug?", secs: 2,
+    draw: t => halves(180) + probe(MACHINE_X, 70, 148, "pass") + probe(DESK_X, 70, 148, "pass") + fade(ease(t), words(MACHINE_X, 256, "?", INK, 30) + words(320, 256, "?", INK, 30) + words(DESK_X, 256, "?", INK, 30)) },
+  { invented: true, say: "Look at the machine first. It writes the <strong>month first</strong>, as in the United States, so 4 March becomes 03/04/2027.", secs: 5,
+    draw: t => machine(150, 110) + words(110, 84, "4 March", INK, 21) + arrow(190, 150, 264, 150, SOFT, 4) + dateParts(290, 120, ["month", "day", "year"], Math.floor(part(t, 0.2, 0.9) * 3.99)) },
+  { invented: true, say: "The fee desk reads the <strong>day first</strong>, as in Britain. The same characters arrive, and now they mean 3 April.", secs: 6,
+    draw: t => { const moving = ease(part(t, 0.1, 0.8)), x = blend(MACHINE_X, DESK_X, moving), isAcross = x > 320; return stroke("M320 20V262", SOFT, 3, "8 7") + halves(200, false) + pill(x, 108, "03/04/2027", INK, 140) + words(MACHINE_X, 58, "4 March", INK, 24) + fade(isAcross ? 1 : 0, words(DESK_X, 58, "3 April", INK, 24)) + words(MACHINE_X, 262, "month first", SOFT, 16) + words(DESK_X, 262, "day first", SOFT, 16); } },
+  { invented: true, say: "2 nights have become <strong>32</strong>: 29 to the end of March, and 3 more in April. 32 × 110 = 3520 is over the limit, so the bill is 550.", secs: 6,
+    draw: t => { const shown = Math.ceil(part(t, 0.1, 0.8) * NIGHTS_READ); return words(22, 30, "March", SOFT, 15, "start") + box(50, 50, 88, 46, INK) + words(160, 34, "really 2 nights", INK, 15, "start") + many(NIGHTS_READ, i => { const [x, y] = moonAt(i); return fade(i < shown ? 1 : 0, moon(x, y, 0.9, i < NIGHTS_IN_MARCH ? INK : SOFT)); }) + fade(part(t, 0.7, 0.85), stroke(`M${moonAt(NIGHTS_IN_MARCH)[0] - 22} 160V204`, INK, 3) + words(moonAt(NIGHTS_IN_MARCH)[0] + 40, 228, "April", SOFT, 15)) + fade(part(t, 0.85, 1), words(320, 262, "32 nights → 550 yen", INK, 22)); } },
+  { from: ["O 157"], invented: true, whyOrigin: { own: true }, say: "In neither half. Each one does what its writer believed. The two beliefs are different, and that shows only at the <strong>joint</strong>.", secs: 4,
+    draw: t => halves(170, false) + probe(MACHINE_X, 70, 138, "pass") + probe(DESK_X, 70, 138, "pass") + fade(ease(t), crack(320, 170, 1) + words(MACHINE_X, 242, "month first", INK, 18) + words(320, 242, "≠", INK, 26) + words(DESK_X, 242, "day first", INK, 18)),
+    whyPicture: { height: 260, secs: 8, draw: t => together(t) },
+    why: [["What did the machine's own test ask?", "“Does 4 March become 03/04/2027?” It does, so the lamp is green."], ["What did the fee desk's own test ask?", "“Does 04/03/2027 cost 220 yen?” It does, so the lamp is green. Its writer typed the date in the order he believed in."], ["Who tried the machine's text on the fee desk?", "Nobody. That is the one thing that goes wrong."], ["So", "A test for one half repeats the belief of that half. Only a test through the joint can compare the two."]] },
+  { from: ["O 132", "C 65"], invented: true, say: "So write the agreement down and give it to both sides. We choose year, month, day: <strong>2027-03-04</strong>.", secs: 5,
+    draw: t => agreement(320, 18) + machine(214) + desk(214) + stroke("M215 214H425", LINE, 6) + jointRing(320, 214) + fade(part(t, 0.2, 0.5), arrow(232, 92, 168, 168, INK, 4)) + fade(part(t, 0.5, 0.8), arrow(408, 92, 472, 168, INK, 4)) },
+  { from: ["O 105, 157"], invented: true, say: "And let one test go <strong>through the joint</strong>: 2 March to 4 March, 220 yen wanted. A test that runs several parts together is called an <strong>integration test</strong>.", secs: 5,
+    draw: t => { const version = t > 0.6 ? AGREED : BEFORE, got = joined(version, 4); return bridge(206, 66, t < 0.2 ? "off" : verdict(got, wantedOn(4))) + halves(206) + words(320, 32, `want ${wantedOn(4)}`, INK, 18) + fade(t < 0.2 ? 0 : 1, words(320, 120, `got ${got}`, INK, 18)) + words(320, 176, version.write(inMarch(4)), SOFT, 17); } },
+] });
+
+const dayCell = day => [20 + ((day - BORROWED) % 10) * 60, 22 + Math.floor((day - BORROWED) / 10) * 84];
+const MARCH_DAYS = Array.from({ length: LAST_DAY - BORROWED + 1 }, (_, i) => BORROWED + i);
+const marchGrid = ({ version, isShown = () => true, marked = [], days = MARCH_DAYS, isAsking = false }) => days.map(day => {
+  const [x, y] = dayCell(day), got = joined(version, day), isLit = isShown(day);
+  return box(x, y, 56, 72, marked.includes(day) ? INK : LINE, isLit && got === null ? "var(--rose)" : "var(--bg)") + (marked.includes(day) ? box(x + 2, y + 2, 52, 68, INK) : "") + words(x + 28, y + 24, String(day), INK, 17) + (isAsking ? words(x + 28, y + 56, "?", INK, 24) : lamp(x + 28, y + 48, isLit ? verdict(got, wantedOn(day)) : "off", 13));
+}).join("");
+const QUIET = MARCH_DAYS.filter(day => joined(QUICK, day) !== wantedOn(day));
+const luckCard = (x, day, t) => { const read = readDayFirst(monthFirst(inMarch(day))), got = joined(BEFORE, day); return box(x - 96, 12, 192, 236, LINE) + words(x, 42, `${day} March`, INK, 20) + pill(x, 76, monthFirst(inMarch(day)), INK, 136) + fade(part(t, 0.15, 0.35), words(x, 122, `read as ${spoken(read)}`, INK, 17)) + fade(part(t, 0.4, 0.6), words(x, 156, `want ${wantedOn(day)}`, INK, 18) + words(x, 184, `got ${got}`, INK, 18)) + fade(part(t, 0.7, 0.85), lamp(x, 218, verdict(got, wantedOn(day)), 15)); };
+K.story("#s2", { label: "Choosing the day for a joint test", height: 280, steps: [
+  { invented: true, say: "Go back to before the agreement. Each box is a return day in March, for an umbrella borrowed on 2 March. Its lamp will show what a joint test with that day says.", secs: 3,
+    draw: t => MARCH_DAYS.map(day => fade(part(t * 30, day - 3, day - 2), marchGrid({ version: BEFORE, isShown: () => false, days: [day] }))).join("") },
+  { plain: true, say: "Quiz: you write one joint test. Which return day do you put in?", secs: 2,
+    draw: t => fade(1 - ease(t), marchGrid({ version: BEFORE, isShown: () => false })) + fade(ease(t), marchGrid({ version: BEFORE, isShown: () => false, isAsking: true })) },
+  { invented: true, say: "From the 13th on, the fee desk <strong>stops</strong>: 03/13/2027 would be month 13, and there is no such month. These 19 days report the bug by themselves.", secs: 6,
+    draw: t => marchGrid({ version: BEFORE, isShown: day => day >= 13 && day <= 12 + 19 * part(t, 0.1, 0.9) }) },
+  { invented: true, whyOrigin: { own: true }, say: "On the 4th, 5th and 6th nothing stops, and the fee is wrong. On the other days up to the 12th the fee is right <strong>by luck</strong>.", secs: 6,
+    draw: t => marchGrid({ version: BEFORE, isShown: day => day >= 13 || day <= 1 + 11 * part(t, 0.1, 0.9), marked: t === 1 ? QUIET : [] }),
+    whyPicture: { height: 262, secs: 8, draw: t => luckCard(110, 3, part(t, 0, 0.5)) + luckCard(320, 8, part(t, 0.2, 0.75)) + luckCard(530, 4, part(t, 0.45, 1)) },
+    why: [["Why is 3 March right?", "03/03/2027 is the same in both orders."], ["Why is 8 March right?", "It is read as 3 August. That is far too many nights, but 6 nights already cost the most, 550 yen. The limit hides the mistake, from the 7th to the 12th."], ["And 2 March?", "It is read as 3 February, before the umbrella was borrowed. Anything under one night counts as one night, so 110 yen comes out, which is right for the same day."], ["So", "An input can pass through a broken joint and still give the right answer."]] },
+  { own: true, invented: true, say: "An agent makes a quick repair: if the second number is over 12, take it as the day. Now 19 lamps turn green, and <strong>three stay red</strong>. Put one of these in the test, such as 4 March.", secs: 6,
+    draw: t => marchGrid({ version: t > 0.45 ? QUICK : BEFORE, marked: t > 0.7 ? QUIET : [] }) },
+] });
+
+const shopBorder = `<rect x="16" y="16" width="410" height="244" rx="14" fill="none" stroke="${SOFT}" stroke-width="3" stroke-dasharray="2 7"/>` + words(32, 44, "only our program", SOFT, 15, "start");
+const savedRow = (x, y, column, value = "") => box(x - 70, y, 140, 34, SOFT, "var(--bg)") + words(x, y + 23, column, INK, 17) + box(x - 70, y + 34, 140, 34, SOFT, "var(--bg)") + words(x, y + 57, value, INK, 18);
+const databaseTest = (y, standIn, state, note = "") => codeBlock(190, y, "amuont", 130, 64) + stroke(`M255 ${y}H380`, LINE, 5) + probe(190, y - 62, y - 26, state) + store(420, y, standIn) + words(40, y + 6, standIn ? "stand-in" : "real", INK, 17, "start") + note;
+K.story("#s3", { label: "Which outside things to use for real", height: 280, steps: [
+  { invented: true, say: "The shop's program also talks to a <strong>database</strong>, which keeps the records, and it sends <strong>mail</strong>. In a test, each one can be the real thing or a stand-in with a dashed line.", secs: 4,
+    draw: t => stroke("M130 140H250M250 70V210M250 70H330M250 210H330", LINE, 5) + codeBlock(110, 140, "fee desk", 140, 76) + store(370, 66, false) + envelope(370, 210, false) + words(370, 118, "database", INK, 15) + words(370, 254, "mail", INK, 15) + fade(ease(t), words(450, 76, "/", SOFT, 30) + words(450, 220, "/", SOFT, 30) + store(540, 66, true) + envelope(540, 210, true)) },
+  { from: ["K 190"], say: "Ask one question of each: <strong>who else can see it?</strong> Nobody outside opens our database. Only our program reads it and writes to it.", secs: 5,
+    draw: t => shopBorder + codeBlock(110, 150, "fee desk", 130, 70) + arrow(182, 138, blend(190, 296, ease(part(t, 0.1, 0.4))), 138, SOFT, 4) + arrow(300, 166, blend(292, 184, ease(part(t, 0.4, 0.7))), 166, SOFT, 4) + store(346, 150, false, 1.3) + person(550, 232, INK) + fade(part(t, 0.7, 1), stroke("M526 158H446", INK, 3, "5 6") + stroke("M436 142V174", INK, 6)) },
+  { from: ["K 190"], say: "Mail is different: the customer sees it. So a <strong>stand-in</strong> takes its place in the test, and we check what would have been sent.", secs: 5,
+    draw: t => { const sent = ease(part(t, 0.1, 0.5)), isTest = t > 0.65; return shopBorder + codeBlock(110, 150, "fee desk", 130, 70) + stroke(isTest ? "M175 150H310" : "M175 150H500", LINE, 4) + person(570, 232, isTest ? LINE : INK) + (isTest ? envelope(350, 150, true, 1.2) + probe(350, 76, 122, "pass") : envelope(blend(220, 500, sent), 150, false, 1.2)); } },
+  { from: ["K 190-191", "F 14", "O 105"], say: "For the database, use the <strong>real one</strong>, and read the record back after the run. Feathers does not count this as a unit test, but he says such tests are often worth writing.", secs: 6,
+    draw: t => codeBlock(120, 180, "fee desk", 140, 76) + arrow(196, 180, 290, 180, SOFT, 4) + store(350, 180, false, 1.7) + fade(part(t, 0.15, 0.3), pill(blend(210, 350, ease(part(t, 0.15, 0.45))), 180, "220", INK, 66)) + stroke("M350 130V60H480", GOLD, 5) + dot(350, 130, GOLD, 6) + lamp(498, 60, t > 0.85 ? "pass" : "off", 18) + fade(part(t, 0.6, 0.75), words(430, 46, "read back", SOFT, 15) + words(560, 118, "want 220", INK, 18) + words(560, 146, "got 220", INK, 18)) },
+  { invented: true, say: "The table has a column “amount”, and the agent typed “amuont”. Quiz: one test uses the stand-in, the other the real database. Which lamp turns red?", secs: 3,
+    draw: t => databaseTest(82, true, "off", "") + databaseTest(222, false, "off", fade(ease(t), savedRow(540, 188, "amount"))) },
+  { invented: true, whyOrigin: { from: ["K 192-193"], own: true }, say: "The real one's. It looks for the column and does not find it. The stand-in accepts anything, so it <strong>stays green</strong>.", secs: 5,
+    draw: t => databaseTest(82, true, t > 0.3 ? "pass" : "off", fade(part(t, 0.2, 0.4), bubble(540, 60, 110, "OK!"))) + databaseTest(222, false, t > 0.7 ? "fail" : "off", savedRow(540, 188, "amount", t > 0.6 ? "?" : "")),
+    whyPicture: { height: 220, secs: 7, draw: t => ["amount", "amuont"].map((column, i) => { const y = 60 + i * 100, at = i * 0.45; return pill(90, y, column, INK, 110) + fade(part(t, at, at + 0.15), arrow(150, y, 220, y, SOFT, 4) + store(270, y, true, 0.9) + lamp(340, y, "pass")) + fade(part(t, at + 0.2, at + 0.4), words(470, y + 47, "real", SOFT, 15) + store(470, y, false, 0.9) + lamp(540, y, i ? "fail" : "pass")); }).join("") },
+    why: [["What does the stand-in know about the table?", "Nothing. We wrote it, and it says yes to every word."], ["What does a green lamp with a stand-in show?", "That our program called it. It does not show that the record was saved."], ["So", "For a thing only we can see, the joint itself is what we want to try. That takes the real one."]] },
+] });
+
+const SHOP_NAME = "Umbrella shop";
+const libraryBox = (x, y, standIn) => `<rect x="${x - 52}" y="${y - 30}" width="104" height="60" rx="6" fill="var(--bg)" stroke="${SOFT}" stroke-width="4" ${standIn ? 'stroke-dasharray="7 6"' : ""}/>` + words(x, y + 6, standIn ? "stand-in" : "library", SOFT, 16);
+const letter = (x, y, lines, w = 150) => box(x - w / 2, y, w, 16 + 26 * lines.length, INK, "var(--bg)") + lines.map((line, i) => words(x, y + 27 + i * 26, line, INK, 16)).join("");
+const listening = (y, atEdge, state, isBroken) => stroke(`M150 ${y}H${atEdge ? 400 : 240}`, LINE, 5) + codeBlock(100, y, "fee desk", 110, 58) + (atEdge ? codeBlock(270, y, "post", 100, 58) + (isBroken ? crack(306, y, 0.7) : "") + libraryBox(430, y, true) : libraryBox(280, y, true)) + probe(atEdge ? 430 : 280, y - 68, y - 24, state);
+K.story("#s4", { label: "Where the stand-in for mail stands", height: 300, steps: [
+  { invented: true, say: "“post” is a small program of our own. It adds the shop's name, and then a mail library, written by others, carries the text to the customer.", secs: 7,
+    draw: t => { const leg = part(t, 0.1, 0.9); return stroke("M70 90H560", LINE, 5) + codeBlock(80, 90, "fee desk", 116, 62) + codeBlock(270, 90, "post", 100, 62) + libraryBox(430, 90, false) + person(580, 130, INK, 0.9) + fade(part(leg, 0, 0.15), letter(170, 160, ["Fee: 220 yen"])) + stroke("M170 92V158", SOFT, 2, "4 4") + fade(part(leg, 0.5, 0.65), stroke("M350 92V158", SOFT, 2, "4 4") + letter(370, 160, [SHOP_NAME, "Fee: 220 yen"])) + fade(part(leg, 0.85, 1), letter(550, 160, [SHOP_NAME, "Fee: 220 yen"])); } },
+  { from: ["K 219-220"], say: "The stand-in can take the place of “post”. Or it can stand at the <strong>edge</strong>, in the place of the library, where the text leaves our program.", secs: 4,
+    draw: t => listening(94, false, "off") + fade(part(t, 0.4, 0.7), listening(238, true, "off")) + words(560, 100, "in the middle", INK, 16) + fade(part(t, 0.4, 0.7), words(560, 244, "at the edge", INK, 16)) },
+  { invented: true, say: "Somebody tidies “post”, and the fee disappears from the mail. Quiz: which of the two lamps turns red?", secs: 4,
+    draw: t => codeBlock(150, 150, "post", 130, 76) + fade(part(t, 0.3, 0.5), crack(194, 150, 0.9)) + arrow(226, 150, 300, 150, SOFT, 4) + letter(420, 112, [SHOP_NAME, "Fee: 220 yen"], 190) + fade(part(t, 0.5, 0.8), box(345, 146, 150, 28, "var(--bg)", "var(--bg)") + stroke("M350 160H490", LINE, 3, "5 5")) },
+  { from: ["K 220-222"], invented: true, whyOrigin: { from: ["K 222"], own: true }, say: "Only the one at the edge. In the middle, “post” was replaced, so its mistake <strong>never ran</strong>.", secs: 5,
+    draw: t => listening(94, false, t > 0.35 ? "pass" : "off") + listening(238, true, t > 0.75 ? "fail" : "off", true) + fade(part(t, 0.2, 0.35), letter(520, 73, ["Fee: 220 yen"])) + fade(part(t, 0.6, 0.75), letter(570, 217, [SHOP_NAME], 130)),
+    whyPicture: { height: 240, secs: 7, draw: t => { const x = blend(202, 420, ease(part(t, 0.55, 0.8))); return `<rect x="24" y="86" width="${x - 24}" height="88" fill="var(--sky)"/>` + stroke("M60 130H530", LINE, 5) + stroke(`M${x} 64V196`, GOLD, 5) + codeBlock(90, 130, "fee desk", 110, 60) + codeBlock(310, 130, "post", 100, 60) + crack(344, 130, 0.7) + libraryBox(530, 130, false) + lamp(x, 48, x > 360 ? "fail" : "pass", 16) + words((36 + x) / 2, 218, "has run", SOFT, 16); } },
+    why: [["What does the test in the middle run?", "Only the code before the stand-in. The mistake comes after it."], ["What if we only rename something inside “post”?", "The test at the edge stays green, because the customer's text is the same. That means fewer false alarms too."], ["So", "Listen at the last place before the text leaves. That is what the customer gets."]] },
+] });
+
+const SECONDS_X = 60, SECOND_W = 3.5, SUITE = 300;
+const timeAxis = (y = 250) => stroke(`M${SECONDS_X} ${y}H${SECONDS_X + 150 * SECOND_W}`, INK, 2) + [0, 30, 60, 90, 120, 150].map(s => stroke(`M${SECONDS_X + s * SECOND_W} ${y}v6`, INK, 2) + words(SECONDS_X + s * SECOND_W, y + 22, String(s), INK, 14)).join("") + words(630, y - 8, "seconds", SOFT, 14, "end");
+const timeBar = (y, seconds, name, t) => words(SECONDS_X, y - 8, name, INK, 16, "start") + `<rect x="${SECONDS_X}" y="${y}" width="${seconds * SECOND_W * t}" height="26" fill="${GOLD}"/>` + fade(t === 1 ? 1 : 0, words(Math.min(SECONDS_X + seconds * SECOND_W + 8, 590), seconds > 100 ? y - 8 : y + 19, `${seconds} s`, INK, 17, seconds > 100 ? "end" : "start"));
+const SMALL = 297, THROUGH = 3, MIXED_SECONDS = Math.round((SMALL * 0.01 + THROUGH * 0.5) * 100) / 100;
+K.story("#s5", { label: "How long the tests take", height: 290, steps: [
+  { from: ["F 14"], invented: true, say: "Say we have 300 tests. At 0.01 seconds each, a speed that Feathers can work with, all of them take 3 seconds. The bar is the time.", secs: 5,
+    draw: t => many(SUITE, i => fade(i < SUITE * part(t, 0, 0.6) ? 1 : 0.12, dot(66 + (i % 50) * 10.4, 26 + Math.floor(i / 50) * 13, GOLD, 4))) + timeBar(176, SUITE * 0.01, "300 × 0.01", part(t, 0.6, 1)) + timeAxis(240) },
+  { from: ["F 13"], invented: true, say: "At 0.1 seconds, already slow for him, it is 30 seconds. Through the real database we assume 0.5 seconds each: <strong>150 seconds</strong>.", secs: 7,
+    draw: t => timeBar(36, SUITE * 0.01, "300 × 0.01", 1) + timeBar(106, SUITE * 0.1, "300 × 0.1", part(t, 0, 0.3)) + timeBar(176, SUITE * 0.5, "300 × 0.5", part(t, 0.3, 1)) + timeAxis(240) },
+  { from: ["K 187-188"], say: "So try the many edge cases on the small piece that decides. Send <strong>one long, ordinary case</strong> through all the joints.", secs: 6,
+    draw: t => codeBlock(140, 206, "fee()", 240, 64) + many(5, i => probe(52 + i * 44, 96, 184, t > i * 0.1 ? "pass" : "off")) + words(140, 262, "edge cases", INK, 16) + stroke("M310 206H600", LINE, 5) + codeBlock(330, 206, "", 60, 50) + codeBlock(420, 206, "", 60, 50) + store(510, 206, false, 0.9) + envelope(592, 206, true, 0.9) + stroke("M330 184V96H592V182M420 184V96M510 180V96", GOLD, 5) + lamp(460, 96, t > 0.8 ? "pass" : "off", 18) + [[330, 184], [420, 184], [510, 180], [592, 184]].map(([x, y]) => dot(x, y, GOLD, 6)).join("") + fade(t > 0.3 && t < 0.8 ? 1 : 0, dot(blend(330, 592, ease(part(t, 0.3, 0.8))), 206, INK, 10)) },
+  { invented: true, say: "Keep 3 of our 300 for the joints: 297 × 0.01 + 3 × 0.5 = 2.97 + 1.5 = <strong>4.47 seconds</strong>.", secs: 5,
+    draw: t => timeBar(56, SUITE * 0.5, "300 × 0.5", 1) + timeBar(156, MIXED_SECONDS, "297 × 0.01 + 3 × 0.5", part(t, 0.3, 0.8)) + timeAxis(240) },
+  { from: ["K 87-89", "K 187-188"], say: "Many small tests and few joined ones make a <strong>pyramid</strong>. It is the usual shape and not a law: a program that decides very little may have as many joined tests as small ones.", secs: 4,
+    draw: t => `<path d="M170 34L40 210H300Z" fill="none" stroke="${INK}" stroke-width="4"/>` + stroke("M122 100H218", INK, 3) + words(170, 84, "joined", INK, 15) + words(170, 166, "small", INK, 20) + words(170, 246, "usual", SOFT, 16) + fade(ease(t), box(400, 34, 170, 176, INK) + stroke("M400 122H570", INK, 3) + words(485, 84, "joined", INK, 18) + words(485, 172, "small", INK, 18) + words(485, 246, "decides little", SOFT, 16)) },
+] });
+
+const PHASES = ["put in", "run", "check"];
+const ribbon = (x, y, names, done, stopAt = -1) => names.map((name, i) => box(x + i * 84, y, 78, 34, i < done ? INK : LINE, i < done ? "var(--sky)" : "var(--bg)") + words(x + i * 84 + 39, y + 23, name, i < done ? INK : SOFT, 15)).join("") + (stopAt < 0 ? "" : stroke(`M${x + stopAt * 84 - 3} ${y - 12}V${y + 46}`, INK, 7));
+const shelf = (x, y, count) => store(x, y, false, 2) + many(count, i => umbrella(x + (count === 1 ? -4 : -28 + i * 44), y + 20, 0.62, INK));
+const AT_END = [...PHASES, "clean"], AT_START = ["clean", ...PHASES];
+K.story("#s6", { label: "Two tests share one database", height: 280, steps: [
+  { invented: true, say: "Two tests use the same database. Each puts in one rental, runs the program, checks, and cleans up at the end. Test B counts the rentals: 1.", secs: 7,
+    draw: t => { const a = part(t, 0, 0.45), b = part(t, 0.5, 0.95), doneA = Math.floor(a * 4.99), doneB = Math.floor(b * 4.99); return words(20, 58, "A", INK, 22, "start") + ribbon(46, 34, AT_END, doneA) + lamp(408, 51, doneA > 2 ? "pass" : "off") + words(20, 218, "B", INK, 22, "start") + ribbon(46, 194, AT_END, doneB) + lamp(408, 211, doneB > 2 ? "pass" : "off") + shelf(540, 134, (doneA > 0 && doneA < 4) || (doneB > 0 && doneB < 4) ? 1 : 0) + fade(doneB > 2 ? 1 : 0, words(150, 258, "want 1", INK, 17) + words(270, 258, "got 1", INK, 17)); } },
+  { invented: true, say: "This morning test A was stopped in the middle. Then test B ran: it counted 2 and turned red. Quiz: what is wrong with test B?", secs: 5,
+    draw: t => { const doneA = Math.min(2, Math.floor(t * 5)), doneB = Math.min(3, Math.floor(part(t, 0.5, 1) * 3.99)); return words(20, 58, "A", INK, 22, "start") + ribbon(46, 34, AT_END, doneA, doneA > 1 ? 2 : -1) + lamp(408, 51, "off") + words(20, 218, "B", INK, 22, "start") + ribbon(46, 194, AT_END, doneB) + lamp(408, 211, doneB > 2 ? "fail" : "off") + fade(doneB > 2 ? 1 : 0, words(150, 258, "want 1", INK, 17) + words(270, 258, "got 2", INK, 17)) + fade(ease(t), words(540, 160, "?", INK, 60)); } },
+  { from: ["K 244"], invented: true, say: "Nothing. It counted its own umbrella and the one that A <strong>left behind</strong>. A never reached its cleaning.", secs: 5,
+    draw: t => words(20, 58, "A", INK, 22, "start") + ribbon(46, 34, AT_END, 2, 2) + lamp(408, 51, "off") + words(20, 218, "B", INK, 22, "start") + ribbon(46, 194, AT_END, t > 0.5 ? 3 : 0) + lamp(408, 211, t > 0.7 ? "fail" : "off") + shelf(540, 134, t > 0.5 ? 2 : 1) + arrow(214, 82, 486, 122, SOFT, 3) + fade(part(t, 0.5, 0.7), arrow(214, 184, 486, 150, SOFT, 3)) },
+  { from: ["K 244-245"], invented: true, whyOrigin: { from: ["K 244", "F 375-376"], own: true }, say: "Move the cleaning to the <strong>start</strong>. Then a test begins with an empty database, however the one before it ended.", secs: 7,
+    draw: t => { const doneB = Math.floor(part(t, 0.3, 0.95) * 4.99); return words(20, 58, "A", INK, 22, "start") + ribbon(46, 34, AT_START, 3, 3) + lamp(408, 51, "off") + words(20, 218, "B", INK, 22, "start") + ribbon(46, 194, AT_START, doneB) + lamp(408, 211, doneB > 3 ? "pass" : "off") + shelf(540, 134, doneB === 1 ? 0 : 1); },
+    whyPicture: { height: 312, secs: 8, draw: t => [["at the end", AT_END], ["at the start", AT_START]].map(([name, phases], i) => { const y = 24 + i * 156, runs = part(t, i * 0.5, i * 0.5 + 0.45), stop = phases.indexOf("run") + 1, second = part(runs, 0.5, 0.9); return words(46, y - 4, name, INK, 16, "start") + words(20, y + 28, "A", INK, 18, "start") + words(20, y + 84, "B", INK, 18, "start") + ribbon(46, y + 4, phases, Math.min(stop, Math.floor(runs * 8)), runs > 0.4 ? stop : -1) + ribbon(46, y + 60, phases, Math.min(i ? 4 : 3, Math.floor(second * 4.99))) + fade(part(runs, 0.9, 1), lamp(410, y + 77, i ? "pass" : "fail") + umbrella(480, y + 76, 0.8, INK) + (i ? "" : umbrella(540, y + 76, 0.8, INK))); }).join("") },
+    why: [["What happens to cleaning at the end, if a test stops early?", "It is skipped. The leftovers wait for the next test."], ["What happens to cleaning at the start?", "The next test does it before anything else. Nothing that happened before can skip it."], ["So", "A test should make the place ready for itself. Values that all tests share in memory need the same care."]] },
+] });
+
+K.story("#s7", { label: "When the real database cannot be used", height: 270, steps: [
+  { from: ["K 192-193"], invented: true, say: "Another shop may not copy its database, for security reasons. Khorikov's advice: do not test the joint with a stand-in database, because it shows too little. Test the code that <strong>decides</strong>.", secs: 6,
+    draw: t => fade(1 - 0.8 * part(t, 0.3, 0.6), codeBlock(390, 190, "", 100, 60) + stroke("M440 190H520", LINE, 5) + store(556, 190, true) + stroke("M390 168V90H556V158", GOLD, 5) + lamp(474, 90, "off", 18)) + codeBlock(160, 190, "fee()", 220, 68) + many(5, i => probe(76 + i * 42, 82, 166, t > 0.5 + i * 0.08 ? "pass" : "off")) },
+  { own: true, say: "Then say openly what is left: nobody has tried the <strong>saving and loading</strong>. The green lamps do not speak for it.", secs: 4,
+    draw: t => codeBlock(150, 180, "fee()", 180, 68) + many(4, i => probe(90 + i * 40, 82, 156, "pass")) + stroke("M240 180H440", LINE, 6, "10 9") + store(490, 180, false, 1.4) + fade(ease(t), box(300, 60, 210, 62, INK, "var(--bg)") + words(405, 97, "nobody has tried this", INK, 17) + arrow(345, 124, 345, 168, INK, 4)) },
+] });
+
+const VERSIONS = [["Before the agreement", BEFORE], ["Quick repair", QUICK], ["One written format", AGREED]];
+const chosen = { version: BEFORE };
+const picture = K.svg("#play", 640, 330, "Three tests for one return day");
+const readout = K.find("#play").querySelector(".readout");
+const paint = day => {
+  const { version } = chosen, text = version.write(inMarch(day)), understood = version.read(text), got = joined(version, day), want = wantedOn(day);
+  const machineState = "pass", deskState = verdict(deskFee(version, version.own(inMarch(day))), want);
+  picture.innerHTML = Lang.svg(stroke("M320 120V300", SOFT, 3, "8 7") + bridge(230, 48, verdict(got, want)) + halves(230, false) + probe(MACHINE_X - 52, 118, 200, machineState) + probe(DESK_X + 52, 118, 200, deskState) + pill(320, 230, text, INK, 140) + words(320, 92, `want ${want}`, INK, 17) + words(MACHINE_X + 12, 306, `${day} March`, INK, 21) + words(DESK_X, 306, understood ? `read as ${spoken(understood)}` : "stops", INK, 20));
+  readout.innerHTML = Lang.both(got === null ? `Returned on ${day} March: the fee desk stops, and the customer should pay ${want} yen.` : `Returned on ${day} March: the customer should pay ${want} yen, and the bill says ${got} yen.`);
+};
+const daySlider = K.slider("#play", { label: "Return day in March", min: BORROWED, max: LAST_DAY, value: 4 }, paint);
+const buttons = VERSIONS.map(([name, version]) => K.button("#play", name, button => {
+  chosen.version = version;
+  buttons.forEach(other => other.setAttribute("aria-pressed", other === button));
+  paint(daySlider.value);
+}));
+buttons[0].setAttribute("aria-pressed", true);
+paint(daySlider.value);
+
+K.story("#s8", { label: "The chain of this chapter", height: 350, steps: [
+  { own: true, say: "Each repair leaves the next problem. The last one is for chapter 9.", secs: 9,
+    draw: t => chain([["both green, and the bill is wrong", "one test through the joint", INK], ["some days pass by luck", "a day that stays red", INK], ["the stand-in says yes to all", "the real one, if only we see it", INK], ["the leftovers of another test", "clean at the start", INK], ["an old program without tests", "chapter 9", SOFT]], 5 * t) },
+] });
+</script>
