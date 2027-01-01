@@ -25,24 +25,186 @@ window.SECTIONS = {
    "5. 分けるための質問は1つ"
   ],
   [
-   "6. When the whole team writes faster",
-   "6. チーム全員が速く書くと"
+   "The page in one picture",
+   "このページを1枚で"
   ],
   [
-   "7. Does the code stay good?",
-   "7. コードの質は保たれる？"
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "1-0b": [
+  [
+   "Before the story: where we are",
+   "話の前に：今どこにいる？"
   ],
   [
-   "8. And what happens to you?",
-   "8. 自分の力はどうなる？"
+   "1. When everyone writes faster",
+   "1. みんなが速く書くと"
   ],
   [
-   "9. So how do you know you are faster?",
-   "9. 本当に速くなったかを知るには"
+   "2. Does the code stay good?",
+   "2. コードの質は保たれる？"
   ],
   [
-   "The chapter in one picture",
-   "この章を1枚で"
+   "3. And what happens to you?",
+   "3. 自分の力はどうなる？"
+  ],
+  [
+   "4. So how do you know you are faster?",
+   "4. 本当に速くなったかを知るには"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "2-0": [
+  [
+   "Before the story: what is inside the agent",
+   "話の前に：エージェントの中身"
+  ],
+  [
+   "1. The rule you gave at the start",
+   "1. 最初に伝えた決まり"
+  ],
+  [
+   "2. The next morning",
+   "2. 次の日の朝"
+  ],
+  [
+   "3. The same request, twice",
+   "3. 同じ依頼を、2回"
+  ],
+  [
+   "4. A question it cannot answer",
+   "4. 答えを知らない質問"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "2-0b": [
+  [
+   "1. You already have a theory",
+   "1. 自分の予想がある"
+  ],
+  [
+   "2. Make the test pass",
+   "2. テストを合格させる"
+  ],
+  [
+   "3. What you did not say",
+   "3. 伝えなかったこと"
+  ],
+  [
+   "4. A long job",
+   "4. 長い作業"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "3-0": [
+  [
+   "1. Two ways with the same tool",
+   "1. 同じ道具、2つの使い方"
+  ],
+  [
+   "2. See the assumption before the code",
+   "2. コードの前に思い込みを見る"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "3-0b": [
+  [
+   "1. Keep the intent in a file",
+   "1. 意図をファイルに残す"
+  ],
+  [
+   "2. Four ways it fails",
+   "2. 失敗する4つの形"
+  ],
+  [
+   "3. What the evidence says",
+   "3. 根拠は何と言っているか"
+  ],
+  [
+   "4. The whole team asks first",
+   "4. チームで先に質問する"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "4-0": [
+  [
+   "1. Choosing what it sees",
+   "1. 何を見せるかを選ぶ"
+  ],
+  [
+   "2. A file it reads every time",
+   "2. 毎回読ませるファイル"
+  ],
+  [
+   "3. When the file is wrong or long",
+   "3. ファイルが古い、長い"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "4-0b": [
+  [
+   "1. Before or after",
+   "1. 前か、後か"
+  ],
+  [
+   "2. Asking is not enforcing",
+   "2. お願いと強制はちがう"
+  ],
+  [
+   "3. The harness",
+   "3. ハーネス"
+  ],
+  [
+   "4. When not to add a part",
+   "4. 足さないほうがよいとき"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
   ],
   [
    "Explain it back",
@@ -73,6 +235,10 @@ window.SECTIONS = {
   [
    "Measuring your own result",
    "自分の結果を測る"
+  ],
+  [
+   "Why the machine fails",
+   "機械が間違える理由"
   ],
   [
    "Vibe coding and agentic engineering",
