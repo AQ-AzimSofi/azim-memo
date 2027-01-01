@@ -26,6 +26,10 @@ const movementTest = () => addEventListener("load", () => setTimeout(() => {
     found.switches++;
     if (before !== other || before !== places()) found.moved.push(`language switch at ${where}`);
   };
+  main.querySelectorAll(".panel").forEach(panel => {
+    const isQuiz = /クイズです|Guess:|Quiz:/.test(panel.querySelector(".caption").textContent), answer = panel.nextElementSibling;
+    if (isQuiz && answer?.matches(".panel:not(.covered)")) found.moved.push(`${panel.parentElement.id} shows the answer to step ${+panel.dataset.step + 1}`);
+  });
   main.querySelectorAll("details").forEach(details => { details.open = true; });
   [0, 900, 2500, 5000, 8000].forEach(y => { scrollTo(0, y); check(`scroll ${y}`); });
   const pageHeight = html.scrollHeight;
