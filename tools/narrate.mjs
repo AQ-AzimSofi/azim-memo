@@ -32,7 +32,7 @@ const collectTexts = () => {
     const html = document.documentElement;
     if (!html.dataset.ready) { setTimeout(collect, 50); return; }
     const entries = Narration.entriesOf(document.getElementById("main")).map(({ text, spoken, isHeading }) => ({ text, spoken, isHeading: Boolean(isHeading) }));
-    html.dataset.result = encodeURIComponent(JSON.stringify(entries));
+    html.dataset.result = encodeURIComponent(JSON.stringify({ shown: html.dataset.ready, error: html.dataset.error ?? "", entries }));
   };
   addEventListener("load", collect);
 };
@@ -46,13 +46,16 @@ const pageTexts = async id => {
   try { rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch { /* Chrome may still hold the temp folder */ }
   const result = Buffer.concat(chunks).toString().match(/data-result="([^"]*)"/)?.[1];
   if (!result) throw new Error(`Page ${id} did not open. Build it first.`);
-  return JSON.parse(decodeURIComponent(result));
+  const { shown, error, entries } = JSON.parse(decodeURIComponent(result));
+  // A page that is broken or unknown would lose the recordings of the texts it does not show.
+  if (shown !== id || error) throw new Error(`Page ${id} did not open correctly: ${error || "it is not in outline.js"}`);
+  return entries;
 };
 
 const readManifest = id => {
   const file = path.join(folder, `${id}.js`), found = {};
   if (existsSync(file)) runInNewContext(readFileSync(file, "utf-8"), { addNarration: (_, clips) => Object.assign(found, clips) });
-  return found;
+  return Object.fromEntries(Object.entries(found).filter(([, [recording]]) => existsSync(path.join(folder, recording))));
 };
 
 /** Neighbours are recorded together, so that the voice keeps its tone from one block to the next. */
