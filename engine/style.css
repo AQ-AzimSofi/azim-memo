@@ -79,9 +79,13 @@ details.ex summary{cursor:pointer;padding:13px 0}
 details.ex>:last-child{padding-bottom:12px}
 .next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;max-width:1500px;margin-top:40px;padding-top:18px;border-top:2px solid var(--ink)}
 @media(max-width:900px){#shell{display:block}#menu{display:block}#nav{display:none;position:static;max-height:none;border:0}#nav.open{display:block}#chapters{display:none}}
+/* Both labels share one cell, so the button keeps its width. */
+.themes{display:grid}
+.themes>*{grid-area:1/1}
+.themes>.off,.themes>.off *{visibility:hidden!important}
 #title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tools{flex-shrink:0}
-@media(max-width:600px){header{gap:10px;padding-inline:12px}header button{padding-inline:12px}#theme .two{display:none}.tools{gap:6px}}
+@media(max-width:600px){header{gap:10px;padding-inline:12px}header button{padding-inline:12px}.themes{display:none}.tools{gap:6px}}
 @media(max-width:520px){dl.read{grid-template-columns:1fr;gap:2px}dl.read dd{margin-bottom:10px}.eq{grid-template-columns:minmax(0,1fr)}}
 button:disabled{opacity:.35;cursor:default}
 .aloud{font-size:20px;font-style:italic}

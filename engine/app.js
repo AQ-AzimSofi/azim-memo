@@ -39,8 +39,9 @@ menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("op
 const THEME_ICON = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2A8 8 0 0 1 10 18Z" fill="currentColor"/></svg>';
 const html = document.documentElement, themeButton = document.getElementById("theme");
 const isDark = () => html.dataset.theme ? html.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-const paintTheme = () => { 
-  themeButton.innerHTML = THEME_ICON + Lang.both(isDark() ? "Light" : "Dark");
+themeButton.innerHTML = `${THEME_ICON}<span class="themes"><span data-for="light">${Lang.both("Dark")}</span><span data-for="dark">${Lang.both("Light")}</span></span>`;
+const paintTheme = () => {
+  themeButton.querySelectorAll("[data-for]").forEach(label => label.classList.toggle("off", label.dataset.for !== (isDark() ? "dark" : "light")));
   themeButton.setAttribute("aria-label", isDark() ? "明るくする / Light" : "暗くする / Dark");
 };
 themeButton.onclick = () => {
