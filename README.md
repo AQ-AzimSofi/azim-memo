@@ -18,7 +18,7 @@ The contents list shows the sections of the open page. Every page and section ha
 
 | Folder | What it holds | Reused by every subject |
 | --- | --- | --- |
-| `engine/` | The page player: steps, なぜ？ panels, language switch, plots, styles | yes |
+| `engine/` | The page player: scenes, なぜ？ panels, chapter map, notes, light and dark, language switch, plots, styles | yes |
 | `engine/visuals/` | The pictures, in packs. Open `engine/gallery.html` to see them all | yes |
 | `rules/` | How to teach (`teaching.md`) and how to write a page (`pages.md`) | yes |
 | `tools/` | Builds a page, checks it and records it | yes |

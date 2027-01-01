@@ -1,3 +1,5 @@
+// Ids inside a picture (gradients, clips) must be unique on the page: a copy that is hidden would paint nothing for the others.
+window.withOwnIds = (markup, owner) => markup.replace(/(\sid="|url\(#)/g, `$1${owner}-`);
 // Drawing and control helpers handed to every lesson script as K.
 window.makeKit = (root, onLeave) => {
   const NS = "http://www.w3.org/2000/svg";
@@ -38,7 +40,7 @@ window.makeKit = (root, onLeave) => {
     element.setAttribute("role", "img");
     element.setAttribute("aria-label", label);
     const host = find(parent);
-    host.insertBefore(element, host.querySelector(":scope > .controls, :scope > .readout, :scope > figcaption"));
+    host.insertBefore(element, host.querySelector(":scope > .controls, :scope > .readout, :scope > figcaption, :scope > .cover"));
     return element;
   };
   const plot = (parent, options) => {
@@ -120,69 +122,102 @@ window.makeKit = (root, onLeave) => {
     setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
     return { restart() { clock.seconds = 0; draw(0); setPlaying(true); }, setPlaying };
   };
-  // A step-by-step animated scene. Each step: { say, draw(t) returning svg markup for t from 0 to 1, secs, why }.
+  // Pictures that come into view play one at a time, in reading order. Nothing starts by itself if the reader prefers less motion.
+  const waiting = [], autoplay = { isBusy: false };
+  const isOnScreen = element => { const { top, bottom } = element.getBoundingClientRect(); return bottom > 0 && top < innerHeight; };
+  const playWaiting = () => {
+    if (autoplay.isBusy || !waiting.length) return;
+    const { element, play } = waiting.shift();
+    if (!isOnScreen(element)) { playWaiting(); return; }
+    autoplay.isBusy = true;
+    play(() => { autoplay.isBusy = false; playWaiting(); });
+  };
+  // A caption that asks something. The steps after it stay covered until the reader wants the answer.
+  const ASKS = /[?？]["”」』]?(<\/\w+>)*$|(でしょうか|ますか)。(<\/\w+>)*$|クイズです/;
+  const PLAY_ICON = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4V9H9M4.6 9A6.5 6.5 0 1 1 4 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // An animated scene: every step has its own picture, side by side. Each step: { say, draw(t) returning svg markup for t from 0 to 1, secs, why }.
   // why is optional: [question, answer] rows behind a Why? button, ending with ["So", conclusion].
   // whyPicture { height, secs, draw } is the same reasoning drawn; the rows then sit behind "In words".
-  // Plays even with reduced motion set, because the reader starts every step.
   const story = (parent, { label, steps, height = 280 }) => {
     const host = find(parent);
-    const picture = svg(host, 640, height, label);
-    const captions = append(host, `<div class="readout captions" aria-live="polite">${steps.map(step => `<p>${Lang.both(step.say)}</p>`).join("")}</div>`);
-    steps.flatMap(step => [step, step.whyPicture ?? []].flat()).forEach(({ draw }) => Lang.svg(draw(1)));
-    steps.flatMap(step => step.why ?? []).flat().forEach(Lang.both);
-    const scene = { step: 0, frame: 0, whyFrame: 0 };
-    const play = step => {
-      cancelAnimationFrame(scene.frame);
-      scene.step = step;
-      const { draw, secs = 2, why, whyPicture } = steps[step];
-      showReasons(false);
-      ask.classList.toggle("absent", !why);
-      const rows = `<ol>${(why ?? []).map(([question, answer]) => `<li><strong>${Lang.both(question)}</strong>${Lang.both(answer)}</li>`).join("")}</ol>`;
-      reasons.innerHTML = whyPicture ? `<svg viewBox="0 0 640 ${whyPicture.height}" aria-hidden="true"></svg><details class="ex"><summary>${Lang.both("In words")}</summary>${rows}</details>` : rows;
-      [...captions.children].forEach((caption, i) => caption.classList.toggle("now", i === step));
-      count.innerHTML = Lang.both(`${step + 1} of ${steps.length}`);
-      back.disabled = step === 0;
-      next.disabled = step === steps.length - 1;
+    host.classList.add("story");
+    steps.forEach(({ whyPicture }) => { if (whyPicture) Lang.svg(whyPicture.draw(1)); });
+    const endOfPart = from => { const asking = steps.findIndex((step, i) => i >= from && ASKS.test(step.say)); return asking < 0 ? steps.length : asking + 1; };
+    const scene = { shown: endOfPart(0) };
+    const finish = frames => {
+      const { onEnd } = frames;
+      frames.onEnd = null;
+      onEnd();
+    };
+    const run = ({ canvas, owner }, { draw, secs = 2 }, frames, onEnd = () => {}) => {
+      cancelAnimationFrame(frames.at);
+      // A restart takes over what was waiting for the end, or the pictures after it would never start.
+      const interrupted = frames.onEnd;
+      frames.onEnd = () => { interrupted?.(); onEnd(); };
       const start = performance.now();
       const tick = now => {
         const t = Math.max(0, Math.min(1, (now - start) / (secs * 1000)));
-        picture.innerHTML = Lang.svg(draw(t));
-        if (t < 1) scene.frame = requestAnimationFrame(tick);
-      };
-      tick(start);
-      host.dispatchEvent(new CustomEvent("story-step", { bubbles: true, detail: step }));
-    };
-    const back = button(host, "Back", () => play(scene.step - 1));
-    const next = button(host, "Next", () => play(scene.step + 1));
-    next.classList.add("main");
-    button(host, "Replay", () => play(scene.step));
-    const count = append(controls(host), '<span class="where"></span>');
-    const ask = button(host, "Why?", () => showReasons(reasons.hidden));
-    ask.classList.add("ask");
-    const reasons = append(host, '<div class="reasons" hidden></div>');
-    const showReasons = open => {
-      cancelAnimationFrame(scene.whyFrame);
-      reasons.hidden = !open;
-      ask.setAttribute("aria-expanded", open);
-      const { whyPicture } = steps[scene.step];
-      if (!open || !whyPicture) return;
-      const canvas = reasons.querySelector("svg"), start = performance.now();
-      const tick = now => {
-        const t = Math.max(0, Math.min(1, (now - start) / (whyPicture.secs * 1000)));
-        canvas.innerHTML = Lang.svg(whyPicture.draw(t));
-        if (t < 1) scene.whyFrame = requestAnimationFrame(tick);
+        canvas.innerHTML = withOwnIds(Lang.svg(draw(t)), owner);
+        if (t < 1) frames.at = requestAnimationFrame(tick);
+        else finish(frames);
       };
       tick(start);
     };
-    host.story = { steps, show: play, showReasons, get step() { return scene.step; }, get reasonsOpen() { return !reasons.hidden; } };
-    play(0);
+    const panels = steps.map((step, i) => {
+      const { why, whyPicture, draw } = step;
+      const element = append(host, `<div class="panel" data-step="${i}"><div class="picture"><div class="picture-top"><span>${i + 1}</span><button type="button" class="move">${PLAY_ICON}${Lang.both("Animate")}</button></div><div class="cover"><button type="button">${Lang.both("Show the answer")}</button></div></div><p class="caption" tabindex="-1">${Lang.both(step.say)}</p></div>`);
+      const canvas = svg(element.querySelector(".picture"), 640, height, `${label}, ${i + 1}`);
+      const owner = `${host.id}-${i}`;
+      canvas.innerHTML = withOwnIds(Lang.svg(draw(1)), owner);
+      const move = element.querySelector(".move");
+      move.hidden = draw(0) === draw(1) && draw(0.5) === draw(1);
+      move.onclick = () => { show(i); tell(i); };
+      element.querySelector(".cover>button").onclick = () => { const first = scene.shown; open(first); playFrom(first, scene.shown); tell(first); element.querySelector(".caption").focus({ preventScroll: true }); };
+      const panel = { element, canvas, owner, step, frames: {}, whyFrames: {}, ask: null, reasons: null };
+      if (!why) return panel;
+      const rows = `<ol>${why.map(([question, answer]) => `<li><strong>${Lang.both(question)}</strong>${Lang.both(answer)}</li>`).join("")}</ol>`;
+      const ask = append(element, `<button type="button" class="ask" aria-expanded="false">${Lang.both("Why?")}</button>`);
+      const reasons = append(element, `<div class="reasons" hidden>${whyPicture ? `<svg viewBox="0 0 640 ${whyPicture.height}" aria-hidden="true"></svg><details class="ex"><summary>${Lang.both("In words")}</summary>${rows}</details>` : rows}</div>`);
+      ask.onclick = () => showReasons(i, reasons.hidden);
+      return { ...panel, ask, reasons };
+    });
+    const paintCovers = () => panels.forEach(({ element }, i) => {
+      element.classList.toggle("covered", i >= scene.shown);
+      element.classList.toggle("first", i === scene.shown);
+    });
+    const open = step => {
+      if (step < scene.shown) return;
+      scene.shown = endOfPart(step);
+      paintCovers();
+    };
+    const show = (step, onEnd) => {
+      open(step);
+      const { canvas, owner, step: picture, frames } = panels[step];
+      run({ canvas, owner }, picture, frames, onEnd);
+    };
+    const playFrom = (step, end) => { if (step < end) show(step, () => playFrom(step + 1, end)); };
+    // Tells the reading voice which step the reader chose.
+    const tell = step => host.dispatchEvent(new CustomEvent("story-step", { bubbles: true, detail: step }));
+    const showReasons = (step, isOpen) => {
+      const { ask, reasons, owner, whyFrames, step: { whyPicture } } = panels[step];
+      cancelAnimationFrame(whyFrames.at);
+      reasons.hidden = !isOpen;
+      ask.setAttribute("aria-expanded", isOpen);
+      if (isOpen && whyPicture) run({ canvas: reasons.querySelector("svg"), owner: `${owner}-why` }, whyPicture, whyFrames);
+    };
+    host.story = { steps, show, showReasons, panelOf: step => panels[step].element, isShown: step => step < scene.shown, areReasonsOpen: step => step < scene.shown && panels[step].reasons?.hidden === false };
+    paintCovers();
+    const stopAll = () => panels.forEach(({ frames, whyFrames }) => { cancelAnimationFrame(frames.at); cancelAnimationFrame(whyFrames.at); });
     const seen = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      seen.disconnect();
-      if (scene.step === 0) play(0);
+      entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
+        const step = panels.findIndex(({ canvas }) => canvas === target);
+        seen.unobserve(target);
+        if (step < scene.shown) waiting.push({ element: target, play: onEnd => show(step, onEnd) });
+      });
+      playWaiting();
     }, { threshold: 0.6 });
-    seen.observe(picture);
-    onLeave(() => { seen.disconnect(); cancelAnimationFrame(scene.frame); cancelAnimationFrame(scene.whyFrame); });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) panels.forEach(({ canvas }) => seen.observe(canvas));
+    onLeave(() => { seen.disconnect(); waiting.length = 0; stopAll(); });
   };
   // Every pack in engine/visuals adds its shapes to K.draw. See them all in engine/gallery.html.
   const draw = VISUALS.reduce((made, pack) => ({ ...made, ...pack.make(made) }), { arrow });

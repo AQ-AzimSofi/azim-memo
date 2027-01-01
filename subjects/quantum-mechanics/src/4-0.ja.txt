@@ -1,7 +1,7 @@
 = @ruby
 対称性:たいしょうせい 対称:たいしょう 摩擦:まさつ 氷:こおり 保存:ほぞん 角運動量:かくうんどうりょう 縮退:しゅくたい 鏡:かがみ 皿:さら 偶:ぐう 奇:き 偶数:ぐうすう 奇数:きすう 井戸:いど 壁:かべ 窒素:ちっそ 水素:すいそ 三角形:さんかくけい 刺激臭:しげきしゅう 洗剤:せんざい 分子:ぶんし 斜面:しゃめん 傾:かたむ 砂糖:さとう 崩:くず 軸:じく 重力:じゅうりょく 銅線:どうせん 銅:どう 隣:となり 逆さ:さかさ 逆らっ:さからっ 椀:わん 染:し 拡大:かくだい 座席:ざせき 散:ち 波長:はちょう 従:したが 盛:も 途中:とちゅう 掛:か 越:こ 縮:ちぢ 法則:ほうそく 区別:くべつ 想像:そうぞう 破:やぶ 電流:でんりゅう 映像:えいぞう 逆再生:ぎゃくさいせい 時計回:とけいまわ 反時計回:はんとけいまわ 結晶:けっしょう 電荷:でんか 反対:はんたい 絶対:ぜったい 撮影:さつえい 限界:げんかい 曲線:きょくせん 影響:えいきょう 振動:しんどう 往復:おうふく 揺:ゆ 膨大:ぼうだい 滑:すべ 宇宙空間:うちゅうくうかん 底:そこ 符号:ふごう 倍:ばい 弱:よわ 冷:つめ 温:あたた 押:お 曲:ま 山:やま 狭:せま 詰:つ 割合:わりあい 偏:かたよ 円板:えんばん 滑走:かっそう 性質:せいしつ 核:かく 極:きょく 透:す 漏:も 豆電球:まめでんきゅう 証拠:しょうこ 双極子:そうきょくし 遷移:せんい
-= Press <strong>Next</strong> and watch. When a scene asks you something, guess before you press it.
-<strong>次へ</strong>を押すと絵が動きます。途中でクイズが出てくるので、先に自分の答えを考えてから進んでみてください。
+= Press <strong>Animate</strong> to play a picture. When a scene asks you something, guess before you open the answer.
+<strong>動かす</strong>を押すと絵が動きます。途中でクイズが出てくるので、先に自分の答えを考えてから開いてみてください。
 = Before the story: a change nobody can notice
 はじめに：変えても気づかれない変化
 = 1. A puck on endless ice
@@ -102,7 +102,7 @@
 でも、割れた卵は元に戻らないよね？
 = True. An egg is an enormous number of atoms, and only an incredibly well-arranged start would bring them all back. A sliding block that stops is the same case: its motion has gone into countless atoms of the table. Each single particle still follows laws that work both ways.
 その通りです。卵は膨大な数の原子でできていて、全部を元の場所に戻すには、信じられないほどうまくそろった動きから始めないといけません。机の上を滑って止まるブロックも同じで、その動きは机の無数の原子に散らばってしまいます。それでも、粒子1個1個が従う法則は、逆向きでも成り立ちます。
-= Replay the last picture, cover the right side, and say each "so" yourself. Then tell me which arrow you could not explain.
+= Look at the last picture, cover the right side, and say each "so" yourself. Then tell me which arrow you could not explain.
 上の図の右側を手で隠して、「だから」の続きを自分の言葉で言ってみてください。うまく説明できないところがあれば、そこを教えてください。
 = More detail: <a href="#4-1">4.1</a> for scenes 1 and 2, <a href="#4-2">4.2</a> for 3 to 6, <a href="#4-3">4.3</a> for 7 and 8, <a href="#4-4">4.4</a> for 9 to 11. Left out here: the hidden symmetry of hydrogen (4.1), which jumps between states light can cause (4.2), and why a particle has no electric dipole (4.4).
 もっと詳しく知りたいときは（英語）：1と2は <a href="#4-1">4.1</a>、3〜6は <a href="#4-2">4.2</a>、7と8は <a href="#4-3">4.3</a>、9〜11は <a href="#4-4">4.4</a>。このページで省いた話：水素原子に隠れた対称性（4.1）、光で移れる状態と移れない状態（4.2）、粒子が電気双極子を持たない理由（4.4）
