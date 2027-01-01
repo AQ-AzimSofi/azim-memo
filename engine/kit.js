@@ -137,8 +137,16 @@ window.makeKit = (root, onLeave) => {
   const PLAY_ICON = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4V9H9M4.6 9A6.5 6.5 0 1 1 4 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // Where a claim comes from, shown beside it: { from: [source ids], own: true, invented: true }.
   const anchor = (url, words) => `<a href="${url.replace(/"/g, "&quot;")}" target="_blank" rel="noopener">${words}</a>`;
+  // A page of a book is written "K 42-43": the letter is a key of SUBJECT.books, { name, pages: [English, Japanese] }.
+  const bookPage = id => {
+    const [, letter, pages] = id.match(/^([A-Z]) ([\d, -]+)$/) ?? [], book = SUBJECT.books?.[letter];
+    if (!book) return null;
+    return { url: id, isBook: true, english: `Source: ${book.name}, ${book.pages[0]} ${pages}`, japanese: `出典：${book.name}、${book.pages[1]} ${pages}` };
+  };
   const sourceName = id => {
-    const source = SUBJECT.sources[id];
+    const page = bookPage(id);
+    if (page) return page;
+    const source = SUBJECT.sources?.[id];
     if (!source) throw new Error(`no source: ${id}`);
     const { who = source.author.replace(/ \(.*\)$/, ""), whoJa = who, date, url, kind } = source;
     const year = /^undated/.test(date) ? "" : date.match(/\d{4}/)?.[0];
@@ -152,7 +160,7 @@ window.makeKit = (root, onLeave) => {
       const same = named.filter(({ english }) => english === source.english);
       const part = same.length > 1 ? `${same.indexOf(source) + 1}/${same.length}` : "";
       const [english, japanese] = [source.english, source.japanese].map(words => part ? words.replace(/ ↗$/, ` (${part}) ↗`) : words);
-      return anchor(source.url, Lang.pair(english, japanese));
+      return source.isBook ? Lang.pair(english, japanese) : anchor(source.url, Lang.pair(english, japanese));
     });
   };
   const originLines = ({ from = [], own, invented } = {}) => [

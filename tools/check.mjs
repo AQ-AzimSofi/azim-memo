@@ -72,12 +72,15 @@ const movementTest = () => addEventListener("load", () => setTimeout(() => {
 
 const sheetPage = perSheet => {
   const sheet = +new URLSearchParams(location.search).get("sheet"), grid = document.getElementById("grid"), hidden = document.getElementById("hidden");
-  const cells = [], overflow = [];
+  const cells = [], overflow = [], unmarked = [];
   window.addLesson = (id, lesson) => {
     Lang.use(lesson.ja);
     hidden.innerHTML = lesson.html;
     const K = makeKit(hidden, () => {});
     K.story = (target, { steps, height = 280 }) => steps.forEach((step, i) => {
+      const isMarked = ({ from, own, invented, plain } = {}) => Boolean(from?.length || own || invented || plain);
+      if (SUBJECT.books && !isMarked(step)) unmarked.push(`${target} ${i + 1}: no from, own, invented or plain`);
+      if (SUBJECT.books && step.why && !isMarked(step.whyOrigin)) unmarked.push(`${target} ${i + 1}: no whyOrigin`);
       cells.push([`${target} ${i + 1}`, step.say, step.draw, 1, height]);
       if (step.whyPicture) [0.5, 1].forEach(t => cells.push([`${target} ${i + 1} why ${t}`, "", step.whyPicture.draw, t, step.whyPicture.height]));
     });
@@ -87,7 +90,7 @@ const sheetPage = perSheet => {
       const { x, y, width, height } = text.getBBox(), limit = picture.viewBox.baseVal;
       if (x < -1 || y < -3 || x + width > limit.width + 1 || y + height > limit.height + 5) overflow.push(`${picture.dataset.name}: ${text.textContent}`);
     }));
-    document.documentElement.dataset.result = encodeURIComponent(JSON.stringify({ overflow }));
+    document.documentElement.dataset.result = encodeURIComponent(JSON.stringify({ overflow, unmarked }));
   };
 };
 
@@ -113,14 +116,16 @@ try {
   const results = await Promise.all(widths.map(width => chrome(movementUrl, [`--window-size=${width},900`, "--dump-dom"])));
   results.forEach((result, i) => console.log(`width ${widths[i]}:`, result ? JSON.stringify({ ...result, moved: result.moved.slice(0, 8) }) : "NO RESULT, the page crashed"));
   const sheets = Array.from({ length: Math.ceil((results[0]?.cells ?? 0) / CELLS_PER_SHEET) }, (_, i) => i);
-  const overflow = (await Promise.all(sheets.map(i => chrome(`${sheetUrl}?sheet=${i}`, ["--window-size=1500,1500", "--dump-dom"])))).flatMap(result => result?.overflow ?? ["sheet crashed"]);
+  const sheetResults = await Promise.all(sheets.map(i => chrome(`${sheetUrl}?sheet=${i}`, ["--window-size=1500,1500", "--dump-dom"])));
+  const overflow = sheetResults.flatMap(result => result?.overflow ?? ["sheet crashed"]), unmarked = sheetResults[0]?.unmarked ?? [];
+  if (unmarked.length) console.log("steps that do not say where they come from:", unmarked);
   console.log("text outside its picture:", overflow.length ? overflow : "none");
   if (shotFolder) {
     mkdirSync(shotFolder, { recursive: true });
     await Promise.all(sheets.map(i => chrome(`${sheetUrl}?sheet=${i}`, ["--window-size=1500,1500", `--screenshot=${path.join(path.resolve(shotFolder), `${id}-sheet${i}.png`)}`])));
     console.log(`${sheets.length} sheets saved in ${shotFolder}`);
   }
-  const passed = results.every(result => result && !result.moved.length && !result.error && !result.sidewaysScroll) && !overflow.length;
+  const passed = results.every(result => result && !result.moved.length && !result.error && !result.sidewaysScroll) && !overflow.length && !unmarked.length;
   console.log(passed ? "PASS" : "FAIL");
   process.exitCode = passed ? 0 : 1;
 } finally {
