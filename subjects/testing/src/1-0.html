@@ -58,7 +58,11 @@ print(nights, wanted, got, "ok" if got == wanted else "NG")</pre>
 <pre class="ts">const fee = (nights: number): number =&gt;
   Math.min(Math.max(nights, 1) * 110, 550);
 
-const tests = [[0, 110], [2, 220], [7, 550]];
+const tests = [
+  [0, 110],
+  [2, 220],
+  [7, 550],
+];
 
 tests.forEach(([nights, wanted]) =&gt; {
   const got = fee(nights);

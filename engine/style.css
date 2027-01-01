@@ -73,16 +73,32 @@ input[type=range]{display:block;width:100%;height:40px;accent-color:var(--red)}
 .out,.readout{font-size:19px;font-weight:600;margin:10px 0}
 pre{overflow-x:auto;padding:14px 0;border-block:1px solid var(--line);font:14.5px/1.55 ui-monospace,Consolas,monospace}
 pre.out{font-weight:400;border-top:0;margin-top:-14px;color:var(--soft)}
-/* Code in two programming languages: engine/code.js. */
-.code{margin:18px 0}
-.code .choice{display:inline-flex}
-.code .choice button{min-height:40px;padding:4px 14px;font-size:15px;border-radius:0}
-.code .choice button:first-child{border-radius:6px 0 0 6px;border-right:0}
-.code .choice button:last-child{border-radius:0 6px 6px 0}
+/* Code as in VS Code: engine/code.js and engine/highlight.js. The colours are those of Light Modern and Dark Modern. */
+.code{--editor:light-dark(#fff,#1f1f1f);--panel:light-dark(#f8f8f8,#181818);--edge:light-dark(#e5e5e5,#2b2b2b);--text:light-dark(#3b3b3b,#ccc);--quiet:light-dark(#6e7681,#8b929a);margin:18px 0;border:1px solid var(--edge);border-radius:6px;overflow:hidden;background:var(--editor);color:var(--text)}
+.code .choice{display:flex;background:var(--panel);border-bottom:1px solid var(--edge)}
+.code .choice>*{min-height:40px;padding:8px 18px 6px;border:0;border-top:2px solid transparent;border-right:1px solid var(--edge);border-radius:0;background:none;color:var(--quiet);font:14px/1.6 "Segoe UI",system-ui,sans-serif}
+.code .choice>:is(span,[aria-pressed=true]){margin-bottom:-1px;border-top-color:light-dark(#005fb8,#0078d4);background:var(--editor);color:var(--text)}
+.code .choice>:focus-visible{outline-offset:-3px}
 .code .programs{display:grid}
-.code .programs>pre{grid-area:1/1;margin:8px 0 0;white-space:pre-wrap}
-.code>pre.out{margin-top:0}
-[data-code=ts] .programs>.py,[data-code=py] .programs>.ts{visibility:hidden}
+.code pre{margin:0;padding:12px 16px 12px 0;border:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.55 Consolas,Menlo,ui-monospace,monospace}
+.code .programs>pre{grid-area:1/1;counter-reset:line}
+.code .line{display:block;position:relative;min-height:1.55em;padding-left:54px;counter-increment:line}
+.code .line::before{content:counter(line);position:absolute;left:0;width:34px;text-align:right;color:var(--quiet)}
+.code>pre.out{padding-left:54px;border-top:1px solid var(--edge);background:var(--panel);color:var(--text)}
+[data-code=ts] .programs>.ts~.py,[data-code=py] .programs>.ts{visibility:hidden}
+.code .keyword{color:light-dark(#00f,#569cd6)}
+.code .control{color:light-dark(#af00db,#c586c0)}
+.code .function{color:light-dark(#795e26,#dcdcaa)}
+.code .variable{color:light-dark(#001080,#9cdcfe)}
+.code .constant{color:light-dark(#0070c1,#4fc1ff)}
+.code .type{color:light-dark(#267f99,#4ec9b0)}
+.code .number{color:light-dark(#098658,#b5cea8)}
+.code .string{color:light-dark(#a31515,#ce9178)}
+.code .escape{color:light-dark(#e00,#d7ba7d)}
+.code .comment{color:light-dark(#008000,#6a9955)}
+.code .bracket0{color:light-dark(#0431fa,#ffd700)}
+.code .bracket1{color:light-dark(#319331,#da70d6)}
+.code .bracket2{color:light-dark(#7b3814,#179fff)}
 code{font-size:.9em;overflow-wrap:anywhere}
 details.ex{border-bottom:1px solid var(--line)}
 details.ex summary{cursor:pointer;padding:13px 0}
