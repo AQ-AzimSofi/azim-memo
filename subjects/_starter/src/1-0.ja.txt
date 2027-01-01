@@ -1,5 +1,5 @@
-= Press <strong>Next</strong>. When a scene asks you something, guess first.
-<strong>次へ</strong>を押すと絵が動きます。クイズが出たら、先に自分で考えてみてください。
+= Press <strong>Animate</strong> to play a picture. When a scene asks you something, guess first.
+<strong>動かす</strong>を押すと絵が動きます。クイズが出たら、先に自分で考えてみてください。
 = 1. How far does paper go?
 1. 紙はどこまで届く？
 = 42 folds

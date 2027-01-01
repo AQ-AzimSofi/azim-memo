@@ -1,5 +1,5 @@
-= Press <strong>Next</strong> and watch. When a scene asks you something, guess before you press it.
-<strong>次へ</strong>を押すと絵が動きます。途中でクイズが出てくるので、先に自分の答えを考えてから進んでみてください。
+= Press <strong>Animate</strong> to play a picture. When a scene asks you something, guess before you open the answer.
+<strong>動かす</strong>を押すと絵が動きます。途中でクイズが出てくるので、先に自分の答えを考えてから開いてみてください。
 = 1. The atoms that refuse to smear
 1. 原子はどこに当たる？
 = 2. The answer that vanished
@@ -68,7 +68,7 @@
 \[ x\Big(-i\hbar\dv{\psi}{x}\Big)-\Big(-i\hbar\dv{}{x}\Big)(x\psi) \]<span>順番を変えたら結果も変わるのか、確かめてみましょう。運動量を先にした場合から、位置を先にした場合を引きます。</span>
 = \[ =-i\hbar x\dv\psi x+i\hbar\Big(\psi+x\dv\psi x\Big)=i\hbar\,\psi \]<span>The product rule makes one extra term, and everything else cancels.</span>
 \[ =-i\hbar x\dv\psi x+i\hbar\Big(\psi+x\dv\psi x\Big)=i\hbar\,\psi \]<span>積の微分の公式を使うと項が1つ増えます。それ以外はきれいに打ち消し合って、これだけが残ります。</span>
-= Replay the last picture, cover the right side, and say each "so" yourself. Then tell me which arrow you could not explain.
+= Look at the last picture, cover the right side, and say each "so" yourself. Then tell me which arrow you could not explain.
 上の図の右側を手で隠して、「だから」の続きを自分の言葉で言ってみてください。うまく説明できないところがあれば、そこを教えてください。
 = More detail: <a href="#1-1">1.1</a> for scenes 1, 2 and 5, <a href="#1-2">1.2</a> for 3 and 6, <a href="#1-4">1.4</a> for 4, 7 and 9, <a href="#1-6">1.6</a> and <a href="#1-7">1.7</a> for 8.
 もっと詳しく知りたいときは（英語）：1、2、5は <a href="#1-1">1.1</a>、3と6は <a href="#1-2">1.2</a>、4、7、9は <a href="#1-4">1.4</a>、8は <a href="#1-6">1.6</a> と <a href="#1-7">1.7</a>

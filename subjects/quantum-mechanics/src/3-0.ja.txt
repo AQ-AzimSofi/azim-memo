@@ -1,5 +1,5 @@
-= Press <strong>Next</strong> and watch. When a scene asks you something, guess before you press it.
-<strong>次へ</strong>を押すと絵が動きます。途中でクイズが出てくるので、先に自分の答えを考えてから進んでみてください。
+= Press <strong>Animate</strong> to play a picture. When a scene asks you something, guess before you open the answer.
+<strong>動かす</strong>を押すと絵が動きます。途中でクイズが出てくるので、先に自分の答えを考えてから開いてみてください。
 = Before the story: who appears in this chapter?
 はじめに：この章に出てくるもの
 = One detail: the arrow of chapter 1 and the arrow here
@@ -78,7 +78,7 @@
 3章の流れを1枚で
 = Explain it back
 自分の言葉で説明してみる
-= Replay the last picture, cover the right side, and say each "so" yourself. Then tell me which arrow you could not explain.
+= Look at the last picture, cover the right side, and say each "so" yourself. Then tell me which arrow you could not explain.
 上の図の右側を手で隠して、「だから」の続きを自分の言葉で言ってみてください。うまく説明できないところがあれば、そこを教えてください。
 = More detail: <a href="#3-1">3.1</a> for scenes 1 and 2, <a href="#3-2">3.2</a> for 3 and 4, <a href="#3-4">3.4</a> for 5, <a href="#3-5">3.5</a> for 6, <a href="#3-6">3.6</a> for 7, <a href="#3-7">3.7</a> for 8, <a href="#3-8">3.8</a> for 9, <a href="#3-10">3.10</a> for 10 and 11. Not in this story: Euler angles (<a href="#3-3">3.3</a>), entropy and temperature (3.4), other central forces (3.7), Clebsch–Gordan coefficients in general (3.8), Schwinger's oscillators (<a href="#3-9">3.9</a>), tensor operators (<a href="#3-11">3.11</a>).
 もっと詳しく知りたいときは（英語）：1と2は <a href="#3-1">3.1</a>、3と4は <a href="#3-2">3.2</a>、5は <a href="#3-4">3.4</a>、6は <a href="#3-5">3.5</a>、7は <a href="#3-6">3.6</a>、8は <a href="#3-7">3.7</a>、9は <a href="#3-8">3.8</a>、10と11は <a href="#3-10">3.10</a>。この物語で扱わなかった話：オイラー角（<a href="#3-3">3.3</a>）、エントロピーと温度（3.4）、水素以外の中心力（3.7）、一般のクレブシュ–ゴルダン係数（3.8）、シュウィンガーの振動子（<a href="#3-9">3.9</a>）、テンソル演算子（<a href="#3-11">3.11</a>）
