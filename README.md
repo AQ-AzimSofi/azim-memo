@@ -100,7 +100,7 @@ node tools/narrate.mjs 愛するということ all --check
 
 The first records the texts of a page that have no recording yet, cuts them into one mp3 per block in `narration/`, and removes recordings nobody uses. The
 second lists texts without a recording. It needs the key from "Read a text aloud", ffmpeg and `uv`, which fetches the speech model for `tools/align.py` (Whisper
-large-v3-turbo, run on this computer). For another subject in Japanese only, set `narration: true` in `subject.js`. The recordings are public: only the
+small, run on this computer). For another subject in Japanese only, set `narration: true` in `subject.js`. The recordings are public: only the
 page's own words go in, never the book's.
 
 ## Add a picture

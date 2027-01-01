@@ -19,7 +19,7 @@ from functools import lru_cache
 
 import numpy as np
 
-MODEL = "large-v3-turbo"
+MODEL = "small"
 WORKERS = 3
 THREADS_PER_WORKER = 4
 HEARING_RATE = 16000
