@@ -32,6 +32,14 @@ window.OUTLINE = [
     ],
   },
   {
+    title: "5. Let something else say true or false",
+    about: "Tests, cheating, recording old behaviour, planted faults, mocks and IDs.",
+    lessons: [
+      { id: "5-0", number: "5", title: "Tests as the judge", japanese: "テストに判定させる", where: "Chapter 5 of a study note", source: "学習ノートの第5章" },
+      { id: "5-0b", number: "5b", title: "Would the tests notice?", japanese: "テストは気づくか", where: "Chapter 5 of a study note", source: "学習ノートの第5章" },
+    ],
+  },
+  {
     title: "8. Quotation library",
     about: "Every saved quotation, grouped by idea, with a link to the original.",
     lessons: [{ id: "8-0", number: "8", title: "Quotation library", japanese: "引用の本棚", where: "Chapter 8 of a study note", source: "学習ノートの第8章" }],

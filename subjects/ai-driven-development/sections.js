@@ -211,6 +211,58 @@ window.SECTIONS = {
    "自分の言葉で説明してみる"
   ]
  ],
+ "5-0": [
+  [
+   "1. A check it can run",
+   "1. 自分で実行できる確認"
+  ],
+  [
+   "2. The check is also a target",
+   "2. 確認は的にもなる"
+  ],
+  [
+   "3. Nobody knows the answer",
+   "3. 答えをだれも知らない"
+  ],
+  [
+   "4. What got recorded",
+   "4. 何が記録されたか"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
+ "5-0b": [
+  [
+   "1. Lines that ran",
+   "1. 実行された行"
+  ],
+  [
+   "2. A stand-in answers",
+   "2. 代役が答える"
+  ],
+  [
+   "3. What does this test protect?",
+   "3. このテストは何を守る？"
+  ],
+  [
+   "4. Must the test come first?",
+   "4. テストは先でないとだめ？"
+  ],
+  [
+   "The page in one picture",
+   "このページを1枚で"
+  ],
+  [
+   "Explain it back",
+   "自分の言葉で説明してみる"
+  ]
+ ],
  "8-0": [
   [
    "Felt speed and measured speed",
