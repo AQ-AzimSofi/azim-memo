@@ -1,0 +1,394 @@
+<p class="lead">Until now our program only knew numbers. The program that takes umbrellas back also uses a clock, a database and mail. You write its first test, and it is green. What else did that test do?</p>
+
+<h2>0. The return desk</h2>
+<figure id="s0"></figure>
+<p>This is the return desk as the agent wrote it. It makes its own <code>Post</code> and asks the clock by itself. To keep this page quiet, our “real” post only prints where the mail goes. We do not print the fee, because it would be a different number on another day. The TypeScript version counts its days in UTC.</p>
+<div class="code">
+<pre class="ts">const DAY = 24 * 60 * 60 * 1000;
+const day = (text: string): number =&gt; Date.parse(text) / DAY;
+
+type Rental = [borrowed: number, member: boolean, mail: string];
+
+class Database {
+  rentals = new Map&lt;number, Rental&gt;([
+    [7, [day("2027-03-02"), false, "hana@example.com"]],
+  ]);
+  fees = new Map&lt;number, number&gt;();
+
+  load = (rentalId: number): Rental =&gt; this.rentals.get(rentalId)!;
+  save = (rentalId: number, amount: number) =&gt; this.fees.set(rentalId, amount);
+}
+
+class Post {
+  send(to: string, text: string): void {
+    console.log("a real mail goes to", to);
+  }
+}
+
+const returnUmbrella = (rentalId: number, db: Database): number =&gt; {
+  const post = new Post();
+  const today = Math.floor(Date.now() / DAY);
+  const [borrowed, member, mail] = db.load(rentalId);
+  const full = Math.min(Math.max(today - borrowed, 1) * 110, 550);
+  const amount = member ? Math.floor((full * 95) / 100) : full;
+  db.save(rentalId, amount);
+  post.send(mail, `Fee: ${amount} yen`);
+  return amount;
+};
+
+returnUmbrella(7, new Database());</pre>
+<pre class="py">from datetime import date
+
+
+class Database:
+    def __init__(self):
+        self.rentals = {7: (date(2027, 3, 2), False, "hana@example.com")}
+        self.fees = {}
+
+    def load(self, rental_id):
+        return self.rentals[rental_id]
+
+    def save(self, rental_id, amount):
+        self.fees[rental_id] = amount
+
+
+class Post:
+    def send(self, to, text):
+        print("a real mail goes to", to)
+
+
+def return_umbrella(rental_id, db):
+    post = Post()
+    today = date.today()
+    borrowed, member, mail = db.load(rental_id)
+    full = min(max((today - borrowed).days, 1) * 110, 550)
+    amount = full * 95 // 100 if member else full
+    db.save(rental_id, amount)
+    post.send(mail, f"Fee: {amount} yen")
+    return amount
+
+
+return_umbrella(7, Database())</pre>
+<pre class="out">a real mail goes to hana@example.com</pre>
+</div>
+
+<h2>1. The next day</h2>
+<figure id="s1"></figure>
+
+<h2>2. Two kinds of trouble</h2>
+<figure id="s2"></figure>
+
+<h2>3. One line that stands still</h2>
+<figure id="s3"></figure>
+
+<h2>4. The smallest move</h2>
+<figure id="s4"></figure>
+<p>The same desk after the two moves, and its test. Only the first lines of the function changed. The test hands in 4 March and a stand-in that writes the mails into a list. The database here is a small one that lives in memory.</p>
+<div class="code">
+<pre class="ts">const DAY = 24 * 60 * 60 * 1000;
+const day = (text: string): number =&gt; Date.parse(text) / DAY;
+
+type Rental = [borrowed: number, member: boolean, mail: string];
+
+class Database {
+  rentals = new Map&lt;number, Rental&gt;([
+    [7, [day("2027-03-02"), false, "hana@example.com"]],
+  ]);
+  fees = new Map&lt;number, number&gt;();
+
+  load = (rentalId: number): Rental =&gt; this.rentals.get(rentalId)!;
+  save = (rentalId: number, amount: number) =&gt; this.fees.set(rentalId, amount);
+}
+
+class Post {
+  send(to: string, text: string): void {
+    console.log("a real mail goes to", to);
+  }
+}
+
+class StandInPost extends Post {
+  sent: string[] = [];
+
+  send(to: string, text: string): void {
+    this.sent.push(`${to} ${text}`);
+  }
+}
+
+const returnUmbrella = (
+  rentalId: number,
+  db: Database,
+  today: number,
+  post: Post = new Post(),
+): number =&gt; {
+  const [borrowed, member, mail] = db.load(rentalId);
+  const full = Math.min(Math.max(today - borrowed, 1) * 110, 550);
+  const amount = member ? Math.floor((full * 95) / 100) : full;
+  db.save(rentalId, amount);
+  post.send(mail, `Fee: ${amount} yen`);
+  return amount;
+};
+
+const post = new StandInPost();
+const wanted = 220;
+const got = returnUmbrella(7, new Database(), day("2027-03-04"), post);
+
+console.log(wanted, got, got === wanted ? "ok" : "NG");
+console.log(post.sent.join("\n"));</pre>
+<pre class="py">from datetime import date
+
+
+class Database:
+    def __init__(self):
+        self.rentals = {7: (date(2027, 3, 2), False, "hana@example.com")}
+        self.fees = {}
+
+    def load(self, rental_id):
+        return self.rentals[rental_id]
+
+    def save(self, rental_id, amount):
+        self.fees[rental_id] = amount
+
+
+class Post:
+    def send(self, to, text):
+        print("a real mail goes to", to)
+
+
+class StandInPost:
+    def __init__(self):
+        self.sent = []
+
+    def send(self, to, text):
+        self.sent.append(f"{to} {text}")
+
+
+real_post = Post()
+
+
+def return_umbrella(rental_id, db, today, post=real_post):
+    borrowed, member, mail = db.load(rental_id)
+    full = min(max((today - borrowed).days, 1) * 110, 550)
+    amount = full * 95 // 100 if member else full
+    db.save(rental_id, amount)
+    post.send(mail, f"Fee: {amount} yen")
+    return amount
+
+
+post = StandInPost()
+wanted = 220
+got = return_umbrella(7, Database(), date(2027, 3, 4), post)
+
+print(wanted, got, "ok" if got == wanted else "NG")
+print("\n".join(post.sent))</pre>
+<pre class="out">220 220 ok
+hana@example.com Fee: 220 yen</pre>
+</div>
+<p class="where">We gave <code>today</code> no value of its own. If it could be left out, a test that forgets it would depend on the clock again. In Python, <code>today=date.today()</code> would bring one more problem: it is worked out only once, when the function is defined.</p>
+
+<h2>5. Two faces</h2>
+<figure id="s5"></figure>
+<p class="where">A stand-in can also grow old while the real thing changes. <a href="../ai-driven-development/index.html#5-0b">The course on working with agents</a> shows how to check now and then that the two still agree.</p>
+
+<h2>6. In or out?</h2>
+<figure id="s6"></figure>
+
+<h2>7. What may a test insist on?</h2>
+<figure id="s7"></figure>
+<h3>Your turn: choose the checks, then change the desk</h3>
+<figure id="play"><p class="readout"></p><figcaption>Switch the three checks on or off. Then choose a version of the desk. Two versions have a bug, and two do not.</figcaption></figure>
+
+<h2>The chapter in one picture</h2>
+<figure id="s8"></figure>
+
+<h2>From the books, and added here</h2>
+<ul>
+<li><strong>Feathers, Working Effectively with Legacy Code:</strong> separation and sensing (p. 21 to 22), stand-ins with two sides and what they cannot show (p. 23 to 28), the seam and its switch, which he calls the enabling point (p. 31 to 36, 40 to 42), handing in what was made inside, without disturbing the callers (p. 114 to 116, 379 to 381), and leaving alone what does not hurt (p. 108).</li>
+<li><strong>Khorikov, Unit Testing:</strong> the date as something that changes by itself (p. 29), and handing it in as a plain value (p. 271 to 273). Stubs answer and mocks are checked, and a question to a stub is never checked (p. 93 to 98). Only what people outside can see is worth insisting on (p. 110 to 116).</li>
+<li><strong>Two words, two meanings:</strong> “fake” and “mock” do not mean the same in these two books. This course uses Khorikov's words, with “stand-in” for all of them.</li>
+<li><strong>Added here:</strong> the return desk, its code, Hana and her umbrella, the bug in the mail, the tidied desk that loads twice, the remark about replacing imports, and everything about agents. Neither book mentions AI.</li>
+</ul>
+
+<h2>Explain it back</h2>
+<p>A friend's test is green today and was red yesterday, and nobody changed the code. Explain what went into the program without being written in the test, and how to hand it in.</p>
+<p><strong>Try it today:</strong> search your code for the place that asks for the current time. See who chooses that time: the function itself, or its caller.</p>
+<p class="where">One question is left. The test runs now, and nobody gets a mail. But to check one number, 220, it needs a database, a date and a letterbox. Does a fee really need all that?</p>
+
+<script>
+const { BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, words, stroke, dot, box, fade, many, arrow, person, agent, bubble, chain, codeBlock, crack, lamp, probe, pill, caseNote, socket, fourShapes, umbrella, moon } = K.draw;
+
+// The tag of a stand-in is written outside the scaled shape, so that it keeps its size and the page check can see where it stands.
+const tagged = (shape, x, y, standIn) => shape.replace(/<text.*?<\/text>/, "") + (standIn ? words(x, y, "stand-in", SOFT, 14) : "");
+const clock = (x, y, hour = 10, standIn = false, size = 1) => tagged(K.draw.clock(x, y, hour, standIn, size), x, y + 48 * size, standIn);
+const store = (x, y, standIn = false, size = 1) => tagged(K.draw.store(x, y, standIn, size), x, y + 52 * size, standIn);
+const envelope = (x, y, standIn = false, size = 1) => tagged(K.draw.envelope(x, y, standIn, size), x, y + 44 * size, standIn);
+
+const BORROWED = 2, FIRST_TEST = 4;
+const fee = (nights, member) => { const full = Math.min(Math.max(nights, 1) * 110, 550); return member ? Math.floor(full * 95 / 100) : full; };
+const nightsOn = day => day - BORROWED;
+const asBefore = (id, db, post, today) => { const { borrowed, mail } = db.load(id), amount = fee(today - borrowed); db.save(id, amount); post.send(mail, `Fee: ${amount} yen`); };
+const tidied = (id, db, post, today) => { const amount = fee(today - db.load(id).borrowed); db.save(id, amount); post.send(db.load(id).mail, `Fee: ${amount} yen`); };
+const wrongMail = (id, db, post, today) => { const { borrowed, mail } = db.load(id), amount = fee(today - borrowed); db.save(id, amount); post.send(mail, `Fee: ${today - borrowed} yen`); };
+const forgetsSave = (id, db, post, today) => { const { borrowed, mail } = db.load(id), amount = fee(today - borrowed); post.send(mail, `Fee: ${amount} yen`); };
+const watch = desk => {
+  const seen = { loads: 0, record: null, mails: [] };
+  desk(7, { load: () => { seen.loads += 1; return { borrowed: BORROWED, mail: "hana@example.com" }; }, save: (id, amount) => { seen.record = amount; } }, { send: (to, text) => seen.mails.push(text) }, FIRST_TEST);
+  return seen;
+};
+const BEFORE = watch(asBefore), TIDIED = watch(tidied), WRONG_MAIL = watch(wrongMail);
+
+const AT = [52, 150, 246], FROM = [122, 150, 178];
+const thing = (i, standIn, hour = 10) => [() => clock(490, 52, hour, standIn, 0.9), () => store(490, 150, standIn, 0.9), () => envelope(490, 246, standIn, 0.9)][i]();
+const names = many(3, i => words(532, AT[i] + 6, ["clock", "database", "mail"][i], SOFT, 15, "start"));
+const wire = i => stroke(`M340 ${FROM[i]}L456 ${AT[i]}`, LINE, 4);
+const world = (standIns = [], hour = 10) => many(3, i => wire(i) + thing(i, standIns.includes(i), hour)) + names;
+const along = (i, t, markup) => markup(blend(350, 440, t), blend(FROM[i], AT[i], t));
+const desk = (x = 250, y = 150) => codeBlock(x, y, "return desk", 180, 92);
+const calendar = (x, y, day, size = 1) => box(x - 34 * size, y - 34 * size, 68 * size, 68 * size, INK, "var(--bg)") + stroke(`M${x - 34 * size} ${y - 12 * size}h${68 * size}`, INK, 2) + words(x, y - 17 * size, "March", INK, 14) + words(x, y + 20 * size, String(day), INK, 26 * size);
+const codeLine = (x, y, text, w = 190, h = 38) => box(x - w / 2, y - h / 2, w, h, BLUE, "var(--bg)") + words(x, y + 6, text, INK, 17);
+const note = (got, x = 75, y = 60) => caseNote(x, y, [["in", "7"], ["want", "220"], ["got", got]], got === "" ? 2 : 3, 130);
+
+K.story("#s0", { label: "The return desk and the things around it", height: 300, steps: [
+  { plain: true, say: "The shapes from chapter 1 are back. The three grey ones are new: a clock, a database and mail. <strong>Grey</strong> stands for things outside the program.", secs: 3,
+    draw: t => fourShapes(50) + fade(ease(t), [clock(130, 180), store(320, 182), envelope(510, 184)].join("") + ["clock", "database", "mail"].map((name, i) => words(130 + i * 190, 250, name, SOFT, 16)).join("")) },
+  { invented: true, say: "An umbrella comes back to the shop. A program, the <strong>return desk</strong>, gets one thing from us: the number of the rental. We choose number 7.", secs: 5,
+    draw: t => person(blend(20, 70, ease(part(t, 0, 0.4))), 250, SOFT) + umbrella(blend(52, 102, ease(part(t, 0, 0.4))), 170, 1, INK) + stroke("M100 110H160", LINE, 4) + desk() + fade(0.3, world()) + pill(blend(60, 112, ease(part(t, 0.5, 1))), 110, "No. 7", INK, 78) },
+  { invented: true, say: "The <strong>database</strong> keeps one record for each rental. Hana borrowed number 7 on 2 March. She is not a member.", secs: 5,
+    draw: t => store(110, 140, false, 1.6) + words(110, 222, "database", SOFT, 16) + arrow(170, 140, 226, 140, SOFT, 4) + caseNote(420, 50, [["number", "7"], ["borrowed", "2 March"], ["member", "no"], ["mail", "hana@example.com"]], Math.floor(t * 4.99), 340) },
+  { invented: true, say: "First the desk <strong>asks</strong>. The database gives it the record, and the clock gives it today's date, 4 March.", secs: 5,
+    draw: t => desk() + world() + pill(blend(430, 394, ease(part(t, 0, 0.45))), 150, "2 March", INK, 96) + fade(part(t, 0.45, 0.5), calendar(blend(450, 372, ease(part(t, 0.5, 1))), blend(52, 84, ease(part(t, 0.5, 1))), FIRST_TEST, 0.8)) },
+  { invented: true, say: "Two nights have passed, so the fee is 2 × 110 = 220. Then the desk <strong>acts</strong>: it saves the fee, and sends Hana a mail.", secs: 6,
+    draw: t => desk() + world() + moon(190, 78) + moon(222, 78) + words(246, 85, `= ${fee(2)}`, INK, 20, "start") + fade(part(t, 0.2, 0.25), along(1, ease(part(t, 0.25, 0.55)), (x, y) => pill(x - 10, y, String(fee(2))))) + fade(part(t, 0.55, 0.6), along(2, ease(part(t, 0.6, 1)), (x, y) => pill(x - 60, y + 16, `Fee: ${fee(2)} yen`, INK, 140))) },
+  { invented: true, say: "You write the first test: return number 7, and want 220. It is green. Quiz: who noticed that you ran a test?", secs: 4,
+    draw: t => desk() + world() + note(t > 0.5 ? String(BEFORE.record) : "") + probe(250, 36, 106, t > 0.6 ? "pass" : "off") },
+  { from: ["F 114"], invented: true, say: "<strong>Hana did.</strong> The desk used the real mail, so a real person got a receipt. Her umbrella is still at home.", secs: 5,
+    draw: t => desk(120, 150) + probe(120, 36, 106, "pass") + stroke("M210 150H440", LINE, 4) + envelope(blend(250, 440, ease(part(t, 0, 0.6))), 150, false, 0.9) + person(540, 262, INK, 1.2) + umbrella(590, 170, 1.1, INK) + fade(part(t, 0.65, 0.9), bubble(540, 96, 100, "What?")) },
+] });
+
+const nightsRow = (day, t = 1) => stroke("M70 190H430", LINE, 3) + [2, 3, 4, 5].map((each, i) => dot(90 + i * 110, 190, INK, 6) + words(90 + i * 110, 222, String(each), INK, 18)).join("") + many(nightsOn(day), i => fade(i === nightsOn(day) - 1 ? t : 1, moon(145 + i * 110, 160))) + words(90, 250, "borrowed", SOFT, 15);
+const dayOf = (x, day, state) => words(x - 90, 76, day, INK, 19) + codeBlock(x + 50, 190, "return desk", 160, 80) + probe(x + 50, 70, 152, state) + pill(x - 90, 190, "No. 7", INK, 78) + arrow(x - 48, 190, x - 32, 190, SOFT, 4);
+K.story("#s1", { label: "The same test on two days", height: 270, steps: [
+  { invented: true, say: "The next day you run the same test again. Nobody touched the code. Quiz: why is it red today?", secs: 4,
+    draw: t => dayOf(160, "yesterday", "pass") + stroke("M320 30V250", LINE, 2) + fade(part(t, 0.3, 0.6), dayOf(480, "today", t > 0.7 ? "fail" : "off")) },
+  { from: ["K 29, 271"], invented: true, whyOrigin: { from: ["K 128"], own: true }, say: "<strong>Today</strong> is another day. The desk asked the clock, and it said 5 March. Three nights have passed, and 3 × 110 = 330.", secs: 5,
+    draw: t => { const day = t < 0.5 ? 4 : 5, x = blend(310, 420, ease(part(t, 0.3, 0.6))); return nightsRow(day, part(t, 0.5, 0.8)) + calendar(x, 76, day) + stroke(`M${x} 112V180`, INK, 3) + words(530, 84, `${nightsOn(day)} × 110`, INK, 20) + pill(530, 130, String(fee(nightsOn(day)))) + lamp(530, 190, fee(nightsOn(day)) === 220 ? "pass" : "fail", 20); },
+    whyPicture: { height: 270, secs: 7, draw: t => [[160, 4], [480, 5]].map(([x, day], i) => fade(part(t, i * 0.25, i * 0.25 + 0.2), codeBlock(x, 110, "return desk", 150, 76) + pill(x - 112, 110, "7", INK, 44) + pill(x + 116, 110, String(fee(nightsOn(day))), INK, 62)) + fade(part(t, 0.55, 0.8), clock(x - 50, 224, 10, false, 0.9) + arrow(x - 12, 212, x - 2, 154, INK, 4) + calendar(x + 50, 224, day, 0.9))).join("") },
+    why: [["What did the test hand in?", "Number 7, on both days."], ["Was the code different?", "No. Nobody touched it."], ["What else went in?", "Today's date. The desk took it from the clock, and the test does not mention it."], ["So", "If the same test gives a different answer, something went in that the test does not show."]] },
+] });
+
+const eye = (x, y) => `<path d="M${x - 30} ${y}Q${x} ${y - 30} ${x + 30} ${y}Q${x} ${y + 30} ${x - 30} ${y}Z" fill="var(--bg)" stroke="${INK}" stroke-width="4"/>` + dot(x, y, INK, 9);
+K.story("#s2", { label: "Two kinds of trouble", height: 300, steps: [
+  { from: ["F 21-22"], invented: true, say: "Trouble one: the desk <strong>cannot run by itself</strong>. Without the database, it stops before it has worked out a single yen.", secs: 5,
+    draw: t => { const away = ease(part(t, 0.1, 0.5)); return fade(t > 0.6 ? 0.4 : 1, desk()) + wire(0) + wire(2) + thing(0) + thing(2) + stroke("M340 150H380", LINE, 4) + `<g transform="translate(${50 * away} 0)">${stroke("M390 150H456", LINE, 4)}${thing(1)}</g>` + words(532, 58, "clock", SOFT, 15, "start") + words(532, 252, "mail", SOFT, 15, "start") + fade(part(t, 0.6, 0.8), pill(250, 226, "Error", INK, 90) + words(75, 156, "220?", SOFT, 24)); } },
+  { from: ["F 21-22"], invented: true, say: "Trouble two: it runs, but you <strong>cannot see what it did</strong>. Here a bug writes the nights into the mail, not the fee. The lamp stays green.", secs: 6,
+    draw: t => desk() + world() + crack(324, 172, 0.7) + note("220") + probe(230, 36, 106, "pass") + fade(1 - 0.7 * part(t, 0.55, 0.75), pill(blend(330, 386, ease(part(t, 0.1, 0.5))), blend(210, 272, ease(part(t, 0.1, 0.5))), WRONG_MAIL.mails[0], INK, 126)) + fade(part(t, 0.7, 0.9), words(296, 282, "?", INK, 30)) },
+  { from: ["F 21"], say: "Feathers gives the two repairs names. <strong>Separation</strong>: cut the program loose, so that it runs. <strong>Sensing</strong>: look at what it gives to others.", secs: 5,
+    draw: t => { const gap = 24 * ease(part(t, 0, 0.5)); return codeBlock(80, 130, "", 100, 70) + stroke(`M130 130H${180 - gap / 2}M${180 + gap / 2} 130H232`, LINE, 5) + store(262, 130, false, 0.9) + fade(part(t, 0.1, 0.3), stroke("M180 86V174", INK, 3, "6 6")) + words(170, 230, "separation", INK, 18) + stroke("M320 40V250", LINE, 2) + codeBlock(400, 130, "", 100, 70) + stroke("M450 130H552", LINE, 5) + envelope(586, 130, false, 0.9) + fade(part(t, 0.5, 0.8), stroke("M500 124V94", INK, 3) + eye(500, 70)) + words(490, 230, "sensing", INK, 18); } },
+] });
+
+const sendBlock = (x, y, w = 260, h = 130) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="6" fill="var(--sky)" stroke="${BLUE}" stroke-width="4"/>`;
+const inside = (x, title, lines, t = 1) => sendBlock(x, 140, 250, 170) + words(x, 42, title, INK, 17) + lines.map((line, i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), codeLine(x, 104 + i * 66, line, 210))).join("");
+K.story("#s3", { label: "A place where something can be exchanged", height: 280, steps: [
+  { from: ["F 31-33"], invented: true, say: "One line in the desk sends the mail. Keep that line still, and change only <strong>what stands behind it</strong>.", secs: 5,
+    draw: t => { const swap = ease(part(t, 0.25, 0.75)); return sendBlock(190, 140) + codeLine(190, 140, "post.send()", 170) + stroke("M320 140H440", LINE, 5) + fade(1 - 0.75 * swap, envelope(490, 140 - 104 * swap, false, 1.3)) + fade(swap, envelope(490, 250 - 110 * swap, true, 1.3)); } },
+  { from: ["F 23, 27"], say: "The dashed envelope is a <strong>stand-in</strong>. In a test it takes the place of the real mail. It sends nothing, and writes down what it was given.", secs: 5,
+    draw: t => stroke("M60 120H220", LINE, 5) + envelope(270, 120, true, 1.5) + fade(1 - part(t, 0.4, 0.5), pill(blend(90, 250, ease(part(t, 0, 0.45))), 120, BEFORE.mails[0], INK, 140)) + arrow(340, 120, 388, 120, SOFT, 4) + box(400, 50, 210, 150, SOFT, "var(--bg)") + words(505, 76, "list", SOFT, 15) + fade(part(t, 0.5, 0.75), words(505, 112, "hana@example.com", INK, 17) + words(505, 140, BEFORE.mails[0], INK, 17)) },
+  { from: ["F 31, 36, 42"], say: "Feathers calls such a place a <strong>seam</strong>: what happens there can change, although nobody rewrites it. The <strong>switch</strong> is somewhere else, where <code>post</code> is handed in.", secs: 6,
+    draw: t => { const turn = ease(part(t, 0.35, 0.7)), angle = blend(38, -38, turn); return sendBlock(480, 140, 270, 130) + codeLine(510, 128, "post.send()", 150) + stroke("M240 128H352M386 128H434", LINE, 5) + socket(368, 128, 0.4) + words(414, 184, "seam", INK, 17) + envelope(60, 60, false, 0.9) + envelope(60, 200, true, 0.9) + stroke("M98 60L154 76M98 200L154 180", LINE, 4) + `<g transform="rotate(${angle} 226 128)">${stroke("M140 128H226", INK, 7)}</g>` + dot(226, 128, INK, 9) + words(250, 208, "switch", INK, 17); } },
+  { invented: true, say: "Quiz: this desk makes its own post, and then uses it. From outside, can you exchange what stands behind <code>post.send</code>?", secs: 4,
+    draw: t => inside(320, "return desk", ["makes a post", "post.send()"], t) + words(70, 150, "test", GOLD, 18) + envelope(110, 210, true, 0.8) },
+  { from: ["F 41"], invented: true, whyOrigin: { from: ["F 41-42"] }, say: "<strong>No.</strong> The choice is made inside the desk, so there is no switch for you to turn.", secs: 5,
+    draw: t => inside(360, "return desk", ["makes a post", "post.send()"]) + arrow(360, 124, 360, 148, INK, 4) + envelope(t < 0.5 ? blend(70, 186, ease(part(t, 0, 0.5))) : blend(186, 120, ease(part(t, 0.5, 0.9))), 170, true, 0.9) + stroke("M485 170H540", LINE, 5) + envelope(576, 170, false, 0.9),
+    whyPicture: { height: 280, secs: 7, draw: t => { const go = ease(part(t, 0.3, 0.7)); return [[190, ["makes a post", "post.send()"], "made inside"], [490, ["", "post.send()"], "handed in"]].map(([x, lines, title], i) => sendBlock(x, 140, 220, 150) + words(x, 42, title, INK, 17) + (lines[0] ? codeLine(x, 104, lines[0], 170) + arrow(x, 125, x, 147, INK, 4) : "") + codeLine(x, 170, lines[1], 170) + envelope(i ? blend(350, 490, go) : 32 + (go < 0.5 ? 12 * go : 12 * (1 - go)), i ? 92 : 170, true, i ? 0.65 : 0.75) + fade(part(t, 0.75, 0.95), i ? arrow(x, 128, x, 148, INK, 4) : stroke("M68 138V202", INK, 7))).join(""); } },
+    why: [["Who decides which post is used, when the desk makes it?", "The desk itself. To exchange it, you would have to rewrite the desk."], ["And when the post is handed in?", "Whoever calls the desk. A customer's screen hands in the real one, and a test hands in a stand-in."], ["So", "To swap something without touching the program, somebody outside must be able to choose it."]] },
+  { own: true, say: "Test tools have a side entrance: <code>vi.mock</code>, or <code>unittest.mock.patch</code> in Python, exchanges the import itself. It works, but the test must then know where the program gets its names.", secs: 5,
+    draw: t => sendBlock(400, 150, 330, 200) + codeLine(400, 86, "import Post", 230) + codeLine(400, 146, "makes a post", 230) + codeLine(400, 206, "post.send()", 230) + arrow(400, 107, 400, 125, INK, 3) + arrow(400, 167, 400, 185, INK, 3) + envelope(blend(60, 190, ease(part(t, 0.1, 0.6))), 86, true, 0.9) + fade(part(t, 0.6, 0.8), socket(260, 86, 0.4)) },
+] });
+
+const DAYS = [4, 5, 6, 7];
+const caller = (y, name, what) => box(8, y - 34, 230, 68, INK, "var(--bg)") + words(123, y - 8, name, INK, 17) + words(123, y + 18, what, INK, 15) + arrow(242, y, 286, y, SOFT, 4);
+K.story("#s4", { label: "Handing in the clock and the mail", height: 300, steps: [
+  { from: ["K 271-273"], invented: true, say: "Take the clock out of the desk. <strong>Today</strong> comes in at the front, as a plain value.", secs: 5,
+    draw: t => { const out = ease(part(t, 0.1, 0.45)), come = ease(part(t, 0.5, 0.95)); return desk() + wire(1) + wire(2) + thing(1) + thing(2) + words(532, 156, "database", SOFT, 15, "start") + words(532, 252, "mail", SOFT, 15, "start") + fade(1 - out, wire(0)) + fade(1 - part(t, 0, 0.1), words(532, 58, "clock", SOFT, 15, "start")) + fade(1 - 0.75 * out, `<g transform="translate(${60 * out} ${-10 * out})">${thing(0)}</g>`) + stroke("M60 124H160M60 176H160", LINE, 4) + pill(96, 124, "No. 7", INK, 78) + fade(part(t, 0.5, 0.55), calendar(blend(40, 112, come), 196, 4, 0.9)); } },
+  { from: ["F 114-116, 379-381"], invented: true, say: "The post is handed in too. If a caller gives none, the <strong>real one</strong> is used. So the shop's screen only has to add one word: today.", secs: 6,
+    draw: t => caller(80, "shop's screen", "7, today") + caller(220, "test", "7, 4 March, stand-in") + codeBlock(360, 150, "", 130, 220) + words(360, 156, "return desk", BLUE, 18) + [[80, false, 0], [220, true, 0.45]].map(([y, standIn, from]) => stroke(`M427 ${y}H510`, LINE, 4) + envelope(550, y, standIn, 1) + fade(part(t, from, from + 0.05), dot(blend(300, 505, ease(part(t, from, from + 0.4))), y, INK, 8))).join("") },
+  { invented: true, say: "Turn the calendar as far as you like. The test hands in 4 March every time, so it stays green, and nobody gets a mail.", secs: 6,
+    draw: t => { const day = DAYS[Math.min(3, Math.floor(t * 4))]; return calendar(75, 60, day, 1.2) + stroke("M20 118H620", LINE, 2, "6 6") + calendar(75, 200, 4, 0.9) + arrow(116, 200, 152, 200, SOFT, 4) + codeBlock(250, 200, "return desk", 180, 84) + probe(250, 60, 160, "pass") + stroke("M342 200H412", LINE, 4) + pill(440, 200, String(fee(nightsOn(4))), INK, 64) + envelope(550, 200, true, 1) + stroke("M474 200H514", LINE, 4); } },
+] });
+
+const listBox = (x, y, lines, w = 190) => box(x - w / 2, y, w, 30 + 28 * lines.length, SOFT, "var(--bg)") + lines.map((line, i) => words(x, y + 32 + i * 28, line, INK, 16)).join("");
+K.story("#s5", { label: "The two faces of a stand-in", height: 290, steps: [
+  { from: ["F 26-27"], invented: true, say: "A stand-in has two faces. The desk sees only <code>send</code>, as always. The test sees the other side: the <strong>list</strong> of what was sent.", secs: 6,
+    draw: t => codeBlock(100, 130, "return desk", 150, 84) + arrow(178, 130, 232, 130, SOFT, 4) + box(240, 50, 160, 160, SOFT, "var(--bg)") + `<rect x="240" y="50" width="160" height="160" rx="4" fill="none" stroke="var(--bg)" stroke-width="3" stroke-dasharray="6 7"/>` + stroke("M320 50V210", LINE, 2, "5 5") + words(280, 136, "send()", INK, 18) + words(360, 136, "list", INK, 18) + words(320, 240, "stand-in", SOFT, 15) + fade(part(t, 0.4, 0.7), stroke("M402 130H468", GOLD, 5) + dot(402, 130, GOLD, 6) + lamp(486, 130, t > 0.75 ? "pass" : "off", 18) + listBox(545, 200, [BEFORE.mails[0]], 170) + stroke("M486 150V200", SOFT, 2, "4 4")) },
+  { invented: true, say: "Now the bug from before cannot hide. We want “Fee: 220 yen”, and the list says “Fee: 2 yen”.", secs: 5,
+    draw: t => codeBlock(90, 150, "return desk", 150, 84) + crack(154, 172, 0.6) + stroke("M166 150H226", LINE, 4) + envelope(270, 150, true, 1.1) + stroke("M310 150H350", GOLD, 5) + caseNote(480, 90, [["want", BEFORE.mails[0]], ["got", WRONG_MAIL.mails[0]]], 1 + Math.floor(part(t, 0, 0.6)), 260) + lamp(480, 50, t > 0.7 ? "fail" : "off", 20) },
+  { invented: true, say: "With the bug repaired, the list says: one mail for Hana, 220 yen. Quiz: did Hana get it?", secs: 3,
+    draw: t => listBox(200, 90, ["hana@example.com", BEFORE.mails[0]], 220) + lamp(200, 50, "pass", 20) + fade(ease(t), person(500, 230, INK, 1.3) + words(560, 150, "?", INK, 50)) },
+  { from: ["F 26"], whyOrigin: { own: true }, say: "Nobody knows. The stand-in shows what the desk <strong>handed over</strong>. The road from there to Hana was not used at all.", secs: 5,
+    draw: t => codeBlock(90, 130, "return desk", 140, 80) + stroke("M162 130H210", LINE, 5) + envelope(252, 130, true, 1.1) + box(10, 60, 292, 170, GOLD) + words(156, 262, "tested", GOLD, 17) + fade(ease(t), stroke("M320 130H520", SOFT, 5, "4 12") + words(420, 110, "?", INK, 32) + person(566, 190, SOFT, 1.1) + words(430, 262, "not tested", INK, 17)),
+    whyPicture: { height: 270, secs: 6, draw: t => [[70, true], [200, false]].map(([y, arrives], i) => fade(part(t, i * 0.3, i * 0.3 + 0.25), codeBlock(80, y, "return desk", 130, 60) + stroke(`M146 ${y}H186`, LINE, 4) + envelope(222, y, true, 0.9) + lamp(290, y, "pass", 18) + (arrives ? stroke(`M330 ${y}H520`, SOFT, 5) : stroke(`M330 ${y}H404M446 ${y}H520`, SOFT, 5) + stroke(`M414 ${y - 20}L436 ${y + 20}M436 ${y - 20}L414 ${y + 20}`, INK, 5)) + person(570, y + 44, arrives ? INK : SOFT, 0.9))).join("") },
+    why: [["If the road to Hana works, what does the lamp say?", "Green."], ["If the mail company is down today?", "Green as well. The stand-in never calls it."], ["Was the test useless, then?", "No. It shows that the desk asks for the right mail. That was one of the two things that can go wrong."], ["So", "A stand-in tests your side of the wire. The other side needs another kind of check, and chapter 8 is about that."]] },
+] });
+
+const flow = (i, t) => { const inward = i < 2, [x1, x2] = inward ? [450, 356] : [356, 450]; const y = [70, 130, 190, 250][i]; return stroke(`M342 ${y}H464`, LINE, 4) + arrow(x1, y, blend(x1, x2, t), y, INK, 5); };
+const fourWires = t => codeBlock(250, 160, "return desk", 180, 230) + many(4, i => fade(part(t, i * 0.2, i * 0.2 + 0.1), flow(i, ease(part(t, i * 0.2, i * 0.2 + 0.3))) + words(476, [70, 130, 190, 250][i] + 6, ["the date", "the record", "save the fee", "send the mail"][i], INK, 17, "start")));
+K.story("#s6", { label: "Arrows in and arrows out", height: 290, steps: [
+  { from: ["K 94"], invented: true, say: "Look which way things travel. The date and the record come <strong>in</strong>: the desk asked for them. The saved fee and the mail go <strong>out</strong>: the desk makes something happen.", secs: 6,
+    draw: t => fourWires(t) + words(80, 106, "asks", INK, 20) + words(80, 226, "causes", INK, 20) + stroke("M20 160H150", LINE, 2, "6 6") },
+  { from: ["K 93-94"], say: "A stand-in that <strong>gives an answer</strong> is called a stub. A stand-in that is <strong>checked afterwards</strong> is called a mock. In this course, “stand-in” means both.", secs: 6,
+    draw: t => codeBlock(100, 80, "", 110, 70) + store(300, 74, true, 1.1) + arrow(254, 80, 164, 80, INK, 5) + fade(part(t, 0.2, 0.4), pill(210, 50, "2 March", INK, 90)) + words(470, 86, "stub", INK, 24) + stroke("M20 150H620", LINE, 2) + fade(part(t, 0.4, 0.6), codeBlock(100, 216, "", 110, 70) + arrow(160, 216, 250, 216, INK, 5) + envelope(300, 210, true, 1.1) + stroke("M342 210H384", GOLD, 5) + lamp(402, 210, t > 0.8 ? "pass" : "off", 16) + words(500, 218, "mock", INK, 24)) },
+  { from: ["F 23, 27", "K 93-94"], say: "Careful: our two books use these words differently. Ask a colleague which of the two they mean.", secs: 4,
+    draw: t => { const row = (y, cells, from) => fade(part(t, from, from + 0.25), cells.map((cell, i) => words([100, 320, 530][i], y, cell, i ? INK : SOFT, i ? 18 : 15)).join("")); return words(320, 40, "Feathers", INK, 17) + words(530, 40, "Khorikov", INK, 17) + [60, 130, 200].map(y => stroke(`M20 ${y}H620`, LINE, 2)).join("") + row(102, ["any stand-in", "fake", "test double"], 0) + row(172, ["checked afterwards", "mock*", "mock"], 0.3) + row(242, ["gives an answer", "fake", "stub"], 0.6) + words(320, 274, "* it checks by itself", SOFT, 15); } },
+] });
+
+const CALLS = [["load", 1], ["save", 1], ["send", 2]];
+const insist = (states, counts = [], saves = true) => codeBlock(150, 150, "return desk", 180, 200) + many(3, i => { const y = [80, 150, 220][i], isIn = i === 0; return stroke(`M242 ${y}H470`, LINE, 4) + (isIn ? arrow(460, y, 400, y, INK, 5) : i === 1 && !saves ? "" : arrow(400, y, 460, y, INK, 5)) + words(284, y - 10, ["load", "save", "send"][i], INK, 17) + (states[i] ? lamp(340, y, states[i], 16) : "") + (counts[i] ? words(366, y - 12, counts[i], INK, 17, "start") : ""); }) + store(510, 112, false, 1.2) + envelope(510, 222, false, 0.9);
+K.story("#s7", { label: "Which call may a test insist on?", height: 290, steps: [
+  { invented: true, say: "Three calls leave the desk: it loads, it saves, and it sends. A test could watch each of them. Quiz: on which call may a test insist?", secs: 4,
+    draw: t => insist([0, 1, 2].map(i => t > i * 0.25 ? "off" : "")) },
+  { from: ["K 110-113"], invented: true, say: "On <strong>send</strong>. Hana sees that mail. However we tidy the inside of the desk, she must still get the same one.", secs: 5,
+    draw: t => insist(["", "", t > 0.4 ? "pass" : "off"]) + fade(part(t, 0.4, 0.8), arrow(546, 222, 574, 222, SOFT, 4) + person(604, 264, INK, 0.9)) },
+  { from: ["K 96"], invented: true, whyOrigin: { own: true }, say: "Never on <strong>load</strong>. A tidied desk may load the record twice. The fee and the mail stay the same, but a test that counts the loads turns red.", secs: 5,
+    draw: t => insist([t > 0.5 ? "fail" : "pass", "", "pass"], [t > 0.5 ? `${TIDIED.loads}×` : `${BEFORE.loads}×`, "", ""]),
+    whyPicture: { height: 270, secs: 7, draw: t => [[BEFORE, 70, "before"], [TIDIED, 200, "tidied"]].map(([seen, y, name], i) => fade(part(t, i * 0.3, i * 0.3 + 0.25), words(50, y + 6, name, SOFT, 16) + codeBlock(190, y, "", 140, 76) + many(seen.loads, k => codeLine(190, y + (seen.loads > 1 ? [-17, 17][k] : 0), "load", 90, 28)) + arrow(266, y, 306, y, SOFT, 4) + pill(350, y, String(seen.record), INK, 64) + pill(480, y, seen.mails[0], INK, 146) + lamp(600, y, seen.loads === BEFORE.loads ? "pass" : "fail", 18))).join("") + fade(part(t, 0.75, 1), box(312, 24, 250, 222, INK)) },
+    why: [["What changed when the desk was tidied?", "It loads the record twice, once for the fee and once for the mail address."], ["What did Hana and the shop get?", "220 in the record and “Fee: 220 yen” in the mail, the same as before."], ["What does the red lamp tell us, then?", "Only that the way inside is different. Chapter 5 called this a false alarm."], ["So", "A question the desk asks is a way to the result. Check the result."]] },
+  { from: ["K 115-116, 121"], invented: true, say: "<strong>Save</strong> lies in between. Nobody outside our program sees the call, but the record remains. So open the database afterwards, and read what is there.", secs: 5,
+    draw: t => codeBlock(110, 150, "return desk", 160, 110) + stroke("M192 150H270", LINE, 4) + store(316, 150, false, 1.5) + fade(part(t, 0, 0.3), arrow(200, 150, 262, 150, INK, 5)) + fade(part(t, 0.35, 0.6), arrow(364, 150, 410, 150, SOFT, 4) + caseNote(510, 104, [["number", "7"], ["fee", String(BEFORE.record)]], 2, 180)) + fade(part(t, 0.6, 0.8), stroke("M510 66V104", GOLD, 5) + lamp(510, 50, t > 0.85 ? "pass" : "off", 18)) },
+  { from: ["F 108", "K 115-116"], own: true, say: "So replace <strong>only what hurts</strong>: the clock and the mail. If everything is replaced and every call is counted, tidying up turns lamps red for nothing.", secs: 6,
+    draw: t => { const after = t > 0.5, side = (x, all) => words(x, 26, all ? "all replaced" : "only what hurts", INK, 17) + codeBlock(x - 76, 150, after ? "tidied" : "before", 140, 200) + [70, 146, 232].map((y, i) => stroke(`M${x - 4} ${y}H${x + 46}`, LINE, 4) + [all ? clock(x + 76, y, 10, true, 0.8) : calendar(x + 76, y, 4, 0.75), store(x + 76, y, all, 0.8), envelope(x + 76, y, true, 0.8)][i]).join("") + (all ? lamp(x + 18, 146, after ? "fail" : "pass", 14) + lamp(x + 18, 232, "pass", 14) : lamp(x + 130, 146, "pass", 14) + stroke(`M${x + 102} 146H${x + 116}`, GOLD, 4) + lamp(x + 18, 232, "pass", 14)); return side(150, true) + stroke("M320 20V280", LINE, 2) + side(484, false); } },
+] });
+
+const VERSIONS = [["As before", asBefore], ["Tidied up", tidied], ["Nights in the mail", wrongMail], ["Forgets to save", forgetsSave]];
+const CHECKS = [["Count the loads", seen => seen.loads === 1, seen => `${seen.loads}×`], ["Read the record", seen => seen.record === 220, seen => seen.record === null ? "empty" : String(seen.record)], ["Read the mail", seen => seen.mails[0] === "Fee: 220 yen", seen => seen.mails[0]]];
+const chosen = { desk: asBefore, checks: [true, false, false] };
+const picture = K.svg("#play", 640, 300, "The return desk, its wires and the checks you chose");
+const readout = K.find("#play").querySelector(".readout");
+const VERDICTS = { quiet: "No check is on, so nothing can turn red.", good: "Green, and everything is right.", missed: "Green, but something is broken: a missed bug.", alarm: "Red, but nothing is broken: a false alarm.", caught: "Red, and something is broken: the bug was caught." };
+const verdict = seen => {
+  const isBroken = !CHECKS[1][1](seen) || !CHECKS[2][1](seen), active = CHECKS.filter((check, i) => chosen.checks[i]);
+  if (!active.length) return VERDICTS.quiet;
+  const isRed = active.some(([, passes]) => !passes(seen));
+  if (isRed) return isBroken ? VERDICTS.caught : VERDICTS.alarm;
+  return isBroken ? VERDICTS.missed : VERDICTS.good;
+};
+const paint = () => {
+  const seen = watch(chosen.desk);
+  picture.innerHTML = Lang.svg(insist(CHECKS.map(([, passes], i) => chosen.checks[i] ? passes(seen) ? "pass" : "fail" : ""), [`${seen.loads}×`, "", ""], seen.record !== null) + stroke("M546 112H560", SOFT, 3) + pill(596, 112, CHECKS[1][2](seen), INK, 72) + pill(560, 266, CHECKS[2][2](seen), INK, 142));
+  readout.innerHTML = Lang.both(verdict(seen));
+};
+CHECKS.forEach(([name], i) => {
+  const button = K.button("#play", name, () => { chosen.checks[i] = !chosen.checks[i]; button.setAttribute("aria-pressed", chosen.checks[i]); paint(); });
+  button.setAttribute("aria-pressed", chosen.checks[i]);
+});
+const versions = VERSIONS.map(([name, version]) => K.button("#play", name, button => {
+  chosen.desk = version;
+  versions.forEach(other => other.setAttribute("aria-pressed", other === button));
+  paint();
+}));
+versions[0].setAttribute("aria-pressed", true);
+paint();
+
+K.story("#s8", { label: "The chain of this chapter", height: 290, steps: [
+  { own: true, say: "Each repair leaves the next problem. The last one is for chapter 7.", secs: 8,
+    draw: t => chain([["a customer gets a test mail", "a stand-in for the mail", INK], ["red tomorrow", "hand in today's date", INK], ["red for nothing", "check what others see", INK], ["a big setup for one number", "chapter 7", SOFT]], 4 * t) },
+] });
+</script>
