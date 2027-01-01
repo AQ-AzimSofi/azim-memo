@@ -229,7 +229,7 @@ window.makeKit = (root, onLeave) => {
     const { quote, gistEn, gistJa, author, title, date, url, kind, reread, note } = source;
     const [name, japaneseName, meaning, japaneseMeaning] = SUBJECT.sourceKinds[kind];
     const saved = quote
-      ? `<blockquote lang="${gistEn ? "ja-JP" : "en-US"}">${escaped(quote)}</blockquote><p class="gist">${Lang.pair(gistEn ? `Gist, not a quotation: ${escaped(gistEn)}` : "", gistJa ? `要旨（引用ではありません）：${escaped(gistJa)}` : "")}</p>`
+      ? `<blockquote lang="${gistEn ? "ja-JP" : "en-US"}">${escaped(quote.replace(/^"([^"]*)"$/, "$1"))}</blockquote><p class="gist">${Lang.pair(gistEn ? `Gist, not a quotation: ${escaped(gistEn)}` : "", gistJa ? `要旨（引用ではありません）：${escaped(gistJa)}` : "")}</p>`
       : `<p class="gist">${Lang.pair("No quotation saved. Open the page.", "引用文は保存していません。ページを開いて読んでください。")}</p>`;
     return `<article class="source" data-kind="${kind}" data-source="${id}"><p class="kind">${Lang.pair(name, japaneseName)}</p>${saved}`
       + `<p class="by">${escaped(author)}${date && ` · ${escaped(date)}`}<br><a href="${escaped(url)}" target="_blank" rel="noopener">${escaped(title)} ↗</a></p>`
