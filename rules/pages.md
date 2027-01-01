@@ -96,6 +96,21 @@ One per chapter: `src/<n>-0.html` and `<n>-0.ja.txt`. Read `teaching.md`, then `
 - Check: `node tools/check.mjs <subject> <n>-0 --shot <folder>`. It opens every answer and every reason, switches language at five widths, reports anything
   that moved, overflowed or has no Japanese, and saves sheets of every step. Look at every sheet.
 
+## Code in two programming languages
+
+Put both versions in one block, TypeScript first, with the one output that both must print:
+
+```
+<div class="code">
+<pre class="ts">console.log(1);</pre>
+<pre class="py">print(1)</pre>
+<pre class="out">1</pre>
+</div>
+```
+
+The page shows TypeScript, with a button for Python that switches every block and is remembered. The build runs both versions. Comments in code are not translated,
+so leave them out. Check that an idea holds in both languages: dividing by 0 stops Python, but gives `NaN` or `Infinity` in TypeScript.
+
 ## Subjects in Japanese only
 
 With `language: "ja"` in `subject.js`, write the page itself in Japanese. There is no `.ja.txt`, and the language button is hidden. Furigana

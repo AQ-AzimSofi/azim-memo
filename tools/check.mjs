@@ -54,6 +54,12 @@ const movementTest = () => addEventListener("load", () => setTimeout(() => {
       ask.click();
     });
   });
+  main.querySelectorAll(".code .choice button").forEach(button => {
+    const before = html.scrollHeight;
+    button.click();
+    check(`code in ${button.textContent}`);
+    if (html.scrollHeight !== before) found.moved.push(`page height at code in ${button.textContent}`);
+  });
   main.querySelectorAll("input[type=range]").forEach(input => [0, 0.25, 0.5, 0.75, 1].forEach(share => {
     input.value = +input.min + (input.max - input.min) * share;
     input.dispatchEvent(new Event("input"));
