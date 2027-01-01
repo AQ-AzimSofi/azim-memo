@@ -3,6 +3,8 @@ window.SUBJECT = {
   title: "愛するということ",
   storageKey: "art-of-loving",
   language: "ja",
+  // The pages have recordings in narration/, made by tools/narrate.mjs.
+  narration: true,
   // Every page is a story, so equations and Python are not required here.
   lessonParts: ['class="lead"', "<figure"],
   homeHeading: "『愛するということ』を絵で読む",

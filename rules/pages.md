@@ -100,6 +100,14 @@ still comes from `ruby`, in text and tables but not inside pictures, so keep lab
 Scenes with people come from `engine/visuals/stage.js`: `me you ground under` for who stands where, `bubble card ask` for speech, labels and the
 quiz mark, `loving loved` for the two arrows, and `views` for the closing table of common belief and answer.
 
+## Recordings
+
+With `narration: true` in `subject.js`, a page can be read aloud. Each recording is found by its exact text, so a changed sentence has no sound until
+`node tools/narrate.mjs <subject> <id>` has run. Run it after the page is built and checked, and commit `narration/` with the page.
+`--check` lists what is missing. Text that a script changes while the page runs, such as a readout, is not read.
+If a word is misread, write it in hiragana in the page.
+If the tool says a recording does not match its text, delete the file it names and run it again.
+
 ## Section list
 
 `build.mjs` collects the `<h2>` headings of every page into `sections.js`, which fills the contents list and gives each section its address

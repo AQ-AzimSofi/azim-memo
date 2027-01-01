@@ -91,3 +91,33 @@ rt{font-size:.52em;font-weight:400}
 .reasons li:last-child{padding:12px 14px;background:var(--rose)}
 .controls>.where{width:4.5em;white-space:nowrap}
 .symbols{font-size:16px;color:var(--soft)}
+
+/* Reading aloud: engine/narration.js. The colours follow yomi-sapo. */
+:root{--spoken:#1f6f5c}
+::highlight(spoken-text){background-color:light-dark(rgb(31 111 92/.38),rgb(31 111 92/.75))}
+::highlight(pointed-text){background-color:light-dark(rgb(31 111 92/.14),rgb(31 111 92/.3))}
+.speaking{background:color-mix(in srgb,var(--spoken) 10%,transparent);box-shadow:-2px 0 var(--spoken)}
+[data-narration=on] main :is(h1,h2,h3,p:not(.where,.readout:not(.captions)),li,th,td,figcaption) span[lang=ja]{cursor:pointer}
+[data-narration=on] :is(main,#nav){padding-bottom:180px}
+#listen{white-space:nowrap}
+.player{position:fixed;inset:auto 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--ink);font-family:"BIZ UDPGothic","Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;font-size:13px}
+.player[hidden],.player [hidden]{display:none!important}
+.player .progress{height:2px;background:var(--line)}
+.player .progress>div{height:100%;width:0;background:var(--blue);transition:width .2s ease}
+.player .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:768px;margin-inline:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.player button{display:inline-flex;align-items:center;justify-content:center;min-height:0;width:40px;height:40px;padding:0;border:0;border-radius:2px;background:none;color:var(--ink);flex-shrink:0}
+.player .moves{display:flex;align-items:center;gap:4px}
+.player [data-do=toggle]{width:48px;height:48px;background:var(--ink);color:var(--bg)}
+.player .modes{display:inline-flex;border:1px solid var(--line)}
+.player .modes button{width:auto;height:auto;padding:6px 12px;border-radius:0;color:var(--soft)}
+.player button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.player .modes [aria-pressed=true]{font-weight:700}
+.player .error{font-weight:600;color:var(--red)}
+.player .settings{display:flex;align-items:center;gap:8px;margin-left:auto}
+.player .settings>button{width:36px;height:36px}
+.player .settings>button:not([aria-pressed=true]){color:var(--soft)}
+.player .count{min-width:64px;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.player .speed{position:relative;display:flex}
+.player .speed button{width:auto;min-width:46px;height:auto;padding:6px 8px;font-weight:600;font-variant-numeric:tabular-nums}
+.player .speed>div{position:absolute;bottom:100%;right:0;margin-bottom:10px;padding:12px 14px;background:var(--bg);border:1px solid var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
+.player .speed input{width:140px;height:24px;accent-color:var(--blue)}

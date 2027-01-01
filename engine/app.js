@@ -104,6 +104,8 @@ const show = async () => {
   paintDone();
   try { lessons[id].run(main, makeKit(main, task => leaveTasks.push(task))); } catch (error) { report(error.message); }
   document.documentElement.dataset.ready = id;
+  Narration.open({ id, main, nextPage: flat[index + 1]?.id, title: lesson.title });
+  leaveTasks.push(Narration.close);
   if (heading) scrollToHeading(heading);
 };
 renderMathInElement(nav, { delimiters: [{ left: "\\(", right: "\\)", display: false }], macros: { ...TEX_MACROS }, throwOnError: false, strict: "ignore" });
