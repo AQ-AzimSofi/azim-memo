@@ -103,7 +103,7 @@ const chrome = (url, options) => new Promise(resolve => {
 
 try {
   const movementUrl = `${pathToFileURL(pages.movement)}#${id}`, sheetUrl = pathToFileURL(pages.sheet);
-  const widths = [1900, 1280, 820, 520];
+  const widths = [1900, 1280, 820, 520, 360];
   const results = await Promise.all(widths.map(width => chrome(movementUrl, [`--window-size=${width},900`, "--dump-dom"])));
   results.forEach((result, i) => console.log(`width ${widths[i]}:`, result ? JSON.stringify({ ...result, moved: result.moved.slice(0, 8) }) : "NO RESULT, the page crashed"));
   const sheets = Array.from({ length: Math.ceil((results[0]?.cells ?? 0) / CELLS_PER_SHEET) }, (_, i) => i);

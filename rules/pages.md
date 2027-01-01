@@ -93,7 +93,7 @@ One per chapter: `src/<n>-0.html` and `<n>-0.ja.txt`. Read `teaching.md`, then `
 - List the page in `outline.js`. Quantum mechanics generates that file: add the digit to `STORY_CHAPTERS` in its `tools/make_outline.py`.
 - `K.draw` holds the shared look: colours, `part ease blend` for timing, `words dot stroke box fade many`, `pointer meter gauge ray sweep
   barMagnet`, and `cross` (an idea that fails) and `ring` (the conclusion). Destructure it at the top of the script. Open `engine/gallery.html` to see them all, or read `engine/visuals/`.
-- Check: `node tools/check.mjs <subject> <n>-0 --shot <folder>`. It opens every answer and every reason, switches language at four widths, reports anything
+- Check: `node tools/check.mjs <subject> <n>-0 --shot <folder>`. It opens every answer and every reason, switches language at five widths, reports anything
   that moved, overflowed or has no Japanese, and saves sheets of every step. Look at every sheet.
 
 ## Subjects in Japanese only
