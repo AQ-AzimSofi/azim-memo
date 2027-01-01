@@ -142,14 +142,22 @@ window.makeKit = (root, onLeave) => {
     steps.forEach(({ whyPicture }) => { if (whyPicture) Lang.svg(whyPicture.draw(1)); });
     const endOfPart = from => { const asking = steps.findIndex((step, i) => i >= from && ASKS.test(step.say)); return asking < 0 ? steps.length : asking + 1; };
     const scene = { shown: endOfPart(0) };
+    const finish = frames => {
+      const { onEnd } = frames;
+      frames.onEnd = null;
+      onEnd();
+    };
     const run = (canvas, { draw, secs = 2 }, frames, onEnd = () => {}) => {
       cancelAnimationFrame(frames.at);
+      // A restart takes over what was waiting for the end, or the pictures after it would never start.
+      const interrupted = frames.onEnd;
+      frames.onEnd = () => { interrupted?.(); onEnd(); };
       const start = performance.now();
       const tick = now => {
         const t = Math.max(0, Math.min(1, (now - start) / (secs * 1000)));
         canvas.innerHTML = Lang.svg(draw(t));
         if (t < 1) frames.at = requestAnimationFrame(tick);
-        else onEnd();
+        else finish(frames);
       };
       tick(start);
     };
