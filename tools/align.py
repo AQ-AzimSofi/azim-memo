@@ -2,14 +2,15 @@
 # requires-python = ">=3.11,<3.13"
 # dependencies = ["faster-whisper", "mecab-python3", "unidic-lite", "numpy"]
 # ///
-"""Find when each part of a recorded text is spoken: uv run tools/align.py <in.json> <out.json>
+"""Find when each part of a recorded text is spoken: uv run tools/align.py <jobs.json>
 
-in:  [{"file": raw 16-bit mono sound, "rate": 24000, "texts": ["...", ...]}], the texts in the order they are read.
-out: [{"score": 0 to 1, "heard": "...", "unsure": [text numbers], "cues": [{"start", "end", "marks": [[offset, seconds, startsSentence]]}]}]
+in:  [{"file": raw 16-bit mono sound, "rate": 24000, "texts": ["...", ...], "result": file to write}], the texts in the order they are read.
+out: one file per job, {"score": 0 to 1, "heard": "...", "unsure": [text numbers], "cues": [{"start", "end", "marks": [[offset, seconds, startsSentence]]}]}
 Offsets count visible characters, without spaces. Seconds in marks count from the start of the text. Every mark starts a 文節.
 """
 
 import json
+import os
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -20,8 +21,8 @@ from functools import lru_cache
 import numpy as np
 
 MODEL = "small"
-WORKERS = 3
-THREADS_PER_WORKER = 4
+WORKERS = 2
+THREADS_PER_WORKER = 6
 HEARING_RATE = 16000
 FRAME_SECS = 0.01
 SILENCE_SHARE_OF_PEAK = 0.02
@@ -190,16 +191,15 @@ def align(job):
 
 
 def main():
-    source, target = sys.argv[1:3]
-    with open(source, encoding="utf-8") as file:
+    with open(sys.argv[1], encoding="utf-8") as file:
         jobs = json.load(file)
     with ProcessPoolExecutor(min(WORKERS, max(1, len(jobs)))) as pool:
-        results = []
-        for result in pool.map(align, jobs):
-            results.append(result)
-            print(f"aligned {len(results)} of {len(jobs)}", flush=True)
-    with open(target, "w", encoding="utf-8") as file:
-        json.dump(results, file, ensure_ascii=False)
+        for number, (job, result) in enumerate(zip(jobs, pool.map(align, jobs)), 1):
+            unfinished = job["result"] + ".part"
+            with open(unfinished, "w", encoding="utf-8") as file:
+                json.dump(result, file, ensure_ascii=False)
+            os.replace(unfinished, job["result"])
+            print(f"aligned {number} of {len(jobs)}", flush=True)
 
 
 if __name__ == "__main__":

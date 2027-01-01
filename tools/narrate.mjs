@@ -65,15 +65,20 @@ const packsOf = entries => entries.reduce((packs, entry) => {
   return fits ? [...packs.slice(0, -1), [...pack, entry]] : [...packs, [entry]];
 }, []);
 
+/** Each answer is kept beside its recording, so a stopped run continues. A change in align.py starts afresh. */
 const alignPacks = jobs => {
-  const work = mkdtempSync(path.join(tmpdir(), "align-"));
-  const input = path.join(work, "in.json"), output = path.join(work, "out.json");
-  writeFileSync(input, JSON.stringify(jobs));
-  const { status } = spawnSync("uv", ["run", path.join(root, "tools", "align.py"), input, output], { stdio: "inherit", env: { ...process.env, PYTHONUTF8: "1" } });
-  if (status !== 0) throw new Error("tools/align.py failed");
-  const results = JSON.parse(readFileSync(output, "utf-8"));
-  rmSync(work, { recursive: true });
-  return results;
+  const script = path.join(root, "tools", "align.py");
+  const version = createHash("sha256").update(readFileSync(script, "utf-8")).digest("hex").slice(0, 8);
+  const wanted = jobs.map(job => ({ ...job, result: `${job.file}.${version}.json` }));
+  const waiting = wanted.filter(({ result }) => !existsSync(result));
+  if (waiting.length) {
+    const work = mkdtempSync(path.join(tmpdir(), "align-")), list = path.join(work, "jobs.json");
+    writeFileSync(list, JSON.stringify(waiting));
+    const { status } = spawnSync("uv", ["run", script, list], { stdio: "inherit", env: { ...process.env, PYTHONUTF8: "1" } });
+    rmSync(work, { recursive: true });
+    if (status !== 0) throw new Error("tools/align.py failed. Run the same command again to continue.");
+  }
+  return wanted.map(({ result }) => JSON.parse(readFileSync(result, "utf-8")));
 };
 
 const encode = (file, sound) => new Promise((resolve, reject) => {
