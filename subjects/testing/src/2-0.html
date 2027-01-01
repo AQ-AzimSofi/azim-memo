@@ -1,0 +1,287 @@
+<p class="lead">The agent offered to write the tests too, and you said yes. Every lamp is green. Can you merge now?</p>
+
+<h2>0. The agent writes the tests</h2>
+<figure id="s0"></figure>
+
+<h2>1. Five tests from the agent</h2>
+<figure id="s1"></figure>
+
+<h2>2. A test as a scale</h2>
+<figure id="s2"></figure>
+
+<h2>3. Where the number comes from</h2>
+<figure id="s3"></figure>
+<p>The same five stays as code. The program is the same in both lines. Only the place the answers came from is different.</p>
+<div class="code">
+<pre class="ts">const fee = (nights: number): number =&gt; Math.min(nights * 110, 550);
+
+const stays = [0, 1, 2, 5, 7];
+const fromProgram = stays.map((nights) =&gt; fee(nights));
+const fromSheet = [110, 110, 220, 550, 550];
+
+const lamps = (wanted: number[]): string =&gt;
+  stays
+    .map((nights, i) =&gt; (fee(nights) === wanted[i] ? "green" : "red"))
+    .join(" ");
+
+console.log("program:", lamps(fromProgram));
+console.log("sheet:", lamps(fromSheet));</pre>
+<pre class="py">def fee(nights):
+    return min(nights * 110, 550)
+
+stays = [0, 1, 2, 5, 7]
+from_program = [fee(nights) for nights in stays]
+from_sheet = [110, 110, 220, 550, 550]
+
+def lamps(wanted):
+    return " ".join(
+        "green" if fee(nights) == want else "red"
+        for nights, want in zip(stays, wanted)
+    )
+
+print("program:", lamps(from_program))
+print("sheet:", lamps(from_sheet))</pre>
+<pre class="out">program: green green green green green
+sheet: red green green green green</pre>
+</div>
+
+<h2>4. A new rule for members</h2>
+<figure id="s4"></figure>
+<p>The program with your decision in it. It prints the fee of a member for one night and for seven nights.</p>
+<div class="code">
+<pre class="ts">const fee = (nights: number, member = false): number =&gt; {
+  const amount = Math.min(Math.max(nights, 1) * 110, 550);
+  return member ? Math.floor((amount * 95) / 100) : amount;
+};
+
+console.log(fee(1, true), fee(7, true));</pre>
+<pre class="py">def fee(nights, member=False):
+    amount = min(max(nights, 1) * 110, 550)
+    return amount * 95 // 100 if member else amount
+
+print(fee(1, True), fee(7, True))</pre>
+<pre class="out">104 522</pre>
+</div>
+
+<h2>5. Three gates</h2>
+<figure id="s5"></figure>
+
+<h2>6. Who reads the sheet</h2>
+<figure id="s6"></figure>
+
+<h2>7. Two books, two pieces of advice</h2>
+<figure id="s7"></figure>
+<h3>Your turn: choose where each answer comes from</h3>
+<figure id="play"><p class="readout"></p><figcaption>Choose a program with a bug. Then press a test to take its answer from the sheet, and press it again to take the answer from the program.</figcaption></figure>
+
+<h2>The chapter in one picture</h2>
+<figure id="s8"></figure>
+
+<h2>From the books, and added here</h2>
+<ul>
+<li><strong>Osmani, Beyond Vibe Coding:</strong> generated tests can be trivial, or can follow the code instead of the requirement (p. 136, 206). You decide what to test (p. 92). Correcting an expected value makes you say clearly what you want (p. 154). One misreading can spread into the code and its tests (p. 199). Perhaps people should write more of the tests when agents write the code (p. 216; he says “maybe”).</li>
+<li><strong>Khorikov, Unit Testing:</strong> do not repeat the program's calculation in the test. Write the result down, worked out by something other than the program (p. 265 to 266). A test should check for itself, like an auditor (p. 224).</li>
+<li><strong>Feathers, Working Effectively with Legacy Code:</strong> for old code without tests, record what the code does now, and use that to notice change (p. 186 to 188).</li>
+<li><strong>Ford, Agentic Engineering at Scale, early release:</strong> keep the evidence beside each rule (PDF p. 54). Ask what a specification rules out (PDF p. 61). Use several imperfect checks (PDF p. 64). Settle the open choices before the code is generated (PDF p. 84 to 86).</li>
+<li><strong>Added here:</strong> the shop, all the code and numbers, the scale, the tags on the answers, the gates, and the reason “a copy cannot show a mistake in the original”. Khorikov's own reason against the copied calculation is that the test becomes tied to the inside of the program. Khorikov and Feathers do not write about AI agents.</li>
+</ul>
+
+<h2>Explain it back</h2>
+<p>A friend says: “The agent wrote 40 tests and all of them pass, so the code is right.” Explain which question you would ask about those 40 tests, and why.</p>
+<p><strong>Try it today:</strong> open one test that an agent wrote. Choose one expected value and work it out yourself from the requirement, without looking at the code.</p>
+<p class="where">One question is left. The answers in our tests are correct at last. But does a test with the right answer really notice when the program breaks?</p>
+
+<script>
+const { BLUE, GOLD, INK, SOFT, LINE, part, ease, blend, words, dot, stroke, box, fade, many, arrow, person, agent, bubble, chain, codeBlock, crack, lamp, probe, pill, caseNote, originTag, fourShapes, umbrella, moon, sun, ruleSheet, through } = K.draw;
+
+const PRICE = 110, LIMIT = 550;
+const first = nights => Math.min(nights * PRICE, LIMIT);
+const correct = nights => Math.min(Math.max(nights, 1) * PRICE, LIMIT);
+const takeOff = amount => Math.floor(amount * 95 / 100);
+const agrees = (want, got) => want === got ? "pass" : "fail";
+
+const STAYS = [0, 1, 2, 5, 7];
+const stayX = i => 80 + i * 120;
+// Five tests on the first version. want gives the expected value of a stay, or "?"; run is how many of the five have run.
+const five = ({ want, run = 0, tag = "", shown = 5 }) => codeBlock(320, 200, "fee()", 580, 66) + crack(80, 200, 0.9) + words(80, 256, "same day", SOFT, 15) + STAYS.map((nights, i) => fade(part(shown, i, i + 1), probe(stayX(i), 94, 172, run > i ? agrees(want(nights), first(nights)) : "off") + words(stayX(i), 64, `${nights} → ${want(nights)}`, INK, 19) + (tag ? originTag(stayX(i), 24, tag) : ""))).join("");
+
+K.story("#s0", { label: "The agent's first version and five new tests", height: 270, steps: [
+  { plain: true, say: "The shapes from chapter 1. The blue block is the program, and a crack in it is a bug. A test touches the program with a rod, and its lamp is green when the answers agree.", secs: 2,
+    draw: () => `<g transform="translate(0 60)">${fourShapes()}</g>` },
+  { invented: true, say: "We are back at the agent's <strong>first version</strong>. The sheet wants 110 yen for a return on the same day, and the program gives 0.", secs: 5,
+    draw: t => through({ t: part(t, 0, 0.7), input: "0", output: "0", y: 90 }) + crack(272, 90, 0.8) + fade(part(t, 0.7, 1), ruleSheet(440, 150, 210, 100) + sun(372, 216) + words(400, 223, "→ 110 yen", INK, 19, "start")) },
+  { plain: true, say: "A test needs two things: an input, and the answer you want. The answer you want is called the <strong>expected value</strong>.", secs: 4,
+    draw: t => caseNote(210, 70, [["in", "2"], ["want", "220"]], 2, 220) + fade(part(t, 0.3, 0.7), box(94, 116, 232, 46, INK) + arrow(440, 138, 340, 138, INK, 4) + words(520, 144, "expected", INK, 19)) },
+  { invented: true, say: "You let the agent write the tests. It chooses five stays: 0, 1, 2, 5 and 7 nights. They have not run yet.", secs: 5,
+    draw: t => five({ want: () => "?", shown: 5 * t }) },
+] });
+
+K.story("#s1", { label: "Five lamps", height: 270, steps: [
+  { plain: true, say: "Quiz: the same-day bug is still there. When the five tests run, how many lamps turn red?", secs: 2,
+    draw: () => five({ want: () => "?" }) },
+  { invented: true, say: "<strong>None.</strong> All five are green, and the crack is still in the program.", secs: 5,
+    draw: t => five({ want: first, run: 5.9 * t }) },
+  { from: ["O 136, 206"], invented: true, whyOrigin: { own: true }, say: "To find the expected value, the agent <strong>looked at the program</strong>. The program gives 0, so the test says that 0 is wanted.", secs: 6,
+    draw: t => { const seen = ease(part(t, 0, 0.4)), written = ease(part(t, 0.5, 0.9)); return codeBlock(120, 180, "fee()", 150, 80) + crack(72, 180, 0.8) + agent(320, 90, 1, INK) + stroke(`M280 104L${blend(280, 200, seen)} ${blend(104, 148, seen)}`, INK, 4, "7 6") + caseNote(520, 120, [["in", "0"], ["want", t > 0.9 ? "0" : ""]], 2, 190) + arrow(364, 104, 420, 122, SOFT, 4) + (t > 0.4 && t <= 0.9 ? pill(blend(120, 570, written), blend(120, 190, written), "0") : ""); },
+    whyPicture: { height: 270, secs: 7, draw: t => [["program", 160, 0, () => codeBlock(160, 60, "fee()", 120, 60)], ["sheet", 480, 110, () => ruleSheet(480, 20, 150, 84) + sun(440, 78) + words(466, 85, "→ 110", INK, 18, "start")]].map(([, x, want, source], i) => fade(part(t, i * 0.4, i * 0.4 + 0.2), source() + (i ? "" : crack(118, 60, 0.7)) + arrow(x, 108, x, 142, SOFT, 4) + caseNote(x, 146, [["want", String(want)], ["got", "0"]], 2, 170)) + fade(part(t, i * 0.4 + 0.25, i * 0.4 + 0.35), lamp(x + 116, 194, agrees(want, 0), 20))).join("") },
+    why: [["What is on the two sides of the lamp?", "On one side is the number the program gives now. On the other is a number that was taken from the same program."], ["What if the number had come from the sheet?", "The test would want 110 and get 0, and the lamp would be red."], ["So", "A test whose answer is copied from the program shows that the program does what it does. It does not show that this is right."]] },
+] });
+
+// A scale. want hangs on the left and got on the right; lean is how far it has tipped, from 0 to 1.
+const scale = ({ want, got, wantText = "", gotText = "", lean = 1 }) => {
+  const angle = (want === got ? 0 : want > got ? -9 : 9) * lean, turn = angle * Math.PI / 180;
+  const pan = (side, text, value, label) => { const x = 320 + side * 180 * Math.cos(turn), y = 84 + side * 180 * Math.sin(turn); return stroke(`M${x} ${y}L${x - 76} ${y + 44}M${x} ${y}L${x + 76} ${y + 44}`, SOFT, 3) + box(x - 86, y + 44, 172, 70, side < 0 ? GOLD : BLUE, "var(--bg)") + (text ? words(x, y + 70, text, INK, 16) + words(x, y + 100, `= ${value}`, INK, 20) : words(x, y + 88, String(value), INK, 26)) + words(x, y + 136, label, SOFT, 16); };
+  return stroke("M320 84V264M270 264H370", INK, 6) + stroke(`M${320 - 180 * Math.cos(turn)} ${84 - 180 * Math.sin(turn)}L${320 + 180 * Math.cos(turn)} ${84 + 180 * Math.sin(turn)}`, INK, 7) + pan(-1, wantText, want, "want") + pan(1, gotText, got, "got") + lamp(320, 38, lean === 0 ? "off" : agrees(want, got), 20);
+};
+const formula = (nights, price) => `min(${nights} × ${price}, 550)`;
+K.story("#s2", { label: "A test drawn as a scale", height: 290, steps: [
+  { own: true, say: "A test compares two numbers, so we draw it as a <strong>scale</strong>. The answer you want hangs on the left, and the answer that came out hangs on the right. Level means green.", secs: 4,
+    draw: t => scale({ want: 220, got: 220, lean: t > 0.6 ? 1 : 0 }) },
+  { from: ["K 264-265"], invented: true, say: "The agent can also write <strong>the same calculation again</strong> instead of a number. “min” takes the smaller of the two numbers. For 0 nights both sides are 0, so the scale is level.", secs: 4,
+    draw: t => scale({ want: first(0), got: first(0), wantText: formula(0, 110), gotText: formula(0, 110), lean: t > 0.6 ? 1 : 0 }) },
+  { from: ["K 265"], invented: true, say: "One day somebody types 111 instead of 110 in the program. For 2 nights the two sides now differ, and the lamp is red.", secs: 5,
+    draw: t => t < 0.35 ? scale({ want: 220, got: 220, wantText: formula(2, 110), gotText: formula(2, 110) }) : scale({ want: 220, got: 222, wantText: formula(2, 110), gotText: formula(2, 111), lean: ease(part(t, 0.35, 0.8)) || 0.01 }) },
+  { from: ["K 265"], invented: true, say: "Quiz: to “repair” the test, somebody copies the new calculation from the program into it. What does the lamp show now?", secs: 2,
+    draw: t => box(50, 90, 220, 70, GOLD, "var(--bg)") + words(160, 132, formula(2, t > 0.8 ? 111 : 110), INK, 18) + words(160, 188, "test", GOLD, 17) + box(370, 90, 220, 70, BLUE, "var(--sky)") + words(480, 132, formula(2, 111), INK, 18) + words(480, 188, "program", BLUE, 17) + arrow(360, 125, blend(350, 284, ease(t)), 125, INK, 4) + words(320, 50, "?", INK, 40) },
+  { from: ["K 265-266"], invented: true, say: "Green. Both sides hold the same mistake, and a customer with two nights pays 2 yen too much.", secs: 5,
+    draw: t => t < 0.35 ? scale({ want: 220, got: 222, wantText: formula(2, 110), gotText: formula(2, 111) }) : scale({ want: 222, got: 222, wantText: formula(2, 111), gotText: formula(2, 111) }) },
+  { from: ["K 224, 266"], invented: true, whyOrigin: { own: true }, say: "Write <strong>a plain number</strong> instead, and work it out without the program. For a return on the same day the sheet says 110, and now the scale tips.", secs: 5,
+    draw: t => scale({ want: 110, got: 0, gotText: formula(0, 110), lean: ease(part(t, 0.3, 0.8)) || 0 }),
+    whyPicture: { height: 250, secs: 8, draw: t => { const price = t < 0.35 ? 110 : t < 0.7 ? 111 : 120; return [["copied", 170, price * 2], ["plain number", 470, 220]].map(([name, x, want]) => words(x, 30, name, INK, 18) + pill(x - 62, 90, String(want), GOLD) + lamp(x, 90, agrees(want, price * 2), 18) + pill(x + 62, 90, String(price * 2), BLUE)).join("") + codeBlock(320, 200, "", 240, 60) + words(320, 207, `2 × ${price}`, INK, 20) + arrow(400, 168, 510, 116, BLUE, 3) + arrow(350, 168, 244, 114, BLUE, 3) + arrow(262, 168, 120, 114, GOLD, 3); } },
+    why: [["What happens to a copied answer when the program changes?", "It is copied again, so both sides move together and the scale stays level."], ["What happens to a plain number?", "It stays where it is. When the program moves, the two come apart."], ["Is the plain number always right?", "No. You can work it out wrongly too. But then the two disagree, and somebody looks."], ["So", "To show a mistake in the program, the answer has to come from somewhere else."]] },
+] });
+
+const SOURCES = [["program", 110], ["sheet", 320], ["person", 530]];
+K.story("#s3", { label: "Where an expected value comes from", height: 270, steps: [
+  { own: true, say: "The expected value can come from three places: the program, the rule sheet, or a person who works it out.", secs: 5,
+    draw: t => codeBlock(110, 64, "fee()", 120, 66) + ruleSheet(320, 24, 130, 84) + many(2, i => stroke(`M276 ${72 + i * 18}h${80 - i * 20}`, SOFT, 4)) + person(520, 108, INK, 0.95) + words(576, 76, "5 × 110", INK, 16) + SOURCES.map(([, x], i) => fade(part(t, i * 0.25, i * 0.25 + 0.2), arrow(x, 120, blend(x, 320, 0.72), 184, SOFT, 4))).join("") + caseNote(320, 190, [["want", "?"]], 1, 180) },
+  { own: true, say: "A number on paper does not show where it came from. So we tie a tag to it: <strong>promise</strong> if it follows from the sheet, <strong>today</strong> if it was copied from the program.", secs: 5,
+    draw: t => [[170, "0", "today", () => codeBlock(170, 64, "fee()", 120, 66) + crack(127, 64, 0.8)], [470, "110", "promise", () => ruleSheet(470, 24, 130, 84) + many(2, i => stroke(`M426 ${72 + i * 18}h${80 - i * 20}`, SOFT, 4))]].map(([x, value, tag, source], i) => source() + arrow(x, 116, x, 154, SOFT, 4) + pill(x, 184, value, INK, 80) + fade(part(t, 0.2 + i * 0.35, 0.45 + i * 0.35), originTag(x, 230, tag, 84))).join("") },
+  { from: ["C 54"], say: "Ford tells of a team that rebuilt an old system. They kept the evidence beside every rule they found, so anyone could check it later.", secs: 5,
+    draw: t => many(3, i => { const y = 54 + i * 78; return fade(part(t, i * 0.25, i * 0.25 + 0.2), box(70, y - 24, 220, 50, INK, "var(--bg)") + stroke(`M90 ${y - 6}h${150 - i * 20}M90 ${y + 10}h${90 + i * 24}`, SOFT, 4)) + fade(part(t, i * 0.25 + 0.1, i * 0.25 + 0.3), stroke(`M290 ${y}H430`, INK, 3) + [() => codeBlock(480, y, "", 84, 46), () => box(450, y - 24, 60, 48, SOFT, "var(--bg)") + stroke(`M460 ${y - 8}h36M460 ${y + 6}h26`, SOFT, 4), () => person(480, y + 32, SOFT, 0.68)][i]()); }) },
+  { from: ["O 92"], invented: true, say: "Now take the five answers <strong>from the sheet</strong>. The program is the same as before, and the lamp for the same day turns red.", secs: 6,
+    draw: t => five({ want: correct, run: 5.9 * part(t, 0.2, 1), tag: "promise" }) },
+] });
+
+const memberCard = (x, y) => box(x - 44, y - 15, 88, 30, INK, "var(--bg)") + words(x, y + 5, "member", INK, 15);
+const SHEET_ROWS = [[(x, y) => moon(x + 50, y), "110"], [(x, y) => sun(x + 10, y) + arrow(x + 34, y, x + 58, y, SOFT, 3) + moon(x + 82, y), "110"], [(x, y) => many(5, i => moon(x + 4 + i * 24, y, 0.8)), "max 550"], [(x, y) => memberCard(x + 50, y), "−5%"]];
+const priceSheet = (x, y, rows = 4, extra = "") => ruleSheet(x, y, 290, 216) + SHEET_ROWS.map(([picture, text], i) => i < rows ? picture(x - 126, y + 56 + i * 36) + words(x + 30, y + 62 + i * 36, text, INK, 17, "start") : "").join("") + extra;
+const decided = (x, y) => box(x - 136, y + 184, 272, 28, INK) + words(x, y + 204, "max 550, then −5%", INK, 17);
+const ORDERS = [
+  { name: "limit first", y: 62, notes: ["7 × 110", "", "522.5"], signs: ["max 550", "−5%"], values: [7 * PRICE, Math.min(7 * PRICE, LIMIT), takeOff(Math.min(7 * PRICE, LIMIT))] },
+  { name: "discount first", y: 190, notes: ["7 × 110", "731.5", ""], signs: ["−5%", "max 550"], values: [7 * PRICE, takeOff(7 * PRICE), Math.min(takeOff(7 * PRICE), LIMIT)] },
+];
+const orderPath = ({ name, y, notes, signs, values }, t) => words(20, y - 36, name, INK, 17, "start") + stroke(`M60 ${y}H570`, LINE, 4) + signs.map((sign, i) => box(132 + i * 250, y - 20, 106, 40, INK, "var(--sky)") + words(185 + i * 250, y + 6, sign, INK, 17)).join("") + values.map((value, i) => fade(part(t, i * 0.4, i * 0.4 + 0.2), pill([60, 310, 570][i], y, String(value), INK, 76) + words([60, 310, 570][i], y + 38, notes[i], SOFT, 15))).join("");
+K.story("#s4", { label: "The member rule", height: 270, steps: [
+  { invented: true, say: "The shop adds a rule: members pay 5% less. We choose the 5%. It is one of 20 equal pieces, and 110 ÷ 20 = 5.5, so one night costs a member 110 − 5.5 = <strong>104.5</strong>.", secs: 6,
+    draw: t => { const cut = ease(part(t, 0.4, 0.8)); return words(320, 50, "110 yen", INK, 20) + stroke("M100 64V74M540 64V74M100 69H540", SOFT, 3) + many(20, i => i < 19 ? box(100 + i * 22, 90, 22, 50, INK, "var(--sky)") : `<g transform="translate(${24 * cut} ${36 * cut})">${box(518, 90, 22, 50, INK, "var(--rose)")}</g>`) + fade(part(t, 0.7, 0.9), words(566, 204, "− 5.5", INK, 19) + stroke("M100 156V166M518 156V166M100 161H518", SOFT, 3) + words(309, 194, "= 104.5", INK, 24)) + words(320, 250, "5% × 20 = 100%", SOFT, 16); } },
+  { invented: true, say: "There is no half yen. We decide that the part below 1 yen is dropped, so a member pays <strong>104 yen</strong> for one night.", secs: 4,
+    draw: t => { const fall = ease(part(t, 0.3, 0.8)); return words(330, 120, "104", INK, 64, "end") + fade(1 - 0.75 * fall, `<g transform="translate(${10 * fall} ${100 * fall}) rotate(${25 * fall} 360 100)">${words(334, 120, ".5", INK, 64, "start")}</g>`) + fade(part(t, 0.8, 1), words(346, 120, "yen", INK, 28, "start")) + memberCard(150, 100); } },
+  { invented: true, say: "The sheet now has four lines. Quiz: a member keeps an umbrella for seven nights. How much does this member pay?", secs: 3,
+    draw: t => priceSheet(170, 26) + memberCard(480, 52) + person(450, 190, INK) + umbrella(486, 118, 0.9, INK) + many(7, i => fade(part(t, i * 0.1, i * 0.1 + 0.2), moon(372 + i * 36, 224))) + words(566, 140, "?", INK, 50) },
+  { invented: true, whyOrigin: { own: true }, say: "The sheet allows <strong>two answers</strong>. With the limit first it is 550, then 522.5, which drops to 522. With the discount first it is 731.5, which drops to 731, and the limit makes it 550.", secs: 8,
+    draw: t => orderPath(ORDERS[0], part(t, 0, 0.5)) + orderPath(ORDERS[1], part(t, 0.5, 1)),
+    whyPicture: { height: 270, secs: 7, draw: t => priceSheet(160, 26, 4) + ORDERS.map(({ name, y, values }, row) => fade(part(t, row * 0.4, row * 0.4 + 0.15), words(340, y - 8, name, INK, 17, "start") + pill(592, y - 14, String(values[2]), INK, 76) + many(4, i => fade(part(t, row * 0.4 + 0.1 + i * 0.05, row * 0.4 + 0.2 + i * 0.05), box(340 + i * 48, y + 12, 28, 28, INK) + stroke(`M${346 + i * 48} ${y + 26}l6 7l12 -14`, INK, 4))))).join("") },
+    why: [["Does “limit first” break a line of the sheet?", "No. The nights, the minimum, the limit and the discount are all used."], ["Does “discount first” break one?", "No. It uses the same four lines in another order."], ["Then which one is the right fee?", "The sheet does not say. It never mentions an order."], ["So", "The hole is in the sheet. Nobody can test for the right answer before somebody decides what it is."]] },
+  { from: ["C 84-85"], say: "A program must use some order. If nobody has decided it, the agent picks one, and it may not tell you.", secs: 5,
+    draw: t => agent(120, 130, 1.3, INK) + stroke("M190 130H270", SOFT, 4) + arrow(270, 130, 370, 70, t > 0.5 ? INK : LINE, 5) + arrow(270, 130, 370, 190, LINE, 5) + pill(430, 62, "522", INK, 80) + pill(430, 196, "550", INK, 80) + fade(part(t, 0.6, 0.9), arrow(476, 62, 506, 62, SOFT, 4) + codeBlock(570, 62, "fee()", 100, 60)) + words(270, 104, t > 0.5 ? "" : "?", INK, 30) },
+  { from: ["O 154", "C 85-86"], invented: true, say: "You choose: the limit first, then the discount, so this member pays <strong>522 yen</strong>. Write that on the sheet, and then give the sheet to the agent.", secs: 5,
+    draw: t => priceSheet(200, 26, 4, fade(part(t, 0.1, 0.5), decided(200, 26))) + person(410, 200, INK) + fade(part(t, 0.5, 0.7), arrow(440, 130, 490, 130, SOFT, 4)) + fade(part(t, 0.6, 0.9), pill(552, 130, "522", INK, 90) + originTag(552, 176, "promise", 84)) },
+] });
+
+const ANSWERS = [null, -PRICE, 0, LIMIT, PRICE];
+const GATES = [["a number", answer => answer !== null], ["0 or more", answer => answer !== null && answer >= 0], ["exactly 110", answer => answer === PRICE]];
+const gateX = i => 210 + i * 160;
+const stoppedAt = answer => { const gate = GATES.findIndex(([, lets]) => !lets(answer)); return gate < 0 ? GATES.length : gate; };
+const runner = (answer, i, x) => codeBlock(x, 66 + i * 46, answer === null ? "nothing" : String(answer).replace("-", "−"), 100, 36);
+const gate = (i, opacity = 1) => fade(opacity, stroke(`M${gateX(i)} 40V272`, GOLD, 7) + words(gateX(i), 26, GATES[i][0], INK, 16));
+const stopX = answer => stoppedAt(answer) === GATES.length ? 586 : gateX(stoppedAt(answer)) - 58;
+const mark = box(14, 136, 112, 44, INK);
+K.story("#s5", { label: "Programs and the tests they must pass", height: 290, steps: [
+  { invented: true, say: "From one request, many different programs can be written. Here are five. Each block shows what it answers for a return on the same day.", secs: 4,
+    draw: t => ANSWERS.map((answer, i) => fade(part(t, i * 0.15, i * 0.15 + 0.2), runner(answer, i, 200) + sun(90, 66 + i * 46, 0.8) + arrow(116, 66 + i * 46, 146, 66 + i * 46, SOFT, 3))).join("") + fade(part(t, 0.8, 1), arrow(310, 250, 256, 250, INK, 3) + words(322, 256, "sheet", INK, 17, "start")) },
+  { own: true, say: "Now think of a test as a <strong>gate</strong>. It lets a program pass only when the answer fits. We put up three, from loose to strict.", secs: 4,
+    draw: t => ANSWERS.map((answer, i) => runner(answer, i, 70)).join("") + many(3, i => gate(i, part(t, i * 0.25, i * 0.25 + 0.25))) },
+  { plain: true, say: "Quiz: one of them gives umbrellas away for 0 yen. Which gate stops it?", secs: 2,
+    draw: t => ANSWERS.map((answer, i) => runner(answer, i, 70)).join("") + many(3, i => gate(i)) + fade(ease(t), mark) },
+  { invented: true, whyOrigin: { own: true }, say: "Only the <strong>last one</strong>. 0 is a number, and 0 is “0 or more”, so the free umbrella walks through the first two.", secs: 7,
+    draw: t => many(3, i => gate(i)) + ANSWERS.map((answer, i) => runner(answer, i, Math.min(stopX(answer), blend(70, 586, t)))).join(""),
+    whyPicture: { height: 260, secs: 6, draw: t => GATES.map(([name, lets], row) => { const y = 54 + row * 78; return words(20, y + 6, name, INK, 17, "start") + stroke(`M180 ${y}H620`, LINE, 3) + [-PRICE, 0, PRICE, LIMIT].map((answer, i) => { const x = [220, 330, 440, 580][i]; return `<circle cx="${x}" cy="${y}" r="13" fill="${lets(answer) ? GOLD : "var(--bg)"}" stroke="${GOLD}" stroke-width="3" opacity="${part(t, row * 0.25, row * 0.25 + 0.2)}"/>` + words(x, y + 32, String(answer).replace("-", "−"), INK, 15); }).join(""); }).join("") + fade(part(t, 0.75, 0.9), box(302, 20, 56, 230, INK)) },
+    why: [["What does “a number” let in?", "Every number: −110, 0, 110, 550. A filled circle is an answer that passes."], ["What does “0 or more” let in?", "It stops −110, but 0 is still inside."], ["What does “exactly 110” let in?", "Only one answer."], ["So", "A test can see a bug only if the wrong answer falls outside what the test allows."]] },
+  { from: ["C 61", "O 136"], say: "Ford suggests asking of any specification: <strong>what does it rule out?</strong> In our example, each stricter gate turns more programs away.", secs: 5,
+    draw: t => GATES.map(([name, lets], i) => { const out = ANSWERS.filter(answer => !lets(answer)), x = 120 + i * 200; return words(x, 30, name, INK, 17) + stroke(`M${x - 70} 262H${x + 70}`, LINE, 3) + out.map((answer, j) => fade(part(t, i * 0.25 + j * 0.05, i * 0.25 + j * 0.05 + 0.2), codeBlock(x, 236 - j * 46, answer === null ? "nothing" : String(answer).replace("-", "−"), 100, 36))).join(""); }).join("") },
+] });
+
+// The sheet is read once for the code and once for the test. Each reading gives the fee of a same-day return.
+const reading = ({ code, test, together = false, unclear = false, t = 1 }) => {
+  const readers = together ? [[210, 130]] : [[210, 66], [210, 212]];
+  return ruleSheet(76, 70, 116, 120) + sun(44, 142) + words(66, 149, unclear ? "→ ?" : "→ 110", INK, 18, "start")
+    + readers.map(([x, y]) => agent(x, y, 0.72, INK) + arrow(138, 130, x - 34, y, SOFT, 3)).join("")
+    + fade(part(t, 0.2, 0.45), arrow(244, together ? 120 : 66, 320, 66, SOFT, 3) + arrow(244, together ? 142 : 212, 320, 212, SOFT, 3) + codeBlock(390, 66, "fee()", 130, 62) + (code === PRICE ? "" : crack(345, 66, 0.8)) + box(325, 186, 130, 52, GOLD, "var(--bg)") + words(390, 218, "test", GOLD, 19))
+    + fade(part(t, 0.5, 0.7), pill(516, 66, String(code), INK, 74) + pill(516, 212, String(test), INK, 74) + stroke("M516 86V118M516 158V192", LINE, 3))
+    + fade(part(t, 0.75, 0.9), lamp(516, 138, agrees(test, code), 20));
+};
+K.story("#s6", { label: "Who reads the sheet", height: 270, steps: [
+  { from: ["O 199"], invented: true, say: "One agent reads the sheet for both. It misreads the line about the same day, so <strong>the same mistake</strong> goes into the code and into the test. The lamp is green.", secs: 6,
+    draw: t => reading({ code: 0, test: 0, together: true, t }) },
+  { plain: true, say: "Now one agent writes only the code, and another writes only the test. Quiz: the first one misreads the sheet and the second one does not. What does the lamp show?", secs: 4,
+    draw: t => reading({ code: 0, test: 110, t: Math.min(t, 0.45) }) + words(516, 148, "?", INK, 34) },
+  { from: ["O 216"], invented: true, say: "Red. Two separate readings meet at the lamp and <strong>do not agree</strong>. Osmani suggests something close to this, with a “maybe”: when agents write the code, people write more of the tests.", secs: 5,
+    draw: t => reading({ code: 0, test: 110, t }) },
+  { from: ["C 64"], invented: true, say: "This is not perfect either. If the sheet itself is unclear, both can read it the same wrong way. Every check has holes, so use <strong>more than one</strong>.", secs: 6,
+    draw: t => reading({ code: 0, test: 0, unclear: true, t }) },
+] });
+
+const advice = ({ x, name, source, want, tag, t = 1, got = null, ask = "" }) => words(x, 26, name, INK, 18) + source(x) + fade(part(t, 0.1, 0.35), arrow(x - 60, 122, x - 60, 156, SOFT, 4) + pill(x - 60, 180, want, GOLD, 74) + originTag(x - 60, 222, tag, 84)) + (got === null ? "" : fade(part(t, 0.4, 0.6), pill(x + 84, 180, got, BLUE, 74)) + fade(part(t, 0.6, 0.75), lamp(x + 12, 180, agrees(want, got), 18))) + words(x, 264, ask, INK, 18);
+const fromSheet = x => ruleSheet(x - 60, 38, 116, 80) + sun(x - 94, 92, 0.9) + words(x - 72, 98, "→ 110", INK, 16, "start");
+const fromOldCode = x => codeBlock(x - 60, 82, "fee()", 120, 62) + crack(x - 103, 82, 0.75);
+const both = ({ t, results = false }) => stroke("M320 16V276", LINE, 2) + advice({ x: 160, name: "Khorikov", source: fromSheet, want: "110", tag: "promise", t: results ? part(t, 0, 0.7) : t, got: results ? "0" : null, ask: results ? "is it right?" : "" }) + advice({ x: 480, name: "Feathers", source: fromOldCode, want: "0", tag: "today", t: results ? part(t, 0.3, 1) : t, got: results ? "0" : null, ask: results ? "did it change?" : "" });
+K.story("#s7", { label: "Khorikov and Feathers on the expected value", height: 290, steps: [
+  { from: ["K 266", "F 186-187"], say: "Khorikov: do not take the answer from the program. Feathers, about old code without tests: <strong>run it and copy the answer</strong> into the test.", secs: 5,
+    draw: t => both({ t }) },
+  { plain: true, say: "Quiz: the two books seem to say the opposite. Is one of them wrong?", secs: 2,
+    draw: t => both({ t: 1 }) + fade(ease(t), dot(320, 130, "var(--bg)", 36) + words(320, 150, "?", INK, 60)) },
+  { from: ["F 188", "K 266"], own: true, say: "No. They ask different questions. The left one asks <strong>“is it right?”</strong>, and the right one asks <strong>“did it change?”</strong>. Khorikov also allows copied answers when you tidy up the inside of old code.", secs: 7,
+    draw: t => both({ t, results: true }) },
+] });
+
+const make = ({ least = 1, price = PRICE, limit = LIMIT }) => (nights, member) => { const amount = Math.min(Math.max(nights, least) * price, limit); return member ? takeOff(amount) : amount; };
+const right = make({});
+const PROGRAMS = [["Same day is free", make({ least: 0 })], ["No limit", make({ limit: Infinity })], ["111 instead of 110", make({ price: 111 })]];
+const CASES = [[0, false], [2, false], [7, false], [7, true]];
+const chosen = { program: PROGRAMS[0][1], sheetCases: new Set() };
+const picture = K.svg("#play", 640, 280, "Four tests whose answers come from the program or from the sheet");
+const readout = K.find("#play").querySelector(".readout");
+const paint = () => {
+  const { program, sheetCases } = chosen;
+  const tests = CASES.map(([nights, member], i) => {
+    const isPromise = sheetCases.has(i), got = program(nights, member), want = isPromise ? right(nights, member) : got;
+    return { x: 90 + i * 153, nights, member, want, got, tag: isPromise ? "promise" : "today", state: agrees(want, got) };
+  });
+  picture.innerHTML = Lang.svg(codeBlock(320, 226, "", 600, 60) + crack(320, 226, 0.8) + tests.map(({ x, nights, member, want, got, tag, state }) => originTag(x, 24, tag, 84) + words(x, 68, `${nights} → ${want}`, INK, 20) + (member ? memberCard(x, 92) : "") + probe(x, 128, 200, state) + words(x, 236, String(got), BLUE, 20)).join(""));
+  const redCount = tests.filter(({ state }) => state === "fail").length;
+  readout.innerHTML = Lang.both(redCount ? `Red lamps: ${redCount} of 4. The bug is found.` : "Red lamps: 0 of 4. The bug stays hidden.");
+};
+const programButtons = PROGRAMS.map(([name, program], i) => K.button("#play", name, button => {
+  chosen.program = program;
+  programButtons.forEach(other => other.setAttribute("aria-pressed", other === button));
+  paint();
+}));
+programButtons.forEach((button, i) => button.setAttribute("aria-pressed", i === 0));
+CASES.forEach(([nights, member], i) => {
+  const toggle = K.button("#play", `Test: ${nights} nights${member ? ", member" : ""}`, button => {
+    const isPromise = !chosen.sheetCases.has(i);
+    if (isPromise) chosen.sheetCases.add(i);
+    else chosen.sheetCases.delete(i);
+    button.setAttribute("aria-pressed", isPromise);
+    paint();
+  });
+  toggle.setAttribute("aria-pressed", false);
+});
+paint();
+
+K.story("#s8", { label: "The chain of this chapter", height: 290, steps: [
+  { own: true, say: "Each repair leaves the next problem. The last one is for chapter 3.", secs: 8,
+    draw: t => chain([["tests copied the bug", "take the answer from outside", INK], ["the sheet had a hole", "decide it, and write it down", INK], ["a loose test let 0 through", "ask what the test rules out", INK], ["does the test notice a break?", "chapter 3", SOFT]], 4 * t) },
+] });
+</script>
