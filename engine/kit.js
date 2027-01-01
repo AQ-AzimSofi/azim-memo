@@ -165,14 +165,14 @@ window.makeKit = (root, onLeave) => {
     };
     const panels = steps.map((step, i) => {
       const { why, whyPicture, draw } = step;
-      const element = append(host, `<div class="panel" data-step="${i}"><div class="picture"><div class="picture-top"><span>${i + 1}</span><button type="button" class="move">${PLAY_ICON}${Lang.both("Animate")}</button></div><div class="cover"><button type="button">${Lang.both("Show the answer")}</button></div></div><p class="caption">${Lang.both(step.say)}</p></div>`);
+      const element = append(host, `<div class="panel" data-step="${i}"><div class="picture"><div class="picture-top"><span>${i + 1}</span><button type="button" class="move">${PLAY_ICON}${Lang.both("Animate")}</button></div><div class="cover"><button type="button">${Lang.both("Show the answer")}</button></div></div><p class="caption" tabindex="-1">${Lang.both(step.say)}</p></div>`);
       const canvas = svg(element.querySelector(".picture"), 640, height, `${label}, ${i + 1}`);
       const owner = `${host.id}-${i}`;
       canvas.innerHTML = withOwnIds(Lang.svg(draw(1)), owner);
       const move = element.querySelector(".move");
       move.hidden = draw(0) === draw(1) && draw(0.5) === draw(1);
       move.onclick = () => { show(i); tell(i); };
-      element.querySelector(".cover>button").onclick = () => { const first = scene.shown; open(first); playFrom(first, scene.shown); tell(first); };
+      element.querySelector(".cover>button").onclick = () => { const first = scene.shown; open(first); playFrom(first, scene.shown); tell(first); element.querySelector(".caption").focus({ preventScroll: true }); };
       const panel = { element, canvas, owner, step, frames: {}, whyFrames: {}, ask: null, reasons: null };
       if (!why) return panel;
       const rows = `<ol>${why.map(([question, answer]) => `<li><strong>${Lang.both(question)}</strong>${Lang.both(answer)}</li>`).join("")}</ol>`;
