@@ -83,13 +83,16 @@ It checks that all maths renders, runs every Python block and compares its outpu
 One per chapter: `src/<n>-0.html` and `<n>-0.ja.txt`. Read `teaching.md`, then `subjects/quantum-mechanics/src/1-0.html`.
 
 - `K.story("#fig", { label, height, steps })`, each step `{ say, draw, secs, why, whyPicture }`. `draw(t)` returns svg markup for t from 0 to 1.
+  The steps stand side by side, each with its own picture, so `draw(1)` must make sense as a still picture.
+- A caption that asks (it ends with a question, or says クイズです) covers the steps after it until the reader opens the answer.
+- An equation with its `aloud` and `symbols` lines after a story becomes one box, "What we found". An `<h3>` and the figure after it stay together.
 - `why` is a list of `[question, answer]` ending with `["So", conclusion]`. `whyPicture` is `{ height, secs, draw }`: the same reasoning as an
   animation. When it exists, it is what opens, and the written chain sits under "In words".
 - Order: opening scene with every object, then the scenes, then the chain of problems and repairs, then "explain it back".
 - List the page in `outline.js`. Quantum mechanics generates that file: add the digit to `STORY_CHAPTERS` in its `tools/make_outline.py`.
 - `K.draw` holds the shared look: colours, `part ease blend` for timing, `words dot stroke box fade many`, `pointer meter gauge ray sweep
   barMagnet`, and `cross` (an idea that fails) and `ring` (the conclusion). Destructure it at the top of the script. Open `engine/gallery.html` to see them all, or read `engine/visuals/`.
-- Check: `node tools/check.mjs <subject> <n>-0 --shot <folder>`. It presses every button, switches language at three widths, reports anything
+- Check: `node tools/check.mjs <subject> <n>-0 --shot <folder>`. It opens every answer and every reason, switches language at four widths, reports anything
   that moved, overflowed or has no Japanese, and saves sheets of every step. Look at every sheet.
 
 ## Subjects in Japanese only
