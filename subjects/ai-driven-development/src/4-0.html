@@ -1,0 +1,118 @@
+<p class="lead">The model only knows what is in its window. So what should go in it, and what should not?</p>
+
+<h2>1. Choosing what it sees</h2>
+<figure id="s1"></figure>
+<div class="sources" id="q1"></div>
+<div class="method">
+<h3>Method card: context engineering</h3>
+<p><strong>Answers which weakness</strong></p>
+<div data-weak="0"></div>
+<details class="ex"><summary>5W1H</summary><ul>
+<li><strong>Who:</strong> the name was popularised by Lütke and Karpathy.</li>
+<li><strong>What:</strong> choose the text the model sees at each step.</li>
+<li><strong>When:</strong> named in June 2025; used in every session.</li>
+<li><strong>Where:</strong> instruction file, search, summaries, notes, subagents.</li>
+<li><strong>Why:</strong> attention is limited and knowledge does not persist.</li>
+<li><strong>How:</strong> short file, search on demand, compaction, notes, subagents.</li>
+</ul></details>
+<ul>
+<li><strong>Cost:</strong> what is always loaded is paid for on every request.</li>
+<li><strong>When not to use:</strong> do not paste what the agent can read itself.</li>
+<li><strong>Strength of evidence:</strong> the limits are measured; the techniques are mostly vendor advice.</li>
+</ul></div>
+<div class="sources" id="m0"></div>
+
+<h2>2. A file it reads every time</h2>
+<figure id="s2"></figure>
+<h2>3. When the file is wrong or long</h2>
+<figure id="s3"></figure>
+<div class="sources" id="q3"></div>
+<div class="method">
+<h3>Method card: instruction files</h3>
+<p><strong>Answers which weakness</strong></p>
+<div data-weak="1"></div>
+<details class="ex"><summary>5W1H</summary><ul>
+<li><strong>Who:</strong> your team writes it; tools read it.</li>
+<li><strong>What:</strong> a few facts the code does not show.</li>
+<li><strong>When:</strong> at the start of each session.</li>
+<li><strong>Where:</strong> CLAUDE.md or AGENTS.md in the repository.</li>
+<li><strong>Why:</strong> a new session remembers nothing.</li>
+<li><strong>How:</strong> before adding a line, ask: could the agent find this by reading the code, and would it look?</li>
+</ul></details>
+<ul>
+<li><strong>Cost:</strong> upkeep, and extra tokens every time.</li>
+<li><strong>When not to use:</strong> what the code shows, linter rules, generated overviews, rules that must never break.</li>
+<li><strong>Strength of evidence:</strong> mixed; no study of a well-kept file on a poorly documented private codebase was found.</li>
+</ul></div>
+<div class="sources" id="m1"></div>
+
+<h2>The page in one picture</h2>
+<figure id="s4"></figure>
+
+<h2>Explain it back</h2>
+<p>Pick one line you would add to an instruction file, and one you would not. Say why.</p>
+<p class="where">Next: <a href="#4-0b">when asking is not enough</a>.</p>
+
+<script>
+
+const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK } = K.draw;
+const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
+const EXAMPLE = () => tag("example numbers", SOFT);
+const MEASURED = () => tag("measured", GREEN);
+const CASE = () => tag("example", SOFT);
+const VENDOR = () => tag("vendor claim", GOLD);
+const SYNTHESIS = () => tag("own synthesis", BLUE);
+const REASONING = () => tag("practitioner reasoning", BLUE);
+const SURVEY = () => tag("survey link", SOFT);
+const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
+const glass = (x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="${GOLD}" stroke-width="6"/>` + stroke(`M${x + 17} ${y + 17}L${x + 36} ${y + 36}`, GOLD, 9);
+const button = (x, y) => box(x - 80, y - 22, 160, 44, INK, "var(--sky)") + words(x, y + 6, "⤓ Download CSV", INK, 16);
+const note = (x, y, w, text, colour = INK, size = 16) => box(x - w / 2, y, w, 40, colour, "var(--bg)") + words(x, y + 26, text, colour === SOFT ? SOFT : INK, size);
+const showWeak = (card, weaknesses) => {
+  const holder = root.querySelector(`[data-weak="${card}"]`);
+  const picture = K.svg(holder, 640, Math.ceil(weaknesses.length / 2) * 44, "Weaknesses this method answers");
+  picture.innerHTML = Lang.svg(weaknesses.map(([id, name], id_i) => weakName(id, 30 + (id_i % 2) * 310, 22 + Math.floor(id_i / 2) * 44, name)).join(""));
+};
+showWeak(0, [["C1", "lost in a long window"], ["C2", "no memory"]]);
+K.sources("#m0", ["anthropic-context"]);
+showWeak(1, [["C2", "no memory"], ["C4", "guesses"]]);
+K.sources("#m1", ["claude-memory"]);
+const win = (x, y, w, h) => box(x, y, w, h, BLUE, "var(--bg)") + words(x + w / 2, y - 10, "context window", BLUE, 16);
+const chip = (x, y, text, colour) => note(x, y, 150, text, colour, 15);
+K.story("#s1", { label: "Context engineering", height: 280, steps: [
+  { say: "The same window as in chapter 2. You can now <strong>choose</strong> what enters it at each step. That is <strong>context engineering</strong>.", secs: 5,
+    draw: t => win(340, 50, 260, 210) + ["all files", "old logs", "old chat", "test command", "the task"].map((name, i) => chip(90, 40 + i * 46, name, i < 3 ? SOFT : GREEN)).join("") + fade(part(t, 0.3, 0.6), arrow(175, 200, 320, 130, GREEN, 4) + chip(470, 80, "test command", GREEN)) + fade(part(t, 0.6, 0.9), arrow(175, 245, 320, 180, GREEN, 4) + chip(470, 140, "the task", GREEN)) },
+  { say: "Four moves: a short file, <strong>search when needed</strong>, <strong>compaction</strong> (summarise, then continue), and <strong>subagents</strong> with their own windows.", secs: 6,
+    draw: t => [["short file", BLUE], ["search on demand", GREEN], ["compaction", GOLD], ["subagent", WEAK.C1]].map(([name, colour], i) => fade(part(t, i * 0.22, i * 0.22 + 0.2), note(95 + i * 150, 60, 135, name, colour, 14))).join("") + fade(part(t, 0.1, 0.3), doc(95, 170, [BLUE, BLUE], BLUE)) + fade(part(t, 0.3, 0.5), glass(235, 160)) + fade(part(t, 0.5, 0.7), many(5, i => stroke(`M365 ${135 + i * 12}h60`, SOFT, 4)) + arrow(395, 200, 395, 225, GOLD, 4) + stroke("M365 240h60", GOLD, 6)) + fade(part(t, 0.7, 0.9), agent(545, 180, 0.7)) + fade(part(t, 0.85, 1), words(545, 240, "returns a summary", SOFT, 13)),
+    why: [["Why not just a bigger window?", "Room to hold is not attention to use."], ["Why search instead of copying in?", "A copy goes stale, and the agent can read the real code."], ["So", "Put in the smallest set that helps."]] },
+] });
+
+const fileLines = (x, shown, lines) => box(x - 150, 40, 300, 210, GOLD, "var(--bg)") + words(x, 30, "instruction file", GOLD, 16) + lines.map((text, i) => fade(part(shown, i * 0.3, i * 0.3 + 0.2), words(x - 135, 80 + i * 55, text, INK, 15, "start"))).join("");
+const verdict = (x, y, good) => dot(x, y, good ? GREEN : RED, 15) + words(x, y + 6, good ? "✓" : "✗", "var(--bg)", 17);
+K.story("#s2", { label: "An instruction file", height: 280, steps: [
+  { say: "An <strong>instruction file</strong> (CLAUDE.md, AGENTS.md) is read at the start of every session.", secs: 4,
+    draw: t => CASE() + doc(140, 140, [GOLD, SOFT, SOFT], GOLD) + arrow(190, 140, 300, 140, GOLD, 5) + many(3, i => fade(part(t, i * 0.25, i * 0.25 + 0.2), agent(390 + i * 95, 140, 0.8) + words(390 + i * 95, 210, `session`, SOFT, 13))) },
+  { say: "Guess: which line does <strong>not</strong> belong in it?", secs: 2,
+    draw: t => CASE() + fileLines(320, 1, ["A: test with npm run test:api", "B: this file is written in TypeScript", "C: “old” folder is still in use"]) + fade(ease(t), words(560, 150, "？", INK, 50)) },
+  { say: "<strong>B.</strong> The agent can see that by reading the code. Keep what it cannot find: the exact command, a misleading name.", secs: 5,
+    draw: t => fileLines(320, 1, ["A: test with npm run test:api", "B: this file is written in TypeScript", "C: “old” folder is still in use"]) + fade(ease(t), stroke("M180 130H450", RED, 4) + verdict(520, 75, true) + verdict(520, 130, false) + verdict(520, 185, true)) },
+  { say: "Do they help? Studies measure different things: one saw about 20% higher cost and no significant gain; another saw 28.64% shorter runs.", secs: 5,
+    draw: t => MEASURED() + fade(part(t, 0, 0.4), note(170, 60, 240, "cost: about +20%", RED) + note(170, 130, 240, "success: no clear gain", SOFT)) + fade(part(t, 0.5, 0.9), note(470, 60, 240, "median run: −28.64%", GREEN) + note(470, 130, 240, "correctness: not checked", SOFT)) + stroke("M320 50V190", LINE, 2) + words(320, 230, "not the same question", INK, 17) },
+] });
+
+K.story("#s3", { label: "Stale and long files", height: 260, steps: [
+  { say: "The file says one thing, the code now does another. Guess: which does the agent follow?", secs: 2,
+    draw: t => doc(160, 120, [GOLD, SOFT, SOFT], GOLD) + words(160, 190, "old file", GOLD, 15) + code(480, 120) + words(480, 190, "current code", INK, 15) + agent(320, 130, 0.8) + fade(ease(t), words(320, 225, "？", INK, 44)) },
+  { say: "Mostly the file: <strong>90.1%</strong> of choices followed the stale file. One added sentence, “existing code takes priority”, changed that.", secs: 5,
+    draw: t => MEASURED() + [[190, "without the sentence", 4.2], [450, "with it", 91.4]].map(([x, name, value]) => box(x - 45, 190 - value * 1.5 * ease(t), 90, value * 1.5 * ease(t), GREEN, GREEN) + words(x, 215, name, INK, 15) + words(x, 178 - value * 1.5, String(value) + "%", GREEN, 18)).join("") + stroke("M110 190H530", INK, 3) + words(320, 40, "followed the current code", INK, 16) + words(320, 250, "one preprint, small Python projects", SOFT, 13) },
+  { say: "How long? Advice differs: under 200 lines, about 100, under 300. All from vendors. Shorter and current beats complete.", secs: 5,
+    draw: t => VENDOR() + [["Anthropic", 200, "<200"], ["OpenAI", 100, "~100"], ["HumanLayer", 300, "<300"]].map(([name, lines, label], i) => words(150, 75 + i * 60, name, INK, 16, "end") + fade(part(t, i * 0.3, i * 0.3 + 0.2), box(170, 58 + i * 60, lines * 1.2, 26, GOLD, "var(--sky)") + words(180 + lines * 1.2, 77 + i * 60, label, GOLD, 16, "start"))).join("") + words(320, 245, "lines", SOFT, 13),
+    why: [["Why does a stale file hurt more than none?", "The agent obeys it, and it does not know it is old."], ["So", "Every line needs an owner who deletes it when it stops being true."]] },
+] });
+K.story("#s4", { label: "The chain of this page", height: 220, steps: [
+  { say: "Everything here is still only text the model may ignore. Next: things it cannot ignore.", secs: 5,
+    draw: t => chain([["window fills up", "choose what enters", WEAK.C1], ["nothing remembered", "write a short file", WEAK.C2], ["file goes stale", "delete, code wins", RED]], 3 * t) },
+] });
+K.sources("#q1", ["lutke-context", "compaction"]);
+K.sources("#q3", ["stale-files", "agents-md"]);
+</script>
