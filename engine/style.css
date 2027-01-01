@@ -150,6 +150,24 @@ rt{font-size:.52em;font-weight:400}
 .reasons li:last-child{padding:12px 14px;background:var(--rose)}
 .symbols{font-size:16px;color:var(--soft)}
 
+/* Source cards: K.sources in engine/kit.js. */
+:root{--w1:light-dark(#0b7a75,#4fd1c5);--w2:light-dark(#546e7a,#a5bcc7);--w3:light-dark(#1b5fa8,#7cb8f5);--w4:light-dark(#b35300,#ffa94d);--w5:light-dark(#b0237a,#f78fd0);--w6:light-dark(#c3271c,#ff8073);--w7:light-dark(#6a3fb5,#c3a6ff);--w8:light-dark(#7a5a2b,#d6b583)}
+/* the summary card of one method */
+.method{border:2px solid currentColor;border-radius:10px;padding:10px 16px;margin:18px 0}.method h3{margin:0 0 6px}.method ul{margin:6px 0;padding-left:20px}.method svg{display:block;width:100%;max-width:640px}
+.sources{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+main section>.sources,main>.sources{max-width:1500px;margin:18px 0 0}
+.source{padding:10px 14px;background:var(--bg);border:1.5px solid var(--line);border-left:5px solid var(--soft);border-radius:4px;font-size:15px}
+.source[data-kind=measured]{border-left-color:var(--green)}
+.source[data-kind=vendor]{border-left-color:var(--gold)}
+.source[data-kind=practice]{border-left-color:var(--blue)}
+.source p{margin:0 0 6px}
+.source .kind{color:var(--soft);font-size:13px;font-weight:600}
+.source blockquote{margin:0 0 6px;font-size:17px;line-height:1.5}
+.source :is(.gist,.by){color:var(--soft);font-size:14px}
+.source a{overflow-wrap:anywhere}
+.source details.ex{border:0}
+.source details.ex summary{padding:10px 0}
+
 /* Reading aloud: engine/narration.js. The colours follow yomi-sapo. */
 :root{--spoken:#1f6f5c}
 ::highlight(spoken-text){background-color:light-dark(rgb(31 111 92/.38),rgb(31 111 92/.75))}

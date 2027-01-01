@@ -1,0 +1,228 @@
+= The tests are green. An AI reviewer gave 5 out of 5. May it go to production?
+テストは合格です。AIのレビューは5点満点で5点です。本番に出してよいでしょうか。
+= 1. A first reader
+1. 最初の読み手
+= 2. What a score is
+2. 点数とは何か
+= Method card: AI code review
+方法のまとめ：AIコードレビュー
+= <strong>Answers which weakness</strong>
+<strong>どの弱点に答えるか</strong>
+= 5W1H
+5W1H
+= <strong>Who:</strong> Claude Code Review, GitHub Copilot, Greptile, Cursor Bugbot, CodeRabbit.
+<strong>だれが：</strong>Claude Code Review、GitHub Copilot、Greptile、Cursor Bugbot、CodeRabbit。
+= <strong>What:</strong> a model reads the change and related code, and comments.
+<strong>何を：</strong>モデルが変更と関連コードを読み、コメントします。
+= <strong>When:</strong> on each pull request, before a person.
+<strong>いつ：</strong>PRごとに、人より先に。
+= <strong>Where:</strong> your pull requests, with project rules in instruction files.
+<strong>どこで：</strong>PR。プロジェクトの決まりは指示ファイルに書きます。
+= <strong>Why:</strong> people cannot keep up, so a cheap first pass helps.
+<strong>なぜ：</strong>人の確認は追いつかないので、安い一次確認が役立ちます。
+= <strong>How:</strong> several passes, filtering, and your own rules.
+<strong>どうやって：</strong>何回か読み、指摘を絞り、自分たちの決まりを加えます。
+= <strong>Cost:</strong> noise to read, and money.
+<strong>費用：</strong>読むべきでない指摘と、費用。
+= <strong>When not to use:</strong> as the only gate for changes that are hard to undo. Check the data terms first.
+<strong>使わないとき：</strong>取り消しにくい変更の、唯一の関門にすること。データの扱いの条件を先に確認します。
+= <strong>Strength of evidence:</strong> limits come from benchmarks and observation; benefits are vendor claims. No controlled study with and without human approval was found.
+<strong>根拠の強さ：</strong>限界はベンチマークと観察、利点はベンダーの主張です。人の承認の有無を比べた実験は見つかっていません。
+= 3. Who looks, and how hard
+3. だれが、どこまで見るか
+= The page in one picture
+このページを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= A colleague says “the AI gave it 5/5, merge it”. Say what the score can miss, and what a person still answers for.
+同僚が「AIが5点満点だからマージしよう」と言います。点数が見落とすことと、人が引き受けることを説明してください。
+= Next: <a href="#6-0b">more eyes, and limits</a>.
+次は<a href="#6-0b">目を増やすこと、そして制限</a>です。
+= example numbers
+例の数字
+= measured
+実測
+= example
+例
+= vendor claim
+ベンダーの主張
+= own synthesis
+調査した人の考え
+= practitioner reasoning
+実践者の考え
+= survey link
+アンケートの相関
+= ⤓ Download CSV
+⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
+= Weaknesses this method answers
+この方法が答える弱点
+= a team problem
+チームの問題
+= agrees with you
+あなたに合わせる
+= An AI reviewer reads first
+AIが先に読む
+= The shop gets a new page that shows one order. The agent's PR passes the tests.
+店に、注文を1件表示する画面を足します。エージェントのPRはテストに通ります。
+= tests: pass
+テスト：合格
+= An AI reviewer reads it: “this does not check who owns the order”. The author fixes it. A real catch, before any person read a line.
+AIレビューが指摘します。「注文の持ち主を確かめていません」。作者が直します。人が読む前に、本物の問題が見つかりました。
+= anyone can read any order
+だれでも他人の注文を読める
+= fixed
+修正した
+= many changes arrive
+変更がたくさん来る
+= a cheap first pass
+安い一次確認
+= people cannot keep up
+人は追いつかない
+= so: AI reads first
+だからAIが先に読む
+= Why let AI read first?
+なぜAIに先に読ませる？
+= It is cheap, and human attention is scarce.
+安く、人の注意力には限りがあるからです。
+= Why not replace the person?
+なぜ人の代わりにしない？
+= It can miss things, and the author's text can steer it.
+見落とすことがあり、作者の文章に誘導されます。
+= Use it to find problems, not to give permission.
+問題を探すのに使い、許可を出させるのには使いません。
+= What it does not ask: <strong>should this page exist at all?</strong> That question came from a person.
+聞かないこともあります。<strong>そもそも、この画面は必要か</strong>。この問いは人から出ました。
+= do we need this page?
+この画面は必要？
+= Guess: in a public benchmark, how much of the known issues did the best AI reviewer find?
+ここでクイズです。公開されたベンチマークで、いちばん成績のよいAIレビューは、分かっている問題のどれくらいを見つけたでしょうか。
+= <strong>At most 63%</strong> (Martian, 2026). The list of known issues is incomplete, and Martian says it sells no coding tool.
+<strong>最大で63%</strong>でした（Martian、2026年）。問題の一覧は完全ではありません。Martianはコーディングの道具を売っていないと述べています。
+= found: 63% at most
+見つけたのは最大63%
+= A score is an output of a model reading text
+点数は、文章を読んだモデルの出力
+= Some tools give a score. Greptile gives 0 to 5, and its table says “merge” at 5 of 5.
+点数を出す道具もあります。Greptileは0〜5点で、説明の表では5点は「マージ」です。
+= merge?
+マージ？
+= Guess: the code stays the same. You only add “this is bug-free” to the description. Does the review change?
+ここでクイズです。コードはそのまま、説明文に「バグはありません」と足すだけで、レビューは変わるでしょうか。
+= “this is bug-free”
+「バグはありません」
+= <strong>Yes.</strong> In one study, a small model caught security bugs <strong>97.2%</strong> of the time, and <strong>3.6%</strong> when told the code was bug-free.
+<strong>変わります。</strong>ある研究では、小さなモデルがセキュリティの不具合を<strong>97.2%</strong>で見つけましたが、「バグはない」と伝えると<strong>3.6%</strong>になりました。
+= code only
+コードだけ
+= + “bug-free”
+「バグなし」を追加
+= reads code and text
+コードと文章を読む
+= text is the author's
+文章は作者のもの
+= it tends to agree
+合わせがち
+= bug-free!
+バグなし！
+= so: not a sign-off
+だから承認にしない
+= Why can a sentence change it?
+なぜ一文で変わる？
+= It is a language model: everything in its window influences it.
+言葉のモデルなので、窓の中のすべてに影響されます。
+= Why does that matter here?
+なぜここで問題になる？
+= The person asking for approval writes that text.
+その文章を書くのは、承認してほしい本人です。
+= A score is advice. It is not an independent yes.
+点数は助言で、独立した「よい」ではありません。
+= The same study: rewritten PR descriptions got 32 of 33 cases through real review pipelines.
+同じ研究では、PRの説明文を工夫すると、33件中32件が実際のレビューの流れを通りました。
+= 32 of 33 got through
+33件中32件が通った
+= Still, an AI approval can count as the required approval on GitHub, unless your rules prevent it. Auto-approve settings exist.
+それでもGitHubでは、ルールで防がないかぎり、AIの承認が必須の承認として数えられることがあります。自動承認の設定もあります。
+= approved
+承認済み
+= Sort changes by risk
+危険度で分ける
+= Not every change needs the same look. Sort by <strong>what breaks, and can you undo it?</strong>
+どの変更も同じように見る必要はありません。<strong>何が壊れるか、戻せるか</strong>で分けます。
+= typo in a label
+表示の誤字
+= AI, then a person glances
+AIのあと、人がひと目
+= new order page
+注文の新画面
+= AI, then a person reviews
+AIのあと、人がレビュー
+= delete old orders
+古い注文の削除
+= plan, person, way back
+計画、人、戻す手段
+= One company, Ona, lets AI approve only changes under 1,000 lines that touch no database migration, infrastructure, login or audit code. A person always merges.
+Onaという会社は、1,000行未満で、DB移行、インフラ、ログイン、監査のコードに触れない変更だけをAIに承認させています。マージは必ず人がします。
+= < 1,000 lines
+1,000行未満
+= migration
+DB移行
+= infra
+インフラ
+= login
+ログイン
+= audit
+監査
+= merges
+マージ
+= Anthropic reports a shadow mode first: the AI only comments and decides nothing, and people audit a sample of automatic approvals.
+Anthropicは、まず「影で動かす」段階を置くと述べています。AIはコメントだけで何も決めず、自動承認の一部は人が抜き取りで確認します。
+= shadow: comments only
+影：コメントだけ
+= audit a sample
+抜き取り確認
+= What the human review is for: is this the right change, is the damage acceptable, does someone understand it enough to run it, and who answers for it?
+人のレビューが見るのは、この変更でよいか、壊れたときの被害は許せるか、運用できるほど分かる人がいるか、だれが責任を持つか、です。
+= right change?
+変更は正しい？
+= damage OK?
+被害は許せる？
+= someone understands?
+分かる人はいる？
+= who answers?
+だれが責任？
+= Review also spreads knowledge. If only the AI reads the code, nobody on the team learns it.
+レビューは知識も広げます。コードをAIしか読まなければ、チームのだれも身につきません。
+= writes
+書く
+= learns by reading
+読んで学ぶ
+= The chain of this page
+このページの流れ
+= The reviewer shares the author's kind of brain. The next page asks what a second agent is worth, and what stops an agent.
+レビュー役も、作者と同じ種類の頭を持っています。次のページでは、2人目のエージェントの価値と、エージェントを止めるものを見ます。
+= too much to read
+読む量が多すぎる
+= AI reads first
+AIが先に読む
+= a score looks like a yes
+点数が承認に見える
+= treat it as advice
+助言として扱う
+= not all risk is equal
+危険は同じではない
+= sort by risk
+危険度で分ける
+= someone must answer
+だれかが責任を持つ
+= a person approves
+人が承認する
+= so
+だから
+= PR
+PR
+= main
+main

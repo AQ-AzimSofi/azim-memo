@@ -1,0 +1,274 @@
+= Write down what you want, then let the agent build it. It sounds obviously right. Does it work?
+ほしいものを先に書いて、エージェントに作らせる。当然よさそうに聞こえます。本当に効くのでしょうか。
+= 1. Keep the intent in a file
+1. 意図をファイルに残す
+= 2. Four ways it fails
+2. 失敗する4つの形
+= 3. What the evidence says
+3. 根拠は何と言っているか
+= Method card: spec-driven development
+方法のまとめ：仕様駆動開発
+= <strong>Answers which weakness</strong>
+<strong>どの弱点に答えるか</strong>
+= 5W1H
+5W1H
+= <strong>Who:</strong> tools such as GitHub Spec Kit, AWS Kiro, OpenSpec and BMAD.
+<strong>だれが：</strong>GitHub Spec Kit、AWS Kiro、OpenSpec、BMADなどの道具。
+= <strong>What:</strong> write intended behaviour first, then implement from the file.
+<strong>何を：</strong>ほしい動きを先に書き、そのファイルから実装します。
+= <strong>When:</strong> from mid-to-late 2025; for work that spans sessions or people.
+<strong>いつ：</strong>2025年の中ごろから広まりました。セッションや人をまたぐ作業で使います。
+= <strong>Where:</strong> in the repository.
+<strong>どこで：</strong>リポジトリの中。
+= <strong>Why:</strong> intent said in chat is lost when the session ends.
+<strong>なぜ：</strong>チャットで伝えた意図は、セッションが終わると消えます。
+= <strong>How:</strong> the agent drafts, a person supplies intent and reviews.
+<strong>どうやって：</strong>エージェントが下書きし、人が意図を足して確認します。
+= <strong>Cost:</strong> more text to review; in one team's report, 2 to 3 times the tokens and about twice the time.
+<strong>費用：</strong>読む文章が増えます。あるチームの報告では、トークンが2〜3倍、時間が約2倍でした。
+= <strong>When not to use:</strong> small fixes, prototypes, one-off scripts, urgent fixes; never a whole legacy system at once.
+<strong>使わないとき：</strong>小さな修正、試作、使い捨て、緊急対応。古いシステム全体を一度に書くのもやめます。
+= <strong>Strength of evidence:</strong> weak: no randomised trial was found.
+<strong>根拠の強さ：</strong>弱いです。ランダム化した比較は見つかっていません。
+= 4. The whole team asks first
+4. チームで先に質問する
+= Method card: AI-DLC
+方法のまとめ：AI-DLC
+= <strong>Who:</strong> proposed by AWS.
+<strong>だれが：</strong>AWSが提案しました。
+= <strong>What:</strong> the AI leads the conversation and people approve at checkpoints.
+<strong>何を：</strong>AIが話を進め、節目で人が承認します。
+= <strong>When:</strong> published on 2025-07-31.
+<strong>いつ：</strong>2025年7月31日に公開されました。
+= <strong>Where:</strong> teams ready to change their whole cycle.
+<strong>どこで：</strong>開発の流れ全体を変える覚悟のあるチーム。
+= <strong>Why:</strong> meetings at human speed waste fast AI.
+<strong>なぜ：</strong>人の速さの会議では、AIの速さが生かせません。
+= <strong>How:</strong> Inception, Construction, Operations, in short bolts.
+<strong>どうやって：</strong>Inception、Construction、Operationsを、短いボルトで進めます。
+= <strong>Cost:</strong> many ceremonies and many documents.
+<strong>費用：</strong>集まりと文書が多くなります。
+= <strong>When not to use:</strong> a bug fix, solo work, or a team that cannot all attend.
+<strong>使わないとき：</strong>不具合の修正、1人での作業、全員が集まれないチーム。
+= <strong>Strength of evidence:</strong> vendor claim; no independent measurement was found.
+<strong>根拠の強さ：</strong>ベンダーの主張です。第三者の測定は見つかっていません。
+= The page in one picture
+このページを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= Someone says: “Specs are just waterfall again.” Say where that is fair and where it is not.
+「仕様を書くなんて、昔のウォーターフォールに戻るだけ」と言われました。当たっている点と、当たっていない点を答えてください。
+= Next: <a href="#4-0">what the model reads</a>.
+次：<a href="#4-0">モデルが読むもの</a>。
+= example numbers
+例の数字
+= measured
+実測
+= example
+例
+= vendor claim
+ベンダーの主張
+= own synthesis
+調査した人の考え
+= practitioner reasoning
+実践者の考え
+= survey link
+アンケートの相関
+= ⤓ Download CSV
+⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
+= Weaknesses this method answers
+この方法が答える弱点
+= no memory
+記憶がない
+= fills gaps
+すき間を埋める
+= a team problem
+チームの問題
+= spec
+仕様
+= next session
+次のセッション
+= end date after start date
+終了日は開始日より後
+= spec-first
+spec-first
+= anchored
+anchored
+= as source
+as-source
+= Spec-driven development
+仕様駆動開発
+= A leave request form. In today's chat you say one rule: <strong>the end date must be after the start date</strong>.
+休暇申請のフォームです。今日のチャットで、決まりを1つ伝えます。<strong>終了日は開始日より後</strong>、です。
+= today
+今日
+= Tomorrow is a new session. <strong>The rule stayed behind.</strong> The agent's code accepts a leave that ends before it starts.
+明日は新しいセッションです。<strong>決まりは前に置き去り</strong>になります。エージェントのコードは、始まる前に終わる休暇も受け付けます。
+= tomorrow
+明日
+= from 5th to 3rd: OK
+5日から3日：OK
+= A <strong>spec</strong> is the intended behaviour written in a file before the code. The file stays, so tomorrow's agent reads it.
+<strong>仕様（spec）</strong>は、ほしい動きをコードより先にファイルに書いたものです。ファイルは残るので、明日のエージェントも読めます。
+= next one guesses
+次は当て推量
+= a file survives
+ファイルは残る
+= nothing is kept
+何も残らない
+= so: write it first
+だから先に書く
+= Why write it down?
+なぜ書き残す？
+= The next session cannot see what was said in the last one.
+次のセッションは、前の会話を見られません。
+= Why can it not?
+なぜ見られない？
+= The model keeps nothing between sessions.
+モデルはセッションをまたいで何も覚えません。
+= Put the intent where every session can read it.
+どのセッションでも読める場所に意図を置きます。
+= Three depths of spec. Watch <strong>what a person edits</strong>: in the first two, the code still gets hand edits. In the third, only the spec.
+仕様の深さは3段階です。<strong>人が何を直すか</strong>を見てください。前の2つはコードも人が直し、3つ目は仕様だけを直します。
+= code
+コード
+= Then the code changes. <strong>First</strong>: the spec is left behind. <strong>Anchored</strong>: it is updated too. <strong>As source</strong>: the spec changes, and code is rebuilt from it.
+変更が起きると、<strong>spec-first</strong>は仕様が置き去り、<strong>anchored</strong>は仕様も更新、<strong>as-source</strong>は仕様を直してコードを作り直します。
+= Four ways a spec goes wrong
+仕様がうまくいかない4つの形
+= <strong>Too much to read.</strong> One small date display became 8 files, about 1,300 lines of text.
+<strong>読むものが多すぎる。</strong>日付を表示するだけの小さな機能が、8ファイル・約1,300行の文章になりました。
+= one date display
+日付の表示1つ
+= one author's experiment
+筆者1人の実験
+= <strong>One size for all.</strong> A one-line fix walks through the same five gates as a big feature, and waits just as often.
+<strong>大きさを問わず同じ手順。</strong>1行の修正も、大きな機能と同じ5つの関門を通り、同じだけ待ちます。
+= 1-line fix
+1行の修正
+= big feature
+大きな機能
+= same 5 gates
+同じ5つの関門
+= <strong>Ignored, or followed too literally.</strong> “End after start” may be skipped, or may also block a one-day leave from the 3rd to the 3rd.
+<strong>無視されるか、字面どおりすぎる。</strong>「終了は開始より後」は、飛ばされることも、3日から3日の1日休暇まで断ることもあります。
+= 5th to 3rd
+5日〜3日
+= accepted
+受付
+= 3rd to 3rd
+3日〜3日
+= rejected
+却下
+= <strong>It goes stale.</strong> Code moves on, the spec does not. A test shows they disagree, not which one is wrong.
+<strong>古くなる。</strong>コードは進み、仕様は止まります。テストは食い違いを示しますが、どちらが間違いかは分かりません。
+= which is wrong?
+どちらが間違い？
+= Is this just waterfall again?
+結局ウォーターフォールの再来？
+= Fair for big specs frozen up front. Less so for small specs you revise as you go.
+最初に固定する大きな仕様なら、当たっています。少しずつ直す小さな仕様には、あまり当たりません。
+= Keep the spec small, and remember it guides but does not block.
+仕様は小さく保ちます。仕様は導くだけで、止めてはくれません。
+= Evidence about specs is weak
+仕様についての根拠は弱い
+= Guess: 88,052 pull requests were checked. Did those with a “spec” have fewer defects?
+ここでクイズです。88,052件のPRを調べました。「仕様」のあるPRは、不具合が少なかったでしょうか。
+= with a “spec”
+「仕様」あり
+= without
+「仕様」なし
+= No clear difference. But <strong>97.5%</strong> of those “specs” were only a link to a ticket, so this did not test spec tools.
+はっきりした差はありません。ただし「仕様」の<strong>97.5%</strong>はチケットへのリンクだけで、仕様ツールを試した結果ではありません。
+= 39 of every 40 were only a link
+40件につき39件はリンクだけ
+= One team of six, half a year: effort did not fall, bug count stayed similar, time per bug went from 17 to 11 hours. No comparison group.
+6人のチームで半年試すと、工数は減らず、不具合の数もほぼ同じで、1件の修正時間は17時間から11時間になりました。比較相手はありません。
+= before
+前
+= after
+後
+= effort: same
+工数：同じ
+= bugs: similar
+不具合数：ほぼ同じ
+= One developer redid four issues without specs: 4 to 17% of the tokens, equal hidden tests on two, worse on two. So: <strong>no firm verdict either way</strong>.
+1人の開発者が、4件を仕様なしでやり直すと、トークンは4〜17%で、隠しテストは2件が同じ、2件が悪化でした。つまり<strong>どちらとも言い切れません</strong>。
+= same
+同じ
+= worse
+悪化
+= hidden tests without a spec
+仕様なしでの隠しテスト
+= no controlled trial found
+ランダム化した比較は見つからない
+= AI-DLC: AI asks, people approve
+AI-DLC：AIが聞き、人が承認する
+= A one-line business wish. <strong>AI-DLC</strong> (a method from AWS) has the AI ask questions first, with the team in the room.
+1行だけの業務の要望があります。<strong>AI-DLC</strong>（AWSの手法）では、まずAIが質問し、チーム全員がその場で答えます。
+= one-line wish
+1行の要望
+= Three phases: decide what (<strong>Inception</strong>), build (<strong>Construction</strong>), run (<strong>Operations</strong>). Short <strong>bolts</strong> replace sprints; people approve at checkpoints.
+段階は3つです。何を作るか（<strong>Inception</strong>）、作る（<strong>Construction</strong>）、動かす（<strong>Operations</strong>）。短い<strong>ボルト</strong>で区切り、節目で人が承認します。
+= Inception
+Inception
+= Construction
+Construction
+= Operations
+Operations
+= approve
+承認
+= AI builds fast
+AIは速く作る
+= people decide later
+決定は後回し
+= unasked = guessed
+聞かなければ推測
+= so: decide together
+だから一緒に決定
+= Why questions first?
+なぜ最初に質問？
+= So assumptions are not filled in silently.
+思い込みで黙って埋められないようにするためです。
+= Why a whole team at once?
+なぜ全員で一度に？
+= When AI produces fast, waiting for decisions becomes the limit.
+AIが速く作ると、決定待ちがいちばんの遅れになるからです。
+= Write answers into the repository so the next session has them.
+答えはリポジトリに書き、次のセッションで読めるようにします。
+= “Weeks become hours” is the <strong>vendor's claim</strong>, with no data. A 3-day trial on an existing system: requirements 1 day, design about 2, building barely begun.
+「数週間が数時間に」は<strong>ベンダーの主張</strong>で、データはありません。既存システムでの3日間の試行では、要件に1日、設計に約2日かかり、実装はほとんど始まりませんでした。
+= requirements
+要件
+= design
+設計
+= build
+実装
+= 3 days, 8 people
+3日間、8人
+= The chain of this page
+このページの流れ
+= Specs and plans are text the model may not follow. Next: how it reads text at all.
+仕様も計画も文章で、モデルが従うとは限りません。次は、モデルが文章をどう読むかです。
+= intent is lost
+意図が消える
+= write a spec
+仕様を書く
+= spec grows
+仕様がふくらむ
+= keep it small
+小さく保つ
+= team waits
+決定を待つ
+= decide together
+一緒に決める
+= text is a request
+文章はお願い
+= study what it reads
+読むものを設計する
+= so
+だから

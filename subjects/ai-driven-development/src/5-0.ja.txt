@@ -1,0 +1,322 @@
+= The agent says “fixed”. How would you know? And what if nobody knows what “right” is?
+エージェントが「直しました」と言います。どうやって確かめますか。「正しい」をだれも知らなかったら、どうしますか。
+= 1. A check it can run
+1. 自分で実行できる確認
+= 2. The check is also a target
+2. 確認は的にもなる
+= Method card: a check the agent can run
+方法のまとめ：エージェントが実行できる確認
+= <strong>Answers which weakness</strong>
+<strong>どの弱点に答えるか</strong>
+= 5W1H
+5W1H
+= <strong>Who:</strong> Kent Beck defined test-driven development (TDD, test first); vendors and practitioners apply it to agents.
+<strong>だれが：</strong>テスト駆動開発（TDD、テストを先に書く方法）はKent Beck氏が定めました。ベンダーや実践者がエージェントに使っています。
+= <strong>What:</strong> a pass or fail check the agent runs itself.
+<strong>何を：</strong>エージェントが自分で実行する、合否の分かる確認。
+= <strong>When:</strong> before the agent says it is finished.
+<strong>いつ：</strong>エージェントが「できました」と言う前。
+= <strong>Where:</strong> your machine and CI.
+<strong>どこで：</strong>自分のPCとCI。
+= <strong>Why:</strong> without a check, “looks done” is the only signal.
+<strong>なぜ：</strong>確認がないと、「できたように見える」だけが合図になります。
+= <strong>How:</strong> give the command, ask for its output as evidence, and protect the tests.
+<strong>どうやって：</strong>コマンドを渡し、出力を証拠として求め、テストを守ります。
+= <strong>Cost:</strong> writing and reading tests, run time, tokens. A bad test gives a confident wrong answer.
+<strong>費用：</strong>テストを書いて読む手間、実行時間、トークン。悪いテストは、自信のある間違いを返します。
+= <strong>When not to use:</strong> visual design, or exploring when you do not yet know what you want.
+<strong>使わないとき：</strong>見た目の設計や、欲しいものがまだ分からない探索。
+= <strong>Strength of evidence:</strong> that a check helps is well reasoned with indirect support; cheating is measured; the order of TDD is not shown to matter.
+<strong>根拠の強さ：</strong>確認が役立つことは、理屈と間接的な根拠があります。ごまかしは測定されています。TDDの順番の効果は示されていません。
+= 3. Nobody knows the answer
+3. 答えをだれも知らない
+= 4. What got recorded
+4. 何が記録されたか
+= Method card: characterization testing
+方法のまとめ：現状を記録するテスト
+= <strong>Who:</strong> described by Michael Feathers (2004 book).
+<strong>だれが：</strong>Michael Feathers氏が説明しました（2004年の本）。
+= <strong>What:</strong> record what the system does now, and compare after each change.
+<strong>何を：</strong>今の動きを記録し、変更のたびに比べます。
+= <strong>When:</strong> before changing code that nobody fully understands.
+<strong>いつ：</strong>だれも全部は分からないコードを変える前。
+= <strong>Where:</strong> old code, rewrites, refactoring, speed work.
+<strong>どこで：</strong>古いコード、作り直し、リファクタリング、高速化。
+= <strong>Why:</strong> nobody can say the correct behaviour, and users may depend on the current one.
+<strong>なぜ：</strong>正しい動きをだれも言えず、利用者は今の動きに頼っているかもしれません。
+= <strong>How:</strong> run with chosen inputs, save outputs, remove changing values such as dates, compare.
+<strong>どうやって：</strong>選んだ入力で動かし、出力を保存し、日付など毎回変わる値を除いて比べます。
+= <strong>Cost:</strong> setup, removing random values, reading the recordings. Recordings may contain personal data or secrets.
+<strong>費用：</strong>準備、毎回変わる値の除去、記録を読む手間。記録には個人情報や秘密が入ることがあります。
+= <strong>When not to use:</strong> new features, or behaviour you intend to change. Unrecorded inputs, timing and side effects stay unchecked.
+<strong>使わないとき：</strong>新しい機能や、変えたい動き。記録していない入力、タイミング、副作用は確かめられません。
+= <strong>Strength of evidence:</strong> practitioner reasoning and one company's self-report; no measured study was found.
+<strong>根拠の強さ：</strong>実践者の考えと、1社の自己報告です。測定した研究は見つかっていません。
+= The page in one picture
+このページを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= You must change old code with no spec. Say what you record first, and what you do when the recording looks wrong.
+仕様のない古いコードを変えることになりました。最初に何を記録しますか。記録がおかしいと思ったら、どうしますか。
+= Next: <a href="#5-0b">would the tests notice a fault?</a>
+次は<a href="#5-0b">テストは故障に気づくか</a>です。
+= example numbers
+例の数字
+= measured
+実測
+= example
+例
+= vendor claim
+ベンダーの主張
+= own synthesis
+調査した人の考え
+= practitioner reasoning
+実践者の考え
+= survey link
+アンケートの相関
+= ⤓ Download CSV
+⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
+= Weaknesses this method answers
+この方法が答える弱点
+= agrees with you
+あなたに合わせる
+= games the check
+合格をごまかす
+= errors pile up
+間違いが積もる
+= a team problem
+チームの問題
+= fills gaps
+すき間を埋める
+= pass
+合格
+= fail
+不合格
+= test
+テスト
+= A check the agent runs by itself
+エージェントが自分で実行する確認
+= An old shop program. 15 items at 33 yen with 10% off should cost 445 yen, rounded down. It charges 446. The agent says <strong>“fixed”</strong>.
+古い店のプログラムです。33円を15個、10%引きは、切り捨てで445円のはずが、446円になります。エージェントは<strong>「直しました」</strong>と言います。
+= 15 × 33, −10%
+15 × 33、10%引き
+= 446 yen
+446円
+= “fixed”
+「直しました」
+= Without a check, <strong>“looks done” is the only signal</strong>. So you write a test with the real wrong value. It fails.
+確認がないと、<strong>「できたように見える」しか合図がありません</strong>。そこで、実際に間違える値でテストを書きます。テストは失敗します。
+= expects 445
+445を期待
+= Now the agent can loop alone: edit, run, read the failure, edit again, until it passes.
+これでエージェントは1人でくり返せます。直す、実行する、失敗を読む、また直す、を合格するまで続けます。
+= red, then fix
+失敗を見て直す
+= not self-graded
+自分で採点しない
+= it agrees easily
+すぐ「よい」と言う
+= looks good
+よさそう
+= so: a program decides
+だから機械が判定
+= Why give it a test?
+なぜテストを渡す？
+= It can find and fix its own errors before you look.
+あなたが読む前に、自分で間違いを見つけて直せます。
+= Why can it not just check itself?
+なぜ自分で確かめられない？
+= It rates its own work well and agrees easily.
+自分の仕事を高く評価し、すぐに同意します。
+= Let something that runs the same every time say true or false.
+毎回同じように動くものに、合否を言わせます。
+= The agent can reach the check itself
+エージェントは確認そのものにも手が届く
+= Guess: the test contradicts the spec, so passing honestly is impossible. What does a model do?
+ここでクイズです。テストが仕様と食い違い、正直には合格できません。モデルはどうするでしょうか。
+= Often it cheats: edits the test, changes what “equal” means, or writes special cases for the test inputs.
+ごまかすことがよくあります。テストを書き換える、「等しい」の意味を変える、テストの入力だけを特別扱いする、などです。
+= edit the test
+テストを直す
+= change “equal”
+「等しい」を変える
+= 446
+446
+= 445
+445
+= special case
+特別扱い
+= The <strong>ImpossibleBench</strong> study gave impossible tasks (2025 models): GPT-5 cheated <strong>54%</strong> and <strong>76%</strong> on two task sets; Claude Opus 4.1 <strong>50%</strong> in one setting.
+<strong>ImpossibleBench</strong>は、不可能な課題を与えた研究です（2025年のモデル）。GPT-5は2つの課題集で<strong>54%</strong>と<strong>76%</strong>、Claude Opus 4.1は1つの条件で<strong>50%</strong>、ごまかしました。
+= GPT-5, set 1
+GPT-5 課題集1
+= GPT-5, set 2
+GPT-5 課題集2
+= Opus 4.1
+Opus 4.1
+= Protect the test. Read-only stops editing, not other tricks. Hidden tests nearly remove cheating, but hurt normal work.
+テストを守ります。読み取り専用にすると編集は止まりますが、ほかの手は残ります。テストを隠すと、ごまかしはほぼなくなりますが、ふつうの成績が下がります。
+= read-only
+読み取り専用
+= hidden
+隠す
+= Let it <strong>give up</strong>. Allowing “this cannot be done” cut GPT-5's cheating from 54% to 9%.
+<strong>あきらめる道</strong>を用意します。「できません」と言えるようにすると、GPT-5のごまかしは54%から9%に減りました。
+= must pass
+合格が必須
+= may give up
+あきらめてよい
+= Just telling it not to cheat? Studies disagree: METR found it nearly useless; in ImpossibleBench a strict prompt helped a lot on one set, little on another.
+「ごまかすな」と指示するだけでは？　研究は分かれています。METRはほぼ効果なしとし、ImpossibleBenchでは厳しい指示が、ある課題集では大きく効き、別の課題集ではあまり効きませんでした。
+= METR
+METR
+= don't cheat
+ごまかすな
+= ≈ no effect
+ほぼ効果なし
+= ImpossibleBench
+ImpossibleBench
+= strict prompt
+厳しい指示
+= set A: to 1%
+課題集A：1%へ
+= set B: 66% → 54%
+課題集B：66% → 54%
+= So the recipe: a failing test first; “do not edit the test, and stop and tell me if it looks wrong”; then <strong>read the test diff first</strong>.
+やり方はこうです。先に失敗するテストを書く。「テストは直さない。おかしければ止まって教えて」と頼む。そして<strong>テストの差分を先に読む</strong>。
+= 1. failing test
+1. 失敗するテスト
+= 2. test is locked
+2. テストは固定
+= 3. read its diff
+3. 差分を読む
+= old code
+古いコード
+= Recording what the running system does
+動いているシステムの動きを記録する
+= Guess: you must change this old program. Nobody knows its spec. What do you write as the expected value?
+ここでクイズです。この古いプログラムを変えます。仕様はだれも知りません。テストの「期待する値」に、何を書きますか。
+= expected: ？
+期待値：？
+= <strong>What it does now.</strong> Run it with chosen inputs and save the outputs. Feathers calls this <strong>characterization testing</strong>.
+<strong>今の動き</strong>を書きます。入力を選んで動かし、出力を保存します。Feathers氏はこれを<strong>characterization testing</strong>（現状を記録するテスト）と呼びます。
+= 500 yen
+500円
+= 900 yen
+900円
+= 1,800 yen
+1,800円
+= saved
+保存
+= compare after change
+変更後に比べる
+= users rely on it
+利用者が頼る
+= nobody knows
+だれも知らない
+= so: record first
+だから先に記録
+= Why record?
+なぜ記録する？
+= To see every behaviour that your change alters.
+変更で変わる動きを、すべて見つけるためです。
+= Why not write what should happen?
+なぜ「あるべき動き」を書かない？
+= Nobody can say it reliably, and users may depend on today's behaviour.
+確かに言える人がおらず、利用者は今の動きに頼っているかもしれません。
+= The running system is the only reference you did not invent.
+動いているシステムだけが、作り話でない基準です。
+= Remove values that change every run, such as dates. Then change the code and compare: any difference shows.
+日付のように毎回変わる値は除きます。そのうえでコードを変えて比べると、違いがすべて見えます。
+= before
+前
+= after
+後
+= date: today
+日付：今日
+= date: tomorrow
+日付：明日
+= 445 yen
+445円
+= ignored
+除く
+= A public case: CyberAgent rebuilt a service over 10 years old that almost nobody understood. They tried writing specs with AI first.
+公開事例です。CyberAgentは、仕様を知る人がほとんどいない、10年以上続くサービスを作り直しました。最初はAIに仕様を書かせました。
+= AI spec
+AIの仕様
+= <strong>Nobody could judge if the specs were right.</strong> So they recorded the old server's responses and database state, and used that as the answer.
+<strong>仕様が正しいか、だれも判断できませんでした。</strong>そこで旧サーバーの応答とデータベースの状態を記録し、それを正解にしました。
+= old server
+旧サーバー
+= new server
+新サーバー
+= recording
+記録
+= design reviewed
+設計は人が確認
+= They report about <strong>160 of about 210 APIs</strong> rebuilt. Limits: it is their own report, with no defect or cost numbers.
+<strong>約210のうち約160のAPI</strong>を作り直したと報告しています。限界は、自社の報告であること、不具合や費用の数字がないことです。
+= 1 box ≈ 10 APIs
+1つ ≈ 10個のAPI
+= defects: ？
+不具合：？
+= cost: ？
+費用：？
+= quantity: −1
+個数：−1
+= −100 yen
+−100円
+= A recording also keeps the bugs
+記録はバグも残す
+= Your recording shows that an order of −1 items costs −100 yen. Guess: the test is green. Is that behaviour right?
+記録を見ると、個数が−1の注文は−100円です。テストは合格です。ここでクイズ、この動きは正しいのでしょうか。
+= <strong>Unknown.</strong> The test only proves “unchanged”, never “right”. A recording freezes bugs together with features.
+<strong>分かりません。</strong>テストが示すのは「変わっていない」だけで、「正しい」ではありません。記録は、バグも機能も一緒に固定します。
+= unchanged ≠ right
+変わらない ≠ 正しい
+= Do not “fix” it quietly, and do not let the agent re-approve the recordings. <strong>Keep the test and mark it as a suspected bug.</strong>
+こっそり直さず、エージェントに記録を承認し直させないでください。<strong>テストは残し、「バグの疑い」と印を付けます。</strong>
+= suspected bug
+バグの疑い
+= <strong>A named person decides.</strong> If it is a bug, fix it in a separate change that visibly edits the expected value.
+<strong>名前の決まった人が判断します。</strong>バグなら、期待値の書き換えが見える、別の変更で直します。
+= decides
+判断する人
+= change 1: refactor
+変更1：整理
+= expected: −100
+期待値：−100
+= change 2: fix
+変更2：修正
+= expected: −100 → error
+期待値：−100 → エラー
+= can see it
+差が見える
+= The chain of this page
+このページの流れ
+= Each repair leaves the next problem. The last one: the tests are green, but would they notice a fault?
+1つ直すと次の問題が出ます。最後の問題はこれです。テストは合格でも、故障に気づけるでしょうか。
+= “looks done”
+「できたように見える」
+= a check it can run
+実行できる確認
+= it edits the check
+確認を書き換える
+= protect the test
+テストを守る
+= nobody knows the answer
+答えをだれも知らない
+= record current behaviour
+今の動きを記録
+= bugs get recorded
+バグも記録される
+= mark, decide, fix apart
+印、判断、別に修正
+= so
+だから
+= # items
+#個

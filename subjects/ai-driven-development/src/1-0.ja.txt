@@ -1,0 +1,308 @@
+= The code for a button appears in minutes. Why might the whole job still be slow? Press <strong>Animate</strong>, and guess before you open an answer.
+ボタンのコードは数分で出てきます。それでも仕事全体が遅くなることがあるのは、なぜでしょうか。<strong>動かす</strong>を押すと絵が動きます。クイズは、自分の答えを考えてから開いてください。
+= You need nothing. Every new word is shown in a picture first. Green means measured, gold a vendor claim, blue the researchers' own conclusion. “Example numbers” are made up to show how it works.
+前の知識はいりません。新しいことばは、まず絵で出てきます。緑は実測、黄色はベンダーの主張、青は調査した人の考えです。「例の数字」は、仕組みを見せるために作った数字です。
+= Before the story: who and what
+話の前に：何が出てくる？
+= 1. The code appears in minutes
+1. コードは数分で出てくる
+= 2. A clock and a feeling
+2. 時計と感覚
+= 3. The same button, in a big old app
+3. 同じボタンを、大きくて古いアプリに
+= 4. Other studies, other answers
+4. ほかの研究は、ほかの答え
+= 5. One question that sorts them
+5. 分けるための質問は1つ
+= Your turn: change the checking time
+試してみよう：確かめる時間を変える
+= Only the gold part moves. Find the checking time where the agent stops helping. All minutes are example numbers.
+動くのは黄色の部分だけです。エージェントを使う意味がなくなる時間を探してみてください。分の数字はすべて例です。
+= The page in one picture
+このページを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= A colleague says: “It writes the code in a minute, so we are ten times faster.” Answer in three sentences, using the button example.
+同僚が「1分でコードが出るから、10倍速いね」と言いました。ボタンの例を使って、3つの文で答えてみてください。
+= Next: <a href="#1-0b">what happens to the team and to you</a>.
+次：<a href="#1-0b">チームと自分に何が起きるか</a>。
+= example numbers
+例の数字
+= measured
+実測
+= example
+例
+= vendor claim
+ベンダーの主張
+= own synthesis
+調査した人の考え
+= practitioner reasoning
+実践者の考え
+= survey link
+アンケートの相関
+= ⤓ Download CSV
+⤓ CSVを保存
+= The developer, the agent, the job and the diff
+開発者、エージェント、仕事、差分
+= <strong>You</strong> write software. An <strong>agent</strong> is an AI program that reads files, runs commands and edits code, again and again.
+<strong>あなた</strong>はソフトウェアを作ります。<strong>エージェント</strong>は、ファイルを読み、コマンドを実行し、コードを直すことを、くり返すAIのプログラムです。
+= you
+あなた
+= agent
+エージェント
+= request
+依頼
+= read
+読む
+= run
+実行
+= edit
+直す
+= Our job in this story: a button that saves the order list as a <strong>CSV</strong> file, a text table with commas between the values.
+この話で作るのは、注文の一覧を<strong>CSV</strong>で保存するボタンです。CSVは、値をカンマで区切った表のテキストです。
+= The agent hands back a <strong>diff</strong>: lines added (+) and removed (−). <strong>Checking</strong> means finding out whether they are right.
+エージェントは<strong>差分（diff）</strong>を返します。足した行（+）と消した行（−）です。それが正しいかを調べるのが<strong>確認</strong>です。
+= right?
+正しい？
+= min
+分
+= making
+作る
+= checking
+確かめる
+= by hand
+手で書く
+= with agent
+エージェント
+= Minutes to make and to check the button
+ボタンを作る時間と確かめる時間
+= A longer bar means more minutes. By hand: 45 minutes to write the button, 15 to check it.
+棒が長いほど、時間がかかります。手で書くと、ボタンを作るのに45分、確かめるのに15分です。
+= With the agent, in a <strong>small new app</strong>, asking and waiting takes 5 minutes.
+<strong>小さな新しいアプリ</strong>でエージェントを使うと、頼んで待つ時間は5分です。
+= Guess: making went from 45 minutes to 5. Is the whole job now 9 times faster?
+ここでクイズです。作る時間は45分から5分になりました。仕事全体も9倍速くなるでしょうか。
+= No, <strong>3 times</strong>: the 15 minutes of checking did not shrink.
+答えは<strong>3倍</strong>です。確かめる15分は、短くなっていません。
+= Why did checking not shrink?
+なぜ確かめる時間は短くならない？
+= The agent wrote the code, but nothing has yet shown that it is right.
+コードは書かれましたが、正しいことはまだ何も示されていないからです。
+= Why not just trust it?
+そのまま信じてはだめ？
+= Its output looks plausible whether it is right or not. The next chapter shows why.
+正しくても間違っていても、もっともらしく見えるからです。理由は次の章で扱います。
+= Faster writing shrinks only the blue part.
+速く書けても、縮むのは青い部分だけです。
+= same speed
+変わらない
+= ← faster
+← 速い
+= slower →
+遅い →
+= expected: 24% faster
+予想：24%速い
+= clock: 19% longer
+実測：19%長い
+= felt after: 20% faster
+あとの感覚：20%速い
+= A trial where chance picks which tasks may use AI
+どの作業でAIを使うかを偶然で決める実験
+= A <strong>randomised trial</strong>: chance decides which tasks may use AI, so nobody can hand AI only the easy ones.
+<strong>ランダム化比較試験</strong>では、どの作業でAIを使えるかを、くじのように偶然で決めます。簡単な作業だけにAIを使う、といった偏りを防ぐためです。
+= AI allowed
+AIを使える
+= no AI
+AIなし
+= red = hard
+赤＝難しい
+= METR, a research group, did this with <strong>16 experienced developers</strong> on <strong>246 tasks</strong> in their own large codebases, with early-2025 tools.
+研究グループのMETRは、<strong>経験豊富な開発者16人</strong>が、自分の大きなコードで行う<strong>246件の作業</strong>で、これを行いました。道具は2025年はじめのものです。
+= 16 developers
+開発者16人
+= 246 tasks
+作業246件
+= Before starting, they expected AI to make them <strong>24% faster</strong>. Left of the middle means faster.
+始める前、開発者はAIで<strong>24%速くなる</strong>と予想していました。真ん中より左が「速い」です。
+= Guess: what did the clock say?
+ここでクイズです。実際に時間を測ると、どうだったでしょうか。
+= Tasks with AI took <strong>19% longer</strong>.
+AIを使った作業は、<strong>19%長く</strong>かかりました。
+= Guess: they did all this work themselves. Afterwards, how much faster did they think they had been?
+ここでクイズです。全部の作業を終えた本人たちは、どれくらい速くなったと思ったでしょうか。
+= <strong>Still 20% faster.</strong> Doing the work did not correct the feeling.
+<strong>それでも「20%速くなった」</strong>でした。自分で作業しても、感覚は直りませんでした。
+= Why could the feeling be so wrong?
+なぜ感覚がそこまで外れる？
+= No study has isolated the reason.
+理由を切り分けて調べた研究はありません。
+= What could explain it?
+考えられる理由は？
+= Reading feels lighter than writing, waiting is not felt as a cost, and review and rework are easy to forget. This is untested.
+読むのは書くより楽に感じ、待ち時間は負担に感じにくく、確認や手直しは数え忘れやすい。まだ確かめられていない考えです。
+= A felt time saving is an opinion until you measure it.
+「速くなった気がする」は、測るまではただの意見です。
+= waiting
+待つ
+= reading
+読む
+= redoing
+やり直し
+= clock
+時計
+= felt
+感覚
+= wrong date style
+日付の形が違う
+= skips a permission check
+権限の確認がない
+= slow on long lists
+長い一覧で遅い
+= The same button in a large codebase
+大きなコードで作る同じボタン
+= Same button, now in a big old app you know well. It has <strong>unwritten rules</strong> the agent does not know, so you catch the problems.
+同じボタンを、よく知っている大きくて古いアプリに作ります。ここには<strong>どこにも書かれていない決まり</strong>があり、エージェントは知りません。だから、あなたが問題を見つけます。
+= Checking and fixing takes <strong>60 minutes</strong>. In total 75 against 60: slower, although the code appeared fast.
+確かめて直すのに<strong>60分</strong>かかります。合計は75分で、手で書く60分より長くなりました。コードはすぐに出たのに、です。
+= What did METR's screen recordings show?
+METRの画面の録画では何が見えた？
+= With AI, less time went to writing and searching code, and more to prompting, waiting, reviewing and idling.
+AIを使うと、コードを書いたり探したりする時間が減り、指示を書く、待つ、見直す、手が止まる時間が増えました。
+= Why did these experts lose time?
+なぜ熟練者が時間を失った？
+= The authors judged these likely: they knew the code very well, it was large, and much of the knowledge about it was unwritten.
+著者が原因らしいと見たのは、コードをよく知っていたこと、コードが大きいこと、多くの知識が書かれていなかったことです。
+= What you already know makes your own writing cheap and the agent's code costly to check. This last line is synthesis.
+自分がよく知っているコードは、自分で書くのは安く、エージェントのコードを確かめるのは高くつきます。この結論は、集めた結果からの考えです。
+= METR trial, 2025
+METRの実験 2025年
+= 19% longer
+19%長い
+= one new small task, 2023
+小さな新規の課題 2023年
+= 55.8% faster
+55.8%速い
+= Google, 96 engineers, 2024
+Google 96人 2024年
+= 21 to 26% faster
+21〜26%速い
+= Study results side by side, with their ranges
+研究の結果と、その幅
+= One new small task in a lab: <strong>55.8% faster</strong> with an AI tool. The authors had a product interest.
+実験室の小さな新しい課題では、AIの道具で<strong>55.8%速く</strong>なりました。著者は製品に利害のある立場です。
+= At Google, 96 engineers were <strong>about 21 to 26% faster</strong>, but the difference was not statistically clear.
+Googleの96人では<strong>21〜26%ほど速く</strong>なりました。ただし、偶然ではないと言えるほどの差ではありませんでした。
+= Guess: one study says 19% longer, another 55.8% faster. Is one of them wrong?
+ここでクイズです。19%長くなった研究と、55.8%速くなった研究があります。どちらかが間違っているのでしょうか。
+= Not necessarily. <strong>Different people did different jobs</strong>, with different tools.
+そうとは限りません。<strong>違う人が、違う仕事を、違う道具で</strong>していました。
+= experts
+熟練者
+= own big codebases
+自分の大きなコード
+= one server task
+サーバーの課題1つ
+= written from nothing
+ゼロから書く
+= Each result also has a <strong>range of uncertainty</strong>: the true value may sit anywhere inside it. For METR 2025 it is +2% to +39%.
+どの結果にも<strong>不確かさの幅</strong>があります。本当の値は、その中のどこにあってもおかしくありません。METRの2025年の結果では+2%〜+39%です。
+= METR ran it again. Both new ranges <strong>cross zero</strong>, so they cannot tell faster from slower.
+METRはもう一度実験しました。新しい幅はどちらも<strong>0をまたいで</strong>いて、速いか遅いかを決められません。
+= same developers again
+同じ開発者
+= 18% less time
+時間が18%減
+= new developers
+新しい開発者
+= 4% less time
+時間が4%減
+= Why are the new numbers unreliable?
+なぜ新しい数字は当てにならない？
+= Many developers refused to work without AI, so those who stayed were not typical.
+AIなしで働くのを断る人が多く、残った人に偏りが出たからです。
+= What does METR believe?
+METRはどう考えている？
+= That the true speed-up is probably larger, on very weak evidence. Minus is read as faster here; one reading note calls the page's wording on direction confusing, so check the original.
+本当はもっと速くなっているだろう、ただし根拠はとても弱い、という考えです。ここではマイナスを「速い」と読んでいますが、元のページの向きの書き方は分かりにくいという指摘もあるので、原文を確かめてください。
+= For 2026 agents, the speed question is still open.
+2026年のエージェントがどれだけ速いかは、まだ分かっていません。
+= Cost of making against cost of checking
+作る手間と確かめる手間
+= One pattern fits most studies: <strong>making got cheaper, checking did not</strong>.
+多くの研究に当てはまる形があります。<strong>作るのは安くなったが、確かめるのは安くなっていない</strong>ことです。
+= dashed = before
+点線＝以前
+= So ask: <strong>what does it cost to find out the result is wrong?</strong> Cheap: a gain. Costly: the gain shrinks or turns into a loss.
+そこで<strong>「間違いに気づくのに、どれくらいかかる？」</strong>と聞きます。安ければ得。高ければ、得は小さくなるか損になります。
+= cheap to check: gain
+確認が安い：得
+= costly to check: loss
+確認が高い：損
+= Did a study prove this sorting?
+この分け方は研究で証明された？
+= No. No study randomised task size, test coverage or documentation quality.
+いいえ。作業の大きさ、テストの量、文書の質をくじで分けて比べた研究はありません。
+= Then why use it?
+では、なぜ使う？
+= It fits the results we have, and you can ask it before you start.
+今ある結果に合っていて、始める前に自分で聞けるからです。
+= Treat it as a good working guess, not a law.
+法則ではなく、役に立つ仮の見方として使います。
+= Time by hand and with the agent
+手で書く時間と、エージェントを使う時間
+= Minutes to check the agent's code
+エージェントのコードを確かめる分
+= The chain of this page
+このページの流れ
+= Code comes fast, but the job is done only when someone knows it is right. Next page: what this does to a whole team, and to you.
+コードはすぐ出ますが、正しいと分かるまで仕事は終わりません。次のページは、チームと自分に何が起きるかです。
+= code comes fast
+コードはすぐ出る
+= checking remains
+確認は残る
+= it feels faster
+速く感じる
+= measure it
+時間を測る
+= studies disagree
+研究が食い違う
+= ask what differs
+違いを聞く
+= will it pay off?
+得になる？
+= ask the check cost
+確認の手間を聞く
+= so
+だから
+= With the agent # minutes: less than #.
+エージェントを使うと#分。#分より短い。
+= With the agent # minutes: more than #.
+エージェントを使うと#分。#分より長い。
+= Both take # minutes: no gain.
+どちらも#分で、得はありません。
+= # min
+#分
+= 1,tea,2
+1,tea,2
+= 2,rice,1
+2,rice,1
+= CSV
+CSV
+= id,item,qty
+id,item,qty
+= LLM
+LLM
+= orders
+orders
+= to
+to
+= Google, # engineers, # · #–#%
+Google #人 #年 · #〜#%
+= METR trial, # · +#%
+METRの実験 #年 · +#%
+= new developers · −#%
+新しい開発者 · −#%
+= one new small task, # · #%
+小さな新規の課題 #年 · #%
+= same developers again · −#%
+同じ開発者 · −#%

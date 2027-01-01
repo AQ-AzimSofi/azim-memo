@@ -11,7 +11,9 @@ const DONE_KEY = `${SUBJECT.storageKey}-done`;
 const readDone = () => { try { return JSON.parse(localStorage.getItem(DONE_KEY)) || []; } catch { return []; } };
 const writeDone = ids => { try { localStorage.setItem(DONE_KEY, JSON.stringify(ids)); } catch { /* storage may be blocked; the tick is a convenience */ } };
 
-const named = lesson => Lang.japaneseOnly ? Lang.both(`${lesson.number} ${lesson.title}`) : lesson.id.endsWith("-0") ? Lang.pair(`${lesson.number} ${lesson.title}`, `${lesson.number} この章の物語`) : `${lesson.number} ${lesson.title}`;
+// In a bilingual subject a page can have its own Japanese title, in lesson.japanese.
+const japaneseName = lesson => lesson.japanese ?? (lesson.id.endsWith("-0") ? "この章の物語" : lesson.title);
+const named = lesson => Lang.japaneseOnly ? Lang.both(`${lesson.number} ${lesson.title}`) : lesson.japanese || lesson.id.endsWith("-0") ? Lang.pair(`${lesson.number} ${lesson.title}`, `${lesson.number} ${japaneseName(lesson)}`) : `${lesson.number} ${lesson.title}`;
 const link = lesson => `<a href="#${lesson.id}" data-id="${lesson.id}">${named(lesson)}</a>`;
 // sections.js is written by the build: the headings of every page. "#1-0/3" is the third heading of page 1-0.
 const headingsOf = id => (window.SECTIONS?.[id] ?? []).map(([title, japanese], i) => `<a class="section" href="#${id}/${i + 1}">${japanese ? Lang.pair(title, japanese) : Lang.native(title)}</a>`).join("");
@@ -173,9 +175,9 @@ const show = async () => {
     return;
   }
   if (location.hash !== requestedHash) return;
-  const beside = [flat[index - 1], flat[index + 1]].map((other, i) => other ? `<a href="#${other.id}">${Lang.pair(`${i ? "Next" : "Previous"}: ${other.number} ${other.title}`, `${i ? "次" : "前"}：${other.number} ${other.title}`)}</a>` : "<span></span>");
+  const beside = [flat[index - 1], flat[index + 1]].map((other, i) => other ? `<a href="#${other.id}">${Lang.pair(`${i ? "Next" : "Previous"}: ${other.number} ${other.title}`, `${i ? "次" : "前"}：${other.number} ${other.japanese ?? other.title}`)}</a>` : "<span></span>");
   const { html: text, ja } = lessons[id];
-  const whereEnglish = `${lesson.chapter}${lesson.pages ? `, book pages ${lesson.pages}` : ", not in the book"}`;
+  const whereEnglish = lesson.where ?? `${lesson.chapter}${lesson.pages ? `, book pages ${lesson.pages}` : ", not in the book"}`;
   const whereJapanese = lesson.source ?? `${lesson.chapter}、${lesson.pages ? `本の ${lesson.pages.replace("to", "から")} ページ` : "本にはない内容"}${ja || Lang.japaneseOnly ? "" : "（この課の本文はまだ英語だけです）"}`;
   main.innerHTML = `<div id="text">${text}</div>`;
   Lang.use(ja);

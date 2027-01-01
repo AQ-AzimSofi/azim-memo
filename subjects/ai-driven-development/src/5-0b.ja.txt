@@ -1,0 +1,286 @@
+= All tests are green. Would they still be green if the code were wrong?
+テストは全部合格です。コードが間違っていても、合格のままではないでしょうか。
+= 1. Lines that ran
+1. 実行された行
+= Method card: planted faults (mutation testing)
+方法のまとめ：わざと故障を入れる（ミューテーションテスト）
+= <strong>Answers which weakness</strong>
+<strong>どの弱点に答えるか</strong>
+= 5W1H
+5W1H
+= <strong>Who:</strong> an idea from the 1970s; Meta has applied it with LLMs.
+<strong>だれが：</strong>1970年代からある考えです。MetaはLLMと組み合わせました。
+= <strong>What:</strong> plant a small fault and see whether any test fails.
+<strong>何を：</strong>小さな故障を入れて、どれかのテストが失敗するかを見ます。
+= <strong>When:</strong> on important modules, and to judge AI-written tests.
+<strong>いつ：</strong>大事な部分と、AIが書いたテストを評価するとき。
+= <strong>Where:</strong> locally or in CI.
+<strong>どこで：</strong>手元かCI。
+= <strong>Why:</strong> coverage shows what ran, not whether a fault would be noticed.
+<strong>なぜ：</strong>カバレッジで分かるのは実行した場所で、故障に気づくかではありません。
+= <strong>How:</strong> change one thing, such as &gt;= to &gt;, and run the tests.
+<strong>どうやって：</strong>&gt;= を &gt; にするなど1か所を変えて、テストを実行します。
+= <strong>Cost:</strong> many test runs; some planted faults change nothing and waste time.
+<strong>費用：</strong>テストを何度も実行します。動きが変わらない故障もあり、時間のむだになります。
+= <strong>When not to use:</strong> a whole large codebase on every change, or throwaway code. It cannot tell whether the requirement is right.
+<strong>使わないとき：</strong>大きなコード全体を毎回、や使い捨てのコード。要件が正しいかは分かりません。
+= <strong>Strength of evidence:</strong> the weakness of coverage is measured in older work; Meta evaluated itself; use with agents is mostly practitioner reasoning.
+<strong>根拠の強さ：</strong>カバレッジの弱さは以前の研究で測定されています。Metaは自社評価です。エージェントでの利用はおもに実践者の考えです。
+= 2. A stand-in answers
+2. 代役が答える
+= Method card: mocks with contract tests
+方法のまとめ：モックと契約テスト
+= <strong>Who:</strong> described by Martin Fowler.
+<strong>だれが：</strong>Martin Fowler氏が説明しています。
+= <strong>What:</strong> check now and then that the stand-in and the real service agree.
+<strong>何を：</strong>代役と本物が同じように答えるかを、ときどき確かめます。
+= <strong>When:</strong> whenever a test uses a stand-in for something you do not control.
+<strong>いつ：</strong>自分で管理できない相手を、代役にするとき。
+= <strong>Where:</strong> separate from the fast tests.
+<strong>どこで：</strong>速いテストとは別に実行します。
+= <strong>Why:</strong> a mock keeps answering the old way after the real service changes.
+<strong>なぜ：</strong>本物が変わっても、モックは古い答えを返し続けます。
+= <strong>How:</strong> mock only what you cannot run or control, date recorded responses, check again.
+<strong>どうやって：</strong>動かせない相手だけをモックにし、記録した応答に日付を付け、また確かめます。
+= <strong>Cost:</strong> calling the real service, and keeping the recordings current.
+<strong>費用：</strong>本物を呼ぶ手間と、記録を新しく保つ手間。
+= <strong>When not to use:</strong> it checks shape, not meaning: a wrong price in the right format passes.
+<strong>使わないとき：</strong>確かめるのは形で、意味ではありません。形が正しい間違った値段は通ります。
+= <strong>Strength of evidence:</strong> practitioner reasoning.
+<strong>根拠の強さ：</strong>実践者の考えです。
+= 3. What does this test protect?
+3. このテストは何を守る？
+= Method card: IDs that link screens and tests
+方法のまとめ：画面とテストを結ぶID
+= <strong>Who:</strong> an old practice in requirements work.
+<strong>だれが：</strong>要件の仕事で昔からある方法です。
+= <strong>What:</strong> stable IDs on requirements, screens, tests and code.
+<strong>何を：</strong>要件、画面、テスト、コードに、変わらないIDを付けます。
+= <strong>When:</strong> when several people must know what a test protects.
+<strong>いつ：</strong>何を守るテストかを、何人もが知る必要があるとき。
+= <strong>Where:</strong> files in the repository.
+<strong>どこで：</strong>リポジトリのファイル。
+= <strong>Why:</strong> links written in prose go out of date and nobody sees it.
+<strong>なぜ：</strong>文章で書いた対応は、古くなってもだれも気づきません。
+= <strong>How:</strong> a script finds a requirement with no test and an unknown ID; prefer function names and a content fingerprint to line numbers.
+<strong>どうやって：</strong>テストのない要件や知らないIDは、スクリプトで見つけます。行番号より、関数名と内容の指紋を使います。
+= <strong>Cost:</strong> keeping IDs and summaries current.
+<strong>費用：</strong>IDと要約を新しく保つ手間。
+= <strong>When not to use:</strong> it cannot tell whether the linked test checks anything, or whether a summary is still true.
+<strong>使わないとき：</strong>結んだテストが何かを確かめているか、要約がまだ正しいかは分かりません。
+= <strong>Strength of evidence:</strong> one industrial experience report and the researchers' own synthesis; no measured benefit or drift rate was found.
+<strong>根拠の強さ：</strong>企業の経験報告1件と、調査した人の考えです。効果やずれの割合の測定は見つかっていません。
+= 4. Must the test come first?
+4. テストは先でないとだめ？
+= The page in one picture
+このページを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= A friend says “we have 100% coverage, so we are safe”. Answer with the 10-item example.
+友だちが「カバレッジ100%だから安全」と言います。10個の例を使って答えてください。
+= Next: <a href="#6-0">who may say yes?</a>
+次は<a href="#6-0">だれが「よい」と言えるか</a>です。
+= example numbers
+例の数字
+= measured
+実測
+= example
+例
+= vendor claim
+ベンダーの主張
+= own synthesis
+調査した人の考え
+= practitioner reasoning
+実践者の考え
+= survey link
+アンケートの相関
+= ⤓ Download CSV
+⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
+= Weaknesses this method answers
+この方法が答える弱点
+= fills gaps
+すき間を埋める
+= a team problem
+チームの問題
+= no memory
+記憶がない
+= if (count >= 10) off
+if (count >= 10) 割引
+= if (count > 10) off
+if (count > 10) 割引
+= Coverage against planted faults
+カバレッジと、わざと入れた故障
+= The shop gives 10% off from 10 items, at 100 yen each. Two tests: 5 items and 20 items. Both green.
+1個100円で、10個から10%引きです。テストは5個と20個の2つで、どちらも合格です。
+= 5 → 500 yen
+5個 → 500円
+= 20 → 1,800 yen
+20個 → 1,800円
+= Coverage, the share of code that tests run, is <strong>100%</strong>: every line ran.
+テストが実行したコードの割合を<strong>カバレッジ</strong>と言います。全部の行が実行されたので<strong>100%</strong>です。
+= coverage 100%
+カバレッジ100%
+= Guess: someone changes <code>&gt;=</code> to <code>&gt;</code>. Which test fails?
+ここでクイズです。だれかが <code>&gt;=</code> を <code>&gt;</code> に変えました。どのテストが失敗するでしょうか。
+= <strong>Neither.</strong> 5 and 20 are far from the edge. A customer with 10 items now pays 1,000 instead of 900.
+<strong>どちらも失敗しません。</strong>5と20は境目から遠いためです。10個の客は、900円のところ1,000円を払います。
+= 10 → 1,000 yen
+10個 → 1,000円
+= no test here
+ここにテストがない
+= plant a fault
+故障を入れる
+= does a test fail?
+テストは失敗する？
+= tests copy code
+コードを写すテスト
+= so: attack the tests
+だからテストを試す
+= Why break the code on purpose?
+なぜわざと壊す？
+= It is the direct question: would a test notice a fault?
+「故障に気づくか」を、直接たずねる方法です。
+= Why would a test not notice?
+なぜ気づかないテストがある？
+= Tests written from the code assert what it already does, bugs included.
+コードを見て書いたテストは、バグも含めて、今の動きをそのまま確かめます。
+= Judge tests by the faults they catch, not by the lines they run.
+テストは、実行した行ではなく、捕まえる故障で評価します。
+= Add a test at exactly 10 and the planted fault is caught. This is <strong>mutation testing</strong>.
+ちょうど10個のテストを足すと、入れた故障を捕まえられます。これが<strong>ミューテーションテスト</strong>です。
+= 10 → 900 yen
+10個 → 900円
+= So use coverage to <strong>find code nobody tests</strong>, not as a grade. In Meta's own evaluation, 49% of fault-catching tests added no line coverage.
+カバレッジは<strong>テストのない場所を探す</strong>ために使い、点数にはしません。Meta自身の評価では、故障を捕まえるテストの49%は、行カバレッジを増やしませんでした。
+= 277 fault-catching tests
+故障を捕まえた277件
+= 49% added no line coverage
+49%は行カバレッジが増えない
+= real service
+本物のサービス
+= mock
+モック
+= What a stand-in can and cannot tell you
+代役で分かること、分からないこと
+= The test must not send real money. So a <strong>mock</strong>, a stand-in, answers in place of the payment service.
+テストで本物のお金は動かせません。そこで、支払いサービスの代わりに<strong>モック</strong>（代役）が答えます。
+= price: 900
+price: 900
+= Later the real service renames <code>price</code> to <code>amount</code>. Guess: what does your test say?
+あとで本物が <code>price</code> を <code>amount</code> に変えました。ここでクイズ、テストはどうなるでしょうか。
+= amount: 900
+amount: 900
+= <strong>Still green.</strong> A mock tells you what your code does with an assumed answer, not whether the real service gives it.
+<strong>合格のままです。</strong>モックで分かるのは、「こう返ってくる」と仮定したときのコードの動きです。本物がそう返すかは分かりません。
+= live: broken
+本番：壊れる
+= A <strong>contract test</strong> now and then calls both and compares the shape of the answers.
+<strong>契約テスト</strong>は、ときどき両方を呼んで、答えの形を比べます。
+= compare
+比べる
+= Shape only. A wrong price in the right format still passes.
+見るのは形だけです。形が正しければ、間違った値段も通ります。
+= price: 90
+price: 90
+= same shape
+同じ形
+= meaning not checked
+意味は見ていない
+= Agents reach for mocks: across 1.2 million commits, <strong>36%</strong> of agent commits added mocks, against 26% of others.
+エージェントはモックを使いがちです。120万件のコミットでは、エージェントのコミットの<strong>36%</strong>がモックを足し、ほかは26%でした。
+= agent
+エージェント
+= others
+ほか
+= commits that added mocks
+モックを足したコミット
+= screen S-03
+画面S-03
+= rule R-12
+決まりR-12
+= test R-12
+テストR-12
+= IDs that a script can follow
+スクリプトがたどれるID
+= Give screens, rules and tests <strong>IDs that never change</strong>, so you can ask which test protects a screen.
+画面、決まり、テストに<strong>変わらないID</strong>を付けると、「この画面を守るテストはどれか」と聞けます。
+= A script finds a rule with no test, or an ID that does not exist.
+テストのない決まりや、存在しないIDは、スクリプトが見つけます。
+= rule R-13
+決まりR-13
+= no test!
+テストなし！
+= Guess: the link exists. Does the test really check R-12?
+ここでクイズです。結び付きはあります。テストは本当にR-12を確かめていますか。
+= <strong>The script cannot know.</strong> An empty test passes, and a summary can go stale. A person must still read.
+<strong>スクリプトには分かりません。</strong>空のテストも通り、要約は古くなります。読むのは人の仕事です。
+= empty
+空
+= read it
+読む
+= The CyberAgent team listed IDs with pointers back to old code, built to be thrown away. No benefit was measured.
+CyberAgentのチームは、旧コードへの参照を付けたIDの一覧を作りました。使い捨ての前提です。効果は測定されていません。
+= ID list
+IDの一覧
+= old code
+古いコード
+= Does the order matter?
+順番は大事か
+= Guess: test first, then code (TDD). Does telling an agent to work this way give better results?
+ここでクイズです。テストを先に書いてからコードを書く方法（TDD）を指示すると、エージェントの結果はよくなるでしょうか。
+= test
+テスト
+= code
+コード
+= One small trial saw <strong>no clear difference</strong>, with about 3 to 8.5 times the tokens for TDD.
+ある小さな試行では、<strong>はっきりした差はなく</strong>、TDDのトークンは約3〜8.5倍でした。
+= no TDD
+TDDなし
+= TDD
+TDD
+= very small sample
+ごく少ない例
+= A preprint (a paper not yet peer-reviewed): telling agents <strong>which tests a change affects</strong> cut regressions (old features breaking) from 6.08% to 1.82%. TDD instructions without that: 9.94%.
+ある査読前論文では、<strong>変更の影響を受けるテスト</strong>を教えると、退行（前は動いた機能が壊れること）が6.08%から1.82%に減りました。それなしのTDD指示は9.94%でした。
+= before
+元
+= which tests
+テストを教える
+= TDD words only
+TDDの指示だけ
+= small models, not repeated
+小さなモデル、追試なし
+= What the notes conclude: the value is in a <strong>check you can trust</strong>. The order is not shown to matter.
+調査した人の結論はこうです。価値は<strong>信頼できる確認</strong>にあります。順番の効果は示されていません。
+= order?
+順番？
+= weak evidence
+根拠は弱い
+= trusted check
+信頼できる確認
+= The chain of this page
+このページの流れ
+= All of these are checks by a program. Some questions no program answers: was this the right thing to build?
+ここまでは全部、プログラムによる確認です。プログラムが答えられない問いもあります。作るものは、これでよかったのでしょうか。
+= green, but blind
+合格でも気づかない
+= plant faults
+故障を入れる
+= the stand-in is old
+代役が古い
+= contract test
+契約テスト
+= what is protected?
+何を守る？
+= IDs and a script
+IDとスクリプト
+= test order is argued
+順番の議論
+= trust the check first
+まず確認の信頼性
+= so
+だから

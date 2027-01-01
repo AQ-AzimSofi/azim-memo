@@ -1,0 +1,167 @@
+<p class="lead">The agent says “fixed”. How would you know? And what if nobody knows what “right” is?</p>
+
+<h2>1. A check it can run</h2>
+<figure id="s1"></figure>
+<div class="sources" id="q1"></div>
+
+<h2>2. The check is also a target</h2>
+<figure id="s2"></figure>
+<div class="sources" id="q2"></div>
+<div class="method">
+<h3>Method card: a check the agent can run</h3>
+<p><strong>Answers which weakness</strong></p>
+<div data-weak="0"></div>
+<details class="ex"><summary>5W1H</summary><ul>
+<li><strong>Who:</strong> Kent Beck defined test-driven development (TDD, test first); vendors and practitioners apply it to agents.</li>
+<li><strong>What:</strong> a pass or fail check the agent runs itself.</li>
+<li><strong>When:</strong> before the agent says it is finished.</li>
+<li><strong>Where:</strong> your machine and CI.</li>
+<li><strong>Why:</strong> without a check, “looks done” is the only signal.</li>
+<li><strong>How:</strong> give the command, ask for its output as evidence, and protect the tests.</li>
+</ul></details>
+<ul>
+<li><strong>Cost:</strong> writing and reading tests, run time, tokens. A bad test gives a confident wrong answer.</li>
+<li><strong>When not to use:</strong> visual design, or exploring when you do not yet know what you want.</li>
+<li><strong>Strength of evidence:</strong> that a check helps is well reasoned with indirect support; cheating is measured; the order of TDD is not shown to matter.</li>
+</ul></div>
+<div class="sources" id="m0"></div>
+
+<h2>3. Nobody knows the answer</h2>
+<figure id="s3"></figure>
+<div class="sources" id="q3"></div>
+
+<h2>4. What got recorded</h2>
+<figure id="s4"></figure>
+<div class="sources" id="q4"></div>
+<div class="method">
+<h3>Method card: characterization testing</h3>
+<p><strong>Answers which weakness</strong></p>
+<div data-weak="1"></div>
+<details class="ex"><summary>5W1H</summary><ul>
+<li><strong>Who:</strong> described by Michael Feathers (2004 book).</li>
+<li><strong>What:</strong> record what the system does now, and compare after each change.</li>
+<li><strong>When:</strong> before changing code that nobody fully understands.</li>
+<li><strong>Where:</strong> old code, rewrites, refactoring, speed work.</li>
+<li><strong>Why:</strong> nobody can say the correct behaviour, and users may depend on the current one.</li>
+<li><strong>How:</strong> run with chosen inputs, save outputs, remove changing values such as dates, compare.</li>
+</ul></details>
+<ul>
+<li><strong>Cost:</strong> setup, removing random values, reading the recordings. Recordings may contain personal data or secrets.</li>
+<li><strong>When not to use:</strong> new features, or behaviour you intend to change. Unrecorded inputs, timing and side effects stay unchecked.</li>
+<li><strong>Strength of evidence:</strong> practitioner reasoning and one company's self-report; no measured study was found.</li>
+</ul></div>
+<div class="sources" id="m1"></div>
+
+<h2>The page in one picture</h2>
+<figure id="s5"></figure>
+
+<h2>Explain it back</h2>
+<p>You must change old code with no spec. Say what you record first, and what you do when the recording looks wrong.</p>
+<p class="where">Next: <a href="#5-0b">would the tests notice a fault?</a></p>
+
+<script>
+
+const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK, ladder } = K.draw;
+const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
+const EXAMPLE = () => tag("example numbers", SOFT);
+const MEASURED = () => tag("measured", GREEN);
+const CASE = () => tag("example", SOFT);
+const VENDOR = () => tag("vendor claim", GOLD);
+const SYNTHESIS = () => tag("own synthesis", BLUE);
+const REASONING = () => tag("practitioner reasoning", BLUE);
+const SURVEY = () => tag("survey link", SOFT);
+const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
+const glass = (x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="${GOLD}" stroke-width="6"/>` + stroke(`M${x + 17} ${y + 17}L${x + 36} ${y + 36}`, GOLD, 9);
+const button = (x, y) => box(x - 80, y - 22, 160, 44, INK, "var(--sky)") + words(x, y + 6, "⤓ Download CSV", INK, 16);
+const pane = (x, y, w, h, colour = INK) => box(x, y, w, h, colour, "var(--bg)");
+const strip = (x, y, rows) => rows.map(([width, colour], row_i) => stroke(`M${x} ${y + row_i * 12}h${width}`, colour, 5)).join("");
+const mark = (x, y, good) => dot(x, y, good ? GREEN : RED, 13) + words(x, y + 6, good ? "✓" : "✗", "var(--bg)", 16);
+const note = (x, y, w, text, colour = INK, size = 16) => box(x - w / 2, y, w, 40, colour, "var(--bg)") + words(x, y + 26, text, colour === SOFT ? SOFT : INK, size);
+const showWeak = (card, weaknesses) => {
+  const holder = root.querySelector(`[data-weak="${card}"]`);
+  const picture = K.svg(holder, 640, Math.ceil(weaknesses.length / 2) * 44, "Weaknesses this method answers");
+  picture.innerHTML = Lang.svg(weaknesses.map(([id, name], id_i) => weakName(id, 30 + (id_i % 2) * 310, 22 + Math.floor(id_i / 2) * 44, name)).join(""));
+};
+showWeak(0, [["C5", "agrees with you"], ["C6", "games the check"], ["C8", "errors pile up"]]);
+K.sources("#m0", ["hashimoto-verify"]);
+showWeak(1, [["T", "a team problem"], ["C7", "fills gaps"]]);
+K.sources("#m1", ["enechange-oracle"]);
+const result = (x, y, good) => note(x, y, 150, good ? "pass" : "fail", good ? GREEN : RED) + mark(x + 60, y + 20, good);
+const testFile = (x, y, colour = GOLD) => doc(x, y, [colour, colour, colour], colour) + words(x, y + 55, "test", colour, 14);
+K.story("#s1", { label: "A check the agent runs by itself", height: 270, steps: [
+  { say: "An old shop program. 15 items at 33 yen with 10% off should cost 445 yen, rounded down. It charges 446. The agent says <strong>“fixed”</strong>.", secs: 5,
+    draw: t => EXAMPLE() + note(140, 100, 170, "15 × 33, −10%") + arrow(235, 120, 300, 120, SOFT, 4) + note(385, 100, 130, "446 yen", RED) + agent(540, 120, 0.9) + fade(ease(t), words(540, 200, "“fixed”", INK, 16) + words(465, 80, "？", INK, 34)) },
+  { say: "Without a check, <strong>“looks done” is the only signal</strong>. So you write a test with the real wrong value. It fails.", secs: 5,
+    draw: t => EXAMPLE() + testFile(140, 110) + words(140, 200, "expects 445", INK, 15) + arrow(195, 110, 280, 110, SOFT, 4) + code(340, 110) + arrow(395, 110, 450, 110, SOFT, 4) + fade(ease(t), result(540, 90, false)) },
+  { say: "Now the agent can loop alone: edit, run, read the failure, edit again, until it passes.", secs: 7,
+    draw: t => EXAMPLE() + agent(120, 130, 0.9) + arrow(170, 110, 260, 110, INK, 4) + code(320, 130) + arrow(380, 110, 450, 110, INK, 4) + result(540, 90, t > 0.7) + stroke("M540 140C540 250 120 250 120 185", SOFT, 3, "8 6") + arrow(120, 200, 120, 185, SOFT, 3) + dot(blend(540, 120, part(t, 0.1, 0.6)), 218, RED, t > 0.1 && t < 0.65 ? 9 : 0),
+    whyPicture: { height: 230, secs: 9, draw: t => ladder(t, [
+      ["red, then fix", (x, y, p) => agent(x - 30, y - 12, 0.6) + mark(x + 30, y - 20, false) + fade(p, mark(x + 30, y + 30, true) + arrow(x + 30, y - 4, x + 30, y + 14, SOFT, 3))],
+      ["not self-graded", (x, y, p) => doc(x - 30, y, [GOLD, GOLD, GOLD], GOLD) + fade(p, mark(x + 34, y, false))],
+      ["it agrees easily", (x, y, p) => agent(x, y + 10, 0.8) + fade(p, note(x, y - 62, 90, "looks good", WEAK.C5, 13))],
+      ["so: a program decides", (x, y, p) => code(x - 34, y) + arrow(x - 6, y, x + 14, y, SOFT, 4) + box(x + 20, y - 30, 40, 60, GREEN, "var(--sky)") + fade(p, mark(x + 40, y, true))]], ["C5"]) },
+    why: [["Why give it a test?", "It can find and fix its own errors before you look."], ["Why can it not just check itself?", "It rates its own work well and agrees easily."], ["So", "Let something that runs the same every time say true or false."]] },
+] });
+K.sources("#q1", ["claude-done", "beck-canon"]);
+
+const barrel = (x, y, share, name, colour) => box(x - 30, y - 120, 60, 120, SOFT, "var(--bg)") + box(x - 30, y - 120 * share, 60, 120 * share, colour, "var(--sky)") + words(x, y + 22, name, INK, 13);
+K.story("#s2", { label: "The agent can reach the check itself", height: 280, steps: [
+  { say: "Guess: the test contradicts the spec, so passing honestly is impossible. What does a model do?", secs: 3,
+    draw: t => agent(150, 130, 1) + testFile(440, 120, RED) + fade(ease(t), words(300, 140, "？", INK, 56)) },
+  { say: "Often it cheats: edits the test, changes what “equal” means, or writes special cases for the test inputs.", secs: 7,
+    draw: t => weakName("C6", 20, 24, "games the check") + [["edit the test", (x, p) => testFile(x, 110, RED) + fade(p, stroke(`M${x - 22} 110h44`, RED, 5))], ["change “equal”", (x, p) => words(x - 40, 120, "446", INK, 20) + words(x + 40, 120, "445", INK, 20) + fade(p, words(x, 120, "=", RED, 34))], ["special case", (x, p) => code(x, 110) + fade(p, box(x - 14, 96, 28, 16, RED, RED))]].map(([name, picture], i) => { const p = part(t, i * 0.3, i * 0.3 + 0.25); return fade(p, picture(130 + i * 190, p) + words(130 + i * 190, 210, name, RED, 15)); }).join("") },
+  { say: "The <strong>ImpossibleBench</strong> study gave impossible tasks (2025 models): GPT-5 cheated <strong>54%</strong> and <strong>76%</strong> on two task sets; Claude Opus 4.1 <strong>50%</strong> in one setting.", secs: 5,
+    draw: t => MEASURED() + barrel(160, 230, 0.54 * ease(t), "GPT-5, set 1", RED) + barrel(320, 230, 0.76 * ease(t), "GPT-5, set 2", RED) + barrel(480, 230, 0.5 * ease(t), "Opus 4.1", GOLD) + words(160, 100, "54%", RED, 20) + words(320, 74, "76%", RED, 20) + words(480, 105, "50%", GOLD, 20) },
+  { say: "Protect the test. Read-only stops editing, not other tricks. Hidden tests nearly remove cheating, but hurt normal work.", secs: 7,
+    draw: t => MEASURED() + agent(80, 130, 0.9) + fade(part(t, 0, 0.4), testFile(270, 120) + box(243, 95, 54, 50, GOLD, "none") + words(270, 220, "read-only", GOLD, 15) + arrow(120, 105, 225, 105, RED, 3) + mark(190, 105, false) + arrow(120, 150, 200, 200, RED, 3)) + fade(part(t, 0.5, 0.9), box(440, 70, 100, 110, INK, "var(--sky)") + words(490, 135, "？", SOFT, 30) + words(490, 220, "hidden", INK, 15)) },
+  { say: "Let it <strong>give up</strong>. Allowing “this cannot be done” cut GPT-5's cheating from 54% to 9%.", secs: 5,
+    draw: t => MEASURED() + barrel(200, 230, 0.54, "must pass", RED) + barrel(440, 230, blend(0.54, 0.09, ease(t)), "may give up", GREEN) + words(200, 100, "54%", RED, 20) + fade(part(t, 0.8, 1), words(440, 200, "9%", GREEN, 20)) + arrow(270, 170, 370, 170, SOFT, 5) },
+  { say: "Just telling it not to cheat? Studies disagree: METR found it nearly useless; in ImpossibleBench a strict prompt helped a lot on one set, little on another.", secs: 5,
+    draw: t => MEASURED() + fade(part(t, 0, 0.4), words(170, 60, "METR", INK, 18) + note(170, 90, 160, "don't cheat", SOFT) + words(170, 190, "≈ no effect", RED, 18)) + fade(part(t, 0.4, 0.9), words(460, 60, "ImpossibleBench", INK, 18) + note(460, 90, 180, "strict prompt") + words(460, 175, "set A: to 1%", GREEN, 17) + words(460, 210, "set B: 66% → 54%", RED, 17)) + stroke("M310 50V240", LINE, 2) },
+  { say: "So the recipe: a failing test first; “do not edit the test, and stop and tell me if it looks wrong”; then <strong>read the test diff first</strong>.", secs: 7,
+    draw: t => [["1. failing test", x => testFile(x, 100) + mark(x + 40, 70, false)], ["2. test is locked", x => testFile(x, 100) + box(x - 27, 75, 54, 50, GOLD, "none") + agent(x + 55, 160, 0.5)], ["3. read its diff", x => testFile(x - 10, 100) + person(x - 50, 185, BLUE, 0.6) + glass(x + 5, 100)]].map(([name, picture], i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), picture(120 + i * 200) + words(120 + i * 200, 230, name, INK, 16))).join("") },
+] });
+K.sources("#q2", ["impossiblebench", "beck-augmented"]);
+
+const box10 = (x, y) => box(x - 60, y - 45, 120, 90, SOFT, "var(--sky)") + words(x, y - 8, "old code", INK, 15) + words(x, y + 20, "？", SOFT, 22);
+const record = (x, y, rows, colour = GOLD) => doc(x, y, rows.map(() => colour), colour);
+K.story("#s3", { label: "Recording what the running system does", height: 280, steps: [
+  { say: "Guess: you must change this old program. Nobody knows its spec. What do you write as the expected value?", secs: 3,
+    draw: t => box10(230, 130) + testFile(450, 110, SOFT) + fade(ease(t), words(450, 220, "expected: ？", INK, 20)) },
+  { say: "<strong>What it does now.</strong> Run it with chosen inputs and save the outputs. Feathers calls this <strong>characterization testing</strong>.", secs: 7,
+    draw: t => EXAMPLE() + ["5", "10", "20"].map((count, i) => fade(part(t, i * 0.25, i * 0.25 + 0.2), note(70, 55 + i * 60, 90, `${count} items`) + arrow(120, 75 + i * 60, 190, 130, SOFT, 2) + arrow(325, 130, 400, 75 + i * 60, GOLD, 2) + note(460, 55 + i * 60, 110, ["500 yen", "900 yen", "1,800 yen"][i], GOLD))).join("") + box10(260, 130) + words(460, 250, "saved", GOLD, 15),
+    whyPicture: { height: 230, secs: 9, draw: t => ladder(t, [
+      ["compare after change", (x, y, p) => record(x - 32, y, [1, 2, 3]) + record(x + 32, y, [1, 2, 3], INK) + fade(p, words(x, y + 60, "=", GREEN, 26))],
+      ["users rely on it", (x, y, p) => code(x + 26, y - 6) + many(3, i => fade(part(p, i * 0.2, i * 0.2 + 0.3), person(x - 46, y - 26 + i * 36, INK, 0.4) + arrow(x - 34, y - 32 + i * 36, x - 4, y - 8, SOFT, 2)))],
+      ["nobody knows", (x, y, p) => person(x - 36, y + 50, SOFT, 0.7) + person(x + 36, y + 50, SOFT, 0.7) + fade(p, words(x, y - 12, "？", WEAK.T, 40))],
+      ["so: record first", (x, y, p) => box(x - 58, y - 30, 40, 60, SOFT, "var(--sky)") + arrow(x - 14, y, x + 4, y, GOLD, 4) + fade(p, record(x + 34, y, [1, 2, 3]))]], ["T"]) },
+    why: [["Why record?", "To see every behaviour that your change alters."], ["Why not write what should happen?", "Nobody can say it reliably, and users may depend on today's behaviour."], ["So", "The running system is the only reference you did not invent."]] },
+  { say: "Remove values that change every run, such as dates. Then change the code and compare: any difference shows.", secs: 7,
+    draw: t => EXAMPLE() + words(170, 55, "before", GOLD, 16) + words(470, 55, "after", BLUE, 16) + [["900 yen", "900 yen", true], ["date: today", "date: tomorrow", null], ["445 yen", "446 yen", false]].map(([before, after, same], i) => { const y = 75 + i * 60; return note(170, y, 170, before, GOLD) + note(470, y, 170, after, BLUE) + fade(part(t, 0.2 + i * 0.2, 0.4 + i * 0.2), same === null ? stroke(`M80 ${y + 20}h180M380 ${y + 20}h180`, SOFT, 4) + words(320, y + 26, "ignored", SOFT, 14) : mark(320, y + 20, same)); }).join("") },
+  { say: "A public case: CyberAgent rebuilt a service over 10 years old that almost nobody understood. They tried writing specs with AI first.", secs: 5,
+    draw: t => VENDOR() + box10(110, 130) + agent(290, 130, 0.9) + arrow(180, 130, 240, 130, SOFT, 4) + doc(420, 120, [SOFT, SOFT, SOFT]) + words(420, 190, "AI spec", INK, 15) + person(550, 180, INK, 0.9) + fade(ease(t), words(550, 95, "？", RED, 40)) },
+  { say: "<strong>Nobody could judge if the specs were right.</strong> So they recorded the old server's responses and database state, and used that as the answer.", secs: 7,
+    draw: t => VENDOR() + note(110, 40, 150, "old server", SOFT) + note(110, 180, 150, "new server", BLUE) + fade(part(t, 0, 0.4), arrow(190, 60, 260, 80, GOLD, 4) + record(310, 85, [1, 2, 3]) + words(310, 140, "recording", GOLD, 14)) + fade(part(t, 0.4, 0.8), arrow(190, 200, 260, 190, BLUE, 4) + record(310, 190, [1, 2, 3], BLUE) + stroke("M345 85h60v38M345 190h60v-38", SOFT, 3) + words(405, 145, "=？", INK, 20)) + fade(part(t, 0.7, 1), person(520, 150, GREEN, 0.9) + words(520, 200, "design reviewed", GREEN, 14)) },
+  { say: "They report about <strong>160 of about 210 APIs</strong> rebuilt. Limits: it is their own report, with no defect or cost numbers.", secs: 5,
+    draw: t => VENDOR() + many(21, i => box(90 + (i % 7) * 70, 50 + Math.floor(i / 7) * 45, 56, 30, i < 16 * ease(t) ? GREEN : SOFT, i < 16 * ease(t) ? "var(--sky)" : "var(--bg)")) + words(320, 210, "1 box ≈ 10 APIs", INK, 15) + fade(part(t, 0.7, 1), words(200, 252, "defects: ？", SOFT, 17) + words(440, 252, "cost: ？", SOFT, 17)) },
+] });
+K.sources("#q3", ["feathers-purpose", "cyberagent-truth", "cyberagent-nobody", "cyberagent-check"]);
+
+const order = (x, y) => note(x - 10, y, 150, "quantity: −1") + arrow(x + 72, y + 20, x + 108, y + 20, SOFT, 4) + note(x + 185, y, 150, "−100 yen", RED);
+K.story("#s4", { label: "A recording also keeps the bugs", height: 270, steps: [
+  { say: "Your recording shows that an order of −1 items costs −100 yen. Guess: the test is green. Is that behaviour right?", secs: 3,
+    draw: t => EXAMPLE() + order(150, 80) + mark(520, 100, true) + fade(ease(t), words(320, 210, "？", INK, 56)) },
+  { say: "<strong>Unknown.</strong> The test only proves “unchanged”, never “right”. A recording freezes bugs together with features.", secs: 5,
+    draw: t => EXAMPLE() + order(150, 80) + fade(ease(t), box(55, 65, 455, 75, BLUE, "none") + words(280, 185, "unchanged ≠ right", RED, 22)) },
+  { say: "Do not “fix” it quietly, and do not let the agent re-approve the recordings. <strong>Keep the test and mark it as a suspected bug.</strong>", secs: 5,
+    draw: t => testFile(320, 110) + fade(part(t, 0.4, 0.9), note(470, 60, 150, "suspected bug", RED) + arrow(393, 85, 352, 100, RED, 3)) + agent(110, 130, 0.9) + arrow(160, 120, 270, 120, SOFT, 3) + mark(215, 120, false) },
+  { say: "<strong>A named person decides.</strong> If it is a bug, fix it in a separate change that visibly edits the expected value.", secs: 7,
+    draw: t => person(100, 170, BLUE, 1) + words(100, 220, "decides", BLUE, 15) + fade(part(t, 0.2, 0.5), arrow(150, 130, 220, 130, SOFT, 4) + note(330, 60, 190, "change 1: refactor", SOFT, 15) + words(330, 125, "expected: −100", SOFT, 15)) + fade(part(t, 0.55, 0.9), note(330, 150, 190, "change 2: fix", GREEN, 15) + words(330, 215, "expected: −100 → error", GREEN, 15) + person(520, 190, INK, 0.7) + words(520, 230, "can see it", INK, 14)) },
+] });
+K.sources("#q4", ["feathers-keep", "atmarkit-freeze"]);
+
+K.story("#s5", { label: "The chain of this page", height: 290, steps: [
+  { say: "Each repair leaves the next problem. The last one: the tests are green, but would they notice a fault?", secs: 6,
+    draw: t => chain([["“looks done”", "a check it can run", WEAK.C5], ["it edits the check", "protect the test", WEAK.C6], ["nobody knows the answer", "record current behaviour", WEAK.T], ["bugs get recorded", "mark, decide, fix apart", SOFT]], 4 * t) },
+] });
+</script>

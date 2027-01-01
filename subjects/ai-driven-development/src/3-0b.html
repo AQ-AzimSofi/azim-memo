@@ -1,0 +1,165 @@
+<p class="lead">Write down what you want, then let the agent build it. It sounds obviously right. Does it work?</p>
+
+<h2>1. Keep the intent in a file</h2>
+<figure id="s1"></figure>
+<div class="sources" id="q1"></div>
+
+<h2>2. Four ways it fails</h2>
+<figure id="s2"></figure>
+<div class="sources" id="q2"></div>
+
+<h2>3. What the evidence says</h2>
+<figure id="s3"></figure>
+<div class="sources" id="q3"></div>
+<div class="method">
+<h3>Method card: spec-driven development</h3>
+<p><strong>Answers which weakness</strong></p>
+<div data-weak="0"></div>
+<details class="ex"><summary>5W1H</summary><ul>
+<li><strong>Who:</strong> tools such as GitHub Spec Kit, AWS Kiro, OpenSpec and BMAD.</li>
+<li><strong>What:</strong> write intended behaviour first, then implement from the file.</li>
+<li><strong>When:</strong> from mid-to-late 2025; for work that spans sessions or people.</li>
+<li><strong>Where:</strong> in the repository.</li>
+<li><strong>Why:</strong> intent said in chat is lost when the session ends.</li>
+<li><strong>How:</strong> the agent drafts, a person supplies intent and reviews.</li>
+</ul></details>
+<ul>
+<li><strong>Cost:</strong> more text to review; in one team's report, 2 to 3 times the tokens and about twice the time.</li>
+<li><strong>When not to use:</strong> small fixes, prototypes, one-off scripts, urgent fixes; never a whole legacy system at once.</li>
+<li><strong>Strength of evidence:</strong> weak: no randomised trial was found.</li>
+</ul></div>
+<div class="sources" id="m0"></div>
+
+<h2>4. The whole team asks first</h2>
+<figure id="s4"></figure>
+<div class="sources" id="q4"></div>
+<div class="method">
+<h3>Method card: AI-DLC</h3>
+<p><strong>Answers which weakness</strong></p>
+<div data-weak="1"></div>
+<details class="ex"><summary>5W1H</summary><ul>
+<li><strong>Who:</strong> proposed by AWS.</li>
+<li><strong>What:</strong> the AI leads the conversation and people approve at checkpoints.</li>
+<li><strong>When:</strong> published on 2025-07-31.</li>
+<li><strong>Where:</strong> teams ready to change their whole cycle.</li>
+<li><strong>Why:</strong> meetings at human speed waste fast AI.</li>
+<li><strong>How:</strong> Inception, Construction, Operations, in short bolts.</li>
+</ul></details>
+<ul>
+<li><strong>Cost:</strong> many ceremonies and many documents.</li>
+<li><strong>When not to use:</strong> a bug fix, solo work, or a team that cannot all attend.</li>
+<li><strong>Strength of evidence:</strong> vendor claim; no independent measurement was found.</li>
+</ul></div>
+<div class="sources" id="m1"></div>
+
+<h2>The page in one picture</h2>
+<figure id="s5"></figure>
+
+<h2>Explain it back</h2>
+<p>Someone says: “Specs are just waterfall again.” Say where that is fair and where it is not.</p>
+<p class="where">Next: <a href="#4-0">what the model reads</a>.</p>
+
+<script>
+
+const { RED, BLUE, GOLD, GREEN, INK, SOFT, LINE, arrow, words, dot, stroke, box, fade, many, part, ease, blend, ring, cross, person, chain, noise, agent, doc, weak, weakName, WEAK, ladder } = K.draw;
+const tag = (text, colour) => words(624, 22, text, colour, 14, "end");
+const EXAMPLE = () => tag("example numbers", SOFT);
+const MEASURED = () => tag("measured", GREEN);
+const CASE = () => tag("example", SOFT);
+const VENDOR = () => tag("vendor claim", GOLD);
+const SYNTHESIS = () => tag("own synthesis", BLUE);
+const REASONING = () => tag("practitioner reasoning", BLUE);
+const SURVEY = () => tag("survey link", SOFT);
+const code = (x, y) => doc(x, y, [SOFT, SOFT, SOFT, SOFT, SOFT]);
+const glass = (x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="${GOLD}" stroke-width="6"/>` + stroke(`M${x + 17} ${y + 17}L${x + 36} ${y + 36}`, GOLD, 9);
+const button = (x, y) => box(x - 80, y - 22, 160, 44, INK, "var(--sky)") + words(x, y + 6, "⤓ Download CSV", INK, 16);
+const pane = (x, y, w, h, colour = INK) => box(x, y, w, h, colour, "var(--bg)");
+const strip = (x, y, rows) => rows.map(([width, colour], row_i) => stroke(`M${x} ${y + row_i * 12}h${width}`, colour, 5)).join("");
+const mark = (x, y, good) => dot(x, y, good ? GREEN : RED, 13) + words(x, y + 6, good ? "✓" : "✗", "var(--bg)", 16);
+const note = (x, y, w, text, colour = INK, size = 16) => box(x - w / 2, y, w, 40, colour, "var(--bg)") + words(x, y + 26, text, colour === SOFT ? SOFT : INK, size);
+const showWeak = (card, weaknesses) => {
+  const holder = root.querySelector(`[data-weak="${card}"]`);
+  const picture = K.svg(holder, 640, Math.ceil(weaknesses.length / 2) * 44, "Weaknesses this method answers");
+  picture.innerHTML = Lang.svg(weaknesses.map(([id, name], id_i) => weakName(id, 30 + (id_i % 2) * 310, 22 + Math.floor(id_i / 2) * 44, name)).join(""));
+};
+showWeak(0, [["C2", "no memory"], ["C7", "fills gaps"], ["T", "a team problem"]]);
+K.sources("#m0", ["bockeler-spec", "sdd-paper"]);
+showWeak(1, [["C7", "fills gaps"], ["C2", "no memory"], ["T", "a team problem"]]);
+K.sources("#m1", ["aidlc-paper", "aws-retrofit"]);
+const leaveSpec = (x, y) => doc(x, y, [GOLD, SOFT, SOFT, SOFT], GOLD) + words(x, y + 66, "spec", GOLD, 16);
+const session2 = (x, y) => box(x - 90, y - 20, 180, 100, BLUE, "var(--bg)") + agent(x, y + 40, 0.7) + words(x, y + 98, "next session", BLUE, 15);
+const session = (x, title, colour) => pane(x - 130, 55, 260, 185, colour) + words(x, 44, title, colour, 16);
+const bubble = (x, y, colour) => box(x - 112, y, 224, 34, colour, "var(--bg)") + words(x, y + 23, "end date after start date", colour, 13);
+const depth = [["spec-first", 110], ["anchored", 320], ["as source", 530]];
+const sheet = (x, y, colour, label) => doc(x, y, [colour, colour, colour], colour) + words(x + 44, y + 6, label, colour, 13, "start");
+K.story("#s1", { label: "Spec-driven development", height: 260, steps: [
+  { say: "A leave request form. In today's chat you say one rule: <strong>the end date must be after the start date</strong>.", secs: 4,
+    draw: t => CASE() + session(180, "today", BLUE) + person(90, 220, INK, 0.8) + agent(270, 180, 0.8) + fade(ease(t), bubble(180, 80, GOLD)) },
+  { say: "Tomorrow is a new session. <strong>The rule stayed behind.</strong> The agent's code accepts a leave that ends before it starts.", secs: 6,
+    draw: t => CASE() + session(150, "today", SOFT) + bubble(150, 80, SOFT) + session(470, "tomorrow", BLUE) + agent(420, 180, 0.7) + fade(part(t, 0.3, 0.6), code(520, 130)) + fade(part(t, 0.6, 1), note(470, 190, 190, "from 5th to 3rd: OK", RED, 15)) },
+  { say: "A <strong>spec</strong> is the intended behaviour written in a file before the code. The file stays, so tomorrow's agent reads it.", secs: 6,
+    draw: t => weakName("C2", 270, 22, "no memory") + session(150, "today", SOFT) + session(470, "tomorrow", BLUE) + doc(blend(150, 380, ease(part(t, 0.1, 0.6))), 150, [GOLD, GOLD, GOLD], GOLD) + agent(470, 180, 0.7) + fade(part(t, 0.6, 1), code(555, 140) + mark(580, 190, true)),
+    whyPicture: { height: 230, secs: 9, draw: t => ladder(t, [
+      ["next one guesses", (x, y, p) => pane(x - 50, y - 50, 100, 110, BLUE) + agent(x, y + 20, 0.7) + fade(p, words(x, y - 24, "？", INK, 30))],
+      ["a file survives", (x, y, p) => pane(x - 62, y - 30, 42, 70, SOFT) + pane(x + 20, y - 30, 42, 70, BLUE) + doc(x - 40 + 80 * p, y + 5, [GOLD, SOFT], GOLD)],
+      ["nothing is kept", (x, y, p) => pane(x - 44, y - 40, 88, 100, SOFT) + fade(1 - p, dot(x - 18, y - 10, GOLD, 8) + dot(x + 14, y + 18, GOLD, 8) + dot(x + 2, y + 44, GOLD, 8))],
+      ["so: write it first", (x, y, p) => doc(x - 34, y, [GOLD, GOLD, GOLD], GOLD) + arrow(x - 4, y, x + 14, y, SOFT, 4) + fade(part(p, 0.4, 1), doc(x + 36, y, [SOFT, SOFT, SOFT]))]], ["C2"]) },
+    why: [["Why write it down?", "The next session cannot see what was said in the last one."], ["Why can it not?", "The model keeps nothing between sessions."], ["So", "Put the intent where every session can read it."]] },
+  { say: "Three depths of spec. Watch <strong>what a person edits</strong>: in the first two, the code still gets hand edits. In the third, only the spec.", secs: 5,
+    draw: t => REASONING() + depth.map(([name, x], i) => words(x, 46, name, GOLD, 16) + sheet(x, 95, GOLD, "spec") + arrow(x, 136, x, 158, SOFT, 4) + sheet(x, 200, INK, "code") + fade(part(t, i * 0.3, i * 0.3 + 0.25), person(x - 70, i === 2 ? 125 : 230, BLUE, 0.7) + arrow(x - 56, i === 2 ? 95 : 200, x - 38, i === 2 ? 95 : 200, BLUE, 3))).join("") },
+  { say: "Then the code changes. <strong>First</strong>: the spec is left behind. <strong>Anchored</strong>: it is updated too. <strong>As source</strong>: the spec changes, and code is rebuilt from it.", secs: 7,
+    draw: t => REASONING() + depth.map(([name, x], i) => {
+      const changed = part(t, 0.2, 0.5), after = part(t, 0.55, 0.9);
+      const spec = i === 0 ? fade(1 - after * 0.75, sheet(x, 95, GOLD, "spec")) + fade(after, cross(x - 30, 65, 60, 60)) : sheet(x, 95, after > 0.5 || (i === 2 && changed > 0.5) ? GREEN : GOLD, "spec");
+      const coded = sheet(x, 200, (i === 2 ? after : changed) > 0.5 ? GREEN : INK, "code");
+      const flow = i === 2 ? arrow(x, 136, x, 158, GREEN, 4) : i === 1 ? arrow(x, 158, x, 136, GREEN, 4) : "";
+      return words(x, 46, name, GOLD, 16) + spec + coded + fade(i === 2 ? changed : after, flow);
+    }).join("") },
+] });
+
+K.story("#s2", { label: "Four ways a spec goes wrong", height: 260, steps: [
+  { say: "<strong>Too much to read.</strong> One small date display became 8 files, about 1,300 lines of text.", secs: 4,
+    draw: t => note(110, 110, 170, "one date display") + arrow(200, 130, 260, 130, SOFT, 4) + many(8, i => fade(part(t, i * 0.1, i * 0.1 + 0.1), doc(320 + (i % 4) * 80, 90 + Math.floor(i / 4) * 95, [SOFT, SOFT, SOFT, SOFT]))) + words(440, 255, "one author's experiment", SOFT, 14) },
+  { say: "<strong>One size for all.</strong> A one-line fix walks through the same five gates as a big feature, and waits just as often.", secs: 6,
+    draw: t => [["1-line fix", 90, 14], ["big feature", 190, 60]].map(([name, y, size], row) => words(60, y - 30, name, INK, 15, "start") + many(5, i => box(190 + i * 85, y - 36, 10, 72, GOLD, "var(--sky)")) + box(60 + 530 * t - size / 2, y - size / 2, size, size, BLUE, "var(--sky)")).join("") + words(360, 255, "same 5 gates", GOLD, 15) },
+  { say: "<strong>Ignored, or followed too literally.</strong> “End after start” may be skipped, or may also block a one-day leave from the 3rd to the 3rd.", secs: 6,
+    draw: t => CASE() + doc(90, 140, [GOLD, GOLD], GOLD) + words(90, 208, "spec", GOLD, 15) + fade(part(t, 0.1, 0.4), arrow(140, 115, 220, 80, SOFT, 4) + note(310, 60, 160, "5th to 3rd") + arrow(395, 80, 435, 80, SOFT, 4) + note(510, 60, 130, "accepted", RED) + mark(605, 80, false)) + fade(part(t, 0.55, 0.85), arrow(140, 165, 220, 200, SOFT, 4) + note(310, 180, 160, "3rd to 3rd") + arrow(395, 200, 435, 200, SOFT, 4) + note(510, 180, 130, "rejected", RED) + mark(605, 200, false)) },
+  { say: "<strong>It goes stale.</strong> Code moves on, the spec does not. A test shows they disagree, not which one is wrong.", secs: 5,
+    draw: t => leaveSpec(140, 120) + code(500, 120) + words(500, 186, "code", INK, 16) + fade(part(t, 0.3, 0.6), stroke("M200 120H440", RED, 4, "8 8") + words(320, 105, "≠", RED, 40)) + fade(part(t, 0.6, 0.9), words(320, 190, "which is wrong?", INK, 18)),
+    why: [["Is this just waterfall again?", "Fair for big specs frozen up front. Less so for small specs you revise as you go."], ["So", "Keep the spec small, and remember it guides but does not block."]] },
+] });
+
+K.story("#s3", { label: "Evidence about specs is weak", height: 260, steps: [
+  { say: "Guess: 88,052 pull requests were checked. Did those with a “spec” have fewer defects?", secs: 3,
+    draw: t => [[170, "with a “spec”", true], [470, "without", false]].map(([x, name, has]) => words(x, 45, name, has ? GOLD : SOFT, 16) + many(6, i => { const cx = x - 90 + (i % 3) * 90, cy = 110 + Math.floor(i / 3) * 95; return code(cx, cy) + (has ? box(cx + 8, cy - 42, 30, 20, GOLD, GOLD) : ""); })).join("") + fade(ease(t), words(320, 170, "？", INK, 50)) },
+  { say: "No clear difference. But <strong>97.5%</strong> of those “specs” were only a link to a ticket, so this did not test spec tools.", secs: 5,
+    draw: t => MEASURED() + many(40, i => fade(part(t, i * 0.015, i * 0.015 + 0.1), box(130 + (i % 10) * 40, 60 + Math.floor(i / 10) * 34, 28, 24, i === 0 ? GOLD : SOFT, i === 0 ? GOLD : "var(--sky)"))) + words(320, 225, "39 of every 40 were only a link", INK, 16) },
+  { say: "One team of six, half a year: effort did not fall, bug count stayed similar, time per bug went from 17 to 11 hours. No comparison group.", secs: 5,
+    draw: t => REASONING() + [[170, "before", 17, SOFT], [330, "after", 11, GOLD]].map(([x, name, hours, colour]) => box(x - 45, 200 - hours * 8 * ease(t), 90, hours * 8 * ease(t), colour, colour) + words(x, 225, name, INK, 16) + words(x, 190 - hours * 8, String(hours) + "h", colour, 18)).join("") + stroke("M110 200H400", INK, 3) + words(510, 110, "effort: same", INK, 16) + words(510, 150, "bugs: similar", INK, 16) },
+  { say: "One developer redid four issues without specs: 4 to 17% of the tokens, equal hidden tests on two, worse on two. So: <strong>no firm verdict either way</strong>.", secs: 5,
+    draw: t => REASONING() + many(4, i => fade(part(t, i * 0.2, i * 0.2 + 0.2), note(110 + i * 140, 90, 110, i < 2 ? "same" : "worse", i < 2 ? SOFT : RED))) + words(320, 60, "hidden tests without a spec", INK, 16) + fade(part(t, 0.7, 1), words(320, 200, "no controlled trial found", BLUE, 17)) },
+] });
+
+K.story("#s4", { label: "AI-DLC: AI asks, people approve", height: 260, steps: [
+  { say: "A one-line business wish. <strong>AI-DLC</strong> (a method from AWS) has the AI ask questions first, with the team in the room.", secs: 5,
+    draw: t => VENDOR() + note(110, 40, 180, "one-line wish") + agent(110, 170) + many(3, i => fade(part(t, i * 0.25, i * 0.25 + 0.2), note(330, 70 + i * 55, 140, "？", BLUE) + person(520, 100 + i * 60, INK, 0.5))) },
+  { say: "Three phases: decide what (<strong>Inception</strong>), build (<strong>Construction</strong>), run (<strong>Operations</strong>). Short <strong>bolts</strong> replace sprints; people approve at checkpoints.", secs: 6,
+    draw: t => VENDOR() + ["Inception", "Construction", "Operations"].map((name, i) => fade(part(t, i * 0.3, i * 0.3 + 0.2), note(110 + i * 210, 110, 160, name, BLUE) + person(190 + i * 210, 220, GOLD, 0.7) + words(190 + i * 210, 245, "approve", GOLD, 13))).join(""),
+    whyPicture: { height: 230, secs: 9, draw: t => ladder(t, [
+      ["AI builds fast", (x, y, p) => agent(x - 34, y - 20, 0.6) + many(6, i => fade(part(p, i * 0.12, i * 0.12 + 0.2), doc(x - 2 + i * 8, y + 30 - i * 7, [SOFT, SOFT])))],
+      ["people decide later", (x, y, p) => person(x - 30, y + 56, INK, 0.8) + `<circle cx="${x + 24}" cy="${y}" r="30" fill="none" stroke="${INK}" stroke-width="4"/>` + stroke(`M${x + 24} ${y}V${y - 20}`, INK, 4) + stroke(`M${x + 24} ${y}l${18 * Math.sin(p * 6)} ${-18 * Math.cos(p * 6)}`, RED, 4)],
+      ["unasked = guessed", (x, y, p) => person(x - 40, y + 56, SOFT, 0.7) + agent(x + 22, y + 10, 0.65) + fade(p, box(x + 6, y - 58, 32, 24, WEAK.C7, WEAK.C7))],
+      ["so: decide together", (x, y, p) => doc(x, y - 16, [GREEN, GREEN, GREEN], GREEN) + many(3, i => fade(part(p, i * 0.2, i * 0.2 + 0.2), person(x - 38 + i * 38, y + 70, INK, 0.5)))]], ["C7"]) },
+    why: [["Why questions first?", "So assumptions are not filled in silently."], ["Why a whole team at once?", "When AI produces fast, waiting for decisions becomes the limit."], ["So", "Write answers into the repository so the next session has them."]] },
+  { say: "“Weeks become hours” is the <strong>vendor's claim</strong>, with no data. A 3-day trial on an existing system: requirements 1 day, design about 2, building barely begun.", secs: 5,
+    draw: t => REASONING() + [["requirements", 190], ["design", 330], ["build", 30]].map(([name, width], i) => fade(part(t, i * 0.25, i * 0.25 + 0.2), box(i === 0 ? 40 : i === 1 ? 230 : 560, 110, width, 50, i === 2 ? RED : BLUE, "var(--sky)") + words(i === 0 ? 135 : i === 1 ? 395 : 575, 190, name, INK, 16))).join("") + words(40, 90, "3 days, 8 people", SOFT, 15, "start") },
+] });
+K.story("#s5", { label: "The chain of this page", height: 290, steps: [
+  { say: "Specs and plans are text the model may not follow. Next: how it reads text at all.", secs: 5,
+    draw: t => chain([["intent is lost", "write a spec", WEAK.C2], ["spec grows", "keep it small", WEAK.C1], ["team waits", "decide together", SOFT], ["text is a request", "study what it reads", WEAK.C7]], 4 * t) },
+] });
+K.sources("#q1", ["spec-anchored", "spec-source"]);
+K.sources("#q2", ["spec-agility", "bockeler-md", "dogis-stop"]);
+K.sources("#q3", ["hill-proxy", "rakus-speed"]);
+K.sources("#q4", ["aws-retrofit-ja"]);
+</script>

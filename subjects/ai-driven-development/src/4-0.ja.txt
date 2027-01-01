@@ -1,0 +1,244 @@
+= The model only knows what is in its window. So what should go in it, and what should not?
+モデルが知っているのは、ウィンドウの中のことだけです。では、何を入れて、何を入れないのがよいのでしょうか。
+= 1. Choosing what it sees
+1. 何を見せるかを選ぶ
+= Method card: context engineering
+方法のまとめ：コンテキストエンジニアリング
+= <strong>Answers which weakness</strong>
+<strong>どの弱点に答えるか</strong>
+= 5W1H
+5W1H
+= <strong>Who:</strong> the name was popularised by Lütke and Karpathy.
+<strong>だれが：</strong>この名前はLütke氏とKarpathy氏が広めました。
+= <strong>What:</strong> choose the text the model sees at each step.
+<strong>何を：</strong>各手順でモデルが見る文章を選びます。
+= <strong>When:</strong> named in June 2025; used in every session.
+<strong>いつ：</strong>2025年6月に名づけられ、毎回のセッションで使います。
+= <strong>Where:</strong> instruction file, search, summaries, notes, subagents.
+<strong>どこで：</strong>指示ファイル、検索、要約、メモ、サブエージェント。
+= <strong>Why:</strong> attention is limited and knowledge does not persist.
+<strong>なぜ：</strong>注意には限りがあり、知識は残りません。
+= <strong>How:</strong> short file, search on demand, compaction, notes, subagents.
+<strong>どうやって：</strong>短いファイル、必要なら検索、コンパクション、メモ、サブエージェント。
+= <strong>Cost:</strong> what is always loaded is paid for on every request.
+<strong>費用：</strong>常に読み込む分は、毎回の依頼で費用になります。
+= <strong>When not to use:</strong> do not paste what the agent can read itself.
+<strong>使わないとき：</strong>エージェントが自分で読めるものは貼りません。
+= <strong>Strength of evidence:</strong> the limits are measured; the techniques are mostly vendor advice.
+<strong>根拠の強さ：</strong>限界は測定されています。対処法はおもにベンダーの助言です。
+= 2. A file it reads every time
+2. 毎回読ませるファイル
+= 3. When the file is wrong or long
+3. ファイルが古い、長い
+= Method card: instruction files
+方法のまとめ：指示ファイル
+= <strong>Who:</strong> your team writes it; tools read it.
+<strong>だれが：</strong>チームが書き、道具が読みます。
+= <strong>What:</strong> a few facts the code does not show.
+<strong>何を：</strong>コードを読んでも分からない、少しの事実。
+= <strong>When:</strong> at the start of each session.
+<strong>いつ：</strong>各セッションの最初。
+= <strong>Where:</strong> CLAUDE.md or AGENTS.md in the repository.
+<strong>どこで：</strong>リポジトリのCLAUDE.mdやAGENTS.md。
+= <strong>Why:</strong> a new session remembers nothing.
+<strong>なぜ：</strong>新しいセッションは何も覚えていません。
+= <strong>How:</strong> before adding a line, ask: could the agent find this by reading the code, and would it look?
+<strong>どうやって：</strong>足す前に「コードを読めば分かるか、そして読むか」と考えます。
+= <strong>Cost:</strong> upkeep, and extra tokens every time.
+<strong>費用：</strong>手入れと、毎回の追加トークン。
+= <strong>When not to use:</strong> what the code shows, linter rules, generated overviews, rules that must never break.
+<strong>使わないとき：</strong>コードで分かること、lintで守れる決まり、自動生成の概要、絶対に破れない決まり。
+= <strong>Strength of evidence:</strong> mixed; no study of a well-kept file on a poorly documented private codebase was found.
+<strong>根拠の強さ：</strong>結果は分かれています。文書の少ない非公開コードで、よく手入れしたファイルを試した研究は見つかっていません。
+= The page in one picture
+このページを1枚で
+= Explain it back
+自分の言葉で説明してみる
+= Pick one line you would add to an instruction file, and one you would not. Say why.
+指示ファイルに足したい行と、足したくない行を1つずつ選び、理由を言ってみてください。
+= Next: <a href="#4-0b">when asking is not enough</a>.
+次：<a href="#4-0b">お願いでは足りないとき</a>。
+= example numbers
+例の数字
+= measured
+実測
+= example
+例
+= vendor claim
+ベンダーの主張
+= own synthesis
+調査した人の考え
+= practitioner reasoning
+実践者の考え
+= survey link
+アンケートの相関
+= ⤓ Download CSV
+⤓ CSVを保存
+= ✓
+✓
+= ✗
+✗
+= Weaknesses this method answers
+この方法が答える弱点
+= lost in a long window
+長い中で見落とす
+= no memory
+記憶がない
+= guesses
+当て推量
+= context window
+コンテキストウィンドウ
+= Context engineering
+コンテキストエンジニアリング
+= The same window as in chapter 2. You can now <strong>choose</strong> what enters it at each step. That is <strong>context engineering</strong>.
+2章と同じウィンドウです。各手順で<strong>何を入れるかを選べます</strong>。これが<strong>コンテキストエンジニアリング</strong>です。
+= all files
+全部のファイル
+= old logs
+古いログ
+= old chat
+古い会話
+= test command
+テストのコマンド
+= the task
+今の作業
+= Four moves: a short file, <strong>search when needed</strong>, <strong>compaction</strong> (summarise, then continue), and <strong>subagents</strong> with their own windows.
+方法は4つです。短いファイル、<strong>必要なときに検索</strong>、<strong>コンパクション</strong>（要約して続ける）、別のウィンドウを持つ<strong>サブエージェント</strong>。
+= short file
+短いファイル
+= search on demand
+必要なら検索
+= compaction
+コンパクション
+= subagent
+サブエージェント
+= returns a summary
+要約を返す
+= a rule gets lost
+決まりが埋もれる
+= less to compete
+競う物を減らす
+= attention is limited
+注意には限り
+= so: choose
+だから選ぶ
+= Why not just a bigger window?
+ウィンドウを大きくすればよいのでは？
+= Room to hold is not attention to use.
+入れる場所があることと、注意が向くことは別です。
+= Why search instead of copying in?
+なぜ写さずに検索？
+= A copy goes stale, and the agent can read the real code.
+写しは古くなります。エージェントは本物のコードを読めます。
+= Put in the smallest set that helps.
+役に立つ最小限だけを入れます。
+= instruction file
+指示ファイル
+= An instruction file
+指示ファイル
+= An <strong>instruction file</strong> (CLAUDE.md, AGENTS.md) is read at the start of every session.
+<strong>指示ファイル</strong>（CLAUDE.md、AGENTS.md）は、毎回セッションの最初に読まれます。
+= session
+セッション
+= Guess: which line does <strong>not</strong> belong in it?
+ここでクイズです。指示ファイルに<strong>書かなくてよい</strong>行はどれでしょうか。
+= A: test with npm run test:api
+A：テストはnpm run test:api
+= B: this file is written in TypeScript
+B：このファイルはTypeScript
+= C: “old” folder is still in use
+C：oldフォルダーは今も使う
+= <strong>B.</strong> The agent can see that by reading the code. Keep what it cannot find: the exact command, a misleading name.
+<strong>B</strong>です。コードを読めば分かります。残すのは、読んでも分からないこと。正確なコマンドや、まぎらわしい名前です。
+= you repeat yourself
+何度も伝える
+= one file, read back
+1つを読み直す
+= starts empty
+毎回空っぽ
+= 0
+0
+= so: a short file
+だから短く書く
+= Why a file at all?
+そもそも、なぜファイル？
+= Without it you repeat the same facts in every session.
+ないと、毎回同じことを伝え直します。
+= Why repeat them?
+なぜ伝え直す？
+= A new session remembers nothing.
+新しいセッションは何も覚えていません。
+= Write the few facts the code does not show, and keep them true.
+コードから分からない少しの事実を書き、正しく保ちます。
+= Do they help? One study: success about the same, cost about <strong>20% higher</strong>. Another: runs <strong>28.64% shorter</strong>, correctness not checked.
+効果はあるのでしょうか。ある研究では成功率はほぼ同じで費用が<strong>約20%増</strong>。別の研究では実行時間が<strong>28.64%短縮</strong>で、正しさは未確認です。
+= study 1
+研究1
+= no file
+なし
+= file
+あり
+= success
+成功率
+= study 2
+研究2
+= correct?  ？
+正しい？
+= Stale and long files
+古いファイルと長いファイル
+= The file says one thing, the code now does another. Guess: which does the agent follow?
+ファイルの記述と、今のコードが食い違っています。エージェントはどちらに従うでしょうか。
+= old file
+古いファイル
+= current code
+今のコード
+= Mostly the file: <strong>90.1%</strong> of choices followed the stale file. One added sentence, “existing code takes priority”, changed that.
+ほとんどがファイルでした。<strong>90.1%</strong>が古いほうに従いました。「既存のコードを優先する」という一文で、結果が変わりました。
+= without the sentence
+一文なし
+= with it
+一文あり
+= followed the current code
+今のコードに従った割合
+= one preprint, small Python projects
+査読前の研究1件、小さなPython
+= How long? Advice differs: under 200 lines, about 100, under 300. All from vendors.
+長さの目安は、200行未満、約100行、300行未満とばらばらで、どれもベンダーの意見です。
+= lines
+行数
+= Why does a stale file hurt more than none?
+古いファイルはなぜ、ないより悪い？
+= The agent obeys it, and it does not know it is old.
+エージェントは従ってしまい、古いことに気づきません。
+= Every line needs an owner who deletes it when it stops being true.
+どの行にも、正しくなくなったら消す担当が必要です。
+= What the notes conclude from this: a <strong>short, current</strong> file beats a complete one that has gone stale.
+調査した人の結論はこうです。網羅していて古いファイルより、<strong>短くて新しい</strong>ファイルがよい、です。
+= complete, stale
+網羅、古い
+= short, current
+短い、新しい
+= The chain of this page
+このページの流れ
+= Everything here is still only text the model may ignore. Next: things it cannot ignore.
+ここまでの方法は、モデルが無視できる文章です。次は、無視できない仕組みです。
+= window fills up
+ウィンドウが埋まる
+= choose what enters
+入れる物を選ぶ
+= nothing remembered
+何も残らない
+= write a short file
+短いファイルに書く
+= file goes stale
+ファイルが古くなる
+= delete, code wins
+消す、コード優先
+= so
+だから
+= Anthropic
+Anthropic
+= OpenAI
+OpenAI
+= HumanLayer
+HumanLayer
