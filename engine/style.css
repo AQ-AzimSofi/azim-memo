@@ -85,7 +85,7 @@ details.ex>:last-child{padding-bottom:12px}
 .themes>.off,.themes>.off *{visibility:hidden!important}
 #title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tools{flex-shrink:0}
-@media(max-width:600px){header{gap:10px;padding-inline:12px}header button{padding-inline:12px}.themes{display:none}.tools{gap:6px}}
+@media(max-width:600px){header{gap:10px;padding-inline:12px}header button{padding-inline:8px;font-size:14px}#theme{padding-inline:12px}#title{flex:1;min-width:88px}.themes{display:none}.tools{gap:6px}}
 @media(max-width:520px){dl.read{grid-template-columns:1fr;gap:2px}dl.read dd{margin-bottom:10px}.eq{grid-template-columns:minmax(0,1fr)}}
 button:disabled{opacity:.35;cursor:default}
 .aloud{font-size:20px;font-style:italic}
