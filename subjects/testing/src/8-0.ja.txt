@@ -1,0 +1,368 @@
+= @ruby
+返却機:へんきゃくき 請求書:せいきゅうしょ 取り決め:とりきめ 月末:げつまつ 綴:つづ 偶然:ぐうぜん 控:ひか 保存:ほぞん 掃除:そうじ 端:はし 端末:たんまつ 途中:とちゅう
+= Every piece is green, but nobody has run the pieces together. That was the end of chapter 7. Now two programs, written in two separate sessions, are connected, and the first customer gets a strange bill.
+部品はどれも緑なのに、つないで動かした人はまだいない。7章はそこで終わりました。今度は、別々のセッションで作った2つのプログラムをつなぎます。すると、最初のお客さんにおかしな請求書が出ました。
+= 0. A return machine arrives
+0. 返却機がやってきた
+= 1. Two nights, 550 yen
+1. 2泊で550円
+= The two halves as they were before the agreement, each tried alone and then together. In TypeScript we check the month ourselves: <code>Date</code> would quietly turn month 25 of 2027 into January 2029. Python stops by itself.
+取り決めを作る前の2つのプログラムです。1つずつ試してから、つないで試しています。TypeScriptでは、月が正しいかどうかを自分で確かめています。<code>Date</code>は2027年の25月を、何も言わずに2029年1月に直してしまうからです。Pythonは自分で止まります。
+= 2. Which day goes into the test?
+2. テストには何日を入れる？
+= Your turn: move the return day
+試してみよう：返す日を動かす
+= The umbrella was borrowed on 2 March. Choose a version, then move the return day, and watch the three lamps.
+傘を借りたのは3月2日です。どの時点のプログラムかを選んでから返す日を動かして、3つのランプを見てください。
+= 3. The real thing or a stand-in
+3. 本物を使う？代役を使う？
+= The misspelling as code. The table has a column <code>amount</code>. This is the real SQLite, kept in memory for the demonstration.
+さっきの綴りまちがいをコードで書きました。表にある列の名前は<code>amount</code>です。SQLiteは本物で、ここでは試しやすいようにメモリの中に作っています。
+= Our shop uses SQLite for the customers too. That matters: a test database should be the same kind as the one in use, because another kind can behave differently (Khorikov, p. 246).
+かさ屋さんは、本番でもSQLiteを使っています。ここは大事なところです。種類のちがうデータベースは動きもちがうことがあるので、テストでも本番と同じ種類を使います（Khorikov、246ページ）。
+= 4. Where to listen
+4. どこで聞き取る？
+= 5. How many of each
+5. それぞれ何個ずつ？
+= 6. Red since this morning
+6. 今朝から赤い
+= 7. No real database at hand
+7. 本物のデータベースが使えない
+= Feathers does put stand-ins in many places, also for a database. But the two authors ask different questions. Feathers wants to run the code around it at all; Khorikov wants to know whether the joint works. Both can be right. (Feathers, p. 23, 238; Khorikov, p. 192 to 193)
+Feathersは、データベースにもよく代役を使います。ただ、2人は別の問題を考えています。Feathersは、まわりのコードをとにかく動かせるようにしたい。Khorikovは、つなぎ目がうまく働くかを知りたい。ですから、どちらかがまちがっているわけではありません（Feathers、23、238ページ。Khorikov、192〜193ページ）。
+= The chapter in one picture
+この章の流れを1枚で
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Osmani, Beyond Vibe Coding:</strong> parts that an AI wrote separately can hold different assumptions. He shows it with two date formats in an online shop, and our example is close to his (p. 157). Agree on the format with both sides, or try the whole path (p. 132). Chain two functions in one test (p. 105).
+<strong>Osmani『Beyond Vibe Coding』：</strong>AIが別々に書いた部品は、それぞれちがうことを当たり前だと思っている場合があります。本ではネットショップを例に、2つの日付の書き方で説明していて、このページの例もそれに近いものです（157ページ）。形式を両方に伝えるか、通しで動かして確かめます（132ページ）。2つの関数は、1つのテストでつないで試します（105ページ）。
+= <strong>Khorikov, Unit Testing:</strong> use the real thing if only your program can see it, and a stand-in if others can (p. 190 to 191). Listen at the very edge (p. 219 to 222). Edge cases go to unit tests, and one long normal path to an integration test (p. 187 to 188). Clean at the start of a test (p. 244). No real database means no integration test (p. 192 to 193).
+<strong>Khorikov『Unit Testing』：</strong>自分のプログラムからしか見えないものは本物を、外からも見えるものは代役を使います（190〜191ページ）。聞き取るのは、いちばん端です（219〜222ページ）。特別な場合は単体テストで、ふつうの長い流れは結合テストで1つ確かめます（187〜188ページ）。掃除はテストの最初にします（244ページ）。本物のデータベースが使えないなら、結合テストは書きません（192〜193ページ）。
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> a test that talks to a database is not a unit test, but it can be worth writing (p. 14). A tenth of a second is slow for a unit test (p. 13). A value that every test shares has to be put back (p. 122, 375 to 376). Stand-ins let a piece of code run by itself (p. 23), also in place of a database (p. 238).
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>データベースを使うテストは単体テストとは呼びませんが、書く価値はあります（14ページ）。単体テストに0.1秒かかるのは遅いほうです（13ページ）。どのテストからも見える値は、元に戻しておきます（122、375〜376ページ）。代役を使うと、コードの一部だけを動かせます（23ページ）。データベースの代わりにも使えます（238ページ）。
+= <strong>Ford, Agentic Engineering at Scale, early release:</strong> a contract says what the joint with another system should look like (PDF p. 65).
+<strong>Ford『Agentic Engineering at Scale』（完成前の先行版）：</strong>ほかのシステムとのつなぎ目がどんな形かは、契約に書いておきます（PDFの65ページ）。
+= <strong>Added here:</strong> the return machine, all dates and amounts, the grid of March, the quick repair, the misspelled column, and the numbers 300 and 0.5 seconds. Khorikov and Feathers do not write about AI.
+<strong>このページで足したこと：</strong>返却機、日付と金額のすべて、3月の表、とりあえずの修理、列の名前の綴りまちがい、300個と0.5秒という数字です。KhorikovとFeathersの本に、AIの話は出てきません。
+= Explain it back
+自分のことばで説明してみる
+= A friend says: “Both parts have tests and everything is green, so I can connect them.” Explain what the lamps have not looked at, and which one test you would add.
+友だちが「両方にテストがあって全部緑だから、つないで大丈夫だよ」と言いました。ランプがまだ見ていないのはどこか、そして自分ならどんなテストを1つ足すかを説明してください。
+= <strong>Try it today:</strong> find one place where a date, an amount or a name travels between two programs. Write down what each side believes about it, and compare.
+<strong>今日やってみること：</strong>日付や金額や名前が、2つのプログラムの間を通る場所を1つ探します。それぞれがどんな形だと思っているかを書き出して、比べてみてください。
+= One question is left. The machine and the fee desk are new, and their code was easy to test. In the corner of the shop stands the old terminal. It has no tests at all. Where do you begin?
+問題が1つ残りました。返却機も料金係も新しいので、テストは書きやすいコードでした。ところがお店のすみには、古い端末が置いてあります。こちらにはテストが1つもありません。どこから始めればいいのでしょうか。
+= The shapes are the same as before. New today is the <strong>joint</strong>: the place where two programs are connected.
+形の意味はこれまでと同じです。今日は新しく<strong>つなぎ目</strong>が出てきます。2つのプログラムがつながる場所のことです。
+= The station gets a return machine. You put the umbrella in, and the machine sends the return date to the shop. There a new program, the <strong>fee desk</strong>, takes over the work of the return desk.
+駅に返却機が置かれました。傘を入れると、返した日付がお店に送られます。お店では、<strong>料金係</strong>という新しいプログラムがその日付から料金を計算し、返却窓口の仕事を引きつぎます。
+= Two agents wrote the two programs, each in its own session. Each also wrote tests for its own half, and all the lamps are green.
+2つのプログラムは、2つのエージェントが別々のセッションで書きました。どちらも自分が書いた側のテストを作っていて、ランプは全部緑です。
+= Now they are connected. A customer borrows on 2 March and returns on 4 March: 2 nights, 220 yen. The bill says <strong>550 yen</strong>.
+いよいよつなぎました。お客さんが3月2日に借りて、3月4日に返します。2泊なので220円のはずですが、請求書には<strong>550円</strong>と出ました。
+= Quiz: both halves are tested, and both are green. Where is the bug?
+クイズです。どちらもテスト済みで、どちらも緑です。バグはどこにあるでしょうか。
+= Look at the machine first. It writes the <strong>month first</strong>, as in the United States, so 4 March becomes 03/04/2027.
+まず返却機を見ます。アメリカと同じように<strong>月を先に</strong>書くので、3月4日は03/04/2027になります。
+= The fee desk reads the <strong>day first</strong>, as in Britain. The same characters arrive, and now they mean 3 April.
+ところが料金係は、イギリスと同じように<strong>日を先に</strong>読みます。届いた文字はまったく同じなのに、4月3日という意味に変わりました。
+= 2 nights have become <strong>32</strong>: 29 to the end of March, and 3 more in April. 32 × 110 = 3520 is over the limit, so the bill is 550.
+2泊が<strong>32泊</strong>になりました。3月の終わりまでが29泊、4月に入って3泊です。32 × 110 = 3520で上限を超えるので、請求は550円になります。
+= In neither half. Each one does what its writer believed. The two beliefs are different, and that shows only at the <strong>joint</strong>.
+どちらの中にもありません。それぞれ、書いた側の思ったとおりに動いています。ただ、その思いこみが2つでちがっていて、それが表に出るのは<strong>つなぎ目</strong>だけです。
+= What did the machine's own test ask?
+返却機のテストは何を確かめた？
+= “Does 4 March become 03/04/2027?” It does, so the lamp is green.
+「3月4日が03/04/2027になるか」です。そのとおりになるので、緑です。
+= What did the fee desk's own test ask?
+料金係のテストは何を確かめた？
+= “Does 04/03/2027 cost 220 yen?” It does, so the lamp is green. Its writer typed the date in the order he believed in.
+「04/03/2027なら220円になるか」です。そのとおりになるので、緑です。テストの日付も、書いた側が正しいと思っている順番で入れてあります。
+= Who tried the machine's text on the fee desk?
+返却機が書いた文字を、料金係に渡してみたのはだれ？
+= Nobody. That is the one thing that goes wrong.
+だれもいません。うまくいかないのは、まさにそこでした。
+= A test for one half repeats the belief of that half. Only a test through the joint can compare the two.
+片方だけのテストは、片方の思いこみをそのままくり返します。2つの思いこみを比べられるのは、つなぎ目を通るテストだけです。
+= So write the agreement down and give it to both sides. We choose year, month, day: <strong>2027-03-04</strong>.
+そこで、取り決めを紙に書いて両方に渡します。順番は年、月、日にして、<strong>2027-03-04</strong>と書くことにしました。
+= And let one test go <strong>through the joint</strong>: 2 March to 4 March, 220 yen wanted. A test that runs several parts together is called an <strong>integration test</strong>.
+さらに、<strong>つなぎ目を通る</strong>テストを1つ作ります。3月2日に借りて3月4日に返したら、ほしい答えは220円です。このように、いくつかの部分を一緒に動かすテストを<strong>結合テスト</strong>と呼びます。
+= Go back to before the agreement. Each box is a return day in March, for an umbrella borrowed on 2 March. Its lamp will show what a joint test with that day says.
+取り決めを作る前に戻ります。3月2日に借りた傘を返す日を、1日ずつ箱にしました。その日でつなぎ目のテストをしたらどうなるかを、箱の中のランプで表します。
+= Quiz: you write one joint test. Which return day do you put in?
+クイズです。つなぎ目のテストを1つだけ書きます。返す日は何日にすればいいでしょうか。
+= From the 13th on, the fee desk <strong>stops</strong>: 03/13/2027 would be month 13, and there is no such month. These 19 days report the bug by themselves.
+13日からあとは、料金係が<strong>止まります</strong>。03/13/2027は13月になってしまい、そんな月はないからです。この19日分は、バグのほうから知らせてくれます。
+= On the 4th, 5th and 6th nothing stops, and the fee is wrong. On the other days up to the 12th the fee is right <strong>by luck</strong>.
+4日、5日、6日は、止まらずにまちがった料金が出ます。12日までのほかの日は、<strong>たまたま</strong>正しい料金になっています。
+= Why is 3 March right?
+3月3日はなぜ合う？
+= 03/03/2027 is the same in both orders.
+03/03/2027は、どちらの順番で読んでも同じだからです。
+= Why is 8 March right?
+3月8日はなぜ合う？
+= It is read as 3 August. That is far too many nights, but 6 nights already cost the most, 550 yen. The limit hides the mistake, from the 7th to the 12th.
+8月3日と読まれるので、泊数は多くなりすぎています。でも、正しい6泊でも料金はもう上限の550円です。7日から12日までは、上限のおかげでまちがいが見えません。
+= And 2 March?
+3月2日は？
+= It is read as 3 February, before the umbrella was borrowed. Anything under one night counts as one night, so 110 yen comes out, which is right for the same day.
+傘を借りる前の2月3日と読まれます。1泊に満たないときは1泊と数えるので110円になり、その日のうちに返した料金とちょうど同じです。
+= An input can pass through a broken joint and still give the right answer.
+つなぎ目がおかしくても、入力によっては正しい答えが出てしまいます。
+= An agent makes a quick repair: if the second number is over 12, take it as the day. Now 19 lamps turn green, and <strong>three stay red</strong>. Put one of these in the test, such as 4 March.
+エージェントがとりあえず直しました。2つ目の数字が12より大きければ、それを日と読みます。19個のランプが緑になりましたが、<strong>3つは赤いまま</strong>です。テストには、3月4日のように、この3つのどれかを入れます。
+= The shop's program also talks to a <strong>database</strong>, which keeps the records, and it sends <strong>mail</strong>. In a test, each one can be the real thing or a stand-in with a dashed line.
+お店のプログラムは、記録をしまっておく<strong>データベース</strong>とやりとりし、<strong>メール</strong>も送ります。テストでは、どちらも本物を使うことも、点線でかいた代役を使うこともできます。
+= Ask one question of each: <strong>who else can see it?</strong> Nobody outside opens our database. Only our program reads it and writes to it.
+それぞれについて、<strong>ほかにだれが見るか</strong>を考えます。かさ屋さんのデータベースを、外の人が開くことはありません。読み書きするのは、自分たちのプログラムだけです。
+= Mail is different: the customer sees it. So a <strong>stand-in</strong> takes its place in the test, and we check what would have been sent.
+メールはちがって、お客さんが見ます。そこでテストでは<strong>代役</strong>に入れかえて、何を送るところだったかを確かめます。
+= For the database, use the <strong>real one</strong>, and read the record back after the run. Feathers does not count this as a unit test, but he says such tests are often worth writing.
+データベースは<strong>本物</strong>を使い、動かしたあとに記録を読み直します。Feathersはこれを単体テストとは呼びませんが、書く価値のあることが多いと言っています。
+= The table has a column “amount”, and the agent typed “amuont”. Quiz: one test uses the stand-in, the other the real database. Which lamp turns red?
+表の列は「amount」なのに、エージェントが「amuont」と書いてしまいました。クイズです。片方のテストは代役を、もう片方は本物のデータベースを使います。ランプが赤くなるのはどちらでしょうか。
+= The real one's. It looks for the column and does not find it. The stand-in accepts anything, so it <strong>stays green</strong>.
+本物のほうです。列を探しても見つかりません。代役は何を渡されても受け取るので、<strong>緑のまま</strong>です。
+= What does the stand-in know about the table?
+代役は、表のことを何か知っている？
+= Nothing. We wrote it, and it says yes to every word.
+何も知りません。自分たちで作ったもので、どんなことばにも「はい」と答えます。
+= What does a green lamp with a stand-in show?
+代役を使ったテストが緑だと、何が分かる？
+= That our program called it. It does not show that the record was saved.
+自分たちのプログラムが代役を呼んだことは分かります。記録が本当に残ったかどうかは分かりません。
+= For a thing only we can see, the joint itself is what we want to try. That takes the real one.
+自分たちにしか見えない相手なら、試したいのはつなぎ目そのものです。それには本物がいります。
+= “post” is a small program of our own. It adds the shop's name, and then a mail library, written by others, carries the text to the customer.
+「post」は、自分たちで書いた小さなプログラムです。postがお店の名前を足し、そのあとはほかの人が作ったメールのライブラリが、お客さんまで文章を届けます。
+= The stand-in can take the place of “post”. Or it can stand at the <strong>edge</strong>, in the place of the library, where the text leaves our program.
+代役は、「post」と入れかえることもできます。または<strong>いちばん端</strong>、つまり文章が自分たちのプログラムを出ていくライブラリの所に置くこともできます。
+= Somebody tidies “post”, and the fee disappears from the mail. Quiz: which of the two lamps turns red?
+だれかが「post」を整理したら、メールから料金が消えてしまいました。クイズです。2つのランプのうち、赤くなるのはどちらでしょうか。
+= Only the one at the edge. In the middle, “post” was replaced, so its mistake <strong>never ran</strong>.
+端のほうだけです。途中に置いたほうは「post」を代役と入れかえているので、まちがいのある所を<strong>一度も動かしていません</strong>。
+= What does the test in the middle run?
+途中に置いたテストは、どこを動かした？
+= Only the code before the stand-in. The mistake comes after it.
+代役より手前のコードだけです。まちがいは、その先にありました。
+= What if we only rename something inside “post”?
+「post」の中で、名前を変えただけだったら？
+= The test at the edge stays green, because the customer's text is the same. That means fewer false alarms too.
+お客さんに届く文章は同じなので、端のテストは緑のままです。空さわぎも減ります。
+= Listen at the last place before the text leaves. That is what the customer gets.
+文章が外へ出ていく、いちばん最後の所で聞き取ります。お客さんに届くのは、その文章だからです。
+= Say we have 300 tests. At 0.01 seconds each, a speed that Feathers can work with, all of them take 3 seconds. The bar is the time.
+テストが300個あるとします。Feathersがこれなら困らないと言う0.01秒で1つが終わるなら、全部で3秒です。横棒の長さが時間を表します。
+= At 0.1 seconds, already slow for him, it is 30 seconds. Through the real database we assume 0.5 seconds each: <strong>150 seconds</strong>.
+1つ0.1秒だと、Feathersはもう遅いと言います。300個で30秒です。本物のデータベースを使うテストは1つ0.5秒と決めておくと、全部で<strong>150秒</strong>になります。
+= So try the many edge cases on the small piece that decides. Send <strong>one long, ordinary case</strong> through all the joints.
+そこで、たくさんある特別な場合は、答えを決める小さな部分だけで試します。つなぎ目には、<strong>ふつうの長い流れを1つ</strong>、端から端まで通します。
+= Keep 3 of our 300 for the joints: 297 × 0.01 + 3 × 0.5 = 2.97 + 1.5 = <strong>4.47 seconds</strong>.
+300個のうち、つなぎ目に使うのを3個だけにしてみます。297 × 0.01 + 3 × 0.5 = 2.97 + 1.5 = <strong>4.47秒</strong>で終わります。
+= Many small tests and few joined ones make a <strong>pyramid</strong>. It is the usual shape and not a law: a program that decides very little may have as many joined tests as small ones.
+小さいテストが多く、つなぐテストが少ないと、<strong>ピラミッド</strong>の形になります。よくある形ですが、決まりというほどではありません。決めることがほとんどないプログラムなら、同じ数になることもあります。
+= Two tests use the same database. Each puts in one rental, runs the program, checks, and cleans up at the end. Test B counts the rentals: 1.
+2つのテストが、同じデータベースを使います。どちらも貸し出しを1件入れ、動かして、確かめて、最後に片づけます。テストBが貸し出しの数を数えると、1件でした。
+= This morning test A was stopped in the middle. Then test B ran: it counted 2 and turned red. Quiz: what is wrong with test B?
+今朝、テストAが途中で止まりました。そのあとテストBを動かすと、数は2件で、赤くなりました。クイズです。テストBのどこが悪いのでしょうか。
+= Nothing. It counted its own umbrella and the one that A <strong>left behind</strong>. A never reached its cleaning.
+どこも悪くありません。自分の傘と、Aが<strong>置いていった</strong>傘を数えただけです。Aは、片づけるところまで行けませんでした。
+= Move the cleaning to the <strong>start</strong>. Then a test begins with an empty database, however the one before it ended.
+片づけを<strong>最初</strong>に移します。こうすると、前のテストがどんな終わり方をしても、空のデータベースから始められます。
+= What happens to cleaning at the end, if a test stops early?
+片づけが最後だと、途中で止まったときにどうなる？
+= It is skipped. The leftovers wait for the next test.
+片づけが飛ばされます。残ったものが、次のテストを待つことになります。
+= What happens to cleaning at the start?
+片づけが最初だと、どうなる？
+= The next test does it before anything else. Nothing that happened before can skip it.
+次のテストが、何よりも先に片づけます。前に何があっても、飛ばされることはありません。
+= A test should make the place ready for itself. Values that all tests share in memory need the same care.
+テストは、自分が使う場所を自分で整えます。どのテストからも見えるメモリの中の値にも、同じ注意がいります。
+= Another shop may not copy its database, for security reasons. Khorikov's advice: do not test the joint with a stand-in database, because it shows too little. Test the code that <strong>decides</strong>.
+別のお店では、安全のための決まりで、データベースをコピーできません。Khorikovは、データベースの代役でつなぎ目を試しても分かることが少ないので、やめたほうがいいと言います。そのかわり、<strong>決めるコード</strong>をしっかり試します。
+= Then say openly what is left: nobody has tried the <strong>saving and loading</strong>. The green lamps do not speak for it.
+そして、残っていることを正直に伝えます。<strong>保存と読み出し</strong>は、まだだれも試していません。緑のランプは、そこまでは見ていないのです。
+= Each repair leaves the next problem. The last one is for chapter 9.
+1つ解決するたびに、次の問題が残ります。最後の問題は9章で考えます。
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= stand-in
+代役
+= joint
+つなぎ目
+= return machine
+返却機
+= machine
+返却機
+= fee desk
+料金係
+= date
+日付
+= session A
+セッションA
+= session B
+セッションB
+= # March
+3月#日
+= # April
+4月#日
+= March
+3月
+= April
+4月
+= Bill
+請求書
+= # yen
+#円
+= month
+月
+= day
+日
+= year
+年
+= month first
+月が先
+= day first
+日が先
+= really # nights
+本当は#泊
+= # nights → # yen
+#泊 → #円
+= agreement
+取り決め
+= year - month - day
+年 - 月 - 日
+= want #
+ほしい #
+= got #
+出た #
+= only our program
+自分たちだけ
+= database
+データベース
+= mail
+メール
+= amount
+amount
+= amuont
+amuont
+= real
+本物
+= read back
+読み直す
+= OK!
+はい！
+= post
+post
+= library
+ライブラリ
+= Fee: # yen
+料金：#円
+= Umbrella shop
+駅のかさ屋
+= in the middle
+途中
+= at the edge
+いちばん端
+= has run
+動いた所
+= fee()
+fee()
+= seconds
+秒
+= # s
+#秒
+= edge cases
+特別な場合
+= joined
+つなぐ
+= small
+小さい
+= usual
+よくある形
+= decides little
+決めることが少ない
+= put in
+入れる
+= run
+動かす
+= check
+確かめる
+= clean
+片づける
+= at the end
+片づけが最後
+= at the start
+片づけが最初
+= nobody has tried this
+まだだれも試していない
+= Before the agreement
+取り決めの前
+= Quick repair
+とりあえずの修理
+= One written format
+取り決めのあと
+= Return day in March
+返す日（3月）
+= stops
+止まる
+= Returned on # March: the customer should pay # yen, and the bill says # yen.
+3月#日に返しました。正しい料金は#円で、請求書は#円です。
+= Returned on # March: the fee desk stops, and the customer should pay # yen.
+3月#日に返しました。料金係が止まりました。正しい料金は#円です。
+= both green, and the bill is wrong
+どちらも緑なのに、請求がおかしい
+= one test through the joint
+つなぎ目を通るテストを1つ
+= some days pass by luck
+たまたま合う日がある
+= a day that stays red
+最後まで赤い日を選ぶ
+= the stand-in says yes to all
+代役は何でも受け取る
+= the real one, if only we see it
+自分たちだけが見るなら本物
+= the leftovers of another test
+前のテストの残りもの
+= clean at the start
+片づけは最初に
+= an old program without tests
+テストのない古いプログラム
+= chapter #
+#章
+= so
+だから
+= read as # January
+1月#日と読む
+= read as # February
+2月#日と読む
+= read as # March
+3月#日と読む
+= read as # April
+4月#日と読む
+= read as # May
+5月#日と読む
+= read as # June
+6月#日と読む
+= read as # July
+7月#日と読む
+= read as # August
+8月#日と読む
+= read as # September
+9月#日と読む
+= read as # October
+10月#日と読む
+= read as # November
+11月#日と読む
+= read as # December
+12月#日と読む
