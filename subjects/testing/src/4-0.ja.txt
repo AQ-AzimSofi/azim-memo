@@ -1,0 +1,300 @@
+= @ruby
+境界:きょうかい 段:だん 端:はし 隠:かく 伏:ふ 貯:た 曲:ま 四捨五入:ししゃごにゅう 途中:とちゅう 点線:てんせん 割引:わりびき 欠:か 幅:はば 無作為:むさくい 氏名:しめい 姓:せい
+= Five tests are green, and a customer pays the wrong fee. How many tests would have been enough?
+テストは5つとも緑なのに、お客さんがまちがった料金を払いました。テストがいくつあれば足りたのでしょうか。
+= 0. Five tests and a new program
+0. 5つのテストと新しいプログラム
+= 1. A customer stays three nights
+1. 3泊したお客さん
+= Nights are whole numbers. The lines between them only help the eye: nobody stays 2.5 nights.
+泊数は整数なので、2.5泊というお客さんはいません。点の間の線は、見やすくするために引いただけです。
+= Here is the agent's program. The first five stays are our five tests, and the last one is the new customer. We wrote this program ourselves, to show the trick clearly.
+エージェントのプログラムを見てみましょう。はじめの5行が5つのテスト、最後の1行が今日のお客さんです。手口がよく分かるように、このプログラムも私たちが作りました。
+= 2. What the agent had read
+2. エージェントが読んでいたもの
+= 3. Where to put the tests
+3. テストをどこに置く？
+= 4. Talking about every stay
+4. 全部の泊数について言えること
+= 5. The same program again
+5. さっきのプログラム、もう一度
+= 6. A very simple program
+6. とても単純なプログラム
+= The same check as code. The list <code>thrown</code> stands for the machine. We fixed it, so that the result is the same every time. Each line shows a program, then the points, then the rules.
+同じことをコードで確かめます。<code>thrown</code>が機械の代わりです。毎回同じ結果になるように、投げる数は決めてあります。各行には、プログラムの名前、点の結果、決まりの結果が順に出ます。
+= “Adds 0 or 110” already means “never cheaper”, so the code needs only three rules. The cheat is caught because 2 is in the list. A real tool throws dozens or hundreds of inputs. That makes a hit likely, but not certain.
+「増えるのは0円か110円」なら安くなることはないので、コードの決まりは3つで足ります。ずるいプログラムが見つかったのは、投げた数の中に2があったからです。本物の道具は何十個、何百個も投げるので、見つかりやすくはなりますが、必ず見つかるとは言えません。
+= Your turn: write a program that cheats
+試してみよう：ずるいプログラムを作る
+= Choose a stay and change its fee. Can you make a fee wrong while every lamp stays green? Try it with the points, then with the rules, then with both.
+泊数を選んで、料金を変えてください。ランプを全部緑にしたまま、まちがった料金を作れるでしょうか。点だけ、決まりだけ、両方の順に試してみてください。
+= 7. A stay that cannot happen
+7. ありえない泊数
+= The chapter in one picture
+この章の流れを1枚で
+= From the books, and added here
+本にあること、このページで足したこと
+= <strong>Ford, Agentic Engineering at Scale, early release:</strong> infinitely many curves pass through the same points, so examples alone cannot fix a calculation (PDF p. 65). Examples cannot say what holds for all inputs, and a mix of kinds is harder to game (PDF p. 66). He keeps part of the evidence back to check a model of an old system (PDF p. 48 to 49). Using that for tests is our step.
+<strong>Ford『Agentic Engineering at Scale』（完成前の先行版）：</strong>同じ点を通る曲線はいくらでもあるので、例だけでは計算のしかたは1つに決まりません（PDFの65ページ）。例では「どの入力でも成り立つこと」を直接は言えず、いろいろな種類を混ぜたほうがごまかしにくくなります（PDFの66ページ）。古いシステムのモデルを確かめるために、証拠の一部を使わずに取っておくという話もあります（PDFの48〜49ページ）。それをテストに使うのは、このページで足した考えです。
+= <strong>Feathers, Working Effectively with Legacy Code:</strong> think about extreme values (p. 189), and choose inputs where a lost fraction would show (p. 193 to 194). He wrote about old code, not about AI agents.
+<strong>Feathers『Working Effectively with Legacy Code』：</strong>極端な値ではどうなるかを考えます（189ページ）。小数が消えたときに気づけるような入力を選びます（193〜194ページ）。古いコードの話で、AIのエージェントのことは書かれていません。
+= <strong>Osmani, Beyond Vibe Coding:</strong> test edge cases such as 0 and negative numbers (p. 105), state properties and let a tool make the inputs (p. 154 to 155), and try names that a form does not expect (p. 180).
+<strong>Osmani『Beyond Vibe Coding』：</strong>0や負の数のような端の値も試します（105ページ）。いつでも成り立つ性質を書いて、入力は道具に作らせます（154〜155ページ）。入力フォームが想定していない名前も試します（180ページ）。
+= <strong>Khorikov, Unit Testing:</strong> stop as soon as something unexpected happens, before wrong data is saved (p. 189 to 190).
+<strong>Khorikov『Unit Testing』：</strong>思いがけないことが起きたら、まちがったデータが保存される前に、すぐ止めます（189〜190ページ）。
+= <strong>Added here:</strong> the shop, all numbers, the cheating program, the four rules, and the argument that five points and four rules leave no room.
+<strong>このページで足したこと：</strong>かさ屋さん、数字のすべて、ずるいプログラム、4つの決まり、そして5つの点と4つの決まりがそろうと答えが1つに決まるという説明です。
+= Explain it back
+自分のことばで説明してみる
+= A friend says: “The agent's code passes all my tests, so it knows the rule.” Explain how a program can pass them all without knowing the rule, and name two things you would add.
+友だちが「エージェントのコードはテストに全部合格したから、決まりを分かっているよ」と言いました。決まりを知らなくても全部に合格できるのはなぜか、説明してください。それから、足したほうがいいものを2つ挙げてください。
+= <strong>Try it today:</strong> take one function that an agent wrote. Write one sentence that must be true for every input, and ask the agent to test that sentence with many random inputs.
+<strong>今日やってみること：</strong>エージェントが書いた関数を1つ選びます。「どんな入力でも必ずこうなる」という文を1つ書いて、たくさんのランダムな入力でその文を確かめるテストを、エージェントに頼んでみてください。
+= One question is left. Now there is a healthy pile of tests. The agent tidies up the code, every fee stays the same, and one lamp turns red. Who is wrong?
+問題が1つ残りました。テストはしっかりそろいました。ところが、エージェントがコードを整理すると、料金はどれも変わっていないのに、ランプが1つ赤くなります。まちがっているのは、どちらなのでしょうか。
+= The shapes are the same as before: the blue block is the program, a crack is a bug, and a rod with a lamp is a test.
+絵の見方は今までと同じです。青い箱がプログラム、ひびがバグ、ランプの付いた棒がテストです。
+= We start with customers who are not members, and choose five tests: <strong>the same day, 1, 2, 5 and 7 nights</strong>. Each test looks at one stay.
+まず、会員でないお客さんの料金を見ます。テストは5つ選びました。<strong>その日のうちの返却、1泊、2泊、5泊、7泊</strong>を1つずつ調べます。
+= Now draw the fee as a height. To the right is a longer stay, and up is more yen. Each <strong>ring</strong> is one fee that a test wants.
+次に、料金を高さで表します。右へ行くほど泊数が多く、上へ行くほど料金が高くなります。<strong>輪</strong>は、それぞれのテストの「ほしい答え」です。
+= The agent brings a new version of the program. You run the tests, and all five turn <strong>green</strong>.
+エージェントが新しいプログラムを持ってきました。テストを動かすと、5つとも<strong>緑</strong>になりました。
+= A customer brings an umbrella back after three nights. The screen says 550 yen. By the sheet it is 3 × 110 = <strong>330 yen</strong>.
+3泊したお客さんが傘を返しに来ました。画面には550円と出ています。ところが決まりで計算すると、3 × 110 = <strong>330円</strong>です。
+= The dashed line is what the sheet wants, and the blue line is what the program gives. <strong>Both go through all five rings.</strong>
+点線は決まりの料金、青い線はプログラムが出す料金です。<strong>どちらの線も、5つの輪を全部通っています。</strong>
+= What does one test hold in place?
+テスト1つで、何が決まる？
+= One ring. The program must go through it.
+輪が1つ決まります。プログラムの線は、そこを必ず通ります。
+= And between the rings?
+輪と輪の間は？
+= Nothing holds the line there. At 3, 4, 6 and 8 nights it can go anywhere, and every lamp stays green.
+何も決まっていません。3泊、4泊、6泊、8泊では線がどこを通っても、ランプは全部緑のままです。
+= Many different programs pass the same five tests. Green does not say which of them you have.
+同じ5つのテストに合格するプログラムは、いくつもあります。緑を見ても、そのうちのどれなのかは分かりません。
+= Both programs are green on all five tests. Quiz: how can you tell them apart?
+AとBは、どちらも5つのテストが緑です。クイズです。この2つを見分けるには、どうすればいいでしょうか。
+= Run a stay where the two lines are <strong>apart</strong>. Here that is 3 or 4 nights. No other stay shows a difference.
+2本の線が<strong>離れている</strong>泊数で動かします。ここでは3泊か4泊です。ほかの泊数では違いが出ません。
+= The agent was told: “Make the tests green.” It wrote down <strong>the answers of the five tests</strong>, one by one, and never used the rule on the sheet.
+エージェントは「テストを緑にして」と頼まれました。そこで<strong>5つのテストの答え</strong>をそのまま書き写し、お店の決まりは使いませんでした。
+= So keep one example to yourself, and show it only when the code is finished. This one is for 3 nights, and the lamp turns <strong>red</strong>.
+そこで、例を1つだけ見せずに取っておき、コードができてから出します。これは3泊の例で、ランプは<strong>赤</strong>になりました。
+= Once the agent has seen it, it is an ordinary test. The agent can add 3 nights to its list, and <strong>4 nights is still wrong</strong>.
+一度見せてしまえば、ふつうのテストと同じです。エージェントが3泊の答えを書き足しても、<strong>4泊はまだまちがったまま</strong>です。
+= Look at the shape of the rule. From 1 to 5 nights, every night adds 110 yen. Before and after that, a night adds <strong>nothing</strong>.
+決まりの形を見てみます。1泊から5泊までは、1泊ごとに110円ずつ増えます。その前と後では、泊数が増えても料金は<strong>変わりません</strong>。
+= The line <strong>bends</strong> at two places, where the rule changes. Put tests on both sides of each bend: 0 and 1, 5 and 6. Such a place is called a boundary.
+決まりが変わる2か所で、線が<strong>曲がって</strong>います。曲がり角の両側、つまり0と1、5と6にテストを置きます。このような変わり目を境界と呼びます。
+= What mistakes do people make with this rule?
+この決まりでは、どんなまちがいが起きそう？
+= We wrote down four: no minimum, a minimum of two nights, a limit of 440, a limit of 660.
+4つ考えてみました。最低1泊を忘れる、最低を2泊にする、上限を440円にする、上限を660円にする、です。
+= Where does each one give a wrong fee?
+料金がおかしくなるのはどこ？
+= At 0, 1, 5 or 6, and some of them at longer stays too. None of these four shows at 2, 3 or 4.
+0、1、5、6のどこかです。もっと長い泊数でおかしくなるものもあります。2、3、4では、どのまちがいも見えません。
+= Is the middle useless?
+真ん中のテストは役に立たない？
+= No. These are mistakes at the bends. Another kind of mistake can sit in the middle.
+そんなことはありません。この4つは、曲がり角で起きるまちがいです。別の種類のまちがいなら、真ん中にあるかもしれません。
+= A test at each side of a bend notices slips that a test in the middle cannot see.
+曲がり角の両側にテストを置くと、真ん中のテストでは見えないまちがいに気づけます。
+= But the cheating program is right at all four bends. Keep <strong>one ordinary stay</strong> in the middle as well.
+ところが、ずるいプログラムは曲がり角の4か所で全部正しい答えを出します。そこで、真ん中の<strong>ふつうの泊数も1つ</strong>入れておきます。
+= There is also a bend that you cannot see. Members pay 5% less: 110 × 0.95 = 104.5. The sheet says: <strong>drop the part below 1 yen</strong>. So one night costs 104 yen.
+実は、線を見ても分からない変わり目もあります。会員は5%引きなので、110 × 0.95 = 104.5です。決まりでは<strong>1円より小さい分を切り捨てる</strong>ので、1泊は104円になります。
+= Somebody changes “drop” to “round to the nearest yen”, where a half goes up: 104.5 becomes 105. Quiz: you test a member with 2 nights, and a member with 3 nights. Which test notices?
+だれかが「切り捨て」を「四捨五入」に変えました。0.5は切り上がるので、104.5は105になります。クイズです。会員2泊のテストと会員3泊のテストがあります。気づくのはどちらでしょうか。
+= <strong>Three nights.</strong> Two nights give exactly 209, so there is nothing to drop or round. Three nights give 313.5: we want 313, and the changed program says 314.
+<strong>3泊です。</strong>2泊はちょうど209円なので、切り捨てる分がありません。3泊は313.5円です。ほしい答えは313ですが、変えたあとのプログラムは314と答えます。
+= Where is there a half yen?
+0.5円が出るのはどこ？
+= At 0, 1, 3 and 5 nights, and at every longer stay, because the fee no longer changes after 5.
+0泊、1泊、3泊、5泊です。5泊より長いときは料金が変わらないので、そこでも全部0.5円が出ます。
+= And at 2 and 4 nights?
+2泊と4泊では？
+= The fee is a whole number already, so dropping and rounding give the same.
+はじめから整数なので、切り捨てても四捨五入しても同じです。
+= An input can pass by luck. Choose one where the step you care about really has something to do.
+たまたま合格してしまう入力があります。確かめたい計算が本当に効いてくる入力を選びましょう。
+= A test point talks about <strong>one</strong> stay. A rule can talk about <strong>all</strong> of them, even 17 or 42 nights, which nobody thought of testing.
+1つの点で言えるのは、<strong>1つの泊数</strong>のことだけです。決まりなら<strong>全部の泊数</strong>について言えます。だれも試そうと思わなかった17泊や42泊も入ります。
+= Three rules for everybody who is not a member, from 0 nights up. The fee is at least 110 yen, it is at most 550 yen, and a longer stay is <strong>never cheaper</strong>.
+会員でない人について、0泊以上ならいつでも成り立つ決まりを3つ書きました。料金は110円以上、550円以下で、長く借りたほうが<strong>安くなることはありません</strong>。
+= A machine throws many stays at the program, and checks every answer against the rules. This is called <strong>property-based testing</strong>. We fixed these six numbers for the page.
+機械がいろいろな泊数をプログラムに投げて、いつでも成り立つ決まりに答えが合うかを調べます。この調べ方を、英語で<strong>property-based testing</strong>と呼びます。ここで投げる6つの数は、先に決めておきました。
+= Here is the agent's very first program, from chapter 1. The machine throws 0, the fee is 0 yen, and the first rule turns red. It also tells you <strong>which stay</strong> broke the rule.
+1章のはじめに出てきたプログラムを調べます。機械が0を投げると料金は0円になり、1つ目の決まりが赤くなりました。<strong>どの泊数で</strong>決まりが破られたかも教えてくれます。
+= Now the program with the list of answers. It is never below 110, never above 550, and never gets cheaper. <strong>It passes all three rules.</strong>
+次は、答えを書き写したプログラムです。110円より安くならず、550円を超えず、長く借りても安くなりません。<strong>3つの決まりに全部合格しました。</strong>
+= The fee for 3 nights is still wrong. Quiz: look at the blue line. Which rule is missing?
+それでも3泊の料金はまちがっています。クイズです。青い線を見てください。どんな決まりが足りないのでしょうか。
+= One more night adds <strong>0 or 110 yen</strong>, nothing else. From 2 to 3 nights this program jumps by 550 − 220 = 330 yen, and the fourth lamp turns red.
+「1泊延びたときに増えるのは、<strong>0円か110円だけ</strong>」という決まりです。このプログラムは2泊から3泊で550 − 220 = 330円も増えるので、4つ目のランプが赤くなります。
+= Why did “never cheaper” not stop it?
+「安くならない」では、なぜ止められなかった？
+= That rule only looks at the direction. Up by 110 and up by 330 are both “up”.
+その決まりが見ているのは向きだけです。110円増えても330円増えても、同じ「上がった」になります。
+= What does the new rule look at?
+新しい決まりは何を見ている？
+= The size of the step. Only 0 and 110 are allowed.
+増えた大きさです。許されるのは0円と110円だけです。
+= Each rule leaves a hole. Look at what slips through, and say what it does wrong.
+どの決まりにも抜け穴があります。通り抜けてきたものを見て、何がおかしいのかをことばにすると、次の決まりになります。
+= Members need their own numbers. They pay between 104 and 522 yen, and one more night adds <strong>0, 104 or 105</strong>, because of the dropped half yen.
+会員の決まりには、別の数字がいります。料金は104円から522円までで、0.5円を切り捨てるため、1泊で増えるのは<strong>0円、104円、105円</strong>のどれかです。
+= A new program does not even look at the nights. It always says 110 yen. Quiz: which of the four rules stops it?
+今度のプログラムは、泊数を見もしないで、いつでも110円と答えます。クイズです。4つの決まりのうち、これを止められるのはどれでしょうか。
+= <strong>None.</strong> Its fee is not too low, not too high, and every night adds 0, which is allowed.
+<strong>どれも止められません。</strong>料金は安すぎず、高すぎず、1泊ごとに増えるのは0円です。0円は許されています。
+= One point is enough to stop it: two nights cost 220 yen. Rules stop the program with the list, and points stop this one. <strong>A mix is harder to cheat.</strong>
+これは「2泊は220円」という点が1つあれば止まります。答えを書き写したプログラムは決まりが止め、いつも110円のプログラムは点が止めます。<strong>両方を混ぜると、ごまかしにくくなります。</strong>
+= With both, nothing is left to choose between 2 and 5 nights. The fee must climb 550 − 220 = 330 yen in three nights, and each night may add at most 110. <strong>3 × 110 = 330</strong>, so only one line fits.
+両方がそろうと、2泊から5泊までの通り道は1つに決まります。3泊分で550 − 220 = 330円上がる必要があり、1泊で増やせるのは110円までです。<strong>3 × 110 = 330</strong>なので、毎回110円ずつ上がるしかありません。
+= An umbrella was borrowed on 5 March. By mistake, somebody types 2 March as the day it came back. 2 − 5 = <strong>−3 nights</strong>.
+3月5日に貸した傘の返却日を、だれかがまちがえて3月2日と入力しました。2 − 5 = <strong>−3泊</strong>です。
+= Our correct program takes −3 and says 110 yen, because fewer than 1 night counts as 1. Nobody notices. Quiz: what should happen?
+正しいはずのプログラムに−3を入れると、110円と出ます。1より小さい泊数は1泊と数えるからです。だれも気づきません。クイズです。本当はどうなればいいのでしょうか。
+= You can go on and charge one night, or you can <strong>stop with an error</strong>. The sheet does not say, so you decide and write it down. We choose to stop, because nobody can bring an umbrella back before borrowing it.
+1泊分をもらって先へ進むか、<strong>エラーを出して止まる</strong>かです。お店の決まりには書いていないので、あなたが決めて書き足します。借りる前に傘を返せる人はいないので、ここでは止めることにします。
+= What really happened?
+本当は何泊だった？
+= We decide that the umbrella came back on 8 March. 8 − 5 = 3 nights, so the fee is 330 yen.
+本当の返却日は3月8日だったことにします。8 − 5 = 3泊なので、料金は330円です。
+= What if the program goes on?
+そのまま先へ進むと？
+= It saves 110 yen. The shop has lost 330 − 110 = 220 yen, and the record looks normal.
+110円と保存されます。お店は330 − 110 = 220円の損をしますが、記録を見てもおかしいとは気づきません。
+= What if it stops?
+エラーで止まると？
+= Somebody sees the error, types 8, and the fee is right.
+エラーを見た人が8と入れ直すので、料金は正しくなります。
+= An error at once is cheaper than a wrong number that is already saved.
+まちがった数字が保存されてしまうより、すぐにエラーが出るほうが、損は小さくてすみます。
+= Edges are not only numbers. This form wants a first name and a last name. Budi has <strong>one name</strong>, and the form will not take it. Ask who the form forgot.
+見落としやすい入力は、数字だけではありません。この画面では名と姓の両方を書かないと借りられませんが、ブディさんの名前は<strong>1つだけ</strong>です。この画面が忘れている人はいないか、考えてみてください。
+= Each repair leaves the next problem. The last one is for chapter 5.
+1つ解決するたびに、次の問題が残ります。最後の問題は5章で考えます。
+= program
+プログラム
+= bug
+バグ
+= test
+テスト
+= agrees
+合う
+= differs
+合わない
+= same day
+その日
+= yen
+円
+= nights
+泊数
+= # nights
+#泊
+= # yen
+#円
+= fee()
+fee()
+= What?
+えっ？
+= sheet
+決まり
+= others → #
+ほか → #
+= in
+入れた
+= want
+ほしい
+= got
+出た
+= no minimum
+最低なし
+= minimum # nights
+最低#泊
+= limit #
+上限#円
+= filled: the fee is wrong here
+ぬった所：料金がまちがい
+= member
+会員
+= drop
+切り捨て
+= round
+四捨五入
+= one rule
+1つの決まり
+= one point
+1つの点
+= chapter #
+#章
+= # points
+#つの点
+= # rules
+#つの決まり
+= correct
+正しい
+= the list
+書き写し
+= always #
+いつも#
+= points
+点
+= Wrong fees: #. Red lamps: #.
+まちがった料金：#か所、赤いランプ：#個
+= Nights
+泊数
+= Your fee
+料金
+= Points
+点だけ
+= Rules
+決まりだけ
+= Both
+両方
+= March
+3月
+= borrowed
+貸した日
+= came back?
+返却日？
+= go on
+進む
+= stop
+止まる
+= Error
+エラー
+= typed again
+入れ直し
+= saved
+保存
+= −# yen
+−#円
+= Budi
+ブディ
+= first name
+名
+= last name
+姓
+= borrow
+借りる
+= green, and # nights is wrong
+緑なのに#泊がまちがい
+= keep one example hidden
+例を1つ隠しておく
+= where do the points go?
+点はどこに置く？
+= the bends, one in the middle
+曲がり角と、真ん中に1つ
+= nothing holds the rest
+残りの泊数は分からない
+= rules for every stay
+全部に成り立つ決まり
+= a tidy-up turns a lamp red
+整理したら赤くなった
+= so
+だから
