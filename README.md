@@ -6,10 +6,11 @@ A template for learning hard material through animations, with as few words as p
 | --- | --- | --- |
 | `quantum-mechanics` | *Modern Quantum Mechanics*, Sakurai and Napolitano | Japanese and English |
 | `愛するということ` | *The Art of Loving* by Erich Fromm, in the Japanese translation by 鈴木晶 | Japanese |
+| `ai-driven-development` | Public articles and studies, not a book | Japanese and English |
 
 ## Read
 
-Download the repository and open `index.html` in a browser, then choose a subject. It needs no server and no internet. Start with the story of chapter 1. In quantum mechanics, the button at the top right switches the language.
+Download the repository and open `index.html` in a browser, then choose a subject. It needs no server and no internet. Start with the story of chapter 1. In quantum mechanics and AI-driven development, the button at the top right switches the language.
 
 The contents list shows the sections of the open page. Every page and section has its own address, such as `index.html#2-3` or
 `index.html#2-3/4` for its fourth section, so an ordinary browser bookmark brings you back to the same place.
@@ -127,5 +128,20 @@ It is written with Claude (an AI) for one learner, and it has mistakes that nobo
 
 All four chapters are written, in 14 pages. The learner has read chapter 1 only. No native Japanese reader has checked them. The text of the book is not
 here: the pages explain it in their own words, so you need your own copy.
+
+## State of AI-driven development
+
+A personal study note about why the ways of developing with AI coding agents exist. It is written with Claude (an AI) from research notes on public articles and studies.
+
+| Part | State |
+| --- | --- |
+| Story of chapter 1 | Written. Not read by the learner yet |
+| Quotation library | Every quotation and link of the notes. Only part of them is explained |
+| Chapters 2 to 7 | Not written |
+
+- `tools/check_sources.mjs` compares quotations and links with the notes. The notes are not in this repository, and the original web pages were not opened again.
+- Many studies have no saved quotation, only a link. Their numbers come from the notes.
+- The minutes in the running example are made up and labelled as example numbers.
+- No native Japanese reader has checked the Japanese.
 
 KaTeX (MIT) and the Literata font (OFL) are included. Their licences are in `engine/vendor/`.
