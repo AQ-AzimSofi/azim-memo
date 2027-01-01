@@ -1,3 +1,5 @@
+// Ids inside a picture (gradients, clips) must be unique on the page: a copy that is hidden would paint nothing for the others.
+window.withOwnIds = (markup, owner) => markup.replace(/(\sid="|url\(#)/g, `$1${owner}-`);
 // Drawing and control helpers handed to every lesson script as K.
 window.makeKit = (root, onLeave) => {
   const NS = "http://www.w3.org/2000/svg";
@@ -147,7 +149,7 @@ window.makeKit = (root, onLeave) => {
       frames.onEnd = null;
       onEnd();
     };
-    const run = (canvas, { draw, secs = 2 }, frames, onEnd = () => {}) => {
+    const run = ({ canvas, owner }, { draw, secs = 2 }, frames, onEnd = () => {}) => {
       cancelAnimationFrame(frames.at);
       // A restart takes over what was waiting for the end, or the pictures after it would never start.
       const interrupted = frames.onEnd;
@@ -155,7 +157,7 @@ window.makeKit = (root, onLeave) => {
       const start = performance.now();
       const tick = now => {
         const t = Math.max(0, Math.min(1, (now - start) / (secs * 1000)));
-        canvas.innerHTML = Lang.svg(draw(t));
+        canvas.innerHTML = withOwnIds(Lang.svg(draw(t)), owner);
         if (t < 1) frames.at = requestAnimationFrame(tick);
         else finish(frames);
       };
@@ -165,12 +167,13 @@ window.makeKit = (root, onLeave) => {
       const { why, whyPicture, draw } = step;
       const element = append(host, `<div class="panel" data-step="${i}"><div class="picture"><div class="picture-top"><span>${i + 1}</span><button type="button" class="move">${PLAY_ICON}${Lang.both("Animate")}</button></div><div class="cover"><button type="button">${Lang.both("Show the answer")}</button></div></div><p class="caption">${Lang.both(step.say)}</p></div>`);
       const canvas = svg(element.querySelector(".picture"), 640, height, `${label}, ${i + 1}`);
-      canvas.innerHTML = Lang.svg(draw(1));
+      const owner = `${host.id}-${i}`;
+      canvas.innerHTML = withOwnIds(Lang.svg(draw(1)), owner);
       const move = element.querySelector(".move");
       move.hidden = draw(0) === draw(1) && draw(0.5) === draw(1);
       move.onclick = () => { show(i); tell(i); };
       element.querySelector(".cover>button").onclick = () => { const first = scene.shown; open(first); playFrom(first, scene.shown); tell(first); };
-      const panel = { element, canvas, step, frames: {}, whyFrames: {}, ask: null, reasons: null };
+      const panel = { element, canvas, owner, step, frames: {}, whyFrames: {}, ask: null, reasons: null };
       if (!why) return panel;
       const rows = `<ol>${why.map(([question, answer]) => `<li><strong>${Lang.both(question)}</strong>${Lang.both(answer)}</li>`).join("")}</ol>`;
       const ask = append(element, `<button type="button" class="ask" aria-expanded="false">${Lang.both("Why?")}</button>`);
@@ -189,18 +192,18 @@ window.makeKit = (root, onLeave) => {
     };
     const show = (step, onEnd) => {
       open(step);
-      const { canvas, step: picture, frames } = panels[step];
-      run(canvas, picture, frames, onEnd);
+      const { canvas, owner, step: picture, frames } = panels[step];
+      run({ canvas, owner }, picture, frames, onEnd);
     };
     const playFrom = (step, end) => { if (step < end) show(step, () => playFrom(step + 1, end)); };
     // Tells the reading voice which step the reader chose.
     const tell = step => host.dispatchEvent(new CustomEvent("story-step", { bubbles: true, detail: step }));
     const showReasons = (step, isOpen) => {
-      const { ask, reasons, whyFrames, step: { whyPicture } } = panels[step];
+      const { ask, reasons, owner, whyFrames, step: { whyPicture } } = panels[step];
       cancelAnimationFrame(whyFrames.at);
       reasons.hidden = !isOpen;
       ask.setAttribute("aria-expanded", isOpen);
-      if (isOpen && whyPicture) run(reasons.querySelector("svg"), whyPicture, whyFrames);
+      if (isOpen && whyPicture) run({ canvas: reasons.querySelector("svg"), owner: `${owner}-why` }, whyPicture, whyFrames);
     };
     host.story = { steps, show, showReasons, panelOf: step => panels[step].element, isShown: step => step < scene.shown, areReasonsOpen: step => step < scene.shown && panels[step].reasons?.hidden === false };
     paintCovers();

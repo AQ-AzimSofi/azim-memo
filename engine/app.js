@@ -96,7 +96,7 @@ const drawMap = id => {
   main.querySelectorAll("h2").forEach((heading, i) => {
     const picture = [...heading.parentElement.querySelectorAll(".panel:not(.covered) .picture>svg,figure>svg")].at(heading.parentElement.matches(".scene") ? -1 : 0);
     if (!picture || !links[i]) return;
-    links[i].insertAdjacentHTML("afterbegin", `<svg class="thumb" viewBox="${picture.getAttribute("viewBox")}" aria-hidden="true">${picture.innerHTML}</svg>`);
+    links[i].insertAdjacentHTML("afterbegin", `<svg class="thumb" viewBox="${picture.getAttribute("viewBox")}" aria-hidden="true">${withOwnIds(picture.innerHTML, "map")}</svg>`);
   });
   leaveTasks.push(() => links.forEach(a => a.querySelector(".thumb")?.remove()));
 };
