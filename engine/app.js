@@ -74,7 +74,7 @@ const arrangeScene = section => {
     const before = element.previousElementSibling;
     if (element.matches("h3")) { wrap(element, "try"); return; }
     if (before?.matches(".try:not(:has(figure))") && !element.matches("figure:empty")) { before.append(element); return; }
-    if (!element.matches(".eq,.aloud,.symbols")) return;
+    if (!element.matches(".eq,.aloud:not(.belief),.symbols")) return;
     if (before?.matches(".finding")) before.append(element);
     else wrap(element, "finding");
   });

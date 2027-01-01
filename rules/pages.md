@@ -85,7 +85,8 @@ One per chapter: `src/<n>-0.html` and `<n>-0.ja.txt`. Read `teaching.md`, then `
 - `K.story("#fig", { label, height, steps })`, each step `{ say, draw, secs, why, whyPicture }`. `draw(t)` returns svg markup for t from 0 to 1.
   The steps stand side by side, each with its own picture, so `draw(1)` must make sense as a still picture.
 - A caption that asks (it ends with a question, or says クイズです) covers the steps after it until the reader opens the answer.
-- An equation with its `aloud` and `symbols` lines after a story becomes one box, "What we found". An `<h3>` and the figure after it stay together.
+- An equation with its `aloud` and `symbols` lines after a story becomes one box, "What we found". An idea that the page rejects
+  gets `class="aloud belief"` and stays outside it. An `<h3>` and the figure after it stay together.
 - `why` is a list of `[question, answer]` ending with `["So", conclusion]`. `whyPicture` is `{ height, secs, draw }`: the same reasoning as an
   animation. When it exists, it is what opens, and the written chain sits under "In words".
 - Order: opening scene with every object, then the scenes, then the chain of problems and repairs, then "explain it back".
