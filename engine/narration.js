@@ -33,7 +33,7 @@ window.Narration = (() => {
   const reasonEntries = (figure, step) => (figure.story.steps[step].why ?? []).flat().map((reason, row) => {
     const holder = document.createElement("div");
     holder.innerHTML = Lang.both(reason);
-    const isShown = () => figure.story.step === step && figure.story.reasonsOpen;
+    const isShown = () => figure.story.step === step && figure.story.reasonsOpen && figure.querySelector(".reasons details")?.open !== false;
     return {
       figure, step, panel: `${figure.id} ${step}`, ...textsOf(holder.querySelector("[lang=ja]")), isShown,
       find: () => isShown() ? figure.querySelectorAll(".reasons ol span[lang=ja]")[row] : undefined,
@@ -76,7 +76,7 @@ window.Narration = (() => {
   audio.preload = nextAudio.preload = "auto";
   const state = {
     main: null, page: null, nextPage: null, lines: [], at: -1, status: "idle", error: "", loaded: null, request: 0, frame: 0, phrase: null,
-    isSingle: false, continues: false, keyboard: false,
+    isSingle: false, continuesOn: null, keyboard: false,
     isOn: stored("on", "") === "yes", mode: stored("mode", "main"), speed: +stored("speed", SPEED.normal),
   };
   const current = () => state.lines[state.at];
@@ -116,6 +116,7 @@ window.Narration = (() => {
     bar.hidden = !isVisible;
     root.dataset.narration = isVisible ? "on" : "off";
     listen?.setAttribute("aria-pressed", state.isOn);
+    if (listen) listen.style.visibility = state.lines.length ? "" : "hidden";
     const read = state.lines.filter(isRead), position = read.indexOf(current()) + 1;
     part(".progress>div").style.width = `${read.length ? 100 * position / read.length : 0}%`;
     part(".count").textContent = `${position} / ${read.length}`;
@@ -140,7 +141,8 @@ window.Narration = (() => {
   const markPhrase = () => {
     const line = current(), element = state.status === "idle" ? undefined : line?.entry.find();
     if (!element) { state.phrase = null; mark("spoken-text", []); return; }
-    const spokenAt = Math.max(line.marks.findLastIndex(([from, seconds]) => from <= line.from || seconds <= audio.currentTime), 0);
+    const time = state.loaded === line.entry ? audio.currentTime : line.start;
+    const spokenAt = Math.max(line.marks.findLastIndex(([from, seconds]) => from <= line.from || seconds <= time), 0);
     const [from] = line.marks[spokenAt];
     if (state.phrase?.element === element && state.phrase.from === from) return;
     state.phrase = { element, from };
@@ -224,7 +226,7 @@ window.Narration = (() => {
   const finishPage = () => {
     state.at = -1;
     state.loaded = null;
-    state.continues = Boolean(state.nextPage);
+    state.continuesOn = state.nextPage;
     setStatus("idle");
     if (state.nextPage) location.hash = `#${state.nextPage}`;
   };
@@ -353,8 +355,8 @@ window.Narration = (() => {
     if (state.page !== page) return;
     Object.assign(state, { main, nextPage, lines: linesOf(entriesOf(main), recordings[id] ?? {}) });
     if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SUBJECT.title });
-    const continues = state.continues && state.isOn;
-    state.continues = false;
+    const continues = state.continuesOn === id && state.isOn;
+    state.continuesOn = null;
     paint();
     if (continues) play(firstAt());
   };
@@ -379,7 +381,7 @@ window.Narration = (() => {
     bar.querySelectorAll("button").forEach(button => { button.type = "button"; });
     document.body.append(bar);
     Object.entries({ play: () => { if (!isPlaying()) actions.toggle(); }, pause: () => { if (isPlaying()) pause(); }, nexttrack: actions.next, previoustrack: actions.previous })
-      .forEach(([action, run]) => navigator.mediaSession?.setActionHandler(action, run));
+      .forEach(([action, run]) => navigator.mediaSession?.setActionHandler(action, () => { if (!bar.hidden) run(); }));
     paint();
   }
   return { open, close, entriesOf };
