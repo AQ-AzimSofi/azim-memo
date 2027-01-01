@@ -135,13 +135,13 @@ A personal study note about why the ways of developing with AI coding agents exi
 
 | Part | State |
 | --- | --- |
-| Story of chapter 1 | Written. Not read by the learner yet |
-| Quotation library | Every quotation and link of the notes. Only part of them is explained |
-| Chapters 2 to 7 | Not written |
+| Stories of chapters 1 to 4, two pages each | Written. Not reviewed or read through by the learner |
+| Quotation library | Every saved quotation. Those for chapters 5 to 7 have no explanation yet |
+| Chapters 5 to 7 | Not written |
 
-- `tools/check_sources.mjs` compares quotations and links with the notes. The notes are not in this repository, and the original web pages were not opened again.
-- Many studies have no saved quotation, only a link. Their numbers come from the notes.
-- The minutes in the running example are made up and labelled as example numbers.
+- `tools/check_sources.mjs` compares quotations and links with the notes and research notes. The notes are not in this repository, and the original web pages were not opened again.
+- One source has no saved quotation, only a link. Numbers come from the notes.
+- Numbers in the running examples, and the 95% per step in the error arithmetic, are made up and labelled as examples.
 - No native Japanese reader has checked the Japanese.
 
 KaTeX (MIT) and the Literata font (OFL) are included. Their licences are in `engine/vendor/`.
